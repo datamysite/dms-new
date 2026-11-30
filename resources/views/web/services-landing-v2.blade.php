@@ -14,6 +14,9 @@
 @php require_once resource_path('views/web/home-v2/helpers.php'); @endphp
 
 @section('v2lite', '1')
+{{-- icon subset (inlined, 8 KB font) and non-blocking custom/responsive CSS; tests/Feature/Seo/ServicesLandingPerfTest checks the icons --}}
+@section('v2icons', '1')
+@section('v2cssasync', '1')
 @section('v2crit', 'assets/css/services-landing.critical.css')
 
 @section('metaAddition')
@@ -33,7 +36,14 @@
 @php
 	$hv2Img = URL::to('/public/assets/img');
 	$svl3d = URL::to('/public/assets/img/3d/services');
-	$svlPhoto = is_file(public_path('assets/img/title/services.webp')) ? $hv2Img . '/title/services.webp' : (is_file(public_path('assets/img/title/services.jpg')) ? $hv2Img . '/title/services.jpg' : null);
+	/* ?v=<file time>: images are cached for a year (browser + CDN), so a re-encoded file needs a new address */
+	$svlVer = fn ($rel) => $hv2Img . '/' . $rel . '?v=' . (int) @filemtime(public_path('assets/img/' . $rel));
+	/* hero photo = the LCP image: a real <img> (found in the HTML, fetched first) with a size for each screen */
+	$svlPhoto = is_file(public_path('assets/img/title/services.webp')) ? $svlVer('title/services.webp') : (is_file(public_path('assets/img/title/services.jpg')) ? $svlVer('title/services.jpg') : null);
+	$svlPhotoSet = [];
+	foreach (['-w480' => 480, '-w720' => 720, '-w960' => 960, '-w1440' => 1440, '' => 2400] as $svlSuffix => $svlW) {
+		if (is_file(public_path('assets/img/title/services' . $svlSuffix . '.webp'))) $svlPhotoSet[] = $svlVer('title/services' . $svlSuffix . '.webp') . ' ' . $svlW . 'w';
+	}
 
 	/* ---------- Client logos (same as Home V2 marquee) ---------- */
 @endphp
@@ -61,14 +71,15 @@
 	==================================================================== --}}
 	<section class="hv2-hero hv2-dark svl-hero" id="hv2-hero">
 		<div class="hv2-hero-bg" aria-hidden="true">
-			@if($svlPhoto)<span class="svl-hero-photo" style="background-image: url('{{ $svlPhoto }}')"></span>@endif
+			{{-- "99vw" on phones: a 412 px screen at 1.75x then takes the 720 file, not the 960 one (it is a faded backdrop) --}}
+			@if($svlPhoto)<span class="svl-hero-photo"><img src="{{ $svlPhoto }}" @if($svlPhotoSet) srcset="{{ implode(', ', $svlPhotoSet) }}" sizes="(max-width: 991px) 99vw, 100vw" @endif width="2400" height="1600" alt="" fetchpriority="high" decoding="sync"></span>@endif
 			<span class="hv2-blob hv2-blob--1"></span><span class="hv2-blob hv2-blob--2"></span><span class="hv2-blob hv2-blob--3"></span>
 			<span class="hv2-grid-lines"></span>
 		</div>
 		<div class="hv2-streaks" aria-hidden="true">
 			@for($s = 0; $s < 8; $s++)<i style="top: {{ 10 + $s * 11 }}%; --t: {{ 2.8 + ($s % 4) * .7 }}s; --dl: {{ $s * .5 }}s"></i>@endfor
 		</div>
-		<div class="svl-deco svl-deco--dark svl-deco--hero" aria-hidden="true"><img class="svl-3d svl-3d--h1" src="{{ $svl3d }}/megaphone-480.webp" srcset="{{ $svl3d }}/megaphone-240.webp 240w, {{ $svl3d }}/megaphone-480.webp 480w" sizes="(max-width: 991px) 140px, 240px" width="480" height="360" alt="" decoding="async" fetchpriority="high" data-svl-depth="0.05"><img class="svl-3d svl-3d--h2" src="{{ $svl3d }}/screen-480.webp" srcset="{{ $svl3d }}/screen-240.webp 240w, {{ $svl3d }}/screen-480.webp 480w" sizes="(max-width: 991px) 140px, 240px" width="444" height="480" alt="" decoding="async" fetchpriority="high" data-svl-depth="-0.06"></div>
+		<div class="svl-deco svl-deco--dark svl-deco--hero" aria-hidden="true"><img class="svl-3d svl-3d--h1" src="{{ $svl3d }}/megaphone-480.webp" srcset="{{ $svl3d }}/megaphone-240.webp 240w, {{ $svl3d }}/megaphone-480.webp 480w" sizes="(max-width: 991px) 136px, 240px" width="480" height="360" alt="" decoding="async" fetchpriority="low" data-svl-depth="0.05"><img class="svl-3d svl-3d--h2" src="{{ $svl3d }}/screen-480.webp" srcset="{{ $svl3d }}/screen-240.webp 240w, {{ $svl3d }}/screen-480.webp 480w" sizes="(max-width: 991px) 136px, 240px" width="444" height="480" alt="" decoding="async" loading="lazy" data-svl-depth="-0.06"></div>
 		<div class="hv2-container hv2-hero-inner">
 			<div class="hv2-hero-copy">
 				@include('web.home-v2.breadcrumbs', ['crumbs' => [['Home', URL::to('/')], ['Services', null]]])
@@ -97,9 +108,9 @@
 									$svWebp = is_file(public_path($svBase . '.webp'));
 									$svSize = @getimagesize(public_path($svBase . '.jpg')) ?: [1200, 750];
 									$svSrcset = [];
-									foreach ([480, 960, 1440] as $svW) { if (is_file(public_path($svBase . '-w' . $svW . '.webp'))) $svSrcset[] = $hv2Img . '/service-new/' . $svSlug . '-w' . $svW . '.webp ' . $svW . 'w'; }
+									foreach ([480, 720, 960, 1440] as $svW) { if (is_file(public_path($svBase . '-w' . $svW . '.webp'))) $svSrcset[] = $svlVer('service-new/' . $svSlug . '-w' . $svW . '.webp') . ' ' . $svW . 'w'; }
 								@endphp
-								<img src="{{ $hv2Img }}/service-new/{{ $svSlug }}.{{ $svWebp ? 'webp' : 'jpg' }}" @if($svWebp && $svSrcset) srcset="{{ implode(', ', $svSrcset) }}" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 31vw" @endif alt="{{ $val->name }}" width="{{ $svSize[0] }}" height="{{ $svSize[1] }}" loading="lazy" decoding="async">
+								<img src="{{ $svlVer('service-new/' . $svSlug . '.' . ($svWebp ? 'webp' : 'jpg')) }}" @if($svWebp && $svSrcset) srcset="{{ implode(', ', $svSrcset) }}" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 31vw" @endif alt="{{ $val->name }}" width="{{ $svSize[0] }}" height="{{ $svSize[1] }}" loading="lazy" decoding="async">
 							@else
 								<span class="svl-card-fallback" aria-hidden="true"><i class="{{ $val->icon }}"></i></span>
 							@endif
