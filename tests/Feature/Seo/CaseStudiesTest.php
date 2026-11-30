@@ -2,85 +2,265 @@
 
 namespace Tests\Feature\Seo;
 
+use App\Models\CaseStudy;
+use App\Services\CaseStudySelector;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 use Tests\Support\CrawlsPages;
 use Tests\TestCase;
 
-/** The V2 case-study sections come from config/case_studies.php: PDFs in public/case-studies/v2/, covers = designed images in v2/cover/. */
+/**
+ * Case studies come from the database (tables case_studies + case_study_service, database/sql/case_studies.sql).
+ * These tests use the real local database: every change is made inside a transaction and rolled back.
+ */
 class CaseStudiesTest extends TestCase
 {
     use CrawlsPages;
+    use DatabaseTransactions;
 
-    public function test_every_listed_case_study_has_its_pdf_and_a_1080x605_cover(): void
+    private function selector(): CaseStudySelector
     {
-        $list = config('case_studies');
-        $this->assertCount(16, $list);
-        foreach ($list as $c) {
-            $pdf = public_path('case-studies/v2/' . $c['pdf'] . '.pdf');
-            $cover = public_path('case-studies/v2/cover/' . $c['cover'] . '.jpg');
-            $this->assertFileExists($pdf, $c['name'] . ' pdf');
-            $this->assertStringStartsWith('%PDF', file_get_contents($pdf, false, null, 0, 5), $c['name'] . ' is a real PDF');
-            $this->assertFileExists($cover, $c['name'] . ' cover');
-            [$w, $h, $type] = getimagesize($cover);
-            $this->assertSame([1080, 605, IMAGETYPE_JPEG], [$w, $h, $type], $c['name'] . ' cover size');
-            $this->assertLessThan(150 * 1024, filesize($cover), $c['name'] . ' cover stays light');
-            foreach (['' => [1080, 605], '-w960' => [960, 538], '-w480' => [480, 269]] as $suffix => $size) {
-                $webp = public_path('case-studies/v2/cover/' . $c['cover'] . $suffix . '.webp');
-                $this->assertFileExists($webp, $c['name'] . " webp$suffix");
-                [$w, $h, $type] = getimagesize($webp);
-                $this->assertSame([...$size, IMAGETYPE_WEBP], [$w, $h, $type], $c['name'] . " webp$suffix size");
-                $this->assertLessThan(80 * 1024, filesize($webp), $c['name'] . " webp$suffix stays light");
+        return app(CaseStudySelector::class);
+    }
+
+    /** [child, parent, grandparent] ids of a real three-level service chain */
+    private function serviceChain(): array
+    {
+        $row = DB::table('services as c')->join('services as p', 'p.id', '=', 'c.parent_id')->join('services as g', 'g.id', '=', 'p.parent_id')
+            ->orderBy('c.id')->first(['c.id as child', 'p.id as parent', 'g.id as grand']);
+        $this->assertNotNull($row, 'a three-level service chain exists');
+
+        return [(int) $row->child, (int) $row->parent, (int) $row->grand];
+    }
+
+    /** a service outside the chain, to hold "any other" case studies */
+    private function otherService(array $chain): int
+    {
+        return (int) DB::table('services')->whereNotIn('id', $chain)->orderBy('id')->value('id');
+    }
+
+    /** replace all case studies with made-up ones (rolled back after the test) */
+    private function useOnly(array $rows): array
+    {
+        CaseStudy::query()->delete();
+        $ids = [];
+        foreach ($rows as $name => $row) {
+            $c = CaseStudy::create([
+                'name' => $name, 'priority' => $row['priority'] ?? 100, 'is_active' => $row['active'] ?? true,
+                'cover' => 'public/case-studies/v2/cover/nike.jpg', 'pdf' => 'public/case-studies/v2/' . $name . '.pdf',
+            ]);
+            $c->services()->sync($row['services'] ?? []);
+            $ids[$name] = $c->id;
+        }
+        $this->selector()->forget();
+
+        return $ids;
+    }
+
+    private function names(array $list): array
+    {
+        return array_column($list, 'name');
+    }
+
+    public function test_all_own_case_studies_show_by_priority_with_no_maximum(): void
+    {
+        [$child] = $this->serviceChain();
+        $rows = ['other' => ['priority' => 1]];
+        foreach ([60, 20, 40, 10, 50, 30] as $p) {
+            $rows["own$p"] = ['priority' => $p, 'services' => [$child]];
+        }
+        $this->useOnly($rows);
+
+        $this->assertSame(['own10', 'own20', 'own30', 'own40', 'own50', 'own60'], $this->names($this->selector()->forService($child)));
+    }
+
+    public function test_short_lists_are_filled_from_the_parent_then_the_grandparent_then_anything(): void
+    {
+        [$child, $parent, $grand] = $this->serviceChain();
+        $other = $this->otherService([$child, $parent, $grand]);
+        $rows = ['own' => ['priority' => 90, 'services' => [$child]], 'parent' => ['services' => [$parent]], 'grand' => ['services' => [$grand]]];
+        foreach (range(1, 5) as $i) {
+            $rows["other$i"] = ['priority' => $i, 'services' => [$other]];
+        }
+        $this->useOnly($rows);
+
+        $names = $this->names($this->selector()->forService($child));
+
+        $this->assertSame(['own', 'parent', 'grand'], array_slice($names, 0, 3), 'own first, then parent, then grandparent');
+        $this->assertCount(4, $names);
+        $this->assertStringStartsWith('other', $names[3]);
+    }
+
+    public function test_the_parent_is_used_up_before_the_grandparent(): void
+    {
+        [$child, $parent, $grand] = $this->serviceChain();
+        $rows = [];
+        foreach (range(1, 5) as $i) {
+            $rows["parent$i"] = ['services' => [$parent]];
+            $rows["grand$i"] = ['services' => [$grand]];
+        }
+        $this->useOnly($rows);
+
+        $names = $this->names($this->selector()->forService($child));
+
+        $this->assertCount(4, $names);
+        $this->assertCount(4, preg_grep('/^parent/', $names));
+    }
+
+    public function test_a_parent_page_does_not_take_its_childrens_case_studies_first(): void
+    {
+        [$child, $parent] = $this->serviceChain();
+        $rows = ['child' => ['priority' => 1, 'services' => [$child]]];
+        foreach (range(1, 4) as $i) {
+            $rows["own$i"] = ['priority' => 10 + $i, 'services' => [$parent]];
+        }
+        $this->useOnly($rows);
+
+        $this->assertSame(['own1', 'own2', 'own3', 'own4'], $this->names($this->selector()->forService($parent)));
+    }
+
+    public function test_a_shared_case_study_counts_for_each_service_and_never_repeats(): void
+    {
+        [$child, $parent, $grand] = $this->serviceChain();
+        $this->useOnly([
+            'shared' => ['priority' => 1, 'services' => [$child, $parent, $grand]],
+            'a' => [], 'b' => [], 'c' => [], 'd' => [],
+        ]);
+
+        foreach ([$child, $parent, $grand] as $id) {
+            $names = $this->names($this->selector()->forService($id));
+            $this->assertSame('shared', $names[0]);
+            $this->assertCount(4, array_unique($names));
+            $this->assertCount(4, $names);
+        }
+    }
+
+    public function test_hidden_case_studies_are_left_out_and_fewer_than_four_is_allowed(): void
+    {
+        [$child] = $this->serviceChain();
+        $this->useOnly(['shown' => [], 'hidden' => ['active' => false, 'services' => [$child]]]);
+
+        $this->assertSame(['shown'], $this->names($this->selector()->forService($child)));
+        $this->assertSame(['shown'], $this->names($this->selector()->all()));
+    }
+
+    public function test_the_random_pick_stays_the_same_until_the_case_studies_change(): void
+    {
+        [$child] = $this->serviceChain();
+        $rows = [];
+        foreach (range(1, 12) as $i) {
+            $rows["any$i"] = [];
+        }
+        $this->useOnly($rows);
+
+        $first = $this->names($this->selector()->forService($child));
+        foreach (range(1, 5) as $ignored) {
+            $this->assertSame($first, $this->names($this->selector()->forService($child)));
+        }
+
+        $new = CaseStudy::create(['name' => 'new', 'priority' => 1, 'is_active' => true, 'cover' => 'public/case-studies/v2/cover/nike.jpg', 'pdf' => 'public/case-studies/v2/new.pdf']);
+        $new->services()->sync([$child]);
+        $this->selector()->forget();
+
+        $this->assertSame('new', $this->selector()->forService($child)[0]['name']);
+    }
+
+    public function test_the_sql_file_seeds_the_16_case_studies_with_files_that_exist(): void
+    {
+        $sql = file_get_contents(base_path('database/sql/case_studies.sql'));
+        preg_match_all("#\\('[^']+', '(public/case-studies/v2/cover/[^']+\\.jpg)', '(public/case-studies/v2/[^']+\\.pdf)', \\d+, NOW\\(\\), NOW\\(\\)\\)#u", $sql, $m, PREG_SET_ORDER);
+        $this->assertCount(16, $m);
+        foreach ($m as [, $cover, $pdf]) {
+            $this->assertSame('%PDF', file_get_contents(base_path($pdf), false, null, 0, 4), $pdf);
+            [$w, $h, $type] = getimagesize(base_path($cover));
+            $this->assertSame([1080, 605, IMAGETYPE_JPEG], [$w, $h, $type], $cover);
+            foreach (['', '-w480', '-w960'] as $suffix) {
+                $webp = base_path(substr($cover, 0, -4) . $suffix . '.webp');
+                $this->assertFileExists($webp);
+                $this->assertLessThan(80 * 1024, filesize($webp), "$webp stays light");
             }
         }
     }
 
-    public function test_every_pdf_in_the_folder_is_listed_and_names_are_unique(): void
+    public function test_every_active_case_study_has_its_files(): void
     {
-        $listed = array_map(fn ($c) => $c['pdf'] . '.pdf', config('case_studies'));
-        $onDisk = array_map('basename', glob(public_path('case-studies/v2/*.pdf')));
-        sort($listed); sort($onDisk);
-        $this->assertSame($onDisk, $listed, 'a PDF was added or removed without updating config/case_studies.php');
-        $covers = array_column(config('case_studies'), 'cover', 'name');
-        $this->assertSame('lenskart', $covers['Lenskart KSA']);
-        $this->assertSame('lenskart', $covers['Lenskart UAE']);
-        $this->assertCount(count($listed) - 1, array_unique($covers), 'one cover per case study; only the two Lenskart ones share');
+        foreach (CaseStudy::where('is_active', 1)->get() as $c) {
+            $this->assertFileExists(base_path($c->cover), $c->name . ' cover');
+            $this->assertFileExists(base_path($c->pdf), $c->name . ' pdf');
+        }
     }
 
     public function test_helper_builds_encoded_urls_on_the_current_host(): void
     {
+        $this->useOnly(['NIKE FINAL' => []]);
         $this->get(self::STAGING . '/');
         $first = v2_case_studies()[0];
-        $this->assertSame('Nike', $first['name']);
-        $this->assertSame('https://staging.datamysite.com/public/case-studies/v2/NIKE%20FINAL%20CASE%20STUDY.pdf', $first['pdf_url']);
+        $this->assertSame('https://staging.datamysite.com/public/case-studies/v2/NIKE%20FINAL.pdf', $first['pdf_url']);
         $this->assertSame('public/case-studies/v2/cover/nike.jpg', $first['cover']);
-        $this->assertSame('Nike × DMS case study cover', $first['alt']);
+        $this->assertSame('NIKE FINAL × DMS case study cover', $first['alt']);
     }
 
-    public function test_home_service_pages_case_studies_page_and_about_list_the_new_case_studies(): void
+    private function cards(string $html): \DOMNodeList
     {
-        $names = array_column(config('case_studies'), 'name');
-        foreach (['/', '/client-case-studies', '/about-us', '/seo-services', '/outdoor-advertising'] as $path) {
+        return $this->xpath($html)->query('//section[@id="hv2-cases"]//a[contains(@class,"hv2-case")]');
+    }
+
+    public function test_home_case_studies_page_and_about_list_every_active_case_study(): void
+    {
+        $count = CaseStudy::where('is_active', 1)->count();
+        foreach (['/', '/client-case-studies', '/about-us'] as $path) {
             $html = $this->html($path);
-            preg_match_all('#href="(https://datamysite\.com/public/case-studies/v2/[^"]+\.pdf)"#', $html, $m);
-            $this->assertCount(16, array_unique($m[1]), "$path links all 16 PDFs");
-            preg_match_all('#case-studies/v2/cover/([a-z0-9-]+?)(?:-w\d+)?\.(?:jpg|webp)#', $html, $c);
-            $this->assertEqualsCanonicalizing(array_values(array_unique(array_column(config('case_studies'), 'cover'))), array_values(array_unique($c[1])), "$path shows all the covers");
-            $this->assertStringNotContainsString('public/case-studies/cover/', $html, "$path no longer uses the old covers");
-            $this->assertStringNotContainsString('/public/case-studies/bnw.pdf', $html, "$path no longer links the old PDFs");
+            preg_match_all('#href="(https://datamysite\.com/public/(?:case-studies/v2|storage/case-studies)/[^"]+\.pdf)"#', $html, $m);
+            $this->assertCount($count, array_unique($m[1]), "$path links every case study");
         }
     }
 
-    public function test_cached_service_sections_expire_when_the_case_study_list_changes(): void
+    public function test_service_pages_show_their_own_case_studies_or_at_least_four(): void
+    {
+        /* both kinds of section: the shared template block and a rebuilt page whose database row calls the helper */
+        foreach (['/seo-services' => 'seo-services', '/outdoor-advertising' => 'outdoor-advertising'] as $path => $slug) {
+            $service = (int) DB::table('services')->where('slug', $slug)->value('id');
+            $rows = [];
+            foreach (range(1, 9) as $i) {
+                $rows["Filler $i"] = [];
+            }
+            $this->useOnly($rows);
+            $this->assertSame(4, $this->cards($this->html($path))->length, "$path with none of its own shows 4");
+
+            $rows = [];
+            foreach (range(1, 6) as $i) {
+                $rows["Own $i"] = ['priority' => $i, 'services' => [$service]];
+            }
+            $this->useOnly($rows + ['Filler' => ['priority' => 0]]);
+
+            $html = $this->html($path); /* also proves the cached section HTML follows the change */
+            $this->assertSame(6, $this->cards($html)->length, "$path shows all 6 of its own");
+            $this->assertStringContainsString('<span>Own 6</span> x <span>DMS</span>', $html);
+            $this->assertStringNotContainsString('<span>Filler</span>', $html);
+        }
+    }
+
+    public function test_service_pages_hide_the_section_when_there_are_no_case_studies(): void
+    {
+        $this->useOnly([]);
+        foreach (['/seo-services', '/outdoor-advertising'] as $path) {
+            $this->assertStringNotContainsString('id="hv2-cases"', $this->html($path), $path);
+        }
+    }
+
+    public function test_cached_service_sections_expire_when_the_case_studies_change(): void
     {
         $view = file_get_contents(resource_path('views/web/services-v2/page.blade.php'));
-        $this->assertMatchesRegularExpression('#\$sv2Sig = md5\(json_encode\(\[.*?config\(\'case_studies\'\).*?\]\)\);#s', $view);
+        $this->assertMatchesRegularExpression('#\$sv2Sig = md5\(json_encode\(\[.*?\$hv2Cases,.*?\]\)\);#s', $view);
     }
 
     public function test_case_study_images_have_descriptive_alt_text_and_sizes(): void
     {
+        $count = CaseStudy::where('is_active', 1)->count();
         foreach (['/', '/client-case-studies', '/about-us'] as $path) {
             $html = $this->html($path);
-            preg_match_all('#<img\b[^>]*case-studies/v2/cover/[^>]*>#', $html, $m);
-            $this->assertCount(16, $m[0], $path);
+            preg_match_all('#<img\b[^>]*(?:case-studies/v2/cover|storage/case-studies)/[^>]*>#', $html, $m);
+            $this->assertCount($count, $m[0], $path);
             foreach ($m[0] as $img) {
                 $this->assertMatchesRegularExpression('#alt="[^"]+ × DMS case study cover"#u', $img, "$path alt");
                 $this->assertMatchesRegularExpression('#width="1080" height="605"#', $img, "$path has intrinsic size (no layout shift)");
@@ -90,10 +270,11 @@ class CaseStudiesTest extends TestCase
 
     public function test_pdf_links_open_in_a_new_tab_safely_and_names_are_shown(): void
     {
+        $list = CaseStudy::where('is_active', 1)->get();
         $html = $this->html('/client-case-studies');
-        $this->assertSame(16, preg_match_all('#<a href="https://datamysite\.com/public/case-studies/v2/[^"]+\.pdf" target="_blank" rel="noopener"#', $html));
-        foreach (config('case_studies') as $c) {
-            $this->assertStringContainsString('<span>' . e($c['name']) . '</span> x <span>DMS</span>', $html, $c['name']);
+        $this->assertSame($list->count(), preg_match_all('#<a href="https://datamysite\.com/public/[^"]+\.pdf" target="_blank" rel="noopener"#', $html));
+        foreach ($list as $c) {
+            $this->assertStringContainsString('<span>' . e($c->name) . '</span> x <span>DMS</span>', $html, $c->name);
         }
     }
 }

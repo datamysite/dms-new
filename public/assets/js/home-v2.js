@@ -547,7 +547,28 @@
     var curEl = cs.querySelector('.hv2-cs-cur'), barEl = cs.querySelector('.hv2-cs-progress i');
     var AUTO = parseInt(vp.getAttribute('data-autoplay'), 10) || 1500;
     var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
-    var setPos = function (i) { curEl.textContent = pad2(i + 1); barEl.style.transform = 'scaleX(' + ((i + 1) / slidesN).toFixed(3) + ')'; };
+    var setPos = function (i) { i = i % slidesN; curEl.textContent = pad2(i + 1); barEl.style.transform = 'scaleX(' + ((i + 1) / slidesN).toFixed(3) + ')'; };
+    /* The looping slider needs about 8 cards to fill a wide screen without gaps; a service page can have as few as 4, so the
+       set is repeated. Only for Swiper (the plain scrolling fallback shows each card once); the copies are hidden from screen
+       readers and the tab order, and the counter keeps the real number. */
+    var csFill = function () {
+      var track = cs.querySelector('.hv2-cs-track'), set = $$('.hv2-case', cs);
+      if (!set.length) return;
+      for (var n = set.length; n < 8; n += set.length) {
+        set.forEach(function (card) {
+          var copy = card.cloneNode(true);
+          copy.setAttribute('aria-hidden', 'true');
+          copy.setAttribute('tabindex', '-1');
+          $$('.hv2-media img', copy).forEach(function (img) {
+            /* same placeholder handling as IMAGE PLACEHOLDERS (which ran before these copies existed) */
+            var done = function () { img.parentNode.classList.add('is-loaded'); };
+            img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true });
+            if (img.complete && img.naturalWidth) done();
+          });
+          track.appendChild(copy);
+        });
+      }
+    };
     /* Swiper is built only when the carousel comes within ~1 screen (it sits far below the first screen): its setup
        (≈250 ms of layout work on mobile) no longer runs during the page load. If Swiper's script is not loaded yet
        (pages without v2keep delay it), it is downloaded at that moment from the page's own Swiper <script> tag. */
@@ -574,6 +595,7 @@
       var csInit = function () {
       if (!window.Swiper) { csFallback(); return; }
       cs.classList.add('is-swiper');
+      csFill();
       var csSwiper = new window.Swiper(vp, {
         wrapperClass: 'hv2-cs-track', slideClass: 'hv2-case',
         slidesPerView: 'auto', centeredSlides: true, spaceBetween: 28, loop: true, speed: 750, grabCursor: true,

@@ -387,6 +387,17 @@ Route::prefix('admin/panel')->namespace('App\Http\Controllers\admin')->group(fun
         });
 
 
+        //Case Studies (many-to-many with services)
+        Route::prefix('case-studies')->group(function () {
+            Route::get('/', 'CaseStudyController@index')->name('admin.casestudies');
+            Route::get('/load', 'CaseStudyController@load')->name('admin.casestudies.load');
+            Route::post('/create', 'CaseStudyController@create')->name('admin.casestudies.create');
+            Route::get('/edit/{id}', 'CaseStudyController@edit')->whereNumber('id')->name('admin.casestudies.edit');
+            Route::post('/update/{id}', 'CaseStudyController@update')->whereNumber('id')->name('admin.casestudies.update');
+            Route::post('/delete/{id}', 'CaseStudyController@delete')->whereNumber('id')->name('admin.casestudies.delete');
+        });
+
+
         //SEO Tools
         Route::prefix('seo')->group(function () {
             // PageSpeed Checker (Google PSI): page picker + report, key stays server-side

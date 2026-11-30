@@ -31,7 +31,7 @@ Read this before exploring. Stack, performance rules, asset build and staging li
 | `/get-aside` | `WebController@getAside` → `web.includes.elements.aside` |
 | POST `/api/chat`, `/api/lead`, `/api/track` | `ChatWidgetController` (Anthropic proxy, HubSpot lead, `ChatEvent` log) |
 | `/update-sitemap`, `/clear-cache`, `/route-list`, `/broker-growth-mailer` | inline closures (unauthenticated utilities) |
-| `/admin/panel/*` (`admin` namespace, `adminAuth`) | login, dashboard, blogs, authors, chat-dashboard (`ChatDashboardController`), seo/meta, seo/snippet, seo/pagespeed, newsletter |
+| `/admin/panel/*` (`admin` namespace, `adminAuth`) | login, dashboard, blogs, authors, case-studies (`CaseStudyController`: index/load/create/edit/update/delete), chat-dashboard (`ChatDashboardController`), seo/meta, seo/snippet, seo/pagespeed, newsletter |
 
 Legacy (non-`New`) methods in `WebController`/`BlogController` and `ServiceController-old.php` are kept but unrouted.
 
@@ -67,9 +67,10 @@ Legacy (non-`New`) methods in `WebController`/`BlogController` and `ServiceContr
 - Images: `img/` (WebP siblings `-w480/960/1440`), `vendor/` (Bootstrap, Swiper, intl-tel-input).
 
 ## Data (models in `app/Models` → table)
-`Services`→services, `ServiceSection`→service_sections, `ServiceSectionRevision`, `Blogs`→blogs, `Author`→authors, `Categories`, `BlogTags`→blogs_tags, `TagData`→blog_tags_data, `MetaTags`→meta_tags, `SnippetCode`→snippet_code, `Redirect`/`RedirectRevision`, `DmsAdminRevision`, `Enquiry`→enquiries (columns beyond the migration, added directly in the DB: `website_link`, `budget`, `preferred_dates`; `photo_path` exists but is unused), `Newsletter`, `Publications`→media_publications, `ChatEvent`, `Admin`, `User`. (`Blogs-old.php` is dead.)
+`Services`→services, `CaseStudy`→case_studies (linked to services many-to-many through case_study_service; SQL: `database/sql/case_studies.sql`), `ServiceSection`→service_sections, `ServiceSectionRevision`, `Blogs`→blogs, `Author`→authors, `Categories`, `BlogTags`→blogs_tags, `TagData`→blog_tags_data, `MetaTags`→meta_tags, `SnippetCode`→snippet_code, `Redirect`/`RedirectRevision`, `DmsAdminRevision`, `Enquiry`→enquiries (columns beyond the migration, added directly in the DB: `website_link`, `budget`, `preferred_dates`; `photo_path` exists but is unused), `Newsletter`, `Publications`→media_publications, `ChatEvent`, `Admin`, `User`. (`Blogs-old.php` is dead.)
 
 ## Backend services
+- `app/Services/CaseStudySelector.php` (which case studies a page shows; cached list + hourly random fill-ins) and `CaseStudyFiles.php` (admin uploads to `public/storage/case-studies/`, cover crop + WebP sizes, needs PHP `gd`).
 - `app/Services/PageSpeedService.php` (PSI client, `TARGETS_MOBILE/DESKTOP`), `GooglePlaces.php` (reviews; `GooglePlaces::cached()` is the one loader for footer, score badge and home: fetches on an empty cache from any page, last good copy in `storage/app/private/google-reviews.json`, 10 min pause after a failure).
 - `app/Services/DmsAdmin/`: `IndexNow`, `LiteSpeedPurge`, `PageInspector`, `SitemapBuilder`, `TemplateGuard`.
 - `app/Support/Redirects/`: `RedirectMap`, `RedirectRules`. `app/Helpers/Mailer.php` (`sendMail(subject, to, name, view, data, attachments = [])`, never throws). `app/Observers/DmsAdminPublishObserver.php`.
@@ -77,7 +78,7 @@ Legacy (non-`New`) methods in `WebController`/`BlogController` and `ServiceContr
 - Commands: `app:generate-sitemap`, `seo:pagespeed` (`--base=staging --strategy=both --path=/ --fresh`).
 
 ## Config worth knowing
-`v2.php` (critical CSS switch; `fast_pages` = service slugs that use the icon subset + non-blocking custom/responsive CSS, icons verified by a test), `business.php` (name/phone/WhatsApp/social for V2 + schema), `services.php` (anthropic, hubspot, `chatbot.enabled` = `CHATBOT_ENABLED`, default off; blog_api), `clients.php`/`clients_featured.php`, `case_studies.php`, `seo.php`, `sitemap.php`, `redirects.php`, `claude_mcp.php`, `dms_admin.php`.
+`v2.php` (critical CSS switch; `fast_pages` = service slugs that use the icon subset + non-blocking custom/responsive CSS, icons verified by a test), `business.php` (name/phone/WhatsApp/social for V2 + schema), `services.php` (anthropic, hubspot, `chatbot.enabled` = `CHATBOT_ENABLED`, default off; blog_api), `clients.php`/`clients_featured.php`, `seo.php`, `sitemap.php`, `redirects.php`, `claude_mcp.php`, `dms_admin.php`.
 Env key names (values in `.env`, never copy): `APP_URL`, `DB_*`, `GOOGLE_PLACES_*`, `ANTHROPIC_API_KEY`, `HUBSPOT_TOKEN`, `BLOG_API_*`, `CLAUDE_MCP_*`, `DMS_ADMIN_*`, `DMS_SITE_URL`, `INDEXNOW_KEY`, `PAGESPEED_*`, `V2_CRITICAL_CSS`, `CHATBOT_ENABLED`.
 
 ## Tests (`tests/Feature`)
@@ -104,7 +105,7 @@ Run: `D:\xampp\php\php.exe artisan test` (PHP is not on PATH).
 Work locally → commit on branch `staging` → push `origin staging` (staging server pulls it, `APP_URL=https://staging.datamysite.com`) → user verifies → user merges/pushes to `main` (production). Never push `main` without the user's go-ahead. **Database content (service sections, meta tags, blogs) is NOT in git**: it is changed locally through the local API (`/api/v1`, bearer `BLOG_API_TOKEN` from `.env`, never print it) and on production/staging through the "DMS - Connector" MCP tools (`update_service_section`, `create_service_section`, `purge_cache`, `inspect_page`). Order for a release that needs new DB structure: SQL on the server DB → deploy code → create/update DB sections → `purge_cache` → test.
 
 ## Structural changes log (newest first; read this when setting up a new session or machine)
-**2026-11-30 · same hero quote line on all `/outdoor-advertising/*` pages (LOCAL DB only):** 9 hero rows patched through the local API; hero buttons (Billboards, Bridge Banners) and Billboards chips removed. Details and the staging to-do: `production-rollout.md`.
+**2026-11-30 · same hero quote line on all `/outdoor-advertising/*` pages (local + staging DB):** 9 hero rows patched through the API on both; hero buttons (Billboards, Bridge Banners) and Billboards chips removed. Details: `production-rollout.md`. Staging checked the same day (all 10 pages).
 
 **2026-11-30 · outdoor hero without 3D pieces:** `services-v2/page.blade.php` prints no `.sv2h-deco` when the main service is `outdoor-advertising` (that page and all under it); other groups keep their pair. Later the same day all other 3D / side-filling pieces were removed there too: `service-v2.js` `DECO.TEXT_ONLY_GROUPS` (the `.sv2-deco` layer keeps only the large page-name text `.sv2-amb-mark`, which the user wants to keep; no 3D objects, glow or dots), and CSS at the end of `service-v2.css` hides the quote-block globe, `.hv2-process-fx` rings and the `.sv2-legacy::after` glow (quote block = one centred column). Other service groups keep them. Found: `/outdoor-advertising/billboards-advertising/bridge-panels` answers 500 on live, staging and local (older bug, not fixed).
 
@@ -154,7 +155,9 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 - User decisions: logo marquee has no case-study links; the slider shows all case studies; cost guide link = `/how-much-does-hoarding-advertising-cost-in-dubai-in-2026` (post exists on live, not in the local DB). Stats: "2010" has no `data-count` (the counter would print "2,010").
 - Photos are stand-ins, except Dubai Media City (`hoarding-location-dubai-media-city-w*.webp`, added later; local + staging DB). Testimonials = `v2_reviews()` until the DMS team supplies three.
 
-**2026-11-26 · redesigned case-study covers** (list: `config/case_studies.php`)
+**2026-11-30 · case studies in the database, linked to services (many-to-many):** tables `case_studies` + `case_study_service` (`database/sql/case_studies.sql`, run by hand on each server; no migration). Admin: `/admin/panel/case-studies`. `v2_case_studies()` now reads the DB; `services-v2/page.blade.php` sets the request attribute `v2_case_service`, so both the shared `case-studies` block and the rebuilt rows that call the helper show that page’s studies (no `service_sections` edits). **Rule:** all of the service’s own studies by priority (no maximum); fewer than 4 are topped up to 4 at random from the parent, then grandparent, then all others (pick cached 1 h, new after any change). A parent does not take its children’s studies first. Home, About and `/client-case-studies` show all active ones. `home-v2.js` repeats the cards when a carousel has fewer than 8. After changing the tables with SQL, use Clear Cache. `config/case_studies.php` is no longer read.
+
+**2026-11-26 · redesigned case-study covers** (the list was `config/case_studies.php`; now the database)
 - `public/case-studies/v2/cover/`: per cover `{name}.jpg` + `{name}.webp` (1080x605) + `{name}-w480.webp` + `{name}-w960.webp`; both widths are needed because `v2_img()` builds the `srcset` from them. Lenskart KSA and UAE share `lenskart`. The `*-dms-cover*.png` files there are the 1920x1080 design sources, not used by any page; old covers are in `v2/cover-old/`.
 - New cover: centre-crop the 1920x1080 source to the 1080x605 ratio, export the four files, add the line in the config (`CaseStudiesTest` checks them).
 

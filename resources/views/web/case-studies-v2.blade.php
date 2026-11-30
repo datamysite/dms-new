@@ -35,7 +35,7 @@
 	$hv2Img = URL::to('/public/assets/img');
 	$csvPhoto = is_file(public_path('assets/img/title/faqs.png')) ? $hv2Img . '/title/faqs.png' : null;
 
-	/* ---------- Case studies: config/case_studies.php (PDFs + first-slide covers in public/case-studies/v2/) ---------- */
+	/* ---------- Case studies: from the database (admin panel > Case Studies) ---------- */
 	$csvCases = v2_case_studies();
 	$csvBenefits = [
 		['Inspire Confidence', 'Highlight our expertise and proven track record in transforming brands.'],

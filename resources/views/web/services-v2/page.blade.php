@@ -27,6 +27,12 @@
 	/* ---------- page + sections (same query as the live master-service) ---------- */
 	$sv2Page = $subservice ?? $service;
 	$sv2All = \App\Models\ServiceSection::where('service_id', $sv2Page->id)->where('is_active', 1)->orderBy('sort_order')->get();
+	/* this page's case studies: v2_case_studies() returns them here and inside the database rows (CaseStudySelector) */
+	request()->attributes->set('v2_case_service', $sv2Page->id);
+	$hv2Cases = v2_case_studies();
+	if (!$hv2Cases) { /* nothing to show: leave the case-study sections out */
+		$sv2All = $sv2All->reject(fn ($s) => $s->section_key === 'case-studies' || str_contains((string) $s->content, 'v2_case_studies('))->values();
+	}
 	$sv2Areas = $sv2All->groupBy('area');
 	$sv2Vars = \Illuminate\Support\Arr::only(get_defined_vars(), ['nav', 'service', 'subservice', 'mainservice', 'subservices', 'blogs', 'publications', 'web_drop', 'noPopup', 'errors']);
 	/* Rendering the DB Blade rows is the slowest server step (~20 ms per row). The rendered HTML is cached per row and per request-scoped
@@ -38,7 +44,7 @@
 		collect($blogs ?? [])->map(fn ($b) => [$b->id, (string) $b->updated_at])->values(),
 		collect($subservices ?? [])->map(fn ($s) => [$s->id, (string) $s->updated_at])->values(),
 		isset($publications) ? [count($publications), (string) collect($publications)->max('updated_at')] : null,
-		config('case_studies'), /* rows with the case-study slider print the cover file names */
+		$hv2Cases, /* rows with the case-study slider print this page's case studies */
 	]));
 	$sv2Memo = [];
 	$sv2Render = function ($sec) use ($sv2Vars, $sv2Sig, &$sv2Memo) {
@@ -257,9 +263,7 @@
 		];
 	};
 
-	$hv2Img = URL::to('/public/assets/img');
-	$hv2Cases = v2_case_studies();   /* config/case_studies.php */
-@endphp
+	$hv2Img = URL::to('/public/assets/img');@endphp
 
 {{-- fast loading mode (same as Home V2): third-party/legacy scripts wait for the first interaction,
      the hero enquiry form keeps the phone-input library, Swiper stays eager for the case-study carousel --}}

@@ -23,7 +23,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
-**Pending for staging (2026-11-30, done on LOCAL only): the `hero` row of pages 2-10.** Each now ends with the same quote line as the hub (`<span><strong>Get a Quote in 60 Minutes → · <a href="{{ v2_wa_url() }}" target="_blank" rel="noopener">WhatsApp {{ v2_biz('phone_display') }}</a></strong></span>`, last element of `.head-para-service`). Removed: `.sv2-hero-ctas` (page 2; page 6 had "Check Bridge Availability" + WhatsApp) and `.sv2-hero-chips` (page 2). Pages 3-5 and 7-10 only gained the line. **Apply to staging and update this note before using staging as the production source.** The tests `BillboardsPageTest`, `BridgeBannersPageTest` and `AssetPipelineTest` expect the new hero rows.
+**2026-11-30: new `hero` row for pages 2-10, on local and staging (staging updated and checked the same day, so staging is the production source).** Production gets it with the page rows. Each now ends with the same quote line as the hub (`<span><strong>Get a Quote in 60 Minutes → · <a href="{{ v2_wa_url() }}" target="_blank" rel="noopener">WhatsApp {{ v2_biz('phone_display') }}</a></strong></span>`, last element of `.head-para-service`). Removed: `.sv2-hero-ctas` (page 2; page 6 had "Check Bridge Availability" + WhatsApp) and `.sv2-hero-chips` (page 2). Pages 3-5 and 7-10 only gained the line. The tests `BillboardsPageTest`, `BridgeBannersPageTest` and `AssetPipelineTest` expect the new hero rows.
 
 ## Release order
 
@@ -410,6 +410,19 @@ Already identical on production (leave as is): `styles`.
   - Local DB blogs 531 (from 35,000), 817 (from 40,000, SZR 100,000-350,000, digital 15,000-25,000), 952 (from 45,000, SZR 75,000-220,000). Meta descriptions of those posts, `/unipole-advertising-in-dubai-stand-tall-stay-visible` and `/digital-advertising/dooh-advertising/digital-unipole` (AED 60,000) quote prices too.
 - Hero photo is the Outdoor Advertising hub photo, kept by the owner's choice: there is no real DMS unipole photo yet. No images were added.
 - Open items: real unipole photos (hero and road cards); 6 case studies to be chosen (the slider shows all); DMS team to confirm the site photos, hold, overnight install, next-morning check, mid-campaign check, lighting from dusk, face sizes and lead times.
+
+## Case studies from the database (all service pages), 2026-11-30
+
+State: **local** tables created and seeded (16 studies, no service links yet when built). **Staging: pending. Production: pending.**
+
+Per server, in this order:
+1. Run `database/sql/case_studies.sql` (safe to re-run; rows with the same PDF are skipped). **Before the code**: without the tables the case-study sections are empty (hidden on service pages). If a foreign key fails, check that `services.id` is `BIGINT UNSIGNED` and the table is InnoDB.
+2. Check PHP has `gd` with WebP (needed only for uploading covers in admin) and that `public/storage/case-studies/` can be created / written.
+3. Deploy the code, then clear the cache (admin > Clear Cache, or `purge_cache`).
+4. Assign services in `/admin/panel/case-studies`. Until then every service page shows 4 random studies (before this change it showed all 16).
+
+- Each server has its own database: studies and links entered on staging must be entered again on production. Files uploaded in admin are in `public/storage/case-studies/` (git-ignored): copy them if the rows are copied.
+- No `service_sections` rows change. The old "slider shows all until the DMS team picks six" items in the page sections above are now done by assigning studies to the service in admin.
 
 ## Adding a new page to this file
 

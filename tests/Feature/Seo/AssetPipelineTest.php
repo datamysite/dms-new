@@ -544,6 +544,16 @@ class AssetPipelineTest extends TestCase
         $this->assertStringContainsString('.hv2-asleep *::after { animation-play-state: paused !important; }', file_get_contents(public_path('assets/css/home-v2.css')));
     }
 
+    /** a service page can have only 4 case studies: the looping carousel repeats them, and the counter keeps the real number */
+    public function test_short_case_study_carousels_are_repeated_for_the_loop(): void
+    {
+        $js = file_get_contents(public_path('assets/js/home-v2.js'));
+        $this->assertStringContainsString('for (var n = set.length; n < 8; n += set.length)', $js);
+        $this->assertStringContainsString("copy.setAttribute('aria-hidden', 'true')", $js);
+        $this->assertStringContainsString('i = i % slidesN;', $js);
+        $this->assertMatchesRegularExpression("#cs\.classList\.add\('is-swiper'\);\s+csFill\(\);#", $js, 'copies are made only when Swiper is used');
+    }
+
     /** phone layout of the shared service blocks: dark hero tint, row-style process cards, plain CTA, two-column footer menus */
     public function test_service_phone_layout_rules(): void
     {

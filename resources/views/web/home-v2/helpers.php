@@ -233,18 +233,23 @@ if (!function_exists('v2_wa_url')) {
 }
 
 if (!function_exists('v2_case_studies')) {
-	/* Case studies for the V2 pages, from config/case_studies.php (PDFs in public/case-studies/v2/, covers in public/case-studies/v2/cover/).
-	   Returns a list of ['name', 'pdf_url', 'cover' (path for v2_img()), 'cover_url', 'alt']. URLs are built per call so they follow the current host. */
+	/* Case studies for the V2 pages, from the database (table case_studies, managed in the admin panel; see
+	   App\Services\CaseStudySelector). On a service page (request attribute "v2_case_service", set by services-v2/page.blade.php)
+	   it returns that page's selection (the service's own case studies, at least 4); everywhere else all active ones, by priority.
+	   Returns a list of ['id', 'name', 'pdf_url', 'cover' (path for v2_img()), 'cover_url', 'alt']. URLs are built per call so
+	   they follow the current host. */
 	function v2_case_studies()
 	{
+		$selector = app(\App\Services\CaseStudySelector::class);
+		$serviceId = (int) request()->attributes->get('v2_case_service');
 		$out = [];
-		foreach ((array) config('case_studies', []) as $c) {
-			$cover = 'public/case-studies/v2/cover/' . $c['cover'] . '.jpg';
+		foreach ($serviceId ? $selector->forService($serviceId) : $selector->all() as $c) {
 			$out[] = [
+				'id'        => $c['id'],
 				'name'      => $c['name'],
-				'pdf_url'   => \Illuminate\Support\Facades\URL::to('/public/case-studies/v2/' . rawurlencode($c['pdf']) . '.pdf'),
-				'cover'     => $cover,
-				'cover_url' => \Illuminate\Support\Facades\URL::to('/' . $cover),
+				'pdf_url'   => \Illuminate\Support\Facades\URL::to('/' . implode('/', array_map('rawurlencode', explode('/', $c['pdf'])))),
+				'cover'     => $c['cover'],
+				'cover_url' => \Illuminate\Support\Facades\URL::to('/' . $c['cover']),
 				'alt'       => $c['name'] . ' × DMS case study cover',
 			];
 		}

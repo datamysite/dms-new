@@ -64,7 +64,7 @@
 			'list' => ['Airline Advertising', 'Taxi Wraps', 'Bus Branding'],
 			'outro' => 'Be seen from city streets to airport lounges — every moment is a branding opportunity.'],
 	];
-	/* case studies: config/case_studies.php (the page shows the first few and a "See More" button for the rest) */
+	/* case studies: from the database (the page shows the first few and a "See More" button for the rest) */
 	$abvCases = v2_case_studies();
 	$abvSteps = [
 		['bi-list-task', 'Select Your Service', 'Helps us understand your needs and aligns our strategies with your business goals.'],

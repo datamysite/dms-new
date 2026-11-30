@@ -37,7 +37,7 @@
 	/* ---------- Client logos (image number => brand), biggest brands first ---------- */
 
 	/* ---------- Case studies ---------- */
-	$hv2Cases = v2_case_studies();   /* config/case_studies.php */
+	$hv2Cases = v2_case_studies();   /* database (admin panel > Case Studies) */
 
 
 	/* ---------- Testimonials: slider content = the client reviews from the old home page (name, time, avatar colour, text) ---------- */

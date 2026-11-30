@@ -73,6 +73,15 @@
             </ul>
           </li>
 
+          <li class="nav-item">
+            <a href="{{route('admin.casestudies')}}" class="nav-link {{$menu == 'case-studies' ? 'active' : ''}}">
+              <i class="nav-icon fas fa-briefcase"></i>
+              <p>
+                Case Studies
+              </p>
+            </a>
+          </li>
+
           <li class="nav-item {{$menu == 'seo.meta' || $menu == 'seo.snippet' || $menu == 'seo.pagespeed' ? 'menu-open' : ''}}">
             <a href="javascript:void(0)" class="nav-link">
               <i class="nav-icon fas fa-bullhorn"></i>

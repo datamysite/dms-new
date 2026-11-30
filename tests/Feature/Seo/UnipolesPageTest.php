@@ -110,7 +110,7 @@ class UnipolesPageTest extends TestCase
         $this->assertSame(1, $x->query('//main//button[@data-sv2-open="sv2-quote-modal" and normalize-space(.)="Get My Shortlist"]')->length, 'final CTA button opens the quote form');
         $this->assertSame(1, $x->query('//*[@id="sv2-quote-modal"]')->length);
         $this->assertSame(1, $x->query('//input[@name="service" and @value="Unipoles" and ancestor::form[@data-sv2-lead]]')->length, 'the form names this page, not the parent service');
-        $this->assertSame(count(config('case_studies')), $x->query('//section[@id="hv2-cases"]//a[contains(@class,"hv2-case")]')->length, 'all case studies until the DMS team picks six');
+        $this->assertGreaterThanOrEqual(4, $x->query('//section[@id="hv2-cases"]//a[contains(@class,"hv2-case")]')->length, 'at least four case studies (see CaseStudiesTest)');
     }
 
     public function test_fast_page_uses_only_subset_icons(): void
