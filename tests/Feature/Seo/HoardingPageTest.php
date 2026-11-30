@@ -35,12 +35,12 @@ class HoardingPageTest extends TestCase
     public function test_old_copy_is_gone_and_the_new_prices_are_shown(): void
     {
         $html = $this->html(self::PATH);
-        foreach (['We Specialize in Hoarding Advertising', 'AED 60,000', 'Benefits of Hoarding Advertising', 'Our Hoarding Advertising Services', 'Building Wraps', 'wrap campaign', '[Button'] as $old) {
+        foreach (['We Specialize in Hoarding Advertising', 'since 2010', 'Benefits of Hoarding Advertising', 'Our Hoarding Advertising Services', 'Building Wraps', 'wrap campaign', '[Button'] as $old) {
             $main = $this->xpath($html)->query('//main')->item(0)->textContent;
             $this->assertStringNotContainsString($old, $main, "old text: $old");
         }
         $cells = array_map(fn ($n) => trim($n->textContent), iterator_to_array($this->xpath($html)->query('//table[contains(@class,"sv2-price-table")]//tbody//td[3]')));
-        $this->assertSame(['30,000', '55,000', '100,000', 'Quoted per site'], $cells);
+        $this->assertSame(['30,000', '60,000', '100,000', 'Quoted per site'], $cells);
     }
 
     public function test_structured_data_keeps_organization_service_breadcrumbs_and_ten_faqs(): void

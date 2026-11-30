@@ -32,11 +32,11 @@ class BillboardsPageTest extends TestCase
     public function test_old_copy_and_prices_are_gone(): void
     {
         $html = $this->html(self::PATH);
-        foreach (['30,000', 'Transform Your Brand Presence', '2 Million Eyes', 'Billboard Advertising Company in Dubai'] as $old) {
+        foreach (['30,000', '55,000', 'since 2010', 'Transform Your Brand Presence', '2 Million Eyes', 'Billboard Advertising Company in Dubai'] as $old) {
             $this->assertStringNotContainsString($old, $html, "old text: $old");
         }
         // prices match the hub table
-        foreach (['40,000', '100,000', '500,000', '55,000', 'Quoted per site'] as $p) $this->assertStringContainsString($p, $html);
+        foreach (['40,000', '100,000', '500,000', '80,000', '100 per sq. metre', 'Quoted per site'] as $p) $this->assertStringContainsString($p, $html);
     }
 
     public function test_structured_data_keeps_service_local_business_breadcrumbs_and_ten_faqs(): void

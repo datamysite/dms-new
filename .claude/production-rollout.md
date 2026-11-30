@@ -25,6 +25,17 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 
 **2026-11-30: new `hero` row for pages 2-10, on local and staging (staging updated and checked the same day, so staging is the production source).** Production gets it with the page rows. Each now ends with the same quote line as the hub (`<span><strong>Get a Quote in 60 Minutes → · <a href="{{ v2_wa_url() }}" target="_blank" rel="noopener">WhatsApp {{ v2_biz('phone_display') }}</a></strong></span>`, last element of `.head-para-service`). Removed: `.sv2-hero-ctas` (page 2; page 6 had "Check Bridge Availability" + WhatsApp) and `.sv2-hero-chips` (page 2). Pages 3-5 and 7-10 only gained the line. The tests `BillboardsPageTest`, `BridgeBannersPageTest` and `AssetPipelineTest` expect the new hero rows.
 
+**2026-11-30: owner's new start year and prices, on local and staging** (25 rows and 2 meta descriptions patched through the API on both, staging cache cleared; all 10 pages checked on both: 200, one FAQPage, new figures, no "2010", every cost table heading contains "approx"). Production gets them with the page rows and the meta (copy from staging).
+- Year: "since 2010" is now "since 2021" on the hub, Billboards, Building Wraps and Hoarding (including the Hoarding stat box) and in the hub and Billboards meta descriptions.
+- Hub table: lamp post route 10,000; secondary unipole 12,000; premium Sheikh Zayed Road 130,000; digital unipole 70,000; Marina construction hoarding "100 per sq. metre"; Marina building wrap 80,000; Burj Khalifa 250,000. Hub format cards, location text and FAQ changed to match (FAQ range now starts at AED 10,000).
+- Billboards table: Marina construction hoarding "100 per sq. metre"; Marina bridge or street hoarding 80,000.
+- Hoarding table and FAQ: Marina large format 60,000.
+- Flyers table and FAQ: door to door AED 0.24; hand to hand price removed (the method stays on the page); starter package 10,000 flyers AED 2,400; minimum run 10,000. "At least 5,000 flyers per area" is unchanged.
+- Unipoles table, hero, digital section and FAQ: secondary AED 20,000; premium AED 80,000; digital slot AED 17,000.
+- Lamp Post table and FAQ: prime districts AED 4,800.
+- Bridge Banners table and FAQ: one side AED 80,000; both sides AED 160,000; other roads, one side AED 40,000.
+- **Owner to confirm:** "100 per sq. metre" has no period, and the Billboards column heading says "Average monthly cost". Prices that now differ between pages: secondary unipole (hub 12,000, Billboards 40,000, Unipoles 20,000); premium Sheikh Zayed Road unipole (hub 130,000, Billboards 500,000, Unipoles 80,000); digital unipole (hub 70,000, Unipoles 17,000 per slot); Marina bridge or street hoarding (hub 100,000, Billboards 80,000); Marina large hoarding (100 per sq. metre on hub and Billboards, 60,000 a month on Hoarding).
+
 ## Release order
 
 1. **Go-ahead** from the owner. Resolve the open items in the page sections that must not go live.
@@ -47,7 +58,7 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 Service 1 (`outdoor-advertising`). URL and canonical unchanged. Newest production row edit on 2026-11-27: `2026-11-25T10:31:41+00:00`.
 
 **Meta title:** Outdoor Advertising Dubai: Billboards, Hoardings & Rates
-**Meta description:** Outdoor advertising agency in Dubai since 2010. Billboards, unipoles, hoardings and building wraps on Sheikh Zayed Road and beyond. Quote in 60 minutes.
+**Meta description:** Outdoor advertising agency in Dubai since 2021. Billboards, unipoles, hoardings and building wraps on Sheikh Zayed Road and beyond. Quote in 60 minutes.
 
 **Rows to publish**
 
@@ -83,7 +94,7 @@ Already identical on production (leave as is): `styles`, `scripts`.
 Service 16 (`billboards-advertising`). URL and canonical unchanged. Newest production row edit on 2026-11-27: `2026-11-13T10:37:39+00:00`.
 
 **Meta title:** Billboard Advertising Dubai: 2026 Rates, Locations & Formats
-**Meta description:** Billboard advertising in Dubai since 2010. Unipoles, digital, rooftop and bridge billboards on Sheikh Zayed Road and beyond. Quote in 60 minutes.
+**Meta description:** Billboard advertising in Dubai since 2021. Unipoles, digital, rooftop and bridge billboards on Sheikh Zayed Road and beyond. Quote in 60 minutes.
 
 **Rows to publish**
 
@@ -289,7 +300,7 @@ Already identical on production (leave as is): `styles`.
 - The quote modal on this page has no budget field (the fixed budget options start at "Under AED 20,000").
 - **Blog banner files (git-ignored, copy by hand to `public/storage/blogs/`):** `759190226053806.webp`, `759190226053806-w480.webp`, `759190226053806-w960.webp`, `532031125112100.webp`, `532031125112100-w480.webp`, `532031125112100-w960.webp`, `532031125112100-w1440.webp`. Staging does not have them yet either.
 - **Blog 759 alt text** (live still shows the slug): set to "Dubai Marina towers, a traditional souk and a villa community, areas for flyer distribution in Dubai" (connector `update_blog`; the IndexNow submit it triggers is expected on production).
-- Open items: real GPS report screenshot and team photos; 6 case studies to be chosen; the live cost guide post quotes different per-flyer prices (AED 0.15-0.60 door to door, 0.25-0.80 hand to hand) from the page (0.15 / 0.20): confirm before release. The Best Areas banner looks AI-generated (sparkle mark).
+- Open items: real GPS report screenshot and team photos; 6 case studies to be chosen; the live cost guide post quotes different per-flyer prices (AED 0.15-0.60 door to door, 0.25-0.80 hand to hand) from the page (0.24 door to door, no hand to hand price since 2026-11-30): confirm before release. The Best Areas banner looks AI-generated (sparkle mark).
 
 ## 8. Human Billboards: `/outdoor-advertising/human-billboards`
 
@@ -362,7 +373,7 @@ Already identical on production (leave as is): `styles`.
 - **Code it depends on:** the hub, Bridge Banners and Flyer Distribution code, plus commit `674add3` (`.sv2-route-plan` CSS, `fast_pages`).
 - No snippet found locally; check with `inspect_page`: after release the page needs one Service (United Arab Emirates) and one FAQPage with 7 questions.
 - The brief has no testimonials or blog block, so neither is on the page.
-- **Must fix before release, the blogs contradict the page's prices:** post 921 (the linked guide) says AED 15,000-50,000 per route package plus AED 5,000-12,000+ permits; post 942 says AED 300-800 per unit and RTA approval (the page says AED 2,000 / 3,500 / 10,000 per pole and a municipal permit). Both have their own FAQPage with these figures.
+- **Must fix before release, the blogs contradict the page's prices:** post 921 (the linked guide) says AED 15,000-50,000 per route package plus AED 5,000-12,000+ permits; post 942 says AED 300-800 per unit and RTA approval (the page says AED 2,000 / 4,800 / 10,000 per pole and a municipal permit). Both have their own FAQPage with these figures.
 - **Prices change a lot:** live today says from AED 500 per pole; the new page says approx. avg. AED 2,000. Confirm before release.
 - The Al Barsha example says approx. avg. AED 40,000 for media plus print (owner's choice, brief wording). The page's own rates give AED 40,000 media + AED 3,360 print (28 x 120) = AED 43,360.
 - Hero photo (`service-new/lamp-post`) shows another brand's ads (Rivoli Shop), kept by the owner's choice: replace with a DMS campaign photo. No other images were added.
@@ -403,7 +414,7 @@ Already identical on production (leave as is): `styles`.
 - **Code it depends on:** the hub, Bridge Banners, Flyer Distribution and Lamp Post code, plus this page's `.sv2-uni-*` CSS and `fast_pages` entry.
 - No snippet found locally; check with `inspect_page`: after release the page needs one Service (United Arab Emirates) and one FAQPage with 7 questions.
 - The brief has no testimonials or blog block, so neither is on the page. The road list is a table (the brief's fallback until there are real site photos).
-- **Price conflicts, fix before release** (owner chose to change this page only). The page says approx. avg. AED 45,000 secondary highways, 175,000 prime Sheikh Zayed Road, 20,000 per digital slot, 25,000 print and install:
+- **Price conflicts, fix before release** (owner chose to change this page only). The page says approx. avg. AED 20,000 secondary highways, 80,000 prime Sheikh Zayed Road, 17,000 per digital slot (changed 2026-11-30), 25,000 print and install. The figures quoted below for other pages predate that change (current hub and Billboards values: see the 2026-11-30 price note above):
   - Hub rows `outdoor-advertising-dubai-prices-2026`, `outdoor-advertising-formats-in-dubai`, `outdoor-advertising-dubai-faqs` and Billboards rows `billboard-sizes-and-prices-in-dubai`, `billboard-advertising-dubai-faqs`: secondary AED 40,000, main highway AED 100,000. Billboards also lists unipole sizes of 12 x 4 m or 14 x 5 m (this page's FAQ: 8 x 4 m to 14 x 6 m).
   - Home FAQ (`home-v2.blade.php`): highway unipole AED 100,000.
   - `/digital-advertising` row `dubai-digital-advertising-what-each-format-does`: digital unipoles AED 60,000.

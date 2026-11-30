@@ -57,7 +57,7 @@ class FlyersDistributionPageTest extends TestCase
         $areas = '//section[contains(@class,"sv2-areas")]//table';
         $this->assertSame(['Area type', 'Examples', 'Works best for'], $this->cells($x, "$areas//thead//th"));
         $this->assertSame(['Villa communities', 'Apartment areas', 'Business districts', 'High footfall spots'], $this->cells($x, "$areas//tbody//th"));
-        $this->assertSame(['AED 0.15 per flyer', 'AED 0.20 per flyer, or per promoter day', 'AED 0.10 per flyer', 'AED 1,500', 'Quoted per area or publication'],
+        $this->assertSame(['AED 0.24 per flyer', 'AED 0.10 per flyer', 'AED 2,400', 'Quoted per area or publication'],
             $this->cells($x, '//section[contains(@class,"sv2-prices--flyer-cost")]//tbody//td[2]'));
     }
 

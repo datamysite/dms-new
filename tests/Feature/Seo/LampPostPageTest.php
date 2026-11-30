@@ -58,7 +58,7 @@ class LampPostPageTest extends TestCase
         $this->assertSame(['Format', 'How it works', 'Good for'], $this->cells($x, $t('sv2-lamp-formats') . '//thead//th'));
         $this->assertSame(['Static banner (single or double-sided)', 'Backlit lamp post', 'Digital LED lamp post'], $this->cells($x, $t('sv2-lamp-formats') . '//tbody//th'));
         $this->assertSame(6, $x->query($t('sv2-spots') . '//tbody/tr')->length);
-        $this->assertSame(['AED 2,000 per pole', 'AED 3,500 per pole', 'AED 10,000 per pole', 'AED 4,000 per unit', 'Quoted per route', 'AED 120 per banner (one time)'],
+        $this->assertSame(['AED 2,000 per pole', 'AED 4,800 per pole', 'AED 10,000 per pole', 'AED 4,000 per unit', 'Quoted per route', 'AED 120 per banner (one time)'],
             $this->cells($x, $t('sv2-lamp-cost') . '//tbody//td[2]'));
         $this->assertSame(['Feature', 'Lamp posts', 'Billboards'], $this->cells($x, $t('sv2-lamp-vs') . '//thead//th'));
         $this->assertSame(['How people see it', 'Targeting', 'Budget to start', 'Best for'], $this->cells($x, $t('sv2-lamp-vs') . '//tbody//th'));

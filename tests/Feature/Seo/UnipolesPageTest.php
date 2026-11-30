@@ -59,7 +59,7 @@ class UnipolesPageTest extends TestCase
         $this->assertSame(['Single face', 'Double-sided', 'V-shape', 'Digital LED'], $this->cells($x, $t('sv2-uni-formats') . '//tbody//th'));
         $this->assertSame(['Road', 'Who passes', 'Good for'], $this->cells($x, $t('sv2-uni-roads') . '//thead//th'));
         $this->assertSame(7, $x->query($t('sv2-uni-roads') . '//tbody/tr')->length);
-        $this->assertSame(['AED 45,000 a month', 'AED 175,000 a month', 'AED 20,000 per slot a month', 'AED 25,000 (one time)'],
+        $this->assertSame(['AED 20,000 a month', 'AED 80,000 a month', 'AED 17,000 per slot a month', 'AED 25,000 (one time)'],
             $this->cells($x, $t('sv2-uni-cost') . '//tbody//td[2]'));
         $this->assertSame(['Unipole', 'Bridge banner', 'Hoarding', 'Lamp post'], $this->cells($x, $t('sv2-uni-vs') . '//tbody//th'));
     }
@@ -68,7 +68,7 @@ class UnipolesPageTest extends TestCase
     {
         $html = $this->html(self::PATH);
         $main = $this->xpath($html)->query('//main')->item(0)->textContent;
-        foreach (['Command Attention', 'What is Unipole Advertising', 'Advantages of Partnering', 'Tower Above', 'AED 40,000', 'AED 120,000', 'AED 15,000',
+        foreach (['Command Attention', 'What is Unipole Advertising', 'Advantages of Partnering', 'Tower Above', 'AED 40,000', 'AED 120,000', 'AED 15,000', 'AED 45,000', 'AED 175,000',
                   'Cinema Advertising', '[Keep', '[Button', '[Link', '[Six', '[Only', '[Every', '[Show', '[Five'] as $old) {
             $this->assertStringNotContainsString($old, $main, "old text: $old");
         }

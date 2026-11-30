@@ -51,7 +51,7 @@ class BridgeBannersPageTest extends TestCase
         $this->assertSame(['Road', 'Bridge', 'Daily traffic (est.)'], $this->cells($x, "$table//thead//th"));
         $this->assertSame(10, $x->query("$table//tbody/tr")->length);
         $this->assertStringNotContainsString('AED', $x->query($table)->item(0)->textContent);
-        $this->assertSame(['AED 120,000', 'AED 200,000', 'AED 55,000', 'Quoted per site', 'Quoted per site', 'AED 2,500 per banner (one time)'],
+        $this->assertSame(['AED 80,000', 'AED 160,000', 'AED 40,000', 'Quoted per site', 'Quoted per site', 'AED 2,500 per banner (one time)'],
             $this->cells($x, '//section[contains(@class,"sv2-prices--bridge-cost")]//tbody//td[2]'));
     }
 
