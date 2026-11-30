@@ -67,7 +67,7 @@ class ChatWidgetController extends Controller
             'sid'          => $data['sid'],
             'event'        => $data['event'],
             'meta'         => $data['meta'] ?? null,
-            'conversation' => json_encode($data['messages'], JSON_PRETTY_PRINT),
+            'conversation' => isset($data['messages']) ? json_encode($data['messages'], JSON_PRETTY_PRINT) : null,
         ]);
 
         return response()->json(['ok' => true]);

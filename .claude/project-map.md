@@ -83,7 +83,7 @@ Env key names (values in `.env`, never copy): `APP_URL`, `DB_*`, `GOOGLE_PLACES_
 
 ## Tests (`tests/Feature`)
 Run: `D:\xampp\php\php.exe artisan test` (PHP is not on PATH).
-`Seo/`: `AssetPipelineTest` (minify, critical CSS, loading policy, pins perf fixes), `ScrollPerformanceTest`, `PageSpeedTest` (live PSI, skipped by default), `H1Test`, `HeadTagsTest`, `StructuredDataTest`, `AltTextAndHeadingsTest`, `LinksTest`, `HostLinksTest` (staging/local link rewriting), `HeaderMenuTest`, `SharedSourcesTest`, `CaseStudiesTest`, `EnquiryValidationTest`. Plus `ChatWidgetTest`.
+`Seo/`: `AssetPipelineTest` (minify, critical CSS, loading policy, pins perf fixes), `ScrollPerformanceTest`, `PageSpeedTest` (live PSI, skipped by default), `H1Test`, `HeadTagsTest`, `StructuredDataTest`, `AltTextAndHeadingsTest`, `LinksTest`, `HostLinksTest` (staging/local link rewriting), `HeaderMenuTest`, `SharedSourcesTest`, `CaseStudiesTest`, `EnquiryValidationTest`. Plus `ChatWidgetTest` and `ChatTrackTest` (`/api/track`).
 
 ## Tools (`tools/`, PowerShell)
 `build-assets.ps1` (esbuild → `.min` + manifest), `make-critical-all.ps1` / `make-critical.ps1`, `png-to-webp.ps1`, `webp-batch.ps1`; `esbuild/` is git-ignored.
