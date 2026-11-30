@@ -73,6 +73,7 @@ Already identical on production (leave as is): `styles`, `scripts`.
 **Hide** (`is_active=false`): `outdoor-advertising-in-practice`, `why-outdoor-advertising-works-in-dubai`, `clients`, `case-studies`, `our-outdoor-advertising-services`, `prime-locations-we-cover`, `blogs`, `faq`.
 
 **Page notes**
+- **2026-11-30, LOCAL only (not on staging yet):** row `outdoor-advertising-formats-in-dubai`: each of the 9 card images links to the same URL as its "Explore" button (`tabindex="-1"`, so keyboard users get one stop per card) and its alt text is now the card heading. No code change needed. Apply to staging before using staging as the production source.
 - **Snippet #12** (Head, "Rating Schema - Outdoor Advertising"): **delete its FAQPage `<script>` block.** It holds the 5 old questions; while it exists the template skips its own FAQPage, so Google would get 5 old questions while the page shows 10 new ones. The same snippet also has a Service block with an OfferCatalog: keep it, but check its prices and text against the new page.
 - The live hero row was edited on 2026-11-25 10:31 UTC and its wording differs from the new hero. The rollout replaces it: confirm nothing from that edit must be kept.
 - Other pages are linked from here and copy blocks from here: do this page first.
@@ -419,9 +420,9 @@ Per server, in this order:
 1. Run `database/sql/case_studies.sql` (safe to re-run; rows with the same PDF are skipped). **Before the code**: without the tables the case-study sections are empty (hidden on service pages). If a foreign key fails, check that `services.id` is `BIGINT UNSIGNED` and the table is InnoDB.
 2. Check PHP has `gd` with WebP (needed only for uploading covers in admin) and that `public/storage/case-studies/` can be created / written.
 3. Deploy the code, then clear the cache (admin > Clear Cache, or `purge_cache`).
-4. Assign services in `/admin/panel/case-studies`. Until then every service page shows 4 random studies (before this change it showed all 16).
+4. Run `database/sql/case_study_service.sql` (54 links from the owner's list, 2026-11-30; matched by PDF path and service slug; re-runnable). On a table that was empty, `SELECT COUNT(*) FROM case_study_service;` must give 54: fewer means a slug or study is missing on that server, more means a duplicate service slug. Clear the cache again. Later changes: `/admin/panel/case-studies`. Before the links exist, every service page shows 4 random studies (before this change it showed all 16).
 
-- Each server has its own database: studies and links entered on staging must be entered again on production. Files uploaded in admin are in `public/storage/case-studies/` (git-ignored): copy them if the rows are copied.
+- Each server has its own database: studies added and links changed in admin on staging must be repeated on production. Files uploaded in admin are in `public/storage/case-studies/` (git-ignored): copy them if the rows are copied.
 - No `service_sections` rows change. The old "slider shows all until the DMS team picks six" items in the page sections above are now done by assigning studies to the service in admin.
 
 ## Adding a new page to this file
