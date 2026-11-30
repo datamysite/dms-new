@@ -1,0 +1,134 @@
+<?php
+
+namespace Tests\Feature\Seo;
+
+use Tests\Support\CrawlsPages;
+use Tests\TestCase;
+
+/**
+ * /celebrity-marketing (service 4): rebuilt from the final copy in the hub design (DB rows).
+ * Pins the brief's technical checklist so a later section edit cannot silently undo it. URL and canonical stay.
+ */
+class CelebrityMarketingPageTest extends TestCase
+{
+    use CrawlsPages;
+
+    private const PATH = '/celebrity-marketing';
+
+    private function cells(\DOMXPath $x, string $query): array
+    {
+        return array_map(fn ($n) => trim($n->textContent), iterator_to_array($x->query($query)));
+    }
+
+    public function test_one_h1_and_the_briefs_headings(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $h1 = $x->query('//h1');
+        $this->assertSame(1, $h1->length, 'exactly one H1');
+        $this->assertSame('Celebrity Marketing Agency in Dubai', trim($h1->item(0)->textContent));
+        $this->assertSame(0, $x->query('//main//h4|//main//h5')->length, 'no H4/H5 headings left');
+        foreach (['Brands We Work With', 'Why Celebrity Marketing Works in the UAE', 'Celebrity Endorsement and Brand Ambassador Services in Dubai',
+                  'Celebrities We Work With in the UAE', 'How We Choose the Right Celebrity for Your Brand', 'How We Run Your Celebrity Campaign',
+                  'Celebrity Endorsement Contracts: What Gets Agreed', 'Celebrity Endorsement Rules in the UAE', 'Celebrity Marketing Cost in Dubai for 2026',
+                  'Industries We Run Celebrity Campaigns For', 'Celebrity Campaigns We Have Delivered', 'Why Brands Work With Us on Celebrity Campaigns',
+                  'Celebrity Marketing Dubai FAQs', 'Get Your Celebrity Shortlist'] as $h2) {
+            $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="' . $h2 . '"]')->length, "H2: $h2");
+        }
+        $this->assertSame(['Celebrity Endorsements', 'Brand Ambassador Programmes', 'Social Media Collaborations', 'Event and Store Appearances',
+            'Ad Films and Content Shoots', 'Celebrity Management and Negotiation'], $this->cells($x, '//main//section[contains(@class,"sv2-cel-services")]//h3'));
+        $this->assertSame(['Bollywood Celebrities', 'Sports Personalities', 'Arab and Khaleeji Personalities', 'TV, Music and Entertainment Names', 'Celebrity Influencers'],
+            $this->cells($x, '//main//section[contains(@class,"sv2-cel-talent")]//h3'));
+        $this->assertSame(['Brief.', 'Shortlist.', 'Negotiation and contract.', 'Permits and production.', 'Launch and reporting.'],
+            $this->cells($x, '//main//p[contains(@class,"sv2-step-title")]'));
+    }
+
+    public function test_section_order_follows_the_brief_with_the_blogs_at_the_bottom(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $order = [];
+        foreach ($x->query('//main/div[@data-sv2-legacy] | //main/section[contains(@class,"sv2-faq") or contains(@class,"hv2-blogs")]') as $n) $order[] = $n->getAttribute('id');
+        $this->assertSame(['sv2-celebrity-brands', 'sv2-celebrity-stats', 'sv2-why-celebrity-marketing-works-in-the-uae', 'sv2-celebrity-endorsement-services',
+            'sv2-celebrities-we-work-with', 'sv2-how-we-choose-a-celebrity', 'sv2-how-we-run-your-celebrity-campaign', 'sv2-celebrity-endorsement-contracts',
+            'sv2-celebrity-endorsement-rules-uae', 'sv2-celebrity-marketing-cost-in-dubai', 'sv2-industries-for-celebrity-campaigns', 'sv2-celebrity-case-studies',
+            'sv2-why-brands-work-with-us-on-celebrity-campaigns', 'sv2-what-our-clients-say', 'sv2-faq', 'sv2-celebrity-quote-cta', 'hv2-blogs'], $order);
+    }
+
+    public function test_old_copy_old_slider_and_brief_notes_are_gone(): void
+    {
+        $html = $this->html(self::PATH);
+        $x = $this->xpath($html);
+        $main = $x->query('//main')->item(0)->textContent;
+        foreach (['The Impact of Celebrity Marketing', 'Key Benefits of Celebrity Marketing', 'Why Choose Celebrity Marketing Dubai', 'How do I choose the right celebrity for my brand?',
+                  'DMS to check', 'Lexology', '[Keep', '[Link', '[Six', '[Five', '[Two', '[Accordion', '[Buttons', '[Testimonials'] as $old) {
+            $this->assertStringNotContainsString($old, $main, "old text or brief note: $old");
+        }
+        $this->assertSame(0, $x->query('//main//*[contains(concat(" ", normalize-space(@class), " "), " hv2-cs-viewport ")]')->length, 'the case-study slider is gone');
+        $this->assertSame(0, $x->query('//main//iframe')->length, 'the old video is gone');
+    }
+
+    public function test_logo_order_stats_cost_table_and_case_cards(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $logos = array_map(fn ($n) => $n->getAttribute('alt'), iterator_to_array($x->query('(//main//div[@id="sv2-celebrity-brands"]//div[contains(concat(" ", normalize-space(@class), " "), " hv2-marquee-track ")])[1]//img')));
+        $this->assertSame(['Lenskart logo – DataMySite client', 'Dubai Duty Free logo – DataMySite client'], array_slice($logos, 0, 2));
+        $this->assertSame(['1,200+', '80+', '60', '5.0'], $this->cells($x, '//main//div[@id="sv2-celebrity-stats"]//div[contains(@class,"hv2-stat-num")]'));
+        $this->assertSame(['Approx. avg. AED 100,000', 'Approx. avg. AED 300,000', 'Approx. avg. AED 1,000,000', 'Quoted per deal'],
+            $this->cells($x, '//main//section[contains(@class,"sv2-cel-cost")]//tbody//td[2]'));
+        $this->assertSame(['Lenskart UAE: TV Personality Launch', 'Dubai Duty Free: Celebrity and Influencer Retainer'],
+            $this->cells($x, '//main//article[contains(@class,"sv2-cel-case")]//h3'));
+        $pdfs = array_map(fn ($n) => rawurldecode($n->getAttribute('href')), iterator_to_array($x->query('//main//article[contains(@class,"sv2-cel-case")]//a[contains(@class,"sv2-wrap-more")]')));
+        $this->assertStringEndsWith('LENSKART- UAE FINAL CASE STUDY.pdf', $pdfs[0]);
+        $this->assertStringEndsWith('DDF FINAL CASE STUDY.pdf', $pdfs[1]);
+    }
+
+    public function test_structured_data_and_nine_faqs(): void
+    {
+        $html = $this->html(self::PATH);
+        $types = array_count_values($this->jsonLdTypes($html));
+        $this->assertSame(1, $types['FAQPage'] ?? 0, 'one FAQPage block');
+        $this->assertSame(1, $types['Service'] ?? 0, 'one Service block');
+        $this->assertSame(1, $types['BreadcrumbList'] ?? 0, 'one BreadcrumbList block');
+        $faq = collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage');
+        $this->assertCount(9, $faq['mainEntity'], 'the 9 FAQs of the brief');
+        $this->assertSame('How much does celebrity marketing cost in Dubai?', $faq['mainEntity'][0]['name']);
+        $this->assertSame('What happens if the celebrity is involved in a controversy?', $faq['mainEntity'][8]['name']);
+    }
+
+    public function test_meta_canonical_links_and_quote_form(): void
+    {
+        $html = $this->html(self::PATH);
+        $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com' . self::PATH . '"', $html);
+        $this->assertStringContainsString('<title>Celebrity Marketing Agency Dubai: Endorsements &amp; Ambassadors</title>', $html);
+        $this->assertStringContainsString('Celebrity marketing in Dubai with Bollywood stars, athletes and TV names. We shortlist, negotiate, contract and handle UAE permits. Reply in 60 minutes.', $html);
+        $x = $this->xpath($html);
+        $hrefs = array_map(fn ($n) => (string) parse_url($n->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//main//div[@data-sv2-legacy]//a[@href]')));
+        foreach (['/celebrity-marketing/bollywood-celebrities', '/celebrity-marketing/sport-personalities', '/how-much-does-celebrity-marketing-cost-in-dubai-in-2026',
+                  '/how-to-hire-a-celebrity-for-your-event-in-dubai-2026-guide', '/influencer-vs-celebrity-marketing', '/creative-and-cgi-advertising', '/client-case-studies'] as $path) {
+            $this->assertContains($path, $hrefs, "internal link: $path");
+        }
+        foreach (['https://www.mea.gov.in/population-of-overseas-indians', 'https://datareportal.com/reports/digital-2025-united-arab-emirates'] as $source) {
+            $a = $x->query('//main//a[@href="' . $source . '"]');
+            $this->assertSame(1, $a->length, "source link: $source");
+            $this->assertSame('_blank', $a->item(0)->getAttribute('target'), "external links open in a new tab: $source");
+        }
+        $this->assertSame(1, $x->query('//main//div[contains(@class,"sv2-hero-ctas")]/button[@data-sv2-open="sv2-quote-modal" and normalize-space(.)="Get a Celebrity Shortlist"]')->length, 'hero button opens the quote form');
+        $this->assertSame(1, $x->query('//main//div[@id="sv2-celebrity-quote-cta"]//button[@data-sv2-open="sv2-quote-modal" and normalize-space(.)="Get a Shortlist"]')->length, 'final button opens the quote form');
+        $this->assertSame(1, $x->query('//*[@id="sv2-quote-modal"]')->length);
+        $this->assertSame(1, $x->query('//input[@name="service" and @value="Celebrity Marketing" and ancestor::form[@data-sv2-lead]]')->length);
+    }
+
+    public function test_service_card_alt_text_and_subset_icons(): void
+    {
+        $this->assertContains('celebrity-marketing', config('v2.fast_pages'));
+        $html = $this->html(self::PATH);
+        $x = $this->xpath($html);
+        $alts = array_map(fn ($n) => $n->getAttribute('alt'), iterator_to_array($x->query('//main//section[contains(@class,"sv2-cel-services")]//img')));
+        $this->assertSame(['Celebrity Endorsements Dubai', 'Brand Ambassador Programmes Dubai', 'Social Media Collaborations Dubai', 'Event and Store Appearances Dubai',
+            'Ad Films and Content Shoots Dubai', 'Celebrity Management and Negotiation Dubai'], $alts);
+        $this->assertStringContainsString('id="v2-icons"', $html);
+        preg_match_all('/\bbi-[a-z0-9-]+/', $html, $m);
+        preg_match_all('/\.(bi-[a-z0-9-]+)/', file_get_contents(public_path('assets/vendor/bootstrap-icons/bi-v2.css')), $mm);
+        $missing = array_values(array_diff(array_unique($m[0]), array_unique($mm[1]), ['bi-v2', 'bi-subset', 'bi-v2-icons']));
+        $this->assertSame([], $missing, 'every icon on this page must be in bi-v2.css');
+    }
+}

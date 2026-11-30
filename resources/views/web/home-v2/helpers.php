@@ -257,6 +257,27 @@ if (!function_exists('v2_case_studies')) {
 	}
 }
 
+if (!function_exists('v2_case_studies_named')) {
+	/* Hand-picked case studies for a database row that shows fixed cards instead of the slider (/celebrity-marketing): the active
+	   case studies with these names, in the order given; a name that is missing or switched off in the admin panel is left out. */
+	function v2_case_studies_named(array $names)
+	{
+		$all = array_column(app(\App\Services\CaseStudySelector::class)->all(), null, 'name');
+		$out = [];
+		foreach ($names as $name) {
+			if (!isset($all[$name])) continue;
+			$c = $all[$name];
+			$out[] = [
+				'name'    => $c['name'],
+				'pdf_url' => \Illuminate\Support\Facades\URL::to('/' . implode('/', array_map('rawurlencode', explode('/', $c['pdf'])))),
+				'cover'   => $c['cover'],
+				'alt'     => $c['name'] . ' × DMS case study cover',
+			];
+		}
+		return $out;
+	}
+}
+
 if (!function_exists('v2_reviews')) {
 	/* Client reviews shown by the testimonial slider (home page and the service pages' "What Our Clients Say" section).
 	   Each item: [name, "x months ago", avatar colour, text]. */

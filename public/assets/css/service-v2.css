@@ -957,3 +957,15 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2[data-sv2-group="outdoor-advertising"] .sv2-legacy .sv2-cta .hv2-cta-copy > p { margin-inline: auto !important; }
 .sv2[data-sv2-group="outdoor-advertising"] .hv2-cta-copy .hv2-eyebrow,
 .sv2[data-sv2-group="outdoor-advertising"] .hv2-cta-btns { justify-content: center; }
+
+/* Celebrity Marketing (database sections, .sv2-cel): text links on the light blocks, landscape photos on the six service cards,
+   the wider rules box and the two fixed case-study cards that replace the slider */
+.sv2 .sv2-legacy .sv2-cel p a:not(.sv2-wrap-more):not(.hv2-btn) { color: #b8302a !important; text-decoration: underline; text-underline-offset: 3px; }   /* #b8302a: coral fails 4.5:1 on these light backgrounds */
+.sv2-cel-services .sv2-wrap-media { aspect-ratio: 16 / 10; }
+.sv2-cel-rules .sv2-route-plan { max-width: 920px; margin-top: 0; }
+.sv2-wrap-grid.sv2-cel-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1100px; margin-inline: auto; }
+@media (max-width: 767px) { .sv2-wrap-grid.sv2-cel-case-grid { grid-template-columns: minmax(0, 1fr); } }
+.sv2-cel-case-pic { display: block; aspect-ratio: 1080 / 605; overflow: hidden; }
+.sv2 .sv2-legacy .sv2-cel-case-pic img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; object-fit: cover; }
+.sv2 .sv2-legacy .sv2-cel-case ul { margin: var(--space-4) 0 0 !important; }
+.sv2 .sv2-legacy p.sv2-cel-all { margin: var(--space-6) 0 0 !important; text-align: center; }

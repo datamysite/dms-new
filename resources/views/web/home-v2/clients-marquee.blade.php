@@ -9,7 +9,8 @@
 	$cmClients = v2_clients();
 	// row 1 = the priority brands in the order set in config/clients_featured.php; row 2 = every other brand (order of config/clients.php)
 	$cmRows = [[], []];
-	foreach ((array) config('clients_featured', []) as $cmNo) { if (isset($cmClients[$cmNo])) $cmRows[0][$cmNo] = $cmClients[$cmNo]; }
+	// a page may move some logos to the start of row 1: @include('web.home-v2.clients-marquee', ['cmFirst' => [6, 1]]) (logo numbers of config/clients.php)
+	foreach (array_unique(array_merge((array) ($cmFirst ?? []), (array) config('clients_featured', []))) as $cmNo) { if (isset($cmClients[$cmNo])) $cmRows[0][$cmNo] = $cmClients[$cmNo]; }
 	foreach ($cmClients as $cmNo => $cmBrand) { if (!isset($cmRows[0][$cmNo])) $cmRows[1][$cmNo] = $cmBrand; }
 	// the rows have different lengths: scale each row's loop time with its tile count so both move at about the same speed
 	$cmSecPerTile = [3.6, 4.0];
