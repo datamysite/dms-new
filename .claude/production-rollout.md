@@ -73,7 +73,7 @@ Already identical on production (leave as is): `styles`, `scripts`.
 **Hide** (`is_active=false`): `outdoor-advertising-in-practice`, `why-outdoor-advertising-works-in-dubai`, `clients`, `case-studies`, `our-outdoor-advertising-services`, `prime-locations-we-cover`, `blogs`, `faq`.
 
 **Page notes**
-- **2026-11-30, LOCAL only (not on staging yet):** row `outdoor-advertising-formats-in-dubai`: each of the 9 card images links to the same URL as its "Explore" button (`tabindex="-1"`, so keyboard users get one stop per card) and its alt text is now the card heading. No code change needed. Apply to staging before using staging as the production source.
+- **2026-11-30, on local and staging** (staging row 1348 patched through the API, cache cleared; on the staging page all 9 image links and alt texts checked, targets and images answer 200). Production gets it with the page rows. Row `outdoor-advertising-formats-in-dubai`: each of the 9 card images links to the same URL as its "Explore" button (`tabindex="-1"`, so keyboard users get one stop per card) and its alt text is now the card heading. No code change needed.
 - **Snippet #12** (Head, "Rating Schema - Outdoor Advertising"): **delete its FAQPage `<script>` block.** It holds the 5 old questions; while it exists the template skips its own FAQPage, so Google would get 5 old questions while the page shows 10 new ones. The same snippet also has a Service block with an OfferCatalog: keep it, but check its prices and text against the new page.
 - The live hero row was edited on 2026-11-25 10:31 UTC and its wording differs from the new hero. The rollout replaces it: confirm nothing from that edit must be kept.
 - Other pages are linked from here and copy blocks from here: do this page first.
