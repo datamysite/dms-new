@@ -88,7 +88,7 @@
 
 		<div class="hs-foot-col hs-foot-touch">
 			<div class="hs-foot-h">Stay in the loop</div>
-			<p class="hs-foot-note">Sign up now and get the edge — marketing insights, straight to your inbox.</p>
+			<p class="hs-foot-note">Sign up now for marketing insights, straight to your inbox.</p>
 			<form id="newsletterForm" class="hs-news" action="{{ route('newsletter.subscribe') }}">
 				@csrf
 				<input type="email" name="email" placeholder="Your email address" aria-label="Your email address" required>

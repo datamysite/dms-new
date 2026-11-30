@@ -138,7 +138,7 @@
       <div class="hd">
         <div class="pill"><span class="dot"></span> Before You Leave</div>
         <div class="modal-ttl">Get a <em>Free Strategy</em><br>From Dubai's Top Ad Agency</div>
-        <p>Our experts respond in 60 min — no commitment, no cost.</p>
+        <p>Our experts respond in 60 min. No commitment, no cost.</p>
       </div>
 
       <!-- FORM BODY -->

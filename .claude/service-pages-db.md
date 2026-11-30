@@ -11,6 +11,8 @@ Code lives in git; **page content does not**. Each environment has its own datab
 | `meta_tags` | title / description / keywords / H1 per URL | Keyed by the **live** URL (`https://datamysite.com/<path>`) in every environment. |
 | `snippet_code` | extra head/body code per URL (admin panel > SEO > Snippets) | Shown **only when the request host is datamysite.com** (`ViewServiceProvider` matches `page_url` to the current URL), so local/staging never show them. They can carry JSON-LD (FAQPage/Service/LocalBusiness) that makes the template skip its own block. No API/MCP tool: edit in the admin panel (or tinker locally). |
 
+**Search engines:** every non-live host is `noindex, nofollow` by code (`StagingNoindex` + `.htaccess`). Never add a robots meta tag to rows or snippets: content is copied to the live site.
+
 ## 2. How a page is rendered
 `ServiceController@<method>` loads `Services` by slug → `web.services-new.master-service` → `_v2-overrides/.../master-service.blade.php` → `web/services-v2/page.blade.php`:
 - loads the active rows ordered by `sort_order`, renders each row's Blade with the controller variables (`$service`, `$subservice`, `$mainservice`, `$blogs`, helpers like `v2_wa_url()`, `v2_biz()`, `v2_case_studies()`, `v2_reviews()`, `v2_google_score()`); rendered HTML is cached per row (`sv2r_<id>_<updated_at>`), so an update shows at once.

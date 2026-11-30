@@ -79,7 +79,7 @@
   {{-- Non-blocking stylesheets are switched on TOGETHER once the last one has arrived (or after 4 s): applying them one by one made the
        browser recalculate styles and layout for the whole page after every sheet, which counted as blocking time. --}}
   <script>var v2q=[],v2N=0,v2d=false;function v2f(){if(v2d||!v2N||v2q.length<v2N)return;v2d=true;v2q.forEach(function(l){l.media='all'})}function v2cs(l){if(v2d){l.media='all';return}v2q.push(l);v2f()}setTimeout(function(){v2d=true;v2q.forEach(function(l){l.media='all'})},4000);var v2ic=null;function v2IntlCss(cb){if(!v2ic){v2ic={l:false,q:[]};var m=document.querySelector('meta[name=v2_intl_css]');if(!m){v2ic.l=true}else{var k=document.createElement('link');k.rel='stylesheet';k.href=m.content;k.onload=k.onerror=function(){v2ic.l=true;v2ic.q.splice(0).forEach(function(f){f()})};document.head.appendChild(k)}}if(cb){if(v2ic.l)cb();else v2ic.q.push(cb)}}</script>
-  @if(\App\Http\Middleware\StagingNoindex::isStaging())<meta name="robots" content="noindex, nofollow, noarchive">@endif
+  @if(\App\Http\Middleware\StagingNoindex::isStaging())<meta name="robots" content="noindex, nofollow">@endif
   <title>{{@$metaTags->title}}{{@$ametaTags['title']}}{{empty($metaTags->title) && empty($ametaTags['title']) ? env('APP_NAME') : ''}}</title>
   <meta name="description" content="{{@$metaTags->description}}{{@$ametaTags['description']}}">
   <meta name="keywords" content="{{@$metaTags->keywords}}{{@$ametaTags['keywords']}}">

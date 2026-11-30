@@ -18,6 +18,7 @@ use Symfony\Component\HttpFoundation\Response;
  * Second job, same variable: when APP_URL has a folder (local XAMPP: APP_URL=http://localhost/datamysite) root-relative links (href="/x", from templates
  * and stored content) get that folder, so they do not jump to http://localhost/x. No folder (staging, production) = nothing to do.
  * E-mail addresses (name@datamysite.com) are not URLs and are never touched.
+ * Safety: a request whose host is the live domain is never changed, whatever APP_URL says.
  */
 class RewriteProductionUrls
 {
@@ -27,6 +28,11 @@ class RewriteProductionUrls
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);
+
+        // a request on the live domain is never rewritten, even with a staging APP_URL copied into its .env: live canonicals stay live
+        if (StagingNoindex::isProductionHost($request)) {
+            return $response;
+        }
 
         $appUrl = (string) config('app.url');
         $base = self::baseFor($appUrl);          // job 1: live-site URLs -> APP_URL (null on the live site)

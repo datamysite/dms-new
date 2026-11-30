@@ -35,8 +35,39 @@ class BillboardsPageTest extends TestCase
         foreach (['30,000', '55,000', 'since 2010', 'Transform Your Brand Presence', '2 Million Eyes', 'Billboard Advertising Company in Dubai'] as $old) {
             $this->assertStringNotContainsString($old, $html, "old text: $old");
         }
-        // prices match the hub table
-        foreach (['40,000', '100,000', '500,000', '80,000', '100 per sq. metre', 'Quoted per site'] as $p) $this->assertStringContainsString($p, $html);
+        // prices match the hub and unipoles tables (no separate "main highways" row: those roads count as secondary)
+        $x = $this->xpath($html);
+        $cells = fn (int $col) => array_map(fn ($n) => trim($n->textContent), iterator_to_array($x->query('//table[contains(@class,"sv2-price-table")]//tbody//td[' . $col . ']')));
+        $this->assertSame(['Unipole, secondary roads', 'Unipole, premium Sheikh Zayed Road', 'Digital billboard', 'Construction hoarding, Dubai Marina', 'Bridge or street hoarding, Dubai Marina', 'Rooftop billboard'], $cells(1));
+        $this->assertSame(['12,000', '80,000', '70,000', '100 per sq. metre', '80,000', 'Quoted per site'], $cells(3));
+        $this->assertSame('Unipole, secondary roads', trim($x->query('//table[contains(@class,"sv2-price-table")]//a[contains(@href,"/outdoor-advertising/unipoles")]')->item(0)->textContent));
+        $answer = 'On average, a secondary road unipole costs approx. AED 12,000 a month, a premium Sheikh Zayed Road unipole approx. AED 80,000 and a digital billboard approx. AED 70,000. Production, installation and permits are added on top.';
+        $this->assertSame($answer, collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage')['mainEntity'][0]['acceptedAnswer']['text']);
+    }
+
+    public function test_hub_and_home_quote_the_same_unipole_prices(): void
+    {
+        // staging host: on the live host, head snippet #12 still carries the old FAQPage locally (rollout: delete that block)
+        $hub = $this->html('/outdoor-advertising', self::STAGING);
+        $x = $this->xpath($hub);
+        $rows = [];
+        foreach ($x->query('//table[contains(@class,"sv2-price-table")]//tbody/tr') as $tr) {
+            $td = $x->query('./td', $tr);
+            $rows[trim($td->item(0)->textContent)] = trim($td->item(1)->textContent);
+        }
+        $this->assertSame('12,000 a month', $rows['Unipole, secondary roads']);
+        $this->assertSame('80,000 a month', $rows['Unipole, premium Sheikh Zayed Road']);
+        $this->assertSame('70,000 a month', $rows['Digital unipole']);
+        $this->assertSame('80,000 a month', $rows['Bridge or street hoarding, Dubai Marina']);
+        $this->assertCount(8, $rows, 'the "main highways" row is gone');
+        $this->assertStringContainsString('A unipole on a secondary road averages approx. AED 12,000 a month, and a premium Sheikh Zayed Road position averages approx. AED 80,000 a month.', $hub);
+        $answer = 'It depends on the format and the road. On average, a lamp post route costs approx. AED 10,000 a month, a secondary road unipole approx. AED 12,000 and a premium Sheikh Zayed Road unipole approx. AED 80,000. Production and permits are added on top.';
+        foreach (['/outdoor-advertising' => $hub, '/' => $this->html('/', self::STAGING)] as $path => $html) {
+            $faq = collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage');
+            $found = collect($faq['mainEntity'])->firstWhere('name', 'How much does outdoor advertising cost in Dubai?');
+            $this->assertSame($answer, $found['acceptedAnswer']['text'] ?? null, "$path FAQ schema");
+            $this->assertStringContainsString($answer, $this->xpath($html)->query('//main')->item(0)->textContent, "$path visible FAQ");
+        }
     }
 
     public function test_structured_data_keeps_service_local_business_breadcrumbs_and_ten_faqs(): void

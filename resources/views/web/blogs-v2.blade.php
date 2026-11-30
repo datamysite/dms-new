@@ -18,7 +18,8 @@
 @section('v2form', '1')
 
 @section('metaAddition')
-	@if(!empty($tags))<meta name="robots" content="noindex, follow">@endif
+	{{-- tag pages: live only; every other host already has "noindex, nofollow" from the layout --}}
+	@if(!empty($tags) && \App\Http\Middleware\StagingNoindex::isProductionHost())<meta name="robots" content="noindex, follow">@endif
 	<script>(function(){var d=document.documentElement;try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}d.classList.add('hv2-loading');setTimeout(function(){d.classList.remove('hv2-loading','hv2-leaving');},2500);})();</script>
 	<link rel="preload" as="image" href="{{ v2_asset('assets/img/logo-white.webp', false) }}">
 	{{-- self-hosted fonts: the two key files are preloaded, @font-face is inlined (font-display: swap) --}}
@@ -178,7 +179,7 @@
 						<input type="hidden" name="service" value="Blogs">
 						<span class="hv2-form-kicker"><i class="hv2-live-dot"></i> Experts online · reply in 60 min</span>
 						<div class="hv2-form-title">Ready to Get <span class="hv2-hot">Results?</span></div>
-						<p class="hv2-form-sub">Drop us your details — our experts respond within 60 minutes.</p>
+						<p class="hv2-form-sub">Drop us your details and our experts will respond within 60 minutes.</p>
 						<label class="hv2-field"><input type="text" name="name" placeholder=" " required autocomplete="name"><span>Your Full Name</span></label>
 						<div class="hv2-field hv2-field--tel">
 							<input type="tel" name="mainphone" id="hv2-phone" required autocomplete="tel" placeholder="Your phone number" aria-label="Phone number">

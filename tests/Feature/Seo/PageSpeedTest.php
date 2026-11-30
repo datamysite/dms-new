@@ -59,11 +59,21 @@ class PageSpeedTest extends TestCase
         }
     }
 
-    public function test_the_page_is_indexable_on_staging_and_on_live(): void
+    /** staging is permanently noindex, so "Page is blocked from indexing" (and a low SEO score) is expected there */
+    private function testingTheLiveSite(): bool
     {
-        // staging is served exactly like production (config seo.block_non_production is off), so "Page is blocked from indexing" must not appear
+        $host = (string) parse_url($this->base(app(PageSpeedService::class)), PHP_URL_HOST);
+        return in_array($host, \App\Http\Middleware\StagingNoindex::PRODUCTION_HOSTS, true);
+    }
+
+    public function test_only_the_live_site_is_indexable(): void
+    {
         $failed = $this->failedIds($this->report('/', 'mobile'));
-        $this->assertNotContains('is-crawlable', $failed, 'the page must not be blocked from indexing');
+        if ($this->testingTheLiveSite()) {
+            $this->assertNotContains('is-crawlable', $failed, 'the live page must not be blocked from indexing');
+        } else {
+            $this->assertContains('is-crawlable', $failed, 'staging must be blocked from indexing');
+        }
     }
 
     public function test_home_scores_stay_above_the_minimums(): void
@@ -71,6 +81,7 @@ class PageSpeedTest extends TestCase
         $thresholds = config('services.pagespeed.thresholds');
         $scores = $this->report('/', 'mobile')['scores'];
         foreach ($thresholds as $category => $limit) {
+            if ($category === 'seo' && !$this->testingTheLiveSite()) continue;
             $this->assertGreaterThanOrEqual($limit['fail'], $scores[$category], "home mobile $category score");
         }
     }

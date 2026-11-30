@@ -384,7 +384,7 @@
 						<input type="hidden" name="service" value="{{ $sv2Page->name }}">
 						<span class="hv2-form-kicker"><i class="hv2-live-dot"></i> Experts online · reply in 60 min</span>
 						<div class="hv2-form-title">Ready to Get <span class="hv2-hot">Results?</span></div>
-						<p class="hv2-form-sub">Drop us your details — our experts respond within 60 minutes.</p>
+						<p class="hv2-form-sub">Drop us your details and our experts will respond within 60 minutes.</p>
 						<label class="hv2-field">
 							<input type="text" name="name" placeholder=" " required autocomplete="name">
 							<span>Your Full Name</span>

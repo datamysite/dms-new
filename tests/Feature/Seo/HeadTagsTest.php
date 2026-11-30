@@ -57,6 +57,16 @@ class HeadTagsTest extends TestCase
         $this->assertStringContainsString('<meta property="og:image:type" content="image/jpeg"', $html);
     }
 
+    public function test_shared_enquiry_popup_and_footer_lines_have_no_em_dashes(): void
+    {
+        foreach (['/', '/blogs', '/client-case-studies', '/outdoor-advertising/unipoles'] as $path) {
+            $html = $this->html($path);
+            $this->assertStringContainsString('<p class="hv2-form-sub">Drop us your details and our experts will respond within 60 minutes.</p>', $html, $path);
+            $this->assertStringContainsString('<p>Our experts respond in 60 min. No commitment, no cost.</p>', $html, $path);
+            $this->assertStringContainsString('<p class="hs-foot-note">Sign up now for marketing insights, straight to your inbox.</p>', $html, $path);
+        }
+    }
+
     public function test_the_fake_facebook_app_id_is_gone(): void
     {
         foreach (['/', '/contact-us', '/seo-services'] as $path) {
@@ -65,31 +75,33 @@ class HeadTagsTest extends TestCase
         }
     }
 
-    public function test_staging_is_served_exactly_like_production_by_default(): void
+    public function test_every_page_off_the_live_site_is_noindex_nofollow(): void
     {
-        // staging must be indexable and auditable like the live site (no noindex tag, no X-Robots-Tag header)
-        $this->assertFalse(config('seo.block_non_production'), 'blocking non-production hosts is OFF by default');
-        foreach (['/', '/about-us', '/seo-services'] as $path) {
-            $response = $this->page($path, self::STAGING)->assertOk();
+        // permanent rule: there is no switch, so no config or .env can open staging to search engines
+        $this->assertNull(config('seo.block_non_production'), 'the on/off switch is gone');
+        $paths = array_merge(self::TEMPLATE_PAGES, self::SERVICE_PAGES);
+        foreach ([self::STAGING, 'http://localhost'] as $host) {
+            foreach ($paths as $path) {
+                $response = $this->page($path, $host)->assertOk();
+                $this->assertSame(1, substr_count($response->getContent(), 'name="robots"'), "$host$path has one robots tag");
+                $this->assertStringContainsString('<meta name="robots" content="noindex, nofollow">', $response->getContent(), "$host$path");
+                $this->assertSame('noindex, nofollow', $response->headers->get('X-Robots-Tag'), "$host$path");
+            }
+        }
+        $this->assertSame('noindex, nofollow', $this->page('/no-such-page-xyz', self::STAGING)->headers->get('X-Robots-Tag'), 'error pages too');
+    }
+
+    public function test_live_canonicals_stay_live_even_with_a_staging_app_url(): void
+    {
+        config(['app.url' => self::STAGING]); // a staging .env copied to the live server
+        foreach (['/', '/about-us', '/outdoor-advertising/unipoles'] as $path) {
+            $response = $this->page($path)->assertOk();
+            $expected = $path === '/' ? 'https://datamysite.com' : 'https://datamysite.com' . $path;
+            $this->assertSame($expected, $this->canonical($response->getContent()), $path);
+            $this->assertStringNotContainsString('staging.datamysite.com', $response->getContent(), $path);
             $this->assertStringNotContainsString('name="robots"', $response->getContent(), $path);
             $this->assertNull($response->headers->get('X-Robots-Tag'), $path);
         }
-    }
-
-    public function test_blocking_can_be_switched_on_for_non_production_hosts_and_never_touches_production(): void
-    {
-        config(['seo.block_non_production' => true]);
-        foreach (['/', '/about-us', '/seo-services'] as $path) {
-            $response = $this->page($path, self::STAGING)->assertOk();
-            $this->assertStringContainsString('<meta name="robots" content="noindex, nofollow, noarchive">', $response->getContent(), $path);
-            $this->assertStringContainsString('noindex', (string) $response->headers->get('X-Robots-Tag'), $path);
-            foreach (['https://datamysite.com', 'https://www.datamysite.com'] as $host) {
-                $prod = $this->get($host . $path)->assertOk();
-                $this->assertStringNotContainsString('name="robots"', $prod->getContent(), "$host$path");
-                $this->assertNull($prod->headers->get('X-Robots-Tag'), "$host$path");
-            }
-        }
-        config(['seo.block_non_production' => false]);
     }
 
     public function test_production_is_never_noindex(): void
@@ -103,14 +115,22 @@ class HeadTagsTest extends TestCase
         }
     }
 
-    public function test_robots_txt_is_the_same_everywhere_and_the_block_everything_file_is_ready_but_off(): void
+    public function test_htaccess_adds_the_noindex_header_for_the_staging_host_only(): void
     {
-        $this->assertStringContainsString('Disallow: /', file_get_contents(base_path('robots-staging.txt')), 'the block-everything file still exists, ready to be switched on');
+        $htaccess = file_get_contents(base_path('.htaccess'));
+        $this->assertMatchesRegularExpression('/^\s*SetEnvIfNoCase Host "\^staging\\\\\.datamysite\\\\\.com\(:\\\\d\+\)\?\$" DMS_NOINDEX/m', $htaccess);
+        preg_match_all('/^\s*Header [^\n]*X-Robots-Tag[^\n]*$/m', $htaccess, $m);
+        $this->assertCount(1, $m[0]);
+        $this->assertStringEndsWith('env=DMS_NOINDEX', trim($m[0][0]), 'never unconditional: the same file is deployed to the live site');
+    }
+
+    public function test_robots_txt_stays_open_so_search_engines_can_read_the_noindex(): void
+    {
         // the catch-all group ("User-agent: *") of the production file must not be a blanket "Disallow: /" (specific scraper bots may be)
         $prod = str_replace("\r", '', file_get_contents(base_path('robots.txt')));
         $this->assertSame(1, preg_match('/^User-agent: \*[ \t]*\n((?:(?!User-agent).*\n?)*)/mi', $prod, $m), 'production robots.txt has a "User-agent: *" group');
         $this->assertDoesNotMatchRegularExpression('/^Disallow:\s*\/\s*$/mi', $m[1], 'the production catch-all group must not block the whole site');
-        // staging serves the normal robots.txt: the rewrite to robots-staging.txt in .htaccess is present but commented out (OFF)
+        // staging serves the normal robots.txt: a "Disallow: /" would stop crawlers seeing the noindex
         $htaccess = file_get_contents(base_path('.htaccess'));
         $this->assertMatchesRegularExpression('/^\s*# RewriteRule \^robots\\\\\.txt\$ robots-staging\.txt/m', $htaccess, 'the staging robots.txt rewrite is present but disabled');
         $this->assertDoesNotMatchRegularExpression('/^\s*RewriteRule \^robots\\\\\.txt\$ robots-staging\.txt/m', $htaccess, 'no active rewrite');

@@ -41,6 +41,15 @@ class BuildingWrapsPageTest extends TestCase
         $this->assertSame(['50,000', '100,000', '250,000', 'Quoted per site'], $cells);
     }
 
+    public function test_years_counter_matches_since_2021(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $stat = $x->query('//div[contains(@class,"hv2-stats-grid")]//div[contains(@class,"hv2-stat ")]')->item(0);
+        $num = $x->query('.//span[@data-count]', $stat)->item(0);
+        $this->assertSame(['5', '5'], [$num->getAttribute('data-count'), trim($num->textContent)]);
+        $this->assertStringContainsString('years in UAE outdoor advertising', $stat->textContent);
+    }
+
     public function test_structured_data_keeps_organization_service_breadcrumbs_and_ten_faqs(): void
     {
         $html = $this->html(self::PATH);
