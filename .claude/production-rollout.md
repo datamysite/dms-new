@@ -20,7 +20,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 8 | [`/outdoor-advertising/human-billboards`](https://datamysite.com/outdoor-advertising/human-billboards) | 18 / `human-billboards` | Done | Done (4 blog WebP files still missing) | **Pending** |
 | 9 | [`/outdoor-advertising/lamp-post`](https://datamysite.com/outdoor-advertising/lamp-post) | 52 / `lamp-post` | Done | Done | **Pending** |
 | 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done | **Pending** |
-| 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Pending | **Pending** |
+| 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30) | **Pending** |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -426,7 +426,7 @@ Already identical on production (leave as is): `styles`.
 
 ## 11. Celebrity Marketing: `/celebrity-marketing`
 
-Service 4 (`celebrity-marketing`). URL, canonical and `services.name` ("Celebrity Marketing") unchanged. **Local DB only (2026-11-30); code committed in `8806caa` and `e9bc9df`, not pushed yet. Staging: pending.** Local check: 250 tests pass (live PageSpeed test skipped); at 1440 px the quote popup, the empty-form errors and the FAQ work; at 390 px no sideways scroll or broken images. PageSpeed not measured yet.
+Service 4 (`celebrity-marketing`). URL, canonical and `services.name` ("Celebrity Marketing") unchanged. **Local and staging DB have the same 27 rows and meta (2026-11-30); code `8806caa`, `e9bc9df`, `0b1547d` is live on staging. Staging is the production source.** Before applying, the 10 old staging rows matched the old local rows. Local: 250 tests passed before the last CSS changes (live PageSpeed test skipped); the quote popup, empty-form errors and FAQ work. Staging page checked at 1440 and 390 px: title, canonical, one H1, one FAQPage with 9 questions, one Service block, both case cards, Lenskart and Dubai Duty Free first, hero quote line, no 3D pieces, no broken images or sideways scroll. PageSpeed on staging, 3 runs (2026-11-30): mobile 96-98 (FCP 1.4, LCP 2.0-2.2 s, TBT 0-160 ms, CLS 0, SI 3.5 / 3.2 / 3.2 s), desktop 98-100 (SI 1.6 / 1.0 / 1.1 s), accessibility, best practices and SEO 100. Only the first run was over the Speed Index limits.
 
 **Meta title:** Celebrity Marketing Agency Dubai: Endorsements & Ambassadors
 **Meta description:** Celebrity marketing in Dubai with Bollywood stars, athletes and TV names. We shortlist, negotiate, contract and handle UAE permits. Reply in 60 minutes.
