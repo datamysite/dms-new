@@ -106,7 +106,7 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 
 ## Structural changes log (newest first; read this when setting up a new session or machine)
 **2026-11-30 · /celebrity-marketing rebuilt in the hub design (local + staging DB; code `8806caa`, `e9bc9df`, `0b1547d`)**
-- Service 4. 17 new rows + hero rewritten; details, stand-in photos and open items: `production-rollout.md` section 11.
+- Service 4. No blog block (owner; the page ends with the final CTA). 17 new rows + hero rewritten; details, stand-in photos and open items: `production-rollout.md` section 11.
 - **Standing rule from the owner for every rebuilt service page:** no 3D pieces and the same hero as the outdoor pages (quote line, no hero buttons). 3D removal is now `config/v2.php` `clean_groups` (main service slugs: outdoor-advertising, celebrity-marketing): the template adds `.sv2-clean` to `<main>`; `service-v2.js` and the CSS read that class (replaces `DECO.TEXT_ONLY_GROUPS` and the group-attribute selectors named in the entry below).
 - New: `v2_case_studies_named()` (fixed case-study cards in a row), `clients-marquee` option `cmFirst` (logo numbers moved to the start of row 1), `.sv2-cel-*` CSS, images `public/assets/img/celebrity-marketing/`, test `tests/Feature/Seo/CelebrityMarketingPageTest.php`.
 

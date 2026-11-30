@@ -426,7 +426,7 @@ Already identical on production (leave as is): `styles`.
 
 ## 11. Celebrity Marketing: `/celebrity-marketing`
 
-Service 4 (`celebrity-marketing`). URL, canonical and `services.name` ("Celebrity Marketing") unchanged. **Local and staging DB have the same 27 rows and meta (2026-11-30); code `8806caa`, `e9bc9df`, `0b1547d` is live on staging. Staging is the production source.** Before applying, the 10 old staging rows matched the old local rows. Local: 250 tests passed before the last CSS changes (live PageSpeed test skipped); the quote popup, empty-form errors and FAQ work. Staging page checked at 1440 and 390 px: title, canonical, one H1, one FAQPage with 9 questions, one Service block, both case cards, Lenskart and Dubai Duty Free first, hero quote line, no 3D pieces, no broken images or sideways scroll. PageSpeed on staging, 3 runs (2026-11-30): mobile 96-98 (FCP 1.4, LCP 2.0-2.2 s, TBT 0-160 ms, CLS 0, SI 3.5 / 3.2 / 3.2 s), desktop 98-100 (SI 1.6 / 1.0 / 1.1 s), accessibility, best practices and SEO 100. Only the first run was over the Speed Index limits.
+Service 4 (`celebrity-marketing`). URL, canonical and `services.name` ("Celebrity Marketing") unchanged. **Local and staging DB have the same 27 rows and meta (2026-11-30, blog row hidden on both); code `8806caa`, `e9bc9df`, `0b1547d` is live on staging. Staging is the production source.** Before applying, the 10 old staging rows matched the old local rows. Local: 250 tests passed before the last CSS changes (live PageSpeed test skipped); the quote popup, empty-form errors and FAQ work. Staging page checked at 1440 and 390 px: title, canonical, one H1, one FAQPage with 9 questions, one Service block, both case cards, Lenskart and Dubai Duty Free first, hero quote line, no 3D pieces, no broken images or sideways scroll. PageSpeed on staging, 3 runs (2026-11-30): mobile 96-98 (FCP 1.4, LCP 2.0-2.2 s, TBT 0-160 ms, CLS 0, SI 3.5 / 3.2 / 3.2 s), desktop 98-100 (SI 1.6 / 1.0 / 1.1 s), accessibility, best practices and SEO 100. Only the first run was over the Speed Index limits.
 
 **Meta title:** Celebrity Marketing Agency Dubai: Endorsements & Ambassadors
 **Meta description:** Celebrity marketing in Dubai with Bollywood stars, athletes and TV names. We shortlist, negotiate, contract and handle UAE permits. Reply in 60 minutes.
@@ -452,14 +452,14 @@ Service 4 (`celebrity-marketing`). URL, canonical and `services.name` ("Celebrit
 | main | 48 | `what-our-clients-say` | content | Create |
 | main | 50 | `celebrity-marketing-faqs` | faq | Create |
 | main | 52 | `celebrity-quote-cta` | content | Create |
-| main | 54 | `blogs` | blogs | Update (sort order only) |
 | after_main | 60 | `celebrity-marketing-schema` | script | Create |
 
 Already identical on production (leave as is): `styles`.
 
-**Hide** (`is_active=false`): `key-benefits-of-celebrity-marketing`, `clients`, `case-studies`, `why-choose-celebrity-marketing-dubai`, `how-we-collaborate-with-sports-personalities`, `faq`, `scripts` (it only holds the old `local-schema` include: left on, the page has two Service blocks).
+**Hide** (`is_active=false`): `key-benefits-of-celebrity-marketing`, `clients`, `case-studies`, `why-choose-celebrity-marketing-dubai`, `how-we-collaborate-with-sports-personalities`, `faq`, `blogs`, `scripts` (it only holds the old `local-schema` include: left on, the page has two Service blocks).
 
 **Page notes**
+- No blog block: the brief's checklist said "Keep the current blog section at the bottom", but on 2026-11-30 the owner asked to remove it. Row `blogs` hidden on local and staging; the page ends with the final CTA.
 - **Code it depends on:** the hub code and the case-study tables (section "Case studies from the database"); this page's `.sv2-cel-*` CSS; `config/v2.php` `fast_pages` and `clean_groups`; `v2_case_studies_named()` in `helpers.php`; the `cmFirst` option of `clients-marquee.blade.php`; `public/assets/img/celebrity-marketing/` (21 WebP files).
 - The two case study cards find their cover and PDF by the names `Lenskart UAE` and `Dubai Duty Free` in `case_studies`: renaming or switching off either one in admin removes its card (rows are cached up to 1 hour: use Clear Cache).
 - `clean_groups` also removes the 3D pieces from the Bollywood and Sports sub-pages. Their rows are unchanged (old copy).

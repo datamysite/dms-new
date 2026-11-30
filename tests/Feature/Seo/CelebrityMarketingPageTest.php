@@ -42,15 +42,16 @@ class CelebrityMarketingPageTest extends TestCase
             $this->cells($x, '//main//p[contains(@class,"sv2-step-title")]'));
     }
 
-    public function test_section_order_follows_the_brief_with_the_blogs_at_the_bottom(): void
+    public function test_section_order_follows_the_brief_and_ends_with_the_final_cta(): void
     {
         $x = $this->xpath($this->html(self::PATH));
         $order = [];
-        foreach ($x->query('//main/div[@data-sv2-legacy] | //main/section[contains(@class,"sv2-faq") or contains(@class,"hv2-blogs")]') as $n) $order[] = $n->getAttribute('id');
+        foreach ($x->query('//main/div[@data-sv2-legacy] | //main/section[contains(@class,"sv2-faq")]') as $n) $order[] = $n->getAttribute('id');
         $this->assertSame(['sv2-celebrity-brands', 'sv2-celebrity-stats', 'sv2-why-celebrity-marketing-works-in-the-uae', 'sv2-celebrity-endorsement-services',
             'sv2-celebrities-we-work-with', 'sv2-how-we-choose-a-celebrity', 'sv2-how-we-run-your-celebrity-campaign', 'sv2-celebrity-endorsement-contracts',
             'sv2-celebrity-endorsement-rules-uae', 'sv2-celebrity-marketing-cost-in-dubai', 'sv2-industries-for-celebrity-campaigns', 'sv2-celebrity-case-studies',
-            'sv2-why-brands-work-with-us-on-celebrity-campaigns', 'sv2-what-our-clients-say', 'sv2-faq', 'sv2-celebrity-quote-cta', 'hv2-blogs'], $order);
+            'sv2-why-brands-work-with-us-on-celebrity-campaigns', 'sv2-what-our-clients-say', 'sv2-faq', 'sv2-celebrity-quote-cta'], $order);
+        $this->assertSame(0, $x->query('//*[@id="hv2-blogs"]')->length, 'no blog block (owner, 2026-11-30)');
     }
 
     public function test_old_copy_old_slider_and_brief_notes_are_gone(): void
