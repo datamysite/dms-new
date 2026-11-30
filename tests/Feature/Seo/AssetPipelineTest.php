@@ -234,13 +234,13 @@ class AssetPipelineTest extends TestCase
         }
         $this->assertStringContainsString('sv2h-deco', $this->html('/seo-services'), 'other service groups keep their hero pieces');
         $js = file_get_contents(public_path('assets/js/service-v2.js'));
-        $this->assertStringContainsString("TEXT_ONLY_GROUPS: ['outdoor-advertising']", $js, 'outdoor pages keep only the large page-name text');
+        $this->assertStringContainsString("var textOnly = root.classList.contains('sv2-clean');", $js, 'clean pages keep only the large page-name text');
         $this->assertStringContainsString("if (!textOnly) layer.innerHTML = '<span class=\"sv2-amb-glow", $js, 'no glow or dot grid');
         $this->assertStringContainsString('if (!textOnly && wide && total < DECO.PAGE_CAP) {', $js, 'no 3D objects beside the sections');
         $this->assertStringContainsString("m.className = 'sv2-amb-mark", $js, 'the page-name text stays');
         $css = str_replace("", '', file_get_contents(public_path('assets/css/service-v2.css')));
-        $this->assertStringContainsString(".sv2[data-sv2-group=\"outdoor-advertising\"] .hv2-globe,
-.sv2[data-sv2-group=\"outdoor-advertising\"] .hv2-process-fx,\n.sv2[data-sv2-group=\"outdoor-advertising\"] .sv2-legacy::after { display: none; }", $css, 'no globe or process rings on outdoor pages');
+        $this->assertStringContainsString(".sv2.sv2-clean .hv2-globe,
+.sv2.sv2-clean .hv2-process-fx,\n.sv2.sv2-clean .sv2-legacy::after { display: none; }", $css, 'no globe or process rings on outdoor pages');
     }
 
     public function test_service_hero_title_first_variant_is_driven_by_a_database_class(): void

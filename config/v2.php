@@ -15,4 +15,11 @@ return [
      * Only add a page after checking its icons against assets/vendor/bootstrap-icons/bi-v2.css: tests/Feature/Seo/AssetPipelineTest does it for every page listed here.
      */
     'fast_pages' => ['outdoor-advertising', 'billboards-advertising', 'building-wraps', 'hoarding', 'wallscapes', 'bridge-banners', 'flyers-distribution', 'human-billboards', 'lamp-post', 'unipoles', 'celebrity-marketing'],
+
+    /*
+     * Rebuilt service pages without 3D / space-filling pieces, by MAIN service slug (covers the page and every page under it):
+     * no 3D pieces in the hero, no 3D objects, glows or dots beside the sections (the large page-name text stays), no globe or
+     * process rings. Add each newly rebuilt service group here.
+     */
+    'clean_groups' => ['outdoor-advertising', 'celebrity-marketing'],
 ];

@@ -26,6 +26,7 @@
 @php
 	/* ---------- page + sections (same query as the live master-service) ---------- */
 	$sv2Page = $subservice ?? $service;
+	$sv2Clean = in_array(($mainservice ?? $service)->slug, (array) config('v2.clean_groups', []), true);
 	$sv2All = \App\Models\ServiceSection::where('service_id', $sv2Page->id)->where('is_active', 1)->orderBy('sort_order')->get();
 	/* this page's case studies: v2_case_studies() returns them here and inside the database rows (CaseStudySelector) */
 	request()->attributes->set('v2_case_service', $sv2Page->id);
@@ -304,7 +305,7 @@
 
 @section('content')
 @if($sv2ServiceSchema)@include('partials.service-schema', ['page' => $sv2Page])@endif
-<main class="main hv2 sv2" id="hv2" data-sv2-group="{{ ($mainservice ?? $service)->slug }}" data-sv2-page="{{ $sv2Page->slug }}" data-sv2-name="{{ $sv2Page->name }}">
+<main class="main hv2 sv2{{ $sv2Clean ? ' sv2-clean' : '' }}" id="hv2" data-sv2-group="{{ ($mainservice ?? $service)->slug }}" data-sv2-page="{{ $sv2Page->slug }}" data-sv2-name="{{ $sv2Page->name }}">
 
 	<div class="hv2-progress" aria-hidden="true"><span></span></div>
 	<div class="hv2-cursor" aria-hidden="true"><span class="hv2-cursor-dot"></span><span class="hv2-cursor-ring"></span></div>
@@ -350,8 +351,8 @@
 			];
 			$sv2hSets = ['digital-advertising' => ['dooh', 'phone'], 'public-relations-pr-coverage' => ['mega', 'radio'], 'celebrity-marketing' => ['stage', 'phone'], 'influencer-marketing' => ['phone', 'stage'], 'event-marketing' => ['stage', 'mega'], 'transit-media' => ['taxi', 'dooh'], 'radio-advertising' => ['radio', 'mega'], 'seo-services' => ['dooh', 'phone'], 'website-development' => ['dooh', 'phone'], 'lead-generation' => ['phone', 'dooh'], 'sponsorships' => ['stage', 'mega']];
 			$sv2hGroup = ($mainservice ?? $service)->slug;
-			/* /outdoor-advertising and every page under it have a clean hero: no 3D pieces */
-			$sv2hSet = $sv2hGroup === 'outdoor-advertising' ? [] : ($sv2hSets[$sv2hGroup] ?? ['mega', 'dooh']);
+			/* rebuilt service groups (config v2.clean_groups) have a clean hero: no 3D pieces */
+			$sv2hSet = $sv2Clean ? [] : ($sv2hSets[$sv2hGroup] ?? ['mega', 'dooh']);
 		@endphp
 		@if($sv2hSet)
 		<div class="sv2h-deco" aria-hidden="true">

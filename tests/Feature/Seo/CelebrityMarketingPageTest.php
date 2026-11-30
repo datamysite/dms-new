@@ -111,7 +111,6 @@ class CelebrityMarketingPageTest extends TestCase
             $this->assertSame(1, $a->length, "source link: $source");
             $this->assertSame('_blank', $a->item(0)->getAttribute('target'), "external links open in a new tab: $source");
         }
-        $this->assertSame(1, $x->query('//main//div[contains(@class,"sv2-hero-ctas")]/button[@data-sv2-open="sv2-quote-modal" and normalize-space(.)="Get a Celebrity Shortlist"]')->length, 'hero button opens the quote form');
         $this->assertSame(1, $x->query('//main//div[@id="sv2-celebrity-quote-cta"]//button[@data-sv2-open="sv2-quote-modal" and normalize-space(.)="Get a Shortlist"]')->length, 'final button opens the quote form');
         $this->assertSame(1, $x->query('//*[@id="sv2-quote-modal"]')->length);
         $this->assertSame(1, $x->query('//input[@name="service" and @value="Celebrity Marketing" and ancestor::form[@data-sv2-lead]]')->length);
@@ -130,5 +129,20 @@ class CelebrityMarketingPageTest extends TestCase
         preg_match_all('/\.(bi-[a-z0-9-]+)/', file_get_contents(public_path('assets/vendor/bootstrap-icons/bi-v2.css')), $mm);
         $missing = array_values(array_diff(array_unique($m[0]), array_unique($mm[1]), ['bi-v2', 'bi-subset', 'bi-v2-icons']));
         $this->assertSame([], $missing, 'every icon on this page must be in bi-v2.css');
+    }
+
+    /** Same hero and clean layout as the /outdoor-advertising pages (config v2.clean_groups). */
+    public function test_hero_quote_line_and_no_3d_pieces(): void
+    {
+        $this->assertContains('celebrity-marketing', config('v2.clean_groups'));
+        $html = $this->html(self::PATH);
+        $this->assertSame(1, substr_count($html, 'Get a Quote in 60 Minutes → · <a href="https://api.whatsapp.com/'), 'hero quote line');
+        $this->assertStringNotContainsString('class="sv2-hero-ctas"', $html, 'no hero buttons');
+        $this->assertStringNotContainsString('class="sv2-hero-chips"', $html, 'no hero badges');
+        foreach ([self::PATH, self::PATH . '/bollywood-celebrities', self::PATH . '/sport-personalities'] as $path) {
+            $page = $this->html($path);
+            $this->assertStringNotContainsString('sv2h-deco', $page, "$path hero must have no 3D pieces");
+            $this->assertSame(1, $this->xpath($page)->query('//main[contains(concat(" ", normalize-space(@class), " "), " sv2-clean ")]')->length, "$path is a clean page");
+        }
     }
 }

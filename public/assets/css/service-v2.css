@@ -944,19 +944,19 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2-uni-wontdo { max-width: 780px; margin-top: clamp(28px, 3.4vw, 44px); }
 .sv2 .sv2-legacy .sv2-uni-cost p a, .sv2 .sv2-legacy .sv2-uni-vs tbody th a { color: #b8302a !important; text-decoration: underline; text-underline-offset: 3px; }
 
-/* == Outdoor pages: no 3D / space-filling pieces =============================
-   /outdoor-advertising and every page under it. The hero pieces are not printed (page.blade.php) and the section
+/* == Rebuilt pages: no 3D / space-filling pieces =============================
+   Service groups in config v2.clean_groups (main has .sv2-clean). The hero pieces are not printed (page.blade.php) and the section
    decoration keeps only the page-name text (service-v2.js, TEXT_ONLY_GROUPS); here the two pieces that come with reused home blocks go:
    the globe of the closing quote block and the ring outlines of the process block, plus the soft side glow of each section. */
-.sv2[data-sv2-group="outdoor-advertising"] .hv2-globe,
-.sv2[data-sv2-group="outdoor-advertising"] .hv2-process-fx,
-.sv2[data-sv2-group="outdoor-advertising"] .sv2-legacy::after { display: none; }   /* ::after = the soft glow off the side of each section */
+.sv2.sv2-clean .hv2-globe,
+.sv2.sv2-clean .hv2-process-fx,
+.sv2.sv2-clean .sv2-legacy::after { display: none; }   /* ::after = the soft glow off the side of each section */
 /* without the globe the closing block is one centred column */
-.sv2[data-sv2-group="outdoor-advertising"] .hv2-cta-grid { grid-template-columns: minmax(0, 1fr); }
-.sv2[data-sv2-group="outdoor-advertising"] .hv2-cta-copy { max-width: 920px; margin-inline: auto; text-align: center; }
-.sv2[data-sv2-group="outdoor-advertising"] .sv2-legacy .sv2-cta .hv2-cta-copy > p { margin-inline: auto !important; }
-.sv2[data-sv2-group="outdoor-advertising"] .hv2-cta-copy .hv2-eyebrow,
-.sv2[data-sv2-group="outdoor-advertising"] .hv2-cta-btns { justify-content: center; }
+.sv2.sv2-clean .hv2-cta-grid { grid-template-columns: minmax(0, 1fr); }
+.sv2.sv2-clean .hv2-cta-copy { max-width: 920px; margin-inline: auto; text-align: center; }
+.sv2.sv2-clean .sv2-legacy .sv2-cta .hv2-cta-copy > p { margin-inline: auto !important; }
+.sv2.sv2-clean .hv2-cta-copy .hv2-eyebrow,
+.sv2.sv2-clean .hv2-cta-btns { justify-content: center; }
 
 /* Celebrity Marketing (database sections, .sv2-cel): text links on the light blocks, landscape photos on the six service cards,
    the wider rules box and the two fixed case-study cards that replace the slider */
@@ -969,3 +969,7 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy .sv2-cel-case-pic img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; object-fit: cover; }
 .sv2 .sv2-legacy .sv2-cel-case ul { margin: var(--space-4) 0 0 !important; }
 .sv2 .sv2-legacy p.sv2-cel-all { margin: var(--space-6) 0 0 !important; text-align: center; }
+/* two price columns: style both like the last one */
+.sv2 .sv2-legacy .sv2-cel-cost .sv2-price-table th:nth-child(n+2), .sv2 .sv2-legacy .sv2-cel-cost .sv2-price-table td:nth-child(n+2) { text-align: right; }
+.sv2 .sv2-legacy .sv2-cel-cost .sv2-price-table td:nth-child(n+2) { font-weight: 800; color: var(--heading-c, #0b3d2e) !important; }
+@media (max-width: 575px) { .sv2 .sv2-legacy .sv2-cel-cost .sv2-price-table th, .sv2 .sv2-legacy .sv2-cel-cost .sv2-price-table td:nth-child(n+1) { min-width: 0; padding: 10px 7px !important; font-size: 12.5px !important; overflow-wrap: break-word; } .sv2 .sv2-legacy .sv2-cel-cost .sv2-price-table th { font-size: 10.5px !important; letter-spacing: 0; } }
