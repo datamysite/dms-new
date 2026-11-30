@@ -20,6 +20,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 8 | [`/outdoor-advertising/human-billboards`](https://datamysite.com/outdoor-advertising/human-billboards) | 18 / `human-billboards` | Done | Done (4 blog WebP files still missing) | **Pending** |
 | 9 | [`/outdoor-advertising/lamp-post`](https://datamysite.com/outdoor-advertising/lamp-post) | 52 / `lamp-post` | Done | Done | **Pending** |
 | 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done | **Pending** |
+| 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Pending | **Pending** |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -422,6 +423,52 @@ Already identical on production (leave as is): `styles`.
   - Local DB blogs 531 (from 35,000), 817 (from 40,000, SZR 100,000-350,000, digital 15,000-25,000), 952 (from 45,000, SZR 75,000-220,000). Meta descriptions of those posts, `/unipole-advertising-in-dubai-stand-tall-stay-visible` and `/digital-advertising/dooh-advertising/digital-unipole` (AED 60,000) quote prices too.
 - Hero photo is the Outdoor Advertising hub photo, kept by the owner's choice: there is no real DMS unipole photo yet. No images were added.
 - Open items: real unipole photos (hero and road cards); 6 case studies to be chosen (the slider shows all); DMS team to confirm the site photos, hold, overnight install, next-morning check, mid-campaign check, lighting from dusk, face sizes and lead times.
+
+## 11. Celebrity Marketing: `/celebrity-marketing`
+
+Service 4 (`celebrity-marketing`). URL, canonical and `services.name` ("Celebrity Marketing") unchanged. **Local DB only (2026-11-30); code committed in `8806caa` and `e9bc9df`, not pushed yet. Staging: pending.** Local check: 250 tests pass (live PageSpeed test skipped); at 1440 px the quote popup, the empty-form errors and the FAQ work; at 390 px no sideways scroll or broken images. PageSpeed not measured yet.
+
+**Meta title:** Celebrity Marketing Agency Dubai: Endorsements & Ambassadors
+**Meta description:** Celebrity marketing in Dubai with Bollywood stars, athletes and TV names. We shortlist, negotiate, contract and handle UAE permits. Reply in 60 minutes.
+
+**Rows to publish**
+
+| Area | Sort | section_key | Type | On production |
+|---|---|---|---|---|
+| main | 20 | `hero` | hero | Update |
+| main | 22 | `celebrity-brands` | content | Create |
+| main | 24 | `celebrity-stats` | content | Create |
+| main | 26 | `why-celebrity-marketing-works-in-the-uae` | content | Create |
+| main | 28 | `celebrity-endorsement-services` | content | Create |
+| main | 30 | `celebrities-we-work-with` | content | Create |
+| main | 32 | `how-we-choose-a-celebrity` | content | Create |
+| main | 34 | `how-we-run-your-celebrity-campaign` | content | Create |
+| main | 36 | `celebrity-endorsement-contracts` | content | Create |
+| main | 38 | `celebrity-endorsement-rules-uae` | content | Create |
+| main | 40 | `celebrity-marketing-cost-in-dubai` | content | Create |
+| main | 42 | `industries-for-celebrity-campaigns` | content | Create |
+| main | 44 | `celebrity-case-studies` | content | Create |
+| main | 46 | `why-brands-work-with-us-on-celebrity-campaigns` | content | Create |
+| main | 48 | `what-our-clients-say` | content | Create |
+| main | 50 | `celebrity-marketing-faqs` | faq | Create |
+| main | 52 | `celebrity-quote-cta` | content | Create |
+| main | 54 | `blogs` | blogs | Update (sort order only) |
+| after_main | 60 | `celebrity-marketing-schema` | script | Create |
+
+Already identical on production (leave as is): `styles`.
+
+**Hide** (`is_active=false`): `key-benefits-of-celebrity-marketing`, `clients`, `case-studies`, `why-choose-celebrity-marketing-dubai`, `how-we-collaborate-with-sports-personalities`, `faq`, `scripts` (it only holds the old `local-schema` include: left on, the page has two Service blocks).
+
+**Page notes**
+- **Code it depends on:** the hub code and the case-study tables (section "Case studies from the database"); this page's `.sv2-cel-*` CSS; `config/v2.php` `fast_pages` and `clean_groups`; `v2_case_studies_named()` in `helpers.php`; the `cmFirst` option of `clients-marquee.blade.php`; `public/assets/img/celebrity-marketing/` (21 WebP files).
+- The two case study cards find their cover and PDF by the names `Lenskart UAE` and `Dubai Duty Free` in `case_studies`: renaming or switching off either one in admin removes its card (rows are cached up to 1 hour: use Clear Cache).
+- `clean_groups` also removes the 3D pieces from the Bollywood and Sports sub-pages. Their rows are unchanged (old copy).
+- Owner's decision (2026-11-30): same hero as the outdoor pages. The brief's hero button "Get a Celebrity Shortlist" is replaced by the quote line; the final CTA keeps "Get a Shortlist" + WhatsApp.
+- No snippet found locally; check production with `inspect_page`: after release the page needs one Service and one FAQPage with 9 questions.
+- **Before release:** DMS to check the advertiser permit wording ("since 1 February 2026", UAE Media Council / National Media Authority) on nma.gov.ae. The brief's source note (Lexology) is not on the page.
+- **Stand-in photos** (no real celebrity campaign photos yet), made from `public/assets/img/service-new/`: audience = `entertainment`; endorsements = `public-relations-pr-coverage`; ambassador = `entertainment-events`; social = `influencer-marketing`; appearances = `event-marketing`; ad films = `nano-influencer`; management = `content-marketing`. The hero keeps the old background (`service-new/celebrity-marketing`, a performer seen from behind: DMS to confirm it may be used).
+- Testimonials = the shared review slider (`v2_reviews()`, none about celebrity campaigns) until the DMS team supplies its own.
+- Facts checked 2026-11-30: DataReportal Digital 2025 UAE (11.3 million identities, 82.1% of adults on Instagram). The MEA table (4,344,008, about 4.34 million) was seen only through a search result: its own page does not print the table without scripts. The cost table figures are rounded mid-points of the ranges in the cost blog. The Lenskart UAE PDF shows 8.84% and, once, 8.39%; the page uses 8.84%.
 
 ## Case studies from the database (all service pages), 2026-11-30
 

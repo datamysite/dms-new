@@ -959,10 +959,13 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2.sv2-clean .hv2-cta-btns { justify-content: center; }
 
 /* Celebrity Marketing (database sections, .sv2-cel): text links on the light blocks, landscape photos on the six service cards,
-   the wider rules box and the two fixed case-study cards that replace the slider */
+   the full-width rules box and the two fixed case-study cards that replace the slider */
 .sv2 .sv2-legacy .sv2-cel p a:not(.sv2-wrap-more):not(.hv2-btn) { color: #b8302a !important; text-decoration: underline; text-underline-offset: 3px; }   /* #b8302a: coral fails 4.5:1 on these light backgrounds */
 .sv2-cel-services .sv2-wrap-media { aspect-ratio: 16 / 10; }
-.sv2-cel-rules .sv2-route-plan { max-width: 920px; margin-top: 0; }
+/* UAE rules: the whole section (heading, intro, box, closing line) is full width, like the contracts table above it */
+.sv2-cel-rules .sv2-wrap-head, .sv2-cel-rules .sv2-route-plan { max-width: none; }
+.sv2-cel-rules .sv2-route-plan { margin-top: 0; }
+.sv2 .sv2-legacy .sv2-cel-rules .sv2-wrap-head p, .sv2 .sv2-legacy .sv2-cel-rules p.sv2-wrap-foot, .sv2 .sv2-legacy .sv2-cel-rules li { max-width: none !important; }
 .sv2-wrap-grid.sv2-cel-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1100px; margin-inline: auto; }
 @media (max-width: 767px) { .sv2-wrap-grid.sv2-cel-case-grid { grid-template-columns: minmax(0, 1fr); } }
 .sv2-cel-case-pic { display: block; aspect-ratio: 1080 / 605; overflow: hidden; }
