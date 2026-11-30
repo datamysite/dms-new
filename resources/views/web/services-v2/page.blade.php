@@ -344,14 +344,18 @@
 		'phone' => '<div class="sv2h-phone sv2h-sp"><span class="sv2h-ph-body"><i></i></span><span class="sv2h-ph-heart h1">♥</span><span class="sv2h-ph-heart h2">♥</span><span class="sv2h-ph-heart h3">♥</span></div>',
 		'stage' => '<div class="sv2h-spot sv2h-sp"><span class="sv2h-sp-beam b1"></span><span class="sv2h-sp-beam b2"></span><span class="sv2h-sp-disc"></span><span class="sv2h-sp-star">★</span></div>',
 			];
-			$sv2hSets = ['outdoor-advertising' => ['mega', 'dooh'], 'digital-advertising' => ['dooh', 'phone'], 'public-relations-pr-coverage' => ['mega', 'radio'], 'celebrity-marketing' => ['stage', 'phone'], 'influencer-marketing' => ['phone', 'stage'], 'event-marketing' => ['stage', 'mega'], 'transit-media' => ['taxi', 'dooh'], 'radio-advertising' => ['radio', 'mega'], 'seo-services' => ['dooh', 'phone'], 'website-development' => ['dooh', 'phone'], 'lead-generation' => ['phone', 'dooh'], 'sponsorships' => ['stage', 'mega']];
-			$sv2hSet = $sv2hSets[($mainservice ?? $service)->slug] ?? ['mega', 'dooh'];
+			$sv2hSets = ['digital-advertising' => ['dooh', 'phone'], 'public-relations-pr-coverage' => ['mega', 'radio'], 'celebrity-marketing' => ['stage', 'phone'], 'influencer-marketing' => ['phone', 'stage'], 'event-marketing' => ['stage', 'mega'], 'transit-media' => ['taxi', 'dooh'], 'radio-advertising' => ['radio', 'mega'], 'seo-services' => ['dooh', 'phone'], 'website-development' => ['dooh', 'phone'], 'lead-generation' => ['phone', 'dooh'], 'sponsorships' => ['stage', 'mega']];
+			$sv2hGroup = ($mainservice ?? $service)->slug;
+			/* /outdoor-advertising and every page under it have a clean hero: no 3D pieces */
+			$sv2hSet = $sv2hGroup === 'outdoor-advertising' ? [] : ($sv2hSets[$sv2hGroup] ?? ['mega', 'dooh']);
 		@endphp
+		@if($sv2hSet)
 		<div class="sv2h-deco" aria-hidden="true">
 			@foreach($sv2hSet as $sv2hI => $sv2hK)
 				<div class="sv2h-hs sv2h-hs--n{{ $sv2hI + 1 }}">{!! $sv2hPieces[$sv2hK] !!}</div>
 			@endforeach
 		</div>
+		@endif
 
 
 		<div class="hv2-container hv2-hero-inner">

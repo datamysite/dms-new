@@ -102,7 +102,6 @@ class BridgeBannersPageTest extends TestCase
             $this->assertSame(1, $a->length, "link: $text");
             $this->assertStringEndsWith($path, $a->item(0)->getAttribute('href'), "target: $text");
         }
-        $this->assertSame(1, $x->query('//a[@data-scrollto="#hv2-form" and normalize-space(.)="Check Bridge Availability"]')->length, 'hero button scrolls to the form');
         $this->assertSame(2, $x->query('//main//button[@data-sv2-open="sv2-quote-modal"]')->length, 'cost + final CTA buttons open the quote form');
         $this->assertSame(1, $x->query('//*[@id="sv2-quote-modal"]')->length);
         $this->assertSame(1, $x->query('//input[@name="service" and @value="Bridge Banners" and ancestor::form[@data-sv2-lead]]')->length);

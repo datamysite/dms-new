@@ -943,3 +943,17 @@ html.sv2-modal-open { overflow: hidden; }
 /* Unipoles (database sections): "won't do" list under the six cards, links in the cost text and in the comparison table's format column */
 .sv2-uni-wontdo { max-width: 780px; margin-top: clamp(28px, 3.4vw, 44px); }
 .sv2 .sv2-legacy .sv2-uni-cost p a, .sv2 .sv2-legacy .sv2-uni-vs tbody th a { color: #b8302a !important; text-decoration: underline; text-underline-offset: 3px; }
+
+/* == Outdoor pages: no 3D / space-filling pieces =============================
+   /outdoor-advertising and every page under it. The hero pieces are not printed (page.blade.php) and the section
+   decoration keeps only the page-name text (service-v2.js, TEXT_ONLY_GROUPS); here the two pieces that come with reused home blocks go:
+   the globe of the closing quote block and the ring outlines of the process block, plus the soft side glow of each section. */
+.sv2[data-sv2-group="outdoor-advertising"] .hv2-globe,
+.sv2[data-sv2-group="outdoor-advertising"] .hv2-process-fx,
+.sv2[data-sv2-group="outdoor-advertising"] .sv2-legacy::after { display: none; }   /* ::after = the soft glow off the side of each section */
+/* without the globe the closing block is one centred column */
+.sv2[data-sv2-group="outdoor-advertising"] .hv2-cta-grid { grid-template-columns: minmax(0, 1fr); }
+.sv2[data-sv2-group="outdoor-advertising"] .hv2-cta-copy { max-width: 920px; margin-inline: auto; text-align: center; }
+.sv2[data-sv2-group="outdoor-advertising"] .sv2-legacy .sv2-cta .hv2-cta-copy > p { margin-inline: auto !important; }
+.sv2[data-sv2-group="outdoor-advertising"] .hv2-cta-copy .hv2-eyebrow,
+.sv2[data-sv2-group="outdoor-advertising"] .hv2-cta-btns { justify-content: center; }

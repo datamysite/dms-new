@@ -35,7 +35,6 @@
 
 @php
 	$hv2Img = URL::to('/public/assets/img');
-	$svl3d = URL::to('/public/assets/img/3d/services');
 	/* ?v=<file time>: images are cached for a year (browser + CDN), so a re-encoded file needs a new address */
 	$svlVer = fn ($rel) => $hv2Img . '/' . $rel . '?v=' . (int) @filemtime(public_path('assets/img/' . $rel));
 	/* hero photo = the LCP image: a real <img> (found in the HTML, fetched first) with a size for each screen */
@@ -79,7 +78,7 @@
 		<div class="hv2-streaks" aria-hidden="true">
 			@for($s = 0; $s < 8; $s++)<i style="top: {{ 10 + $s * 11 }}%; --t: {{ 2.8 + ($s % 4) * .7 }}s; --dl: {{ $s * .5 }}s"></i>@endfor
 		</div>
-		<div class="svl-deco svl-deco--dark svl-deco--hero" aria-hidden="true"><img class="svl-3d svl-3d--h1" src="{{ $svl3d }}/megaphone-480.webp" srcset="{{ $svl3d }}/megaphone-240.webp 240w, {{ $svl3d }}/megaphone-480.webp 480w" sizes="(max-width: 991px) 136px, 240px" width="480" height="360" alt="" decoding="async" fetchpriority="low" data-svl-depth="0.05"><img class="svl-3d svl-3d--h2" src="{{ $svl3d }}/screen-480.webp" srcset="{{ $svl3d }}/screen-240.webp 240w, {{ $svl3d }}/screen-480.webp 480w" sizes="(max-width: 991px) 136px, 240px" width="444" height="480" alt="" decoding="async" loading="lazy" data-svl-depth="-0.06"></div>
+		<div class="svl-deco svl-deco--dark svl-deco--hero" aria-hidden="true"><img class="svl-3d svl-3d--h1" src="{{ $svlVer('3d/services/megaphone-480.webp') }}" srcset="{{ $svlVer('3d/services/megaphone-240.webp') }} 240w, {{ $svlVer('3d/services/megaphone-480.webp') }} 480w" sizes="(max-width: 991px) 136px, 240px" width="480" height="360" alt="" decoding="async" fetchpriority="low" data-svl-depth="0.05"><img class="svl-3d svl-3d--h2" src="{{ $svlVer('3d/services/screen-480.webp') }}" srcset="{{ $svlVer('3d/services/screen-240.webp') }} 240w, {{ $svlVer('3d/services/screen-480.webp') }} 480w" sizes="(max-width: 991px) 136px, 240px" width="444" height="480" alt="" decoding="async" loading="lazy" data-svl-depth="-0.06"></div>
 		<div class="hv2-container hv2-hero-inner">
 			<div class="hv2-hero-copy">
 				@include('web.home-v2.breadcrumbs', ['crumbs' => [['Home', URL::to('/')], ['Services', null]]])
@@ -95,7 +94,7 @@
 	     SERVICES — Home V2 service cards (all shown)
 	==================================================================== --}}
 	<section class="hv2-section hv2-tint hv2-services svl-services" id="hv2-services">
-			<div class="svl-deco" aria-hidden="true"><img class="svl-3d svl-3d--s1" src="{{ $svl3d }}/taxi-480.webp" srcset="{{ $svl3d }}/taxi-240.webp 240w, {{ $svl3d }}/taxi-480.webp 480w" sizes="(max-width: 991px) 140px, 240px" width="480" height="303" alt="" decoding="async" loading="lazy" data-svl-depth="0.08"><img class="svl-3d svl-3d--s2" src="{{ $svl3d }}/phone-480.webp" srcset="{{ $svl3d }}/phone-240.webp 240w, {{ $svl3d }}/phone-480.webp 480w" sizes="(max-width: 991px) 140px, 240px" width="323" height="480" alt="" decoding="async" loading="lazy" data-svl-depth="-0.08"></div>
+			<div class="svl-deco" aria-hidden="true"><img class="svl-3d svl-3d--s1" src="{{ $svlVer('3d/services/taxi-480.webp') }}" srcset="{{ $svlVer('3d/services/taxi-240.webp') }} 240w, {{ $svlVer('3d/services/taxi-480.webp') }} 480w" sizes="(max-width: 991px) 140px, 240px" width="480" height="303" alt="" decoding="async" loading="lazy" data-svl-depth="0.08"><img class="svl-3d svl-3d--s2" src="{{ $svlVer('3d/services/phone-480.webp') }}" srcset="{{ $svlVer('3d/services/phone-240.webp') }} 240w, {{ $svlVer('3d/services/phone-480.webp') }} 480w" sizes="(max-width: 991px) 140px, 240px" width="323" height="480" alt="" decoding="async" loading="lazy" data-svl-depth="-0.08"></div>
 		<div class="hv2-container">
 			{{-- (no section heading here: the hero above already says "Our Services - Elevate Your Brand Visibility and Boost Sales") --}}
 						<div class="svl-grid" id="svl-grid">
@@ -133,7 +132,7 @@
 	==================================================================== --}}
 	<section class="hv2-section hv2-dark hv2-clients svl-clients" id="hv2-clients">
 		<span class="hv2-watermark" data-parallax="0.12" aria-hidden="true">Clients</span>
-		<div class="svl-deco svl-deco--dark svl-deco--clients" aria-hidden="true"><img class="svl-3d svl-3d--k1" src="{{ $svl3d }}/billboard-480.webp" srcset="{{ $svl3d }}/billboard-240.webp 240w, {{ $svl3d }}/billboard-480.webp 480w" sizes="(max-width: 991px) 140px, 240px" width="355" height="480" alt="" decoding="async" loading="lazy" data-svl-depth="0.06"></div>
+		<div class="svl-deco svl-deco--dark svl-deco--clients" aria-hidden="true"><img class="svl-3d svl-3d--k1" src="{{ $svlVer('3d/services/billboard-480.webp') }}" srcset="{{ $svlVer('3d/services/billboard-240.webp') }} 240w, {{ $svlVer('3d/services/billboard-480.webp') }} 480w" sizes="(max-width: 991px) 140px, 240px" width="355" height="480" alt="" decoding="async" loading="lazy" data-svl-depth="0.06"></div>
 		<div class="hv2-container">
 			<div class="hv2-head hv2-head--split">
 				<div>

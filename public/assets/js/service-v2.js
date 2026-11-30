@@ -135,6 +135,7 @@
     ALL: true,
     PILOT: ['sport-personalities', 'lamp-post', 'full-stack-web-development'],
     SKIP: [],                       /* section_keys that must never be decorated */
+    TEXT_ONLY_GROUPS: ['outdoor-advertising'],   /* that page and every page under it: only the large page-name text, no 3D objects, glows or dots */
     MIN_W: 992, PAGE_CAP: 10, PER_BLOCK: 2,
     THEMES: {
       'outdoor-advertising': ['billboard', 'prism'],
@@ -158,6 +159,7 @@
   };
   var page = root.getAttribute('data-sv2-page') || '', group = root.getAttribute('data-sv2-group') || '';
   var decoOn = DECO.ALL || DECO.PILOT.indexOf(page) > -1 || /[?&]deco=1\b/.test(window.location.search);
+  var textOnly = DECO.TEXT_ONLY_GROUPS.indexOf(group) > -1;
   if (decoOn) {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -231,9 +233,9 @@
 
       /* ambient: second glow + dotted grid on the emptier side */
       var side = (W - maxR) >= minL ? 'r' : 'l';
-      layer.innerHTML = '<span class="sv2-amb-glow sv2-amb-glow--' + side + '"></span><span class="sv2-amb-dots sv2-amb-dots--' + side + '"></span>';
+      if (!textOnly) layer.innerHTML = '<span class="sv2-amb-glow sv2-amb-glow--' + side + '"></span><span class="sv2-amb-dots sv2-amb-dots--' + side + '"></span>';
 
-      if (wide && total < DECO.PAGE_CAP) {
+      if (!textOnly && wide && total < DECO.PAGE_CAP) {
         /* candidate slots: [x, y, w, h, kind] in block coords */
         var slots = [];
         /* (b) empty spacer columns */

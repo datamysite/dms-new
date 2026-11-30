@@ -30,6 +30,8 @@ class ServicesLandingPerfTest extends TestCase
         preg_match('#<div class="svl-deco svl-deco--dark svl-deco--hero".*?</div>#s', $this->html(), $m);
         $this->assertStringNotContainsString('fetchpriority="high"', $m[0]);
         $this->assertStringContainsString('sizes="(max-width: 991px) 136px, 240px"', $m[0], 'phones take the 240 px file');
+        $this->assertMatchesRegularExpression('#megaphone-240\.webp\?v=\d+ 240w#', $m[0], 'images are cached for a year: a re-encoded file needs a new address');
+        $this->assertLessThan(10 * 1024, filesize(public_path('assets/img/3d/services/megaphone-240.webp')));
     }
 
     public function test_cards_offer_a_720_image_with_a_cache_version(): void

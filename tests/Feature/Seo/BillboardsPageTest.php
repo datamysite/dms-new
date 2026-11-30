@@ -55,16 +55,14 @@ class BillboardsPageTest extends TestCase
         $this->assertSame(['Home', 'Outdoor Advertising', 'Billboard Advertising'], array_column($crumbs['itemListElement'], 'name'));
     }
 
-    public function test_hero_buttons_chips_and_canonical(): void
+    public function test_hero_quote_line_and_canonical(): void
     {
         $html = $this->html(self::PATH);
         $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com/outdoor-advertising/billboards-advertising"', $html);
-        $this->assertMatchesRegularExpression('#class="sv2-hero-ctas".*?href="\#hv2-form"[^>]*data-scrollto="\#hv2-form".*?api\.whatsapp\.com#s', $html, 'quote button scrolls to the form, second button is WhatsApp');
-        foreach (['Since 2010', '5.0 Google rating', 'Permits handled'] as $chip) $this->assertStringContainsString($chip, $html);
-        $css = file_get_contents(public_path('assets/css/service-v2.css'));
-        $this->assertStringContainsString('.sv2-hero-chips', $css);
+        $this->assertStringNotContainsString('class="sv2-hero-ctas"', $html, 'no hero buttons');
+        $this->assertStringNotContainsString('class="sv2-hero-chips"', $html, 'no hero badges');
+        $this->assertStringContainsString('Get a Quote in 60 Minutes → · <a href="https://api.whatsapp.com/', $html);
     }
-
     public function test_images_below_the_hero_are_lazy_webp_with_size_and_alt(): void
     {
         $x = $this->xpath($this->html(self::PATH));

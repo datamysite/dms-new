@@ -212,6 +212,37 @@ class AssetPipelineTest extends TestCase
         $this->assertStringContainsString('.sv2h-hs--n2 { left: clamp(-50px, -1.5vw, -10px); bottom: -3%; transform: scale(.62); }', $css, 'the lower 3D piece stays out of the hero copy');
     }
 
+    public function test_outdoor_advertising_pages_have_no_3d_pieces_in_the_hero(): void
+    {
+        $paths = [];
+        foreach (app('router')->getRoutes()->getRoutes() as $route) {
+            $uri = $route->uri();
+            /* bridge-panels is left out: it answers 500 on live too (no service row), a separate problem */
+            if ($uri !== 'outdoor-advertising/billboards-advertising/bridge-panels' && in_array('GET', $route->methods(), true) && !str_contains($uri, '{') && ($uri === 'outdoor-advertising' || str_starts_with($uri, 'outdoor-advertising/'))) {
+                $paths[] = '/' . $uri;
+            }
+        }
+        $this->assertGreaterThanOrEqual(10, count($paths));
+        foreach ($paths as $path) {
+            $html = $this->html($path);
+            $this->assertStringContainsString('data-sv2-group="outdoor-advertising"', $html, $path);
+            $this->assertStringNotContainsString('sv2h-deco', $html, "$path hero must have no 3D pieces");
+            /* the same quote line as the main outdoor page, and no hero buttons or badges */
+            $this->assertSame(1, substr_count($html, 'Get a Quote in 60 Minutes → · <a href="https://api.whatsapp.com/'), "$path hero quote line");
+            $this->assertStringNotContainsString('class="sv2-hero-ctas"', $html, $path);
+            $this->assertStringNotContainsString('class="sv2-hero-chips"', $html, $path);
+        }
+        $this->assertStringContainsString('sv2h-deco', $this->html('/seo-services'), 'other service groups keep their hero pieces');
+        $js = file_get_contents(public_path('assets/js/service-v2.js'));
+        $this->assertStringContainsString("TEXT_ONLY_GROUPS: ['outdoor-advertising']", $js, 'outdoor pages keep only the large page-name text');
+        $this->assertStringContainsString("if (!textOnly) layer.innerHTML = '<span class=\"sv2-amb-glow", $js, 'no glow or dot grid');
+        $this->assertStringContainsString('if (!textOnly && wide && total < DECO.PAGE_CAP) {', $js, 'no 3D objects beside the sections');
+        $this->assertStringContainsString("m.className = 'sv2-amb-mark", $js, 'the page-name text stays');
+        $css = str_replace("", '', file_get_contents(public_path('assets/css/service-v2.css')));
+        $this->assertStringContainsString(".sv2[data-sv2-group=\"outdoor-advertising\"] .hv2-globe,
+.sv2[data-sv2-group=\"outdoor-advertising\"] .hv2-process-fx,\n.sv2[data-sv2-group=\"outdoor-advertising\"] .sv2-legacy::after { display: none; }", $css, 'no globe or process rings on outdoor pages');
+    }
+
     public function test_service_hero_title_first_variant_is_driven_by_a_database_class(): void
     {
         $view = file_get_contents(resource_path('views/web/services-v2/page.blade.php'));

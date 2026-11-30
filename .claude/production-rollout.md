@@ -23,6 +23,8 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
+**Pending for staging (2026-11-30, done on LOCAL only): the `hero` row of pages 2-10.** Each now ends with the same quote line as the hub (`<span><strong>Get a Quote in 60 Minutes → · <a href="{{ v2_wa_url() }}" target="_blank" rel="noopener">WhatsApp {{ v2_biz('phone_display') }}</a></strong></span>`, last element of `.head-para-service`). Removed: `.sv2-hero-ctas` (page 2; page 6 had "Check Bridge Availability" + WhatsApp) and `.sv2-hero-chips` (page 2). Pages 3-5 and 7-10 only gained the line. **Apply to staging and update this note before using staging as the production source.** The tests `BillboardsPageTest`, `BridgeBannersPageTest` and `AssetPipelineTest` expect the new hero rows.
+
 ## Release order
 
 1. **Go-ahead** from the owner. Resolve the open items in the page sections that must not go live.
