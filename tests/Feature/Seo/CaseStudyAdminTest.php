@@ -68,6 +68,14 @@ class CaseStudyAdminTest extends TestCase
         $this->get(self::URL . '/edit/' . CaseStudy::query()->value('id'))->assertOk()->assertSee('Edit Case Study');
     }
 
+    /** the shared admin CSS hides file inputs and stretches them over their parent: it covered Save, which opened the file picker */
+    public function test_the_forms_keep_their_file_inputs_ordinary(): void
+    {
+        $this->assertStringContainsString('input[type="file"]{', file_get_contents(public_path('dist/css/style.css')));
+        $this->signIn();
+        $this->get(self::URL)->assertSee('.case-study-form input[type="file"] { position: static; width: 100%; height: auto; opacity: 1; z-index: auto; }', false);
+    }
+
     public function test_required_fields_and_file_types_are_checked(): void
     {
         $this->signIn();

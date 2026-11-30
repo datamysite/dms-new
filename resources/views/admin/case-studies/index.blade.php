@@ -98,6 +98,12 @@
 
 @section('addStyle')
 <style type="text/css">
+    /* public/dist/css/style.css makes every file input invisible and stretches it over its parent (for the image drop boxes of
+       other screens). Here that covered Save / Close, which then opened the file picker: keep these inputs ordinary. */
+    .case-study-form input[type="file"] { position: static; width: 100%; height: auto; opacity: 1; z-index: auto; }
+    /* style.css also turns every <span> in a form label small, orange and block-level (meant for field error notes) */
+    .case-study-form .form-group label span.cs-selected-count { display: inline-block; margin-left: 6px; color: #fff; font-size: 75%; }
+    .case-study-form .form-group label.cs-service-option span { display: inline; color: inherit; font-size: 14px; }
     .cs-service-list { max-height: 260px; overflow-y: auto; border: 1px solid #ced4da; border-radius: .25rem; padding: 8px 12px; margin-top: 8px; }
     .cs-service-option { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 3px 0; font-weight: 400 !important; cursor: pointer; }
     .cs-service-option input { margin-top: 5px; }
