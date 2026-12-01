@@ -98,12 +98,26 @@ class SportPersonalitiesPageTest extends TestCase
         $this->assertSame([], $external, 'no external source links');
         $cards = '//main//div[@id="sv2-sports-guides"]//a[contains(@class,"hv2-blog")]';
         foreach (['//img', '//h3', '//p', '//small[contains(@class,"hv2-blog-meta")]'] as $part) $this->assertSame(4, $x->query($cards . $part)->length, "blog cards like the other pages: $part");
-        $this->assertSame(1, substr_count($html, 'Get a Quote in 60 Minutes → · <a href="https://api.whatsapp.com/'), 'hero quote line');
+        $this->assertSame(1, substr_count($html, 'Find an Athlete for Your Brand → · <a href="https://api.whatsapp.com/'), 'hero line, plain text (owner)');
+        $this->assertStringNotContainsString('Get a Quote in 60 Minutes →', $html);
         $this->assertStringContainsString('/public/assets/img/service-new/sport-personalities.webp', $html, 'hero photo kept (owner)');
         $this->assertSame(1, $x->query('//main//div[@id="sv2-sports-quote-cta"]//button[@data-sv2-open="sv2-quote-modal" and normalize-space(.)="Find an Athlete for Your Brand"]')->length);
         $this->assertSame(1, $x->query('//*[@id="sv2-quote-modal"]')->length);
         /* services.name has a trailing space in the database (older data, left as it is) */
         $this->assertSame(1, $x->query('//input[@name="service" and normalize-space(@value)="Sports Personalities" and ancestor::form[@data-sv2-lead]]')->length);
+    }
+
+    public function test_sports_photo_and_guides_are_a_slider(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $this->assertSame(1, $x->query('//main//div[@id="sv2-why-sports-personalities-work-in-the-uae"]//img[contains(@src,"sports-running-track-dubai-w720.webp")]')->length, 'sports photo (owner)');
+        $box = '//main//div[@id="sv2-sports-guides"]//section[@data-sv2-carousel]';
+        foreach (['sv2-car-prev', 'sv2-car-next'] as $arrow) {
+            $this->assertSame(1, $x->query($box . '//button[@class="' . $arrow . '" and @aria-label]')->length, $arrow);
+        }
+        $this->assertSame(4, $x->query($box . '//div[@class="sv2-car-viewport"]/div[@class="sv2-car-track"]/a[@class="hv2-blog"]')->length);
+        $this->assertSame(0, $x->query($box . '//a[@class="hv2-blog" and @data-reveal]')->length, 'off-screen slides must not wait for a reveal');
+        $this->assertSame(0, $x->query($box . '//*[@class="hv2-blog-grid"]')->length, 'the grid class hides the 3rd card on tablets');
     }
 
     public function test_image_alt_lazy_loading_and_subset_icons(): void

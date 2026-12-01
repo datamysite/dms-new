@@ -106,11 +106,11 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 
 ## Structural changes log (newest first; read this when setting up a new session or machine)
 **2026-12-01 · /celebrity-marketing/sport-personalities rebuilt in the hub design (LOCAL DB only; code not committed)**
-- Service 23. Hero row rewritten (same photo, owner's choice), 12 new keys, old rows hidden. Same blocks as the Bollywood page plus the Wallscapes comparison table; no new CSS or template change. `fast_pages` += sport-personalities; test `tests/Feature/Seo/SportPersonalitiesPageTest.php`. Banner copies and open items: `production-rollout.md` section 13.
+- Service 23. Hero row rewritten (same photo, owner's choice), 12 new keys, old rows hidden. Same blocks as the Bollywood page (guides slider too) plus the Wallscapes comparison table; no new CSS or template change. Section photo `celebrity-marketing/sports-running-track-dubai-*` (CC0, source in the rollout file); hero line reads "Find an Athlete for Your Brand". `fast_pages` += sport-personalities; test `tests/Feature/Seo/SportPersonalitiesPageTest.php`. Banner copies and open items: `production-rollout.md` section 13.
 
 **2026-12-01 · /celebrity-marketing/bollywood-celebrities rebuilt in the hub design (local + staging DB; code `a4c20c7`)**
 - Service 24. Hero row rewritten (crowd photo `service-new/entertainment`), 10 new keys, old rows hidden. Guides = static blog cards with the posts' banners (copy their WebP files by hand). New CSS `.sv2-cel-answer`, `.sv2-bw-*`, `.sv2-process--six`; `fast_pages` += bollywood-celebrities; test `tests/Feature/Seo/BollywoodCelebritiesPageTest.php`. Details and open items: `production-rollout.md` section 12.
-- Same day, local only: fee footnote removed (`.sv2-bw-note` CSS deleted); guides are a slider (existing `[data-sv2-carousel]` + `.sv2-guides-actions` CSS).
+- Same day, local + staging (`4bb2192`): fee footnote removed (`.sv2-bw-note` CSS deleted); guides are a slider (existing `[data-sv2-carousel]` + `.sv2-guides-actions` CSS).
 
 **2026-11-30 · permanent noindex off the live site (code `70547a9`, live on staging)** (reverses `a416d01`)
 - **Rule:** every host except datamysite.com / www gets `noindex, nofollow`: `StagingNoindex` header + meta tag in the three layouts; `.htaccess` adds the header to static files on staging.datamysite.com. No config or `.env` switch. `robots.txt` stays open so crawlers can read the noindex. PageSpeed on staging now reports "blocked from indexing" (expected; `PageSpeedTest` allows it).
