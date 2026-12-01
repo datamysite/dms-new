@@ -10,19 +10,19 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 
 | # | Page | Service id / slug | Local | Staging | Production |
 |---|---|---|---|---|---|
-| 1 | [`/outdoor-advertising`](https://datamysite.com/outdoor-advertising) | 1 / `outdoor-advertising` | Done | Done; 2026-11-30 prices done | **Pending** |
-| 2 | [`/outdoor-advertising/billboards-advertising`](https://datamysite.com/outdoor-advertising/billboards-advertising) | 16 / `billboards-advertising` | Done | Done; 2026-11-30 prices done | **Pending** |
-| 3 | [`/outdoor-advertising/billboards-advertising/building-wraps`](https://datamysite.com/outdoor-advertising/billboards-advertising/building-wraps) | 48 / `building-wraps` | Done | Done; 2026-11-30 counter done | **Pending** |
-| 4 | [`/outdoor-advertising/billboards-advertising/hoarding`](https://datamysite.com/outdoor-advertising/billboards-advertising/hoarding) | 49 / `hoarding` | Done | Done | **Pending** |
-| 5 | [`/outdoor-advertising/billboards-advertising/wallscapes`](https://datamysite.com/outdoor-advertising/billboards-advertising/wallscapes) | 50 / `wallscapes` | Done | Done | **Pending** |
-| 6 | [`/outdoor-advertising/bridge-banners`](https://datamysite.com/outdoor-advertising/bridge-banners) | 126 / `bridge-banners` | Done | Done | **Pending** |
-| 7 | [`/outdoor-advertising/flyers-distribution`](https://datamysite.com/outdoor-advertising/flyers-distribution) | 17 / `flyers-distribution` | Done | Done (blog image files + post 759 alt text still missing); 2026-11-30 blog excerpt done | **Pending** |
-| 8 | [`/outdoor-advertising/human-billboards`](https://datamysite.com/outdoor-advertising/human-billboards) | 18 / `human-billboards` | Done | Done (4 blog WebP files still missing) | **Pending** |
-| 9 | [`/outdoor-advertising/lamp-post`](https://datamysite.com/outdoor-advertising/lamp-post) | 52 / `lamp-post` | Done | Done | **Pending** |
-| 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done; 2026-11-30 prices done | **Pending** |
-| 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30) | **Pending** |
-| 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Pending** |
-| 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Pending** |
+| 1 | [`/outdoor-advertising`](https://datamysite.com/outdoor-advertising) | 1 / `outdoor-advertising` | Done | Done; 2026-11-30 prices done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 2 | [`/outdoor-advertising/billboards-advertising`](https://datamysite.com/outdoor-advertising/billboards-advertising) | 16 / `billboards-advertising` | Done | Done; 2026-11-30 prices done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 3 | [`/outdoor-advertising/billboards-advertising/building-wraps`](https://datamysite.com/outdoor-advertising/billboards-advertising/building-wraps) | 48 / `building-wraps` | Done | Done; 2026-11-30 counter done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 4 | [`/outdoor-advertising/billboards-advertising/hoarding`](https://datamysite.com/outdoor-advertising/billboards-advertising/hoarding) | 49 / `hoarding` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 5 | [`/outdoor-advertising/billboards-advertising/wallscapes`](https://datamysite.com/outdoor-advertising/billboards-advertising/wallscapes) | 50 / `wallscapes` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 6 | [`/outdoor-advertising/bridge-banners`](https://datamysite.com/outdoor-advertising/bridge-banners) | 126 / `bridge-banners` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 7 | [`/outdoor-advertising/flyers-distribution`](https://datamysite.com/outdoor-advertising/flyers-distribution) | 17 / `flyers-distribution` | Done | Done (blog image files + post 759 alt text still missing); 2026-11-30 blog excerpt done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 8 | [`/outdoor-advertising/human-billboards`](https://datamysite.com/outdoor-advertising/human-billboards) | 18 / `human-billboards` | Done | Done (4 blog WebP files still missing) | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 9 | [`/outdoor-advertising/lamp-post`](https://datamysite.com/outdoor-advertising/lamp-post) | 52 / `lamp-post` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done; 2026-11-30 prices done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30) | **Pending** (next release) |
+| 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Pending** (next release) |
+| 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Pending** (next release) |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -47,6 +47,28 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 - Unipoles: rows `hero`, `digital-unipoles`, `unipole-advertising-cost-in-dubai`, `unipole-faqs`.
 - Blog `flyer-distribution-cost-in-dubai-2026-rates-and-response-guide` (local id 924): new `short_description` without the em dash, and the same text as its meta description: "Flyer and leaflet distribution costs in Dubai for 2026, with per piece AED rates, door to door vs hand to hand, municipality rules and real response benchmarks." Updating it through `/api/v1/blogs` also syncs the meta description, but the publish observer then submits the **live** URL to IndexNow, on staging too.
 - Code (same release): home FAQ cost answer matches the hub; no em dash in the enquiry form line, popup line and footer newsletter line.
+
+## Release 1: Outdoor Advertising (pages 1-10), live 2026-12-01
+
+- **Code:** `main` fast-forwarded `9ea5b48` -> `1b1c4ea` (whole of `staging`, so the celebrity code and all shared code are live too) and redeployed in Hostinger. Rollback tag: `prod-before-outdoor`. Tests before the push: 269 passed, 1 skipped (the working tree then also held uncommitted celebrity CSS/test edits).
+- **Database (done by the owner on production):** `enquiries` quote form columns, case study tables and case study links. Pages show case studies. No test enquiry was sent.
+- **Content (through `https://datamysite.com/api/v1`, source staging):** rows and meta of all 10 pages, each read back identical to staging; old rows switched off, none deleted. Blog 924 `short_description` (+ meta description) and blog 759 `banner_alt`. Cache purged. Backup taken before: `d:\xampp\htdocs\datamysite-release-backup\2026-12-01\` (that PC only). No page had been edited live since the dates in the sections below.
+- **Checked live:** 10 pages 200, indexable, correct canonical and title, one H1, quote popup opens, all 260 referenced files answer 200; no broken images or sideways scroll at 1440 and 390 px (three desktop checks passed on retry). Console on the pages: "Blocked script execution in 'about:blank' ... sandboxed", source not traced. Home, About Us, Case Studies, Blogs, SEO Services, flyer cost post and the 3 celebrity pages load and are indexable. `/about-us` is the About URL.
+- **PageSpeed (3 runs each, medians):** mobile FCP 1.4 s, LCP 2.0-2.5 s, TBT 10-90 ms, CLS up to 0.019, SI 2.7-3.5 s; desktop LCP 0.4-0.8 s, TBT 0-180 ms, SI 1.2-1.5 s; accessibility, best practices and SEO 100. Over the limits (median): LCP 2.5 s mobile on hub and Billboards; mobile SI 3.5 s on Billboards and Hoarding; desktop SI over 1.2 s on all but Bridge Banners (1.2); desktop TBT is within limits except Building Wraps (180 ms). Single-run failures: Billboards mobile 87 / desktop 77, Building Wraps desktop 88. No page change made; filmstrips not checked.
+
+**Still pending on production (state on 2026-12-01)**
+- [ ] Snippet #12: delete its FAQPage script (hub still publishes the 5 old questions; the page shows 10). Its OfferCatalog text was not reviewed.
+- [ ] Snippet #63: delete (Billboards publishes the 4 old questions; the page shows 10).
+- [ ] Snippet #24: rename the service to "Billboard Advertising Dubai" (still "Billboard Advertising Company in Dubai").
+- [ ] Snippet #25: delete (Flyers has two Service blocks).
+- [ ] `services.name` of id 16 is still "Billboards Advertising" (should be "Billboard Advertising").
+- [ ] Copy the 11 blog WebP files listed in sections 7 and 8 to `public/storage/blogs/` (all 404; cards use the originals).
+- [ ] Production `.env`: the API returns full error traces with server paths, so set `APP_DEBUG=false` and clear the cache.
+- [ ] Hub has two Service blocks even without the FAQ script: snippet #12 and the `scripts` row (`local-schema`, same as before the release). Decide which to keep.
+- [ ] `database/sql/case_study_service.sql`, named in "Case studies from the database", was never committed.
+- The "open items" and "confirm" notes in sections 1-10 went live unchanged.
+
+**Next release (celebrity, sections 11-13):** the shared code, quote form columns and case study tables are already live. Needed: merge any newer `staging` code and redeploy, then rows, meta, blog files and the checks in those sections. Until then the old celebrity pages run on the new code (no 3D pieces, icon subset).
 
 ## Release order
 
@@ -523,6 +545,8 @@ Already there (leave as is): `styles`.
   - `/celebrity-marketing` says visiting stars usually work under a local agency's permit; this page says they need a Visitor Advertiser Permit.
   - The final CTA promises a reply in two working days; the hero line, hero form and quote popup say 60 minutes.
 
+**Owner changes, 2026-12-01 (LOCAL only; staging pending, so staging is not yet the production source for these rows):** row `bollywood-endorsement-cost`: everything between the H2 and the table is gone (rate card intro, six fee factors, "Average Endorsement Fees by Tier (AED)" subheading), the "Reported fee in India" column is gone and the AED cells say "approx." instead of "about"; row `bollywood-contracts-and-uae-rules`: "UAE Media Council" is plain text (so the permit rule has no source link). The section 3 image stays until the owner sends a new one. Still saying "Reported fees average about ...": the first FAQ (page and schema).
+
 ## 13. Sports Personalities: `/celebrity-marketing/sport-personalities`
 
 Service 23 (`sport-personalities`, parent 4). URL, canonical and `services.name` unchanged (no SQL beyond the shared `enquiries` columns; the local name ends with a space, older data, left as it is). **Local and staging DB have the same rows and meta (2026-12-01, compared through the API: 0 differences); staging has the pushed code `dd3d1ac`'s images and CSS. Staging is the production source. Production: pending.** Row ids differ per server: match by `section_key`. Staging page checked at 1440 and 390 px: title, one H1, one FAQPage with 6 questions, one Service, 4 slider cards, the 4 guide posts answer 200, `noindex, nofollow`, no broken images or sideways scroll. PageSpeed on staging, 3 runs: mobile 96 / 97 / 96 (FCP 1.4, LCP 2.1-2.4 s, TBT 0-90 ms, CLS 0, SI 4.4 / 2.7 / 3.9 s: two runs over the 3.4 s limit, filmstrip not checked), desktop 98 / 88 / 99 (LCP 0.3-0.6 s, TBT 0 / 240 / 0 ms, SI 1.5 / 1.9 / 1.1 s), accessibility 97, best practices 100, SEO 69 (expected: noindex).
@@ -571,9 +595,11 @@ Already there (leave as is): `styles`.
   - Permit wording: this page says "UAE Media Council" and that a visiting athlete needs a Visitor Advertiser Permit; `/celebrity-marketing` says "now the National Media Authority" and that visiting stars usually work under a local agency's permit.
   - The final CTA promises a reply in two working days; the hero line, hero form and quote popup say 60 minutes.
 
+**Owner changes, 2026-12-01 (LOCAL only; staging pending, so staging is not yet the production source for these two rows):** row `sports-short-answer` is no longer an answer box: it is a light text + picture split (`.sv2-agency.sv2-sp-signing`, picture on the right; new CSS in `service-v2.css`; images `public/assets/img/sport-personalities/athlete-signing-teamwork-w480/720/960.webp`, in Git, cropped from the project's `service-new/corporate.jpg` (the owner tried a new picture the same day and kept this one: the new one looked too AI generated)). Row `athlete-endorsement-cost`: everything between the H2 and the table is gone (intro line, six fee factors, "Average Fees by Tier (AED)" subheading). **Staging order:** commit and push the code and images first, then patch the rows.
+
 ## Case studies from the database (all service pages), 2026-11-30
 
-State: **local** tables created and seeded (16 studies, no service links yet when built). **Staging: pending. Production: pending.**
+State: **local** tables created and seeded (16 studies, no service links yet when built). **Staging: pending. Production: tables and links done by the owner, 2026-12-01** (case studies show on the outdoor pages; link count not checked). The "on production" columns and notes in sections 1-10 describe the state before release 1.
 
 Per server, in this order:
 1. Run `database/sql/case_studies.sql` (safe to re-run; rows with the same PDF are skipped). **Before the code**: without the tables the case-study sections are empty (hidden on service pages). If a foreign key fails, check that `services.id` is `BIGINT UNSIGNED` and the table is InnoDB.

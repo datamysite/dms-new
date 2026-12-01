@@ -37,8 +37,10 @@ class BollywoodCelebritiesPageTest extends TestCase
             $this->cells($x, '//main//section[contains(@class,"sv2-bw-formats")]//h3'));
         $this->assertSame(['Brief.', 'Shortlist.', 'Offer and negotiation.', 'Contract.', 'Shoot and permits.', 'Launch and reporting.'],
             $this->cells($x, '//main//p[contains(@class,"sv2-step-title")]'));
-        $this->assertSame(['about AED 2,500,000', 'about AED 800,000', 'about AED 100,000', 'up to about AED 20,000'],
-            $this->cells($x, '//main//section[contains(@class,"sv2-bw-cost")]//tbody//td[3]'));
+        $this->assertSame(['Tier', 'Average in AED'], $this->cells($x, '//main//section[contains(@class,"sv2-bw-cost")]//thead//th'), 'no India fee column (owner)');
+        $this->assertSame(['approx. AED 2,500,000', 'approx. AED 800,000', 'approx. AED 100,000', 'up to approx. AED 20,000'],
+            $this->cells($x, '//main//section[contains(@class,"sv2-bw-cost")]//tbody//td[2]'));
+        $this->assertStringContainsString('sv2-price-wrap', $x->query('//main//section[contains(@class,"sv2-bw-cost")]//h2/following-sibling::*[1]')->item(0)->getAttribute('class'), 'nothing between the heading and the table (owner)');
         $this->assertSame(1, $x->query('//main//cite[normalize-space(.)="Abhishek, DataMySite"]')->length);
     }
 
@@ -81,7 +83,9 @@ class BollywoodCelebritiesPageTest extends TestCase
                   '/indian-film-influence-bollywood-celebrity-campaigns-today'] as $path) {
             $this->assertNotEmpty(array_filter($hrefs, fn ($h) => str_ends_with($h, $path)), "internal link: $path");
         }
-        foreach (['https://www.mea.gov.in/population-of-overseas-indians', 'https://www.iifa.com/', 'https://uaemc.gov.ae'] as $source) {
+        $this->assertSame(0, $x->query('//main//a[contains(@href,"uaemc.gov.ae")]')->length, 'UAE Media Council is plain text (owner)');
+        $this->assertStringContainsString('(UAE Media Council, WAM)', $x->query('//main')->item(0)->textContent);
+        foreach (['https://www.mea.gov.in/population-of-overseas-indians', 'https://www.iifa.com/'] as $source) {
             $a = $x->query('//main//a[@href="' . $source . '"]');
             $this->assertSame(1, $a->length, "source link: $source");
             $this->assertSame('_blank', $a->item(0)->getAttribute('target'), "external links open in a new tab: $source");

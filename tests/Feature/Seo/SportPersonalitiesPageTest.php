@@ -120,6 +120,18 @@ class SportPersonalitiesPageTest extends TestCase
         $this->assertSame(0, $x->query($box . '//*[@class="hv2-blog-grid"]')->length, 'the grid class hides the 3rd card on tablets');
     }
 
+    public function test_signing_section_has_a_picture_and_fee_table_follows_its_heading(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $box = '//main//div[@id="sv2-sports-short-answer"]//section[contains(@class,"sv2-agency") and contains(@class,"sv2-sp-signing")]';
+        $this->assertSame(1, $x->query($box . '//div[@class="sv2-agency-body"]/h2')->length);
+        $this->assertSame(1, $x->query($box . '//figure[@class="sv2-agency-media"]/img[contains(@src,"athlete-signing-teamwork-w720.webp") and @srcset and @width and @height]')->length);
+        $this->assertSame(0, $x->query('//main//*[contains(@class,"sv2-cel-answer")]')->length, 'old answer box');
+        $cost = '//main//section[contains(@class,"sv2-bw-cost")]//h2';
+        $this->assertStringContainsString('sv2-price-wrap', $x->query($cost . '/following-sibling::*[1]')->item(0)->getAttribute('class'), 'nothing between the heading and the table (owner)');
+        $this->assertStringContainsString('.sv2-sp-signing .sv2-agency-media { position: static; aspect-ratio: 4 / 3; }', file_get_contents(public_path('assets/css/service-v2.css')));
+    }
+
     /* PageSpeed fixes from the staging report of 2026-12-01 */
     public function test_pagespeed_fixes_stay(): void
     {

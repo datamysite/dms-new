@@ -687,6 +687,9 @@
   .sv2-agency-media { position: static; aspect-ratio: 16 / 9; }
 }
 @media (max-width: 575px) { .sv2-agency-quote { padding: 18px; } }
+/* Sports Personalities "How Signing an Athlete Works": one paragraph beside the picture, so a centred 4:3 frame instead of the tall sticky one */
+.sv2-sp-signing .sv2-agency-grid { align-items: center; }
+.sv2-sp-signing .sv2-agency-media { position: static; aspect-ratio: 4 / 3; }
 
 /* "Outdoor Advertising Formats in Dubai" (database section): card carousel, 3 cards per view on desktop, native scroll-snap + arrow buttons */
 .sv2-formats-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: clamp(24px, 3vw, 40px); }
