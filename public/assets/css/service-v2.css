@@ -933,6 +933,10 @@ html.sv2-modal-open { overflow: hidden; }
 /* "Related Guides" (static blog cards inside a database section): no legacy heading bar */
 .sv2 .sv2-legacy .sv2-guides h2::before, .sv2 .sv2-legacy .sv2-guides h3::before { display: none; }
 .sv2 .sv2-legacy .sv2-guides .hv2-media--blog img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; object-fit: cover; }
+/* guides as a slider ([data-sv2-carousel]): cards snap like the format cards; arrows and "See All" share the header side */
+.sv2-guides .sv2-car-track > .hv2-blog { scroll-snap-align: start; }
+.sv2-guides-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 14px; }
+@media (max-width: 767px) { .sv2-guides-actions { justify-content: space-between; width: 100%; } }
 /* Lamp Post (database sections): example route plan box under the three cards, second H2 in the artwork block, links in text blocks */
 .sv2-route-plan { max-width: 780px; margin-top: clamp(22px, 2.6vw, 32px); padding: 24px 26px; border-radius: 22px; background: #fff; border: 1px solid rgba(11, 61, 46, .08); border-left: 5px solid var(--green, #0b3d2e); box-shadow: 0 18px 40px -26px rgba(11, 61, 46, .4); }
 .sv2 .sv2-legacy .sv2-route-plan p.sv2-route-title { margin: 0 0 var(--space-3) !important; font-weight: 800; color: var(--heading-c, #0b3d2e) !important; }
@@ -977,7 +981,7 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy .sv2-cel-cost .sv2-price-table td:nth-child(n+2) { font-weight: 800; color: var(--heading-c, #0b3d2e) !important; }
 @media (max-width: 575px) { .sv2 .sv2-legacy .sv2-cel-cost .sv2-price-table th, .sv2 .sv2-legacy .sv2-cel-cost .sv2-price-table td:nth-child(n+1) { min-width: 0; padding: 10px 7px !important; font-size: 12.5px !important; overflow-wrap: break-word; } .sv2 .sv2-legacy .sv2-cel-cost .sv2-price-table th { font-size: 10.5px !important; letter-spacing: 0; } }
 
-/* Bollywood Celebrities (database sections, .sv2-bw-*): answer box under the hero, fee footnote, expert quote */
+/* Bollywood Celebrities (database sections, .sv2-bw-*): answer box under the hero, fee table, expert quote */
 .sv2-cel-answer { max-width: 920px; margin: 0 auto; padding: clamp(22px, 3vw, 36px); border-radius: 24px; background: #fff; border: 1px solid rgba(11, 61, 46, .1); border-left: 6px solid var(--coral); box-shadow: 0 24px 50px -30px rgba(11, 61, 46, .45); }
 .sv2 .sv2-legacy .sv2-cel-answer h2 { margin: 0 0 var(--space-3) !important; padding: 0 !important; }
 .sv2 .sv2-legacy .sv2-cel li a { color: #b8302a !important; text-decoration: underline; text-underline-offset: 3px; }
@@ -985,7 +989,6 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy .sv2-cel-answer p { max-width: none; margin: 0 !important; font-size: var(--fs-lead) !important; line-height: 1.65 !important; }
 .sv2 .sv2-legacy .sv2-bw-cost h3 { margin: var(--space-6) 0 var(--space-2) !important; }
 .sv2 .sv2-legacy .sv2-bw-cost .sv2-price-wrap { margin: var(--space-4) 0 var(--space-3); }
-.sv2 .sv2-legacy .sv2-bw-cost p.sv2-bw-note { max-width: none; font-size: 14px !important; line-height: 1.6 !important; }
 .sv2-bw-expert .sv2-agency-quote { max-width: 920px; margin: 0 auto; }
 /* six-step timeline: 3 x 2 on desktop, no connector lines */
 @media (min-width: 992px) { .sv2 .sv2-process--six .hv2-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }

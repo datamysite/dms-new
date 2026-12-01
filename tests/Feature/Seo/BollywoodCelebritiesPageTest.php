@@ -81,9 +81,7 @@ class BollywoodCelebritiesPageTest extends TestCase
                   '/indian-film-influence-bollywood-celebrity-campaigns-today'] as $path) {
             $this->assertNotEmpty(array_filter($hrefs, fn ($h) => str_ends_with($h, $path)), "internal link: $path");
         }
-        foreach (['https://www.mea.gov.in/population-of-overseas-indians', 'https://www.iifa.com/', 'https://uaemc.gov.ae',
-            'https://www.business-standard.com/industry/news/mid-tier-celebrity-brand-values-stagnate-as-brands-favour-influencers-125091601327_1.html',
-            'https://www.exchange4media.com/influence-zone-news/creator-economy-gains-ground-as-influencers-increasingly-command-premium-over-celebs-153910.html'] as $source) {
+        foreach (['https://www.mea.gov.in/population-of-overseas-indians', 'https://www.iifa.com/', 'https://uaemc.gov.ae'] as $source) {
             $a = $x->query('//main//a[@href="' . $source . '"]');
             $this->assertSame(1, $a->length, "source link: $source");
             $this->assertSame('_blank', $a->item(0)->getAttribute('target'), "external links open in a new tab: $source");
@@ -91,12 +89,25 @@ class BollywoodCelebritiesPageTest extends TestCase
         $this->assertSame(0, $x->query('//main//div[@id="sv2-bollywood-quote-cta"]//div[contains(@class,"hv2-cta-copy")]//p//a')->length, 'no link in the final CTA text (owner)');
         $cards = '//main//div[@id="sv2-bollywood-guides"]//a[contains(@class,"hv2-blog")]';
         foreach (['//img', '//h3', '//p', '//small[contains(@class,"hv2-blog-meta")]'] as $part) $this->assertSame(5, $x->query($cards . $part)->length, "blog cards like the other pages: $part");
-        $this->assertSame(1, substr_count($html, 'Get a Quote in 60 Minutes → · <a href="https://api.whatsapp.com/'), 'hero quote line');
+        $this->assertSame(1, substr_count($html, 'Check a Star\'s Availability → · <a href="https://api.whatsapp.com/'), 'hero quote line');
         $this->assertStringContainsString('/public/assets/img/service-new/entertainment.webp', $html, 'crowd hero photo');
         $this->assertStringNotContainsString('service-new/bollywood-celebrities', $html, 'old performer photo is gone');
         $this->assertSame(1, $x->query('//main//div[@id="sv2-bollywood-quote-cta"]//button[@data-sv2-open="sv2-quote-modal" and normalize-space(.)="Check a Star\'s Availability"]')->length);
         $this->assertSame(1, $x->query('//*[@id="sv2-quote-modal"]')->length);
         $this->assertSame(1, $x->query('//input[@name="service" and @value="Bollywood Celebrities" and ancestor::form[@data-sv2-lead]]')->length);
+    }
+
+    public function test_no_fee_footnote_and_guides_are_a_slider(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $this->assertStringNotContainsString('Averages are the midpoint', $x->query('//main')->item(0)->textContent, 'fee footnote removed (owner)');
+        $box = '//main//div[@id="sv2-bollywood-guides"]//section[@data-sv2-carousel]';
+        foreach (['sv2-car-prev', 'sv2-car-next'] as $arrow) {
+            $this->assertSame(1, $x->query($box . '//button[@class="' . $arrow . '" and @aria-label]')->length, $arrow);
+        }
+        $this->assertSame(5, $x->query($box . '//div[@class="sv2-car-viewport"]/div[@class="sv2-car-track"]/a[@class="hv2-blog"]')->length);
+        $this->assertSame(0, $x->query($box . '//a[@class="hv2-blog" and @data-reveal]')->length, 'off-screen slides must not wait for a reveal');
+        $this->assertSame(0, $x->query($box . '//*[@class="hv2-blog-grid"]')->length, 'the grid class hides the 3rd card on tablets');
     }
 
     public function test_image_alt_lazy_loading_and_subset_icons(): void

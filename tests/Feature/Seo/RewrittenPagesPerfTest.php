@@ -26,6 +26,7 @@ class RewrittenPagesPerfTest extends TestCase
         'unipoles' => '/outdoor-advertising/unipoles',
         'celebrity-marketing' => '/celebrity-marketing',
         'bollywood-celebrities' => '/celebrity-marketing/bollywood-celebrities',
+        'sport-personalities' => '/celebrity-marketing/sport-personalities',
     ];
 
     public function test_every_rewritten_page_is_covered(): void

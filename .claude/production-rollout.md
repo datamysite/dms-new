@@ -21,7 +21,8 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 9 | [`/outdoor-advertising/lamp-post`](https://datamysite.com/outdoor-advertising/lamp-post) | 52 / `lamp-post` | Done | Done | **Pending** |
 | 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done; 2026-11-30 prices done | **Pending** |
 | 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30) | **Pending** |
-| 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01; blog WebP files still missing) | **Pending** |
+| 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | **Update pending** (rows 28 and 38 changed locally 2026-12-01; blog WebP files still missing) | **Pending** |
+| 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | **Pending** | **Pending** |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -508,17 +509,63 @@ Already there (leave as is): `styles`.
 
 **Page notes**
 - **Code it depends on:** the hub and `/celebrity-marketing` code, plus this page's `.sv2-cel-answer` / `.sv2-bw-*` / `.sv2-process--six` CSS and `fast_pages` entry.
+- **Local is ahead of staging (2026-12-01, owner):** `bollywood-endorsement-cost` lost the footnote under the fee table (with it the Business Standard and exchange4media links, the conversion rate and the "star's fee only" line); `bollywood-guides` is now a slider (`[data-sv2-carousel]`, no auto-play). Deploy the new `service-v2.css` / `.min.css` / `min-manifest.json` to staging **before** updating these two rows there. Production gets the new versions.
 - No logo strip, testimonials or case studies (not in the brief). Service JSON-LD comes from the template. No local snippets; check production with `inspect_page`.
 - Hero: quote line instead of the brief's two buttons (owner's standing rule). Hero photo: crowd only, `service-new/entertainment` (owner, 2026-12-01). The section photo is the stand-in `brand-ambassador-programmes-dubai`.
 - Related guides (row `bollywood-guides`): normal blog cards with "See All Blogs" (owner, 2026-12-01). The cards use the posts' own banners, which show real stars: the owner chose this over the brief's "no star photos" rule. Excerpt, author and date are fixed text in the row (copied from the posts).
 - **Blog banner WebP files (git-ignored, copy by hand to `public/storage/blogs/`):** `195080325032325.webp`, `195080325032325-w480.webp`, `196080325032455.webp`, `196080325032455-w480.webp`, `196080325032455-w960.webp`, `127270225111918.webp`, `127270225111918-w480.webp`, `127270225111918-w960.webp`, plus `28120225094903.webp` and `28120225094903-w480.webp` if missing. Without them the cards use the originals (one is an 822 KB PNG). Banner `670161225021934.avif` is used as it is. Check the originals exist on each server, and that its blogs table has the same banner names.
-- Source links (URLs from the owner, 2026-12-01): IIFA home page, Business Standard and exchange4media articles, `https://uaemc.gov.ae` for the UAE Media Council. MEA as on the hub. WAM has no link. The two news sites block automated fetching, so their articles were not opened here.
+- Source links (URLs from the owner, 2026-12-01): IIFA home page, `https://uaemc.gov.ae` for the UAE Media Council. MEA as on the hub. WAM has no link.
 - No contact link in the final CTA text (owner, 2026-12-01); header and footer link the contact page.
 - **Confirm before release:**
   - "Yas Island filled up both times": a 2024 report says the awards night sold out; nothing found for 2022. IIFA was also held in Abu Dhabi in 2023.
   - The linked Council home page does not state the permit rule. Its permit page (`https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit`) supports the paid-or-unpaid rule and the visitor permit (up to 3 months, extendable by a similar period), but not the 1 February 2026 date (Gulf News does) or the decree number.
   - Bollywood fees differ across the site: `/celebrity-marketing` says avg. AED 1,000,000; the linked cost guide says AED 350,000 to 2,000,000+; this page says AED 800,000 / 2,500,000.
   - `/celebrity-marketing` says visiting stars usually work under a local agency's permit; this page says they need a Visitor Advertiser Permit.
+  - The final CTA promises a reply in two working days; the hero line, hero form and quote popup say 60 minutes.
+
+## 13. Sports Personalities: `/celebrity-marketing/sport-personalities`
+
+Service 23 (`sport-personalities`, parent 4). URL, canonical and `services.name` unchanged (no SQL beyond the shared `enquiries` columns; the local name ends with a space, older data, left as it is). **Local DB only (2026-12-01); code not committed. Staging and production: pending.** Row ids can differ per server: match by `section_key`.
+
+**Meta title:** Sports Celebrity Endorsements in Dubai | DataMySite
+**Meta description:** Sign athletes for ads, endorsements and event appearances in Dubai and the UAE. Sports that suit your brand, AED fee tiers, contracts and UAE permits.
+
+**Rows to publish**
+
+| Area | Sort | section_key | Type | On staging / production |
+|---|---|---|---|---|
+| main | 20 | `hero` | hero | Update |
+| main | 22 | `sports-short-answer` | content | Create |
+| main | 24 | `why-sports-personalities-work-in-the-uae` | content | Create |
+| main | 26 | `matching-sport-to-audience` | content | Create |
+| main | 28 | `sports-marketing-formats` | content | Create |
+| main | 30 | `athlete-endorsement-cost` | content | Create |
+| main | 32 | `how-we-sign-an-athlete` | content | Create |
+| main | 34 | `athlete-contracts` | content | Create |
+| main | 36 | `athlete-endorsement-rules-uae` | content | Create |
+| main | 38 | `sports-expert-note` | content | Create |
+| main | 40 | `sports-celebrity-faqs` | faq | Create |
+| main | 42 | `sports-guides` | content | Create |
+| main | 44 | `sports-quote-cta` | content | Create |
+
+Already there (leave as is): `styles`.
+
+**Hide** (`is_active=false`): `why-partner-with-athletes`, `clients`, `case-studies`, `making-sports-marketing-work-for-you`, `blogs`, `faq`.
+
+**Page notes**
+- **Code it depends on:** the hub, `/celebrity-marketing` and Bollywood code, plus this page's `fast_pages` entry (no new CSS; it reuses `.sv2-cel-*`, `.sv2-bw-*`, `.sv2-compare-table`, `.sv2-process--six`). Test: `tests/Feature/Seo/SportPersonalitiesPageTest.php`.
+- No logo strip, testimonials or case studies (not in the copy). Service JSON-LD comes from the template. No local snippets; check production with `inspect_page`: one Service and one FAQPage with 6 questions.
+- Hero: quote line instead of the copy's two buttons (owner's standing rule). Section photo is the stand-in `celebrity-marketing-audience-dubai` (an event crowd, not sport).
+- Related guides: blog cards with the posts' own banners and "See All Blogs" (owner, 2026-12-01), card titles from the copy. Excerpt, author and date are fixed text in the row. Four cards in a three-column grid (one wraps).
+- **Blog banner files (git-ignored, copy by hand to `public/storage/blogs/`):** new copies `198080325033521-w720.webp`, `795160326102601.webp`, `795160326102601-w480.webp`, `795160326102601-w960.webp`, `912050826013225.webp`, `912050826013225-w480.webp`, `912050826013225-w960.webp`. Originals needed too: `198080325033521.webp`, `795160326102601.png`, `912050826013225.jpeg`, `913050826013321.webp`. Check that each server's posts use the same banner names.
+- **Confirm before release:**
+  - **Hero photo** (kept by the owner, 2026-12-01): the Indian cricket team, recognisable players in team kit with sponsor logos. The page itself says kit and logos need permission. Confirm the rights or replace it.
+  - **Guide banners:** post 198 shows Messi, LeBron, Iverson and Ronaldo with Adidas, Nike and Reebok logos; post 795 shows a named boxer, looks AI-generated and has a sparkle watermark.
+  - **No source links** (owner, 2026-12-01), although the copy's checklist expects external source links in new tabs.
+  - Kantar: the figures were found only as a quote in an LBB Online article about two years old (`https://lbbonline.com/news/why-athletes-are-champion-influencers`: global TV ads; the film stars' 62% was 2019). The search did not confirm "using athletes more than ever" or the digital part of "TV and digital".
+  - India market: search summaries of WPP Media's "Sporting Nation" report give ₹1,350 crore for 2025 and cricket 87% of endorsement value; the page says "almost 90%". The report page was not opened.
+  - Fees: the AED averages are the midpoints of the ranges (cricketers at about ₹25.3 to AED 1); the page names no fee source or conversion date. The linked cost guide (post 912) gives global A-list sport, music and film names AED 1,000,000 to several million; this page says "On request".
+  - Permit wording: this page says "UAE Media Council" and that a visiting athlete needs a Visitor Advertiser Permit; `/celebrity-marketing` says "now the National Media Authority" and that visiting stars usually work under a local agency's permit.
   - The final CTA promises a reply in two working days; the hero line, hero form and quote popup say 60 minutes.
 
 ## Case studies from the database (all service pages), 2026-11-30
