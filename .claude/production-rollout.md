@@ -21,6 +21,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 9 | [`/outdoor-advertising/lamp-post`](https://datamysite.com/outdoor-advertising/lamp-post) | 52 / `lamp-post` | Done | Done | **Pending** |
 | 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done; 2026-11-30 prices done | **Pending** |
 | 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30) | **Pending** |
+| 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | **Pending** | **Pending** |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -477,6 +478,48 @@ Already identical on production (leave as is): `styles`.
 - **Stand-in photos** (no real celebrity campaign photos yet), made from `public/assets/img/service-new/`: audience = `entertainment`; endorsements = `public-relations-pr-coverage`; ambassador = `entertainment-events`; social = `influencer-marketing`; appearances = `event-marketing`; ad films = `nano-influencer`; management = `content-marketing`. The hero keeps the old background (`service-new/celebrity-marketing`, a performer seen from behind: DMS to confirm it may be used).
 - Testimonials = the shared review slider (`v2_reviews()`, none about celebrity campaigns) until the DMS team supplies its own.
 - Facts checked 2026-11-30: DataReportal Digital 2025 UAE (11.3 million identities, 82.1% of adults on Instagram). The MEA table (4,344,008, about 4.34 million) was seen only through a search result: its own page does not print the table without scripts. The cost table figures are rounded mid-points of the ranges in the cost blog. The Lenskart UAE PDF shows 8.84% and, once, 8.39%; the page uses 8.84%.
+
+## 12. Bollywood Celebrities: `/celebrity-marketing/bollywood-celebrities`
+
+Service 24 (`bollywood-celebrities`, parent 4). URL, canonical and `services.name` ("Bollywood Celebrities") unchanged (no SQL beyond the shared `enquiries` columns). **Local DB only (2026-12-01); code not committed yet. Staging and production: pending.**
+
+**Meta title:** Bollywood Celebrity Ads in Dubai | Book a Star | DataMySite
+**Meta description:** Book Bollywood stars for ads and brand endorsements in Dubai and the UAE. See AED fee tiers, usage rights, UAE permits and how a deal comes together.
+
+**Rows to publish**
+
+| Area | Sort | section_key | Type | On staging / production |
+|---|---|---|---|---|
+| main | 20 | `hero` | hero | Update |
+| main | 22 | `bollywood-short-answer` | content | Create |
+| main | 24 | `why-bollywood-works-in-the-uae` | content | Create |
+| main | 26 | `bollywood-endorsement-formats` | content | Create |
+| main | 28 | `bollywood-endorsement-cost` | content | Create |
+| main | 30 | `how-we-book-a-bollywood-celebrity` | content | Create |
+| main | 32 | `bollywood-contracts-and-uae-rules` | content | Create |
+| main | 34 | `bollywood-expert-note` | content | Create |
+| main | 36 | `bollywood-celebrity-faqs` | faq | Create |
+| main | 38 | `bollywood-guides` | content | Create |
+| main | 40 | `bollywood-quote-cta` | content | Create |
+
+Already there (leave as is): `styles`.
+
+**Hide** (`is_active=false`): `why-uae-businesses-trust-bollywood-celebrities`, `clients`, `case-studies`, `contact-us-for-premium-celebrity-partnerships`, `blogs`, `faq`.
+
+**Page notes**
+- **Code it depends on:** the hub and `/celebrity-marketing` code, plus this page's `.sv2-cel-answer` / `.sv2-bw-*` / `.sv2-process--six` CSS and `fast_pages` entry.
+- No logo strip, testimonials or case studies (not in the brief). Service JSON-LD comes from the template. No local snippets; check production with `inspect_page`.
+- Hero: quote line instead of the brief's two buttons (owner's standing rule). Hero photo: crowd only, `service-new/entertainment` (owner, 2026-12-01). The section photo is the stand-in `brand-ambassador-programmes-dubai`.
+- Related guides (row `bollywood-guides`): normal blog cards with "See All Blogs" (owner, 2026-12-01). The cards use the posts' own banners, which show real stars: the owner chose this over the brief's "no star photos" rule. Excerpt, author and date are fixed text in the row (copied from the posts).
+- **Blog banner WebP files (git-ignored, copy by hand to `public/storage/blogs/`):** `195080325032325.webp`, `195080325032325-w480.webp`, `196080325032455.webp`, `196080325032455-w480.webp`, `196080325032455-w960.webp`, `127270225111918.webp`, `127270225111918-w480.webp`, `127270225111918-w960.webp`, plus `28120225094903.webp` and `28120225094903-w480.webp` if missing. Without them the cards use the originals (one is an 822 KB PNG). Banner `670161225021934.avif` is used as it is. Check the originals exist on each server, and that its blogs table has the same banner names.
+- Source links (URLs from the owner, 2026-12-01): IIFA home page, Business Standard and exchange4media articles, `https://uaemc.gov.ae` for the UAE Media Council. MEA as on the hub. WAM has no link. The two news sites block automated fetching, so their articles were not opened here.
+- No contact link in the final CTA text (owner, 2026-12-01); header and footer link the contact page.
+- **Confirm before release:**
+  - "Yas Island filled up both times": a 2024 report says the awards night sold out; nothing found for 2022. IIFA was also held in Abu Dhabi in 2023.
+  - The linked Council home page does not state the permit rule. Its permit page (`https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit`) supports the paid-or-unpaid rule and the visitor permit (up to 3 months, extendable by a similar period), but not the 1 February 2026 date (Gulf News does) or the decree number.
+  - Bollywood fees differ across the site: `/celebrity-marketing` says avg. AED 1,000,000; the linked cost guide says AED 350,000 to 2,000,000+; this page says AED 800,000 / 2,500,000.
+  - `/celebrity-marketing` says visiting stars usually work under a local agency's permit; this page says they need a Visitor Advertiser Permit.
+  - The final CTA promises a reply in two working days; the hero line, hero form and quote popup say 60 minutes.
 
 ## Case studies from the database (all service pages), 2026-11-30
 

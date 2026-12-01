@@ -25,6 +25,7 @@ class RewrittenPagesPerfTest extends TestCase
         'lamp-post' => '/outdoor-advertising/lamp-post',
         'unipoles' => '/outdoor-advertising/unipoles',
         'celebrity-marketing' => '/celebrity-marketing',
+        'bollywood-celebrities' => '/celebrity-marketing/bollywood-celebrities',
     ];
 
     public function test_every_rewritten_page_is_covered(): void
