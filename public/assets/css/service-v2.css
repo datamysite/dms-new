@@ -990,5 +990,6 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy .sv2-bw-cost h3 { margin: var(--space-6) 0 var(--space-2) !important; }
 .sv2 .sv2-legacy .sv2-bw-cost .sv2-price-wrap { margin: var(--space-4) 0 var(--space-3); }
 .sv2-bw-expert .sv2-agency-quote { max-width: 920px; margin: 0 auto; }
+.sv2-bw-expert .sv2-agency-quote cite { color: #b8302a; }   /* coral #e04a43 is 4.02:1 on this tinted box */
 /* six-step timeline: 3 x 2 on desktop, no connector lines */
 @media (min-width: 992px) { .sv2 .sv2-process--six .hv2-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }

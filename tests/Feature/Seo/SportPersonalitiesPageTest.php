@@ -120,6 +120,26 @@ class SportPersonalitiesPageTest extends TestCase
         $this->assertSame(0, $x->query($box . '//*[@class="hv2-blog-grid"]')->length, 'the grid class hides the 3rd card on tablets');
     }
 
+    /* PageSpeed fixes from the staging report of 2026-12-01 */
+    public function test_pagespeed_fixes_stay(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $cards = $x->query('//main//div[@id="sv2-sports-guides"]//a[contains(@class,"hv2-blog")]//img');
+        $this->assertSame(4, $cards->length);
+        foreach ($cards as $img) {
+            /* tracked copies, not git-ignored blog uploads: a missing upload meant no width/height and a 2.5 MB PNG on staging */
+            $this->assertStringContainsString('/public/assets/img/sport-personalities/guide-', $img->getAttribute('src'));
+            $this->assertGreaterThan(0, (int) $img->getAttribute('width'));
+            $this->assertGreaterThan(0, (int) $img->getAttribute('height'));
+            $this->assertNotSame('', $img->getAttribute('srcset'));
+        }
+        $this->assertSame(1, $x->query('//main//img[contains(@src,"sports-running-track-dubai") and @sizes="(max-width: 991px) 92vw, 465px"]')->length);
+        $css = file_get_contents(public_path('assets/css/service-v2.css'));
+        $this->assertStringContainsString('.sv2-bw-expert .sv2-agency-quote cite { color: #b8302a; }', $css, 'quote name contrast');
+        $fonts = file_get_contents(public_path('assets/css/v2-fonts.css'));
+        $this->assertSame(2, substr_count($fonts, 'U+20AD-20B8, U+20BA-20C4'), 'the rupee sign alone must not download the latin-ext fonts');
+    }
+
     public function test_image_alt_lazy_loading_and_subset_icons(): void
     {
         $this->assertContains('sport-personalities', config('v2.fast_pages'));
