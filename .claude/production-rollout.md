@@ -10,16 +10,16 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 
 | # | Page | Service id / slug | Local | Staging | Production |
 |---|---|---|---|---|---|
-| 1 | [`/outdoor-advertising`](https://datamysite.com/outdoor-advertising) | 1 / `outdoor-advertising` | Done | Done; 2026-11-30 prices **pending** | **Pending** |
-| 2 | [`/outdoor-advertising/billboards-advertising`](https://datamysite.com/outdoor-advertising/billboards-advertising) | 16 / `billboards-advertising` | Done | Done; 2026-11-30 prices **pending** | **Pending** |
-| 3 | [`/outdoor-advertising/billboards-advertising/building-wraps`](https://datamysite.com/outdoor-advertising/billboards-advertising/building-wraps) | 48 / `building-wraps` | Done | Done; 2026-11-30 counter **pending** | **Pending** |
+| 1 | [`/outdoor-advertising`](https://datamysite.com/outdoor-advertising) | 1 / `outdoor-advertising` | Done | Done; 2026-11-30 prices done | **Pending** |
+| 2 | [`/outdoor-advertising/billboards-advertising`](https://datamysite.com/outdoor-advertising/billboards-advertising) | 16 / `billboards-advertising` | Done | Done; 2026-11-30 prices done | **Pending** |
+| 3 | [`/outdoor-advertising/billboards-advertising/building-wraps`](https://datamysite.com/outdoor-advertising/billboards-advertising/building-wraps) | 48 / `building-wraps` | Done | Done; 2026-11-30 counter done | **Pending** |
 | 4 | [`/outdoor-advertising/billboards-advertising/hoarding`](https://datamysite.com/outdoor-advertising/billboards-advertising/hoarding) | 49 / `hoarding` | Done | Done | **Pending** |
 | 5 | [`/outdoor-advertising/billboards-advertising/wallscapes`](https://datamysite.com/outdoor-advertising/billboards-advertising/wallscapes) | 50 / `wallscapes` | Done | Done | **Pending** |
 | 6 | [`/outdoor-advertising/bridge-banners`](https://datamysite.com/outdoor-advertising/bridge-banners) | 126 / `bridge-banners` | Done | Done | **Pending** |
-| 7 | [`/outdoor-advertising/flyers-distribution`](https://datamysite.com/outdoor-advertising/flyers-distribution) | 17 / `flyers-distribution` | Done | Done (blog image files + post 759 alt text still missing); 2026-11-30 blog excerpt **pending** | **Pending** |
+| 7 | [`/outdoor-advertising/flyers-distribution`](https://datamysite.com/outdoor-advertising/flyers-distribution) | 17 / `flyers-distribution` | Done | Done (blog image files + post 759 alt text still missing); 2026-11-30 blog excerpt done | **Pending** |
 | 8 | [`/outdoor-advertising/human-billboards`](https://datamysite.com/outdoor-advertising/human-billboards) | 18 / `human-billboards` | Done | Done (4 blog WebP files still missing) | **Pending** |
 | 9 | [`/outdoor-advertising/lamp-post`](https://datamysite.com/outdoor-advertising/lamp-post) | 52 / `lamp-post` | Done | Done | **Pending** |
-| 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done; 2026-11-30 prices **pending** | **Pending** |
+| 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done; 2026-11-30 prices done | **Pending** |
 | 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30) | **Pending** |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
@@ -37,7 +37,7 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 - Bridge Banners table and FAQ: one side AED 80,000; both sides AED 160,000; other roads, one side AED 40,000.
 - **Owner to confirm:** "100 per sq. metre" has no period, and the Billboards column heading says "Average monthly cost". Prices that now differ between pages: secondary unipole (hub 12,000, Billboards 40,000, Unipoles 20,000); premium Sheikh Zayed Road unipole (hub 130,000, Billboards 500,000, Unipoles 80,000); digital unipole (hub 70,000, Unipoles 17,000 per slot); Marina bridge or street hoarding (hub 100,000, Billboards 80,000); Marina large hoarding (100 per sq. metre on hub and Billboards, 60,000 a month on Hoarding).
 
-**2026-11-30 (later the same day): final unipole prices, Building Wraps counter, flyer guide excerpt. LOCAL ONLY. Staging pending** (nothing pushed or patched there yet; do not copy pages 1, 2, 3 or 10 from staging until it has these). Staging row ids differ: match by `section_key`.
+**2026-11-30 (later the same day): final unipole prices, Building Wraps counter, flyer guide excerpt. on local and staging; production pending.** Code `70547a9` is live on staging; the 10 rows and the blog excerpt were patched through the API there and the cache cleared. Checked on staging: all 10 outdoor pages, home, the flyer cost post, `/blogs` and `/client-case-studies` answer 200 with `noindex, nofollow` (header and meta tag), one FAQPage where the page has FAQs, the new prices (page and schema) and none of the old wording. Staging is the production source. Staging row ids differ: match by `section_key`.
 - Final approx. avg. unipole prices: secondary road AED 12,000 a month, premium Sheikh Zayed Road AED 80,000, digital AED 70,000. There is no "main highway" price (those roads count as secondary).
 - Hub: rows `outdoor-advertising-formats-in-dubai` (Unipoles card), `outdoor-advertising-dubai-prices-2026` (main-highways row deleted, premium 80,000, Marina bridge or street hoarding 80,000), `outdoor-advertising-dubai-faqs` (cost answer; the template builds FAQPage from it).
 - Billboards: rows `billboard-sizes-and-prices-in-dubai` (secondary 12,000 and the whole phrase "Unipole, secondary roads" is now the link, main-highways row deleted, premium 80,000, digital 70,000), `billboard-advertising-dubai-faqs` (cost answer).
@@ -424,7 +424,7 @@ Already identical on production (leave as is): `styles`.
 - **Code it depends on:** the hub, Bridge Banners, Flyer Distribution and Lamp Post code, plus this page's `.sv2-uni-*` CSS and `fast_pages` entry.
 - No snippet found locally; check with `inspect_page`: after release the page needs one Service (United Arab Emirates) and one FAQPage with 7 questions.
 - The brief has no testimonials or blog block, so neither is on the page. The road list is a table (the brief's fallback until there are real site photos).
-- **Prices (2026-11-30, local only):** secondary AED 12,000, prime Sheikh Zayed Road AED 80,000, digital AED 70,000, print and install AED 25,000. The hub, Billboards and home FAQ now match. Billboards still lists unipole sizes of 12 x 4 m or 14 x 5 m (this page's FAQ: 8 x 4 m to 14 x 6 m).
+- **Prices (2026-11-30, local and staging):** secondary AED 12,000, prime Sheikh Zayed Road AED 80,000, digital AED 70,000, print and install AED 25,000. The hub, Billboards and home FAQ now match. Billboards still lists unipole sizes of 12 x 4 m or 14 x 5 m (this page's FAQ: 8 x 4 m to 14 x 6 m).
 - **Price conflicts still open elsewhere:**
   - `/digital-advertising` row `dubai-digital-advertising-what-each-format-does`: digital unipoles AED 60,000.
   - **The linked cost guide** (blog 899, also live): secondary 35,000-50,000, prime Sheikh Zayed Road from about 225,000, production 15,000-40,000, plus its own FAQPage.
