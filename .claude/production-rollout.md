@@ -20,9 +20,9 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 8 | [`/outdoor-advertising/human-billboards`](https://datamysite.com/outdoor-advertising/human-billboards) | 18 / `human-billboards` | Done | Done (4 blog WebP files still missing) | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 9 | [`/outdoor-advertising/lamp-post`](https://datamysite.com/outdoor-advertising/lamp-post) | 52 / `lamp-post` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done; 2026-11-30 prices done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
-| 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30; UX changes 2026-12-01) | **Pending** (next release) |
-| 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Pending** (next release) |
-| 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Pending** (next release) |
+| 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30; UX changes 2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
+| 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Live (2026-12-01)**; see "Release 2" |
+| 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -75,7 +75,18 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 - [ ] `database/sql/case_study_service.sql`, named in "Case studies from the database", was never committed.
 - The "open items" and "confirm" notes in sections 1-10 went live unchanged.
 
-**Next release (celebrity, sections 11-13):** the shared code, quote form columns and case study tables are already live. On 2026-12-01 `main` was fast-forwarded `1b1c4ea` -> `a7f874a` (celebrity UX CSS/JS, images, tests and docs; tests on code `56e6493`: 271 passed, 1 skipped; the later commit is docs only). **Redeploy not confirmed yet; no production content changed.** Needed: redeploy, then rows, meta, blog files and the checks in those sections. Until then the old celebrity pages run on the new code (no 3D pieces, icon subset).
+**Celebrity pages (sections 11-13):** released the same day, see "Release 2".
+
+## Release 2: Celebrity Marketing (pages 11-13), live 2026-12-01
+
+- **Code:** `main` `a7f874a`, redeployed in Hostinger. Live `service-v2.min.css/js` and `min-manifest.json` matched `main` before any content write.
+- **Staging first:** the two Bollywood rows that were local only (`bollywood-endorsement-cost`, `bollywood-contracts-and-uae-rules`) were copied to staging (owner's choice), read back identical to local.
+- **Content (through `https://datamysite.com/api/v1`, source staging):** 39 rows created, 3 `hero` rows updated, 20 old rows switched off, none deleted; 3 meta titles and descriptions. Each page read back identical to staging. Cache purged. Backup taken before: `d:\xampp\htdocs\datamysite-release-backup\2026-12-01-celebrity\` (that PC only; also the two staging rows as they were). No production row had been edited since 2026-11-12.
+- **Checked live:** 3 pages 200, indexable, correct canonical, one H1, one Service, one FAQPage (9 / 6 / 6 questions, same as visible), quote popup markup present, all 158 referenced files answer 200; no broken images or sideways scroll at 1440 and 390 px; industry tiles work. Console: the same sandboxed `about:blank` message as on the outdoor pages. Home, About Us, Case Studies, Blogs, SEO Services and two outdoor pages load and are indexable. No test enquiry sent.
+
+**Still open (state on 2026-12-01)**
+- [ ] 10 optional blog WebP files of section 12 answer 404: copy to `public/storage/blogs/` (cards use the originals).
+- [ ] The "confirm before release" items in sections 11-13 (permit wording, photo and banner rights, differing fees, facts) went live unchanged.
 
 ## Release order
 
@@ -553,7 +564,7 @@ Already there (leave as is): `styles`.
   - `/celebrity-marketing` says visiting stars usually work under a local agency's permit; this page says they need a Visitor Advertiser Permit.
   - The final CTA promises a reply in two working days; the hero line, hero form and quote popup say 60 minutes.
 
-**Owner changes, 2026-12-01 (LOCAL only; staging pending, so staging is not yet the production source for these rows):** row `bollywood-endorsement-cost`: everything between the H2 and the table is gone (rate card intro, six fee factors, "Average Endorsement Fees by Tier (AED)" subheading), the "Reported fee in India" column is gone and the AED cells say "approx." instead of "about"; row `bollywood-contracts-and-uae-rules`: "UAE Media Council" is plain text (so the permit rule has no source link). The section 3 image stays until the owner sends a new one. Still saying "Reported fees average about ...": the first FAQ (page and schema).
+**Owner changes, 2026-12-01 (local; on staging and production since release 2, 2026-12-01):** row `bollywood-endorsement-cost`: everything between the H2 and the table is gone (rate card intro, six fee factors, "Average Endorsement Fees by Tier (AED)" subheading), the "Reported fee in India" column is gone and the AED cells say "approx." instead of "about"; row `bollywood-contracts-and-uae-rules`: "UAE Media Council" is plain text (so the permit rule has no source link). The section 3 image stays until the owner sends a new one. Still saying "Reported fees average about ...": the first FAQ (page and schema).
 
 ## 13. Sports Personalities: `/celebrity-marketing/sport-personalities`
 
