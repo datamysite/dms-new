@@ -105,7 +105,7 @@ Run: `D:\xampp\php\php.exe artisan test` (PHP is not on PATH).
 Work locally → commit on branch `staging` → push `origin staging` (staging server pulls it, `APP_URL=https://staging.datamysite.com`) → user verifies → user merges/pushes to `main` (production). Never push `main` without the user's go-ahead. **Database content (service sections, meta tags, blogs) is NOT in git**: it is changed locally through the local API (`/api/v1`, bearer `BLOG_API_TOKEN` from `.env`, never print it) and on production/staging through the "DMS - Connector" MCP tools (`update_service_section`, `create_service_section`, `purge_cache`, `inspect_page`). Order for a release that needs new DB structure: SQL on the server DB → deploy code → create/update DB sections → `purge_cache` → test.
 
 ## Structural changes log (newest first; read this when setting up a new session or machine)
-**2026-12-01 · /celebrity-marketing/sport-personalities rebuilt in the hub design (LOCAL DB only; code not committed)**
+**2026-12-01 · /celebrity-marketing/sport-personalities rebuilt in the hub design (local + staging DB; code `dd3d1ac`)**
 - Service 23. Hero row rewritten (same photo, owner's choice), 12 new keys, old rows hidden. Same blocks as the Bollywood page (guides slider too) plus the Wallscapes comparison table; no new CSS or template change. Section photo `celebrity-marketing/sports-running-track-dubai-*` (CC0, source in the rollout file); hero line reads "Find an Athlete for Your Brand". `fast_pages` += sport-personalities; test `tests/Feature/Seo/SportPersonalitiesPageTest.php`. Banner copies and open items: `production-rollout.md` section 13.
 
 **2026-12-01 · /celebrity-marketing/bollywood-celebrities rebuilt in the hub design (local + staging DB; code `a4c20c7`)**

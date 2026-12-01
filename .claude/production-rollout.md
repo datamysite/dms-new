@@ -22,7 +22,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done; 2026-11-30 prices done | **Pending** |
 | 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30) | **Pending** |
 | 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Pending** |
-| 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | **Pending** | **Pending** |
+| 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01; blog WebP files still missing) | **Pending** |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -525,7 +525,9 @@ Already there (leave as is): `styles`.
 
 ## 13. Sports Personalities: `/celebrity-marketing/sport-personalities`
 
-Service 23 (`sport-personalities`, parent 4). URL, canonical and `services.name` unchanged (no SQL beyond the shared `enquiries` columns; the local name ends with a space, older data, left as it is). **Local DB only (2026-12-01); code not committed. Staging and production: pending.** Row ids can differ per server: match by `section_key`.
+Service 23 (`sport-personalities`, parent 4). URL, canonical and `services.name` unchanged (no SQL beyond the shared `enquiries` columns; the local name ends with a space, older data, left as it is). **Local and staging DB have the same rows and meta (2026-12-01, compared through the API: 0 differences); staging has the pushed code `dd3d1ac`'s images and CSS. Staging is the production source. Production: pending.** Row ids differ per server: match by `section_key`. Staging page checked at 1440 and 390 px: title, one H1, one FAQPage with 6 questions, one Service, 4 slider cards, the 4 guide posts answer 200, `noindex, nofollow`, no broken images or sideways scroll. PageSpeed on staging, 3 runs: mobile 96 / 97 / 96 (FCP 1.4, LCP 2.1-2.4 s, TBT 0-90 ms, CLS 0, SI 4.4 / 2.7 / 3.9 s: two runs over the 3.4 s limit, filmstrip not checked), desktop 98 / 88 / 99 (LCP 0.3-0.6 s, TBT 0 / 240 / 0 ms, SI 1.5 / 1.9 / 1.1 s), accessibility 97, best practices 100, SEO 69 (expected: noindex).
+
+**Accessibility 97, two findings:** `color-contrast`: the quote's name line (`.sv2-bw-expert` `cite`, `#e04a43`, 4.02:1; use `#b8302a`, needs a CSS change; the Bollywood quote uses the same block). `unsized-images`: on this page the post 198 card, because `198080325033521-w720.webp` is not on staging (the fallback has no width/height); the hidden site popups are also listed by a browser check.
 
 **Meta title:** Sports Celebrity Endorsements in Dubai | DataMySite
 **Meta description:** Sign athletes for ads, endorsements and event appearances in Dubai and the UAE. Sports that suit your brand, AED fee tiers, contracts and UAE permits.
