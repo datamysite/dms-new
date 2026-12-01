@@ -75,7 +75,7 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 - [ ] `database/sql/case_study_service.sql`, named in "Case studies from the database", was never committed.
 - The "open items" and "confirm" notes in sections 1-10 went live unchanged.
 
-**Next release (celebrity, sections 11-13):** the shared code, quote form columns and case study tables are already live. Needed: merge any newer `staging` code and redeploy, then rows, meta, blog files and the checks in those sections. Until then the old celebrity pages run on the new code (no 3D pieces, icon subset).
+**Next release (celebrity, sections 11-13):** the shared code, quote form columns and case study tables are already live. On 2026-12-01 `main` was fast-forwarded `1b1c4ea` -> `a7f874a` (celebrity UX CSS/JS, images, tests and docs; tests on code `56e6493`: 271 passed, 1 skipped; the later commit is docs only). **Redeploy not confirmed yet; no production content changed.** Needed: redeploy, then rows, meta, blog files and the checks in those sections. Until then the old celebrity pages run on the new code (no 3D pieces, icon subset).
 
 ## Release order
 
