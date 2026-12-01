@@ -105,7 +105,7 @@ Run: `D:\xampp\php\php.exe artisan test` (PHP is not on PATH).
 Work locally → commit on branch `staging` → push `origin staging` (staging server pulls it, `APP_URL=https://staging.datamysite.com`) → user verifies → user merges/pushes to `main` (production). Never push `main` without the user's go-ahead. **Database content (service sections, meta tags, blogs) is NOT in git**: it is changed locally through the local API (`/api/v1`, bearer `BLOG_API_TOKEN` from `.env`, never print it) and on production/staging through the "DMS - Connector" MCP tools (`update_service_section`, `create_service_section`, `purge_cache`, `inspect_page`). Order for a release that needs new DB structure: SQL on the server DB → deploy code → create/update DB sections → `purge_cache` → test.
 
 ## Structural changes log (newest first; read this when setting up a new session or machine)
-**2026-12-01 · /celebrity-marketing/bollywood-celebrities rebuilt in the hub design (LOCAL DB only; code not committed)**
+**2026-12-01 · /celebrity-marketing/bollywood-celebrities rebuilt in the hub design (local + staging DB; code `a4c20c7`)**
 - Service 24. Hero row rewritten (crowd photo `service-new/entertainment`), 10 new keys, old rows hidden. Guides = static blog cards with the posts' banners (copy their WebP files by hand). New CSS `.sv2-cel-answer`, `.sv2-bw-*`, `.sv2-process--six`; `fast_pages` += bollywood-celebrities; test `tests/Feature/Seo/BollywoodCelebritiesPageTest.php`. Details and open items: `production-rollout.md` section 12.
 
 **2026-11-30 · permanent noindex off the live site (code `70547a9`, live on staging)** (reverses `a416d01`)

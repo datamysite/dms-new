@@ -107,7 +107,7 @@ class BollywoodCelebritiesPageTest extends TestCase
         foreach ($x->query('//main//div[@data-sv2-legacy]//img[not(ancestor::*[contains(@class,"hv2-cta-bg")])]') as $img) {
             $this->assertNotSame('', trim($img->getAttribute('alt')), 'descriptive alt text');
             $this->assertSame('lazy', $img->getAttribute('loading'));
-            $this->assertStringContainsString('.webp', $img->getAttribute('src'));
+            $this->assertMatchesRegularExpression('#\.(webp|avif)(\?|$)#', $img->getAttribute('src'));   /* one blog banner is AVIF */
         }
         preg_match_all('/\bbi-[a-z0-9-]+/', $html, $m);
         preg_match_all('/\.(bi-[a-z0-9-]+)/', file_get_contents(public_path('assets/vendor/bootstrap-icons/bi-v2.css')), $mm);

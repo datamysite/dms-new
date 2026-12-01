@@ -21,7 +21,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 9 | [`/outdoor-advertising/lamp-post`](https://datamysite.com/outdoor-advertising/lamp-post) | 52 / `lamp-post` | Done | Done | **Pending** |
 | 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done; 2026-11-30 prices done | **Pending** |
 | 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30) | **Pending** |
-| 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | **Pending** | **Pending** |
+| 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01; blog WebP files still missing) | **Pending** |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -481,14 +481,14 @@ Already identical on production (leave as is): `styles`.
 
 ## 12. Bollywood Celebrities: `/celebrity-marketing/bollywood-celebrities`
 
-Service 24 (`bollywood-celebrities`, parent 4). URL, canonical and `services.name` ("Bollywood Celebrities") unchanged (no SQL beyond the shared `enquiries` columns). **Local DB only (2026-12-01); code not committed yet. Staging and production: pending.**
+Service 24 (`bollywood-celebrities`, parent 4). URL, canonical and `services.name` ("Bollywood Celebrities") unchanged (no SQL beyond the shared `enquiries` columns). **Local and staging DB have the same rows and meta (2026-12-01); code `a4c20c7` is live on staging. Staging is the production source.** The 8 old staging rows matched the old local rows before applying. Staging checked: title, description, one H1, one FAQPage with 6 questions, one Service block, 5 blog cards, 21 internal links and images load, no sideways scroll at 1440 and 390 px, empty-form errors show. The only console error seen was a third-party script (`js.clickrank.ai`) timing out. None of the blog WebP files below are on staging (cards use the originals).
 
 **Meta title:** Bollywood Celebrity Ads in Dubai | Book a Star | DataMySite
 **Meta description:** Book Bollywood stars for ads and brand endorsements in Dubai and the UAE. See AED fee tiers, usage rights, UAE permits and how a deal comes together.
 
 **Rows to publish**
 
-| Area | Sort | section_key | Type | On staging / production |
+| Area | Sort | section_key | Type | On production |
 |---|---|---|---|---|
 | main | 20 | `hero` | hero | Update |
 | main | 22 | `bollywood-short-answer` | content | Create |
