@@ -117,6 +117,29 @@ class CelebrityMarketingPageTest extends TestCase
         $this->assertSame(1, $x->query('//input[@name="service" and @value="Celebrity Marketing" and ancestor::form[@data-sv2-lead]]')->length);
     }
 
+    public function test_services_slider_industry_tiles_and_full_width_footnote(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $slider = '//main//section[contains(@class,"sv2-cel-services")]//*[@data-sv2-carousel]';
+        $this->assertSame(1, $x->query($slider . '//button[contains(@class,"sv2-car-prev") and @aria-label]')->length);
+        $this->assertSame(1, $x->query($slider . '//button[contains(@class,"sv2-car-next") and @aria-label]')->length);
+        $this->assertSame(6, $x->query($slider . '//div[@class="sv2-car-track"]/article')->length);
+
+        $this->assertSame(5, $x->query('//main//div[@class="sv2-roster"]/article')->length, 'talent groups are roster rows');
+        $this->assertSame(2, $x->query('//main//div[@class="sv2-roster"]//a[@class="sv2-roster-go"]/span[starts-with(.,"Explore ")]')->length, 'arrow links keep their text');
+        $this->assertSame(6, $x->query('//main//div[@class="sv2-vet-panel"]/article')->length, 'the six checks sit in the checklist panel');
+
+        $tiles = $x->query('//main//*[@data-sv2-reveal]//h3/button[@type="button" and @aria-controls]');
+        $this->assertSame(8, $tiles->length, 'eight industry tiles');
+        foreach ($tiles as $i => $tile) {
+            $this->assertSame($i === 0 ? 'true' : 'false', $tile->getAttribute('aria-expanded'), 'only the first is open at start');
+            $text = $x->query('//main//*[@data-sv2-reveal]//div[@id="' . $tile->getAttribute('aria-controls') . '"]/p');
+            $this->assertSame(1, $text->length, 'every tile has its text in the HTML');
+        }
+
+        $this->assertSame(1, $x->query('//main//section[contains(@class,"sv2-process--wide-foot")]//p[contains(@class,"sv2-process-foot")]')->length);
+    }
+
     public function test_service_card_alt_text_and_subset_icons(): void
     {
         $this->assertContains('celebrity-marketing', config('v2.fast_pages'));

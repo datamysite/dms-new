@@ -56,8 +56,15 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 - **Checked live:** 10 pages 200, indexable, correct canonical and title, one H1, quote popup opens, all 260 referenced files answer 200; no broken images or sideways scroll at 1440 and 390 px (three desktop checks passed on retry). Console on the pages: "Blocked script execution in 'about:blank' ... sandboxed", source not traced. Home, About Us, Case Studies, Blogs, SEO Services, flyer cost post and the 3 celebrity pages load and are indexable. `/about-us` is the About URL.
 - **PageSpeed (3 runs each, medians):** mobile FCP 1.4 s, LCP 2.0-2.5 s, TBT 10-90 ms, CLS up to 0.019, SI 2.7-3.5 s; desktop LCP 0.4-0.8 s, TBT 0-180 ms, SI 1.2-1.5 s; accessibility, best practices and SEO 100. Over the limits (median): LCP 2.5 s mobile on hub and Billboards; mobile SI 3.5 s on Billboards and Hoarding; desktop SI over 1.2 s on all but Bridge Banners (1.2); desktop TBT is within limits except Building Wraps (180 ms). Single-run failures: Billboards mobile 87 / desktop 77, Building Wraps desktop 88. No page change made; filmstrips not checked.
 
+**Schema check, 2026-12-01 (public pages, after the owner's hub update):** copy of every page's FAQPage, Service and BreadcrumbList from staging: [`rollout-schemas.md`](rollout-schemas.md) (still equal to staging).
+- Staging, pages 1-13: FAQ schema matches the visible FAQ, except the hub cost answer.
+- Live, pages 3-6 and 8-10: FAQ schema matches. Page 7 matches too but has two Service blocks (snippet item below). Page 2 publishes 4 old questions while the page shows 10 (snippet item below).
+- Live, pages 3-5: the BreadcrumbList differs from staging; the parent crumb is still "Billboards Advertising" (`services.name` item below).
+- Live, pages 11-13: old pages with 4 questions each, as expected before the next release. Do not add their new schema to live before then.
+- The sitewide Organization block is missing on the hub (staging and live) and on live Flyers. Likely cause: a snippet with a nested `"@type":"Organization"` (provider) makes the template skip it (`v2_snippet_has`).
+
 **Still pending on production (state on 2026-12-01)**
-- [ ] Snippet #12: delete its FAQPage script (hub still publishes the 5 old questions; the page shows 10). Its OfferCatalog text was not reviewed.
+- [ ] Hub schema, updated by the owner (checked 2026-12-01): live and staging now publish a 10-question FAQPage, replacing the 5 old questions. 9 match the page; **the cost answer does not.** Schema: AED 15,000-150,000, lamp post route 30,000, highway unipole 100,000. Page: lamp post route 10,000, secondary unipole 12,000, premium Sheikh Zayed Road unipole 80,000. No database row holds this schema (probably admin snippet #12; not readable through the API). Its OfferCatalog text was not reviewed.
 - [ ] Snippet #63: delete (Billboards publishes the 4 old questions; the page shows 10).
 - [ ] Snippet #24: rename the service to "Billboard Advertising Dubai" (still "Billboard Advertising Company in Dubai").
 - [ ] Snippet #25: delete (Flyers has two Service blocks).
@@ -119,7 +126,7 @@ Already identical on production (leave as is): `styles`, `scripts`.
 
 **Page notes**
 - **2026-11-30, on local and staging** (staging row 1348 patched through the API, cache cleared; on the staging page all 9 image links and alt texts checked, targets and images answer 200). Production gets it with the page rows. Row `outdoor-advertising-formats-in-dubai`: each of the 9 card images links to the same URL as its "Explore" button (`tabindex="-1"`, so keyboard users get one stop per card) and its alt text is now the card heading. No code change needed.
-- **Snippet #12** (Head, "Rating Schema - Outdoor Advertising"): **delete its FAQPage `<script>` block.** It holds the 5 old questions (including the old cost answer, so the new prices would not reach the live schema); while it exists the template skips its own FAQPage, so Google would get 5 old questions while the page shows 10 new ones. The same snippet also has a Service block with an OfferCatalog: keep it, but check its prices and text against the new page.
+- **Snippet #12** (Head, "Rating Schema - Outdoor Advertising"): while a snippet has a FAQPage, the template skips its own, so either **delete that `<script>` block** (the schema then follows the FAQ row) or keep its answers identical to the page after every FAQ or price edit. Current state: see "Release 1" (the cost answer differs). The same snippet also has a Service block with an OfferCatalog: keep it, but check its prices and text against the new page.
 - The live hero row was edited on 2026-11-25 10:31 UTC and its wording differs from the new hero. The rollout replaces it: confirm nothing from that edit must be kept.
 - Other pages are linked from here and copy blocks from here: do this page first.
 

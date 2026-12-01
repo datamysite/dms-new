@@ -898,6 +898,90 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy .sv2-agency-media img[src*="live-campaign"] { object-position: 18% 50% !important; }
 .sv2 .sv2-legacy .sv2-agency-media img[src*="building-wrap-dubai-tower"] { object-position: 37% 50% !important; }   /* the 4/5 frame keeps the wrapped tower, which sits left of centre */
 
+/* == Celebrity Marketing layouts (database sections) =========================
+   Services slider, talent roster, vetting checklist, industry tiles with one shared panel, full-width process footnote */
+.sv2-cel-services .sv2-car-track > * { scroll-snap-align: start; }
+.sv2 .sv2-legacy .sv2-process--wide-foot p.sv2-process-foot { max-width: none; }
+
+/* talent roster: editorial rows, the row fills green on hover (opacity only) */
+.sv2-roster { border-top: 1px solid rgba(11, 61, 46, .18); }
+.sv2-roster-row { position: relative; isolation: isolate; display: grid; grid-template-columns: 76px minmax(0, 4fr) minmax(0, 6fr) 56px; align-items: center; gap: 12px clamp(16px, 2.4vw, 36px); padding: clamp(24px, 2.6vw, 34px) clamp(12px, 2vw, 28px); border-bottom: 1px solid rgba(11, 61, 46, .18); }
+.sv2-roster-row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--green, #0b3d2e); opacity: 0; transition: opacity .3s; }
+.sv2-roster-no { font-family: var(--font-heading); font-weight: 800; font-size: 20px; color: #b8302a; }
+.sv2 .sv2-legacy .sv2-roster h3 { margin: 0 !important; padding: 0; font-size: clamp(23px, 2.4vw, 36px) !important; line-height: 1.12 !important; }
+.sv2 .sv2-legacy .sv2-roster h3::before { display: none; }
+.sv2 .sv2-legacy .sv2-roster p { margin: 0 !important; font-size: 16px !important; line-height: 1.65 !important; color: #52625d !important; }
+.sv2 .sv2-legacy .sv2-roster a.sv2-roster-go { grid-column: 4; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--green, #0b3d2e); background: none; color: var(--green, #0b3d2e) !important; font-size: 20px; text-decoration: none !important; }
+.sv2-roster-go::after { content: ""; position: absolute; inset: 0; }   /* the whole row opens the sub-page */
+.sv2-roster-go i { transition: transform .3s var(--ease); }
+.sv2-roster-go:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+@media (hover: hover) {
+  .sv2-roster-row:hover::before, .sv2-roster-row--link:focus-within::before { opacity: 1; }
+  .sv2 .sv2-legacy .sv2-roster-row:hover h3, .sv2 .sv2-legacy .sv2-roster-row--link:focus-within h3 { color: #fff !important; }
+  .sv2 .sv2-legacy .sv2-roster-row:hover p, .sv2 .sv2-legacy .sv2-roster-row--link:focus-within p { color: rgba(255, 255, 255, .86) !important; }
+  .sv2 .sv2-legacy .sv2-cel .sv2-roster-row:hover p a:not(.sv2-wrap-more):not(.hv2-btn), .sv2 .sv2-legacy .sv2-roster-row:hover .sv2-roster-no, .sv2 .sv2-legacy .sv2-roster-row--link:focus-within .sv2-roster-no { color: #f29c90 !important; }
+  .sv2 .sv2-legacy .sv2-roster-row:hover a.sv2-roster-go, .sv2 .sv2-legacy .sv2-roster-row--link:focus-within a.sv2-roster-go { border-color: #fff; color: #fff !important; }
+  .sv2-roster-row:hover .sv2-roster-go i { transform: translate(3px, -3px); }
+}
+@media (max-width: 991px) {
+  .sv2-roster-row { grid-template-columns: 40px minmax(0, 1fr) 48px; align-items: start; }
+  .sv2-roster-row h3 { grid-column: 2; align-self: center; }
+  .sv2-roster-row p { grid-column: 2 / -1; grid-row: 2; }
+  .sv2 .sv2-legacy .sv2-roster a.sv2-roster-go { grid-column: 3; grid-row: 1; width: 48px; height: 48px; }
+  .sv2-roster-no { align-self: center; grid-row: 1; }
+}
+
+/* vetting checklist: sticky intro beside one dark panel with the six checks on a line */
+.sv2-vet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.sv2-vet-side { position: sticky; top: 120px; }
+.sv2-vet-wontdo { padding: 22px 24px 24px; border-radius: 18px; background: #fff; border: 1px solid rgba(11, 61, 46, .08); border-left: 5px solid var(--coral); box-shadow: 0 18px 40px -26px rgba(11, 61, 46, .4); }
+.sv2 .sv2-legacy .sv2-vet-wontdo h3 { margin: 0 0 8px !important; padding: 0; font-size: 20px !important; }
+.sv2 .sv2-legacy .sv2-vet-wontdo h3::before, .sv2 .sv2-legacy .sv2-vet-item h3::before { display: none; }
+.sv2 .sv2-legacy .sv2-vet-wontdo p { margin: 0 !important; font-size: 15.5px !important; line-height: 1.65 !important; }
+.sv2-vet-panel { padding: clamp(26px, 3.4vw, 48px); border-radius: 28px; background: var(--green, #0b3d2e); }
+.sv2-vet-item { position: relative; padding: 0 0 30px 66px; }
+.sv2-vet-item:last-child { padding-bottom: 0; }
+.sv2-vet-item::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: rgba(255, 255, 255, .2); }
+.sv2-vet-item:last-child::before { display: none; }
+.sv2-vet-mark { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #f29c90; font-size: 22px; }
+.sv2 .sv2-legacy .sv2-vet-mark i { color: #f29c90; }
+.sv2 .sv2-legacy .sv2-vet-item h3 { margin: 0 0 6px !important; padding: 9px 0 0; color: #fff !important; font-size: clamp(19px, 1.6vw, 23px) !important; line-height: 1.2 !important; }
+.sv2 .sv2-legacy .sv2-vet-item p { margin: 0 !important; font-size: 15.5px !important; line-height: 1.65 !important; color: rgba(255, 255, 255, .84) !important; }
+@media (max-width: 991px) {
+  .sv2-vet { grid-template-columns: minmax(0, 1fr); }
+  .sv2-vet-side { position: static; }
+}
+@media (max-width: 575px) {
+  .sv2-vet-panel { padding: 24px 18px; }
+  .sv2-vet-item { padding-left: 54px; }
+  .sv2-vet-item::before { left: 18px; top: 38px; }
+  .sv2-vet-mark { width: 38px; height: 38px; font-size: 19px; }
+  .sv2 .sv2-legacy .sv2-vet-item h3 { padding-top: 6px; }
+}
+
+/* industries: 8 tiles in one row (4 on tablets, 2 on phones) and one shared panel under them. The panels share a grid cell, so the
+   box keeps the height of the longest text. Without the script (.is-ready) every text stays listed under the tiles. */
+.sv2-ind { --ind-row: 2; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
+.sv2-ind-item { display: contents; }
+.sv2 .sv2-legacy .sv2-ind h3 { display: flex; margin: 0 !important; padding: 0; font-size: 15px !important; line-height: 1.3 !important; letter-spacing: 0; }
+.sv2 .sv2-legacy .sv2-ind h3::before { display: none; }
+.sv2-ind-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; padding: 20px 8px 18px; border-radius: 18px; border: 1px solid rgba(11, 61, 46, .12); background: #fff; color: var(--green, #0b3d2e); font: inherit; text-align: center; cursor: pointer; transition: background-color .25s, color .25s, border-color .25s; }
+.sv2-ind-tile i { font-size: 28px; color: #b8302a; }
+.sv2-ind-tile[aria-expanded="true"] { background: var(--green, #0b3d2e); border-color: var(--green, #0b3d2e); color: #fff; }
+.sv2-ind-tile[aria-expanded="true"] i { color: #f29c90; }
+.sv2-ind-tile[aria-expanded="true"]::after { content: ""; position: absolute; left: 50%; bottom: -13px; width: 18px; height: 14px; margin-left: -9px; background: var(--green, #0b3d2e); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.sv2-ind-tile:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.sv2-ind-panel { grid-column: 1 / -1; order: 1; display: grid; place-items: center; padding: 26px clamp(20px, 4vw, 56px); border-radius: 20px; background: var(--green, #0b3d2e); text-align: center; }
+.sv2 .sv2-legacy .sv2-ind-panel p { max-width: 760px; margin: 0 !important; font-size: clamp(17px, 1.5vw, 21px) !important; line-height: 1.6 !important; color: #fff !important; }
+.sv2-ind.is-ready .sv2-ind-panel { grid-row: var(--ind-row); visibility: hidden; opacity: 0; }
+.sv2-ind.is-ready .sv2-ind-panel.is-open { visibility: visible; opacity: 1; transition: opacity .3s; }
+@media (max-width: 1199px) {
+  .sv2-ind { --ind-row: 3; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sv2-ind-tile[aria-expanded="true"]::after { display: none; }
+}
+@media (max-width: 575px) { .sv2-ind { --ind-row: 5; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .sv2-roster-row::before, .sv2-roster-go i, .sv2-ind-tile, .sv2-ind.is-ready .sv2-ind-panel.is-open { transition: none; } }
+
 /* image hover: a slow zoom inside the frame (transform only: no layout, no blur). Mouse devices only, off for reduced motion. Client logos and the case-study slider keep their own behaviour. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .sv2 .sv2-legacy .sv2-explain-media img, .sv2 .sv2-legacy .sv2-agency-media img, .sv2 .sv2-legacy .sv2-format-media img, .sv2 .sv2-legacy .sv2-loc-photo img { transition: transform .9s var(--ease, cubic-bezier(.2, .7, .2, 1)); }

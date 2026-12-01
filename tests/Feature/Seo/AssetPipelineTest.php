@@ -283,6 +283,19 @@ class AssetPipelineTest extends TestCase
         $this->assertStringContainsString("getComputedStyle(track).columnGap", $js, 'step uses the resolved gap, not the unresolved custom property');
     }
 
+    public function test_celebrity_layout_styles_and_reveal_script_exist(): void
+    {
+        $css = file_get_contents(public_path('assets/css/service-v2.css'));
+        foreach (['.sv2-cel-services .sv2-car-track > * { scroll-snap-align: start; }', '.sv2-process--wide-foot p.sv2-process-foot { max-width: none; }',
+                  '.sv2-roster-row', '.sv2-vet-panel', 'grid-template-columns: repeat(8, minmax(0, 1fr))', '.sv2-ind.is-ready .sv2-ind-panel'] as $part) {
+            $this->assertStringContainsString($part, $css);
+        }
+        $js = file_get_contents(public_path('assets/js/service-v2.js'));
+        $this->assertStringContainsString('[data-sv2-reveal]', $js);
+        $this->assertStringContainsString("e.pointerType === 'mouse'", $js, 'hover opens a panel for a mouse only');
+        $this->assertStringContainsString("box.classList.add('is-ready')", $js, 'without the script every text stays visible');
+    }
+
     public function test_locations_map_styles_and_script_exist(): void
     {
         $css = file_get_contents(public_path('assets/css/service-v2.css'));

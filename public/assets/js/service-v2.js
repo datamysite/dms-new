@@ -456,6 +456,30 @@
   });
 })();
 
+/* == Tiles with one shared panel, stored in a database section: [data-sv2-reveal] holds buttons with aria-controls ==
+   Mouse hover, click, tap or keyboard focus shows that button's panel. No layout reads. */
+(function () {
+  'use strict';
+  var root = document.getElementById('hv2');
+  if (!root || !root.classList.contains('sv2')) return;
+  Array.prototype.slice.call(root.querySelectorAll('[data-sv2-reveal]')).forEach(function (box) {
+    var tiles = Array.prototype.slice.call(box.querySelectorAll('button[aria-controls]'));
+    var show = function (tile) {
+      tiles.forEach(function (t) {
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-expanded', t === tile ? 'true' : 'false');
+        if (panel) panel.classList.toggle('is-open', t === tile);
+      });
+    };
+    tiles.forEach(function (t) {
+      t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(t); });
+      t.addEventListener('click', function () { show(t); });
+      t.addEventListener('focus', function () { show(t); });
+    });
+    box.classList.add('is-ready');
+  });
+})();
+
 /* == Location map stored in a database section: [data-sv2-locations] with a .sv2-loc-map box and .sv2-loc-card cards ==
    Real map = Leaflet (vendored in assets/vendor/leaflet) + OpenStreetMap tiles. Nothing is fetched or run until the map box is within
    ~400px of the viewport (third-party-light page policy); until then, and without JavaScript, the cards are a plain list.

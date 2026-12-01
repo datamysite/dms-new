@@ -2,6 +2,7 @@
 
 Read this before exploring. Stack, performance rules, asset build and staging links are in `CLAUDE.md` (not repeated here).
 **Pushing DB-driven service pages to production:** [`production-rollout.md`](production-rollout.md) (keep it updated for every such page).
+**Parked work:** Google reCAPTCHA on the forms was built and rolled back (2026-12-01): [`captcha-recaptcha-parked.md`](captcha-recaptcha-parked.md) has the code and steps to bring it back.
 
 **Update this file** when you add/move routes, controllers, views, assets, configs, tools or tests.
 
