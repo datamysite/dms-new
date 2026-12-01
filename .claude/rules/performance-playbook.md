@@ -98,3 +98,8 @@ Rewritten pages = `config/v2.php` `fast_pages`; `tests/Feature/Seo/RewrittenPage
 ### Bridge banners (2026-11-27, a UI run said mobile SI 3.6, desktop SI 1.8)
 - Four API rounds on the deployed code (`00c053a`): mobile perf 97-98, FCP 1.4, LCP 2.3, TBT 0-40 ms, CLS 0, SI 3.5 / 2.5 / 2.5 / 2.5 s; desktop perf 99-100, LCP 0.4-0.6, TBT 10-50 ms, CLS 0-0.003, SI 1.0 / 1.1 / 1.4 / 1.1 s. Wallscapes, measured alongside: mobile SI 2.7-3.1, desktop 1.1-1.5.
 - Filmstrips: the finished first screen arrives in one paint. The slow mobile run (the first one) and the slow desktop run paint later (about 2.3-2.4 s instead of 1.4 s); two other desktop runs show the loader curtain at 1.4 s. No page change made (render-blocking CSS, unused Bootstrap CSS and the curtain stay as above).
+
+### Sports Personalities (2026-12-01, UI report mobile SI 4.0, accessibility 97)
+- One `₹` on a page downloaded the 43 KB Nunito latin-ext font (end of the critical chain). U+20B9 is now outside that range in `v2-fonts.css`; the system font draws it. Check which characters pull a `-latin-ext` file before accepting it.
+- Card images in database rows must not depend on git-ignored uploads: a missing `-w720` copy left the `<img>` without width/height and staging loaded a 2.5 MB PNG. Put optimised copies under `public/assets/img/<page>/`.
+- Four API runs after: mobile 97-98, TBT 0, CLS 0, accessibility 100, SI 3.1-3.9 s; desktop SI 1.2-1.6 s.
