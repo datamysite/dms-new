@@ -103,3 +103,9 @@ Rewritten pages = `config/v2.php` `fast_pages`; `tests/Feature/Seo/RewrittenPage
 - One `₹` on a page downloaded the 43 KB Nunito latin-ext font (end of the critical chain). U+20B9 is now outside that range in `v2-fonts.css`; the system font draws it. Check which characters pull a `-latin-ext` file before accepting it.
 - Card images in database rows must not depend on git-ignored uploads: a missing `-w720` copy left the `<img>` without width/height and staging loaded a 2.5 MB PNG. Put optimised copies under `public/assets/img/<page>/`.
 - Four API runs after: mobile 97-98, TBT 0, CLS 0, accessibility 100, SI 3.1-3.9 s; desktop SI 1.2-1.6 s.
+
+### PR agency (2026-12-04, UI report mobile SI 4.1, desktop 1.9)
+- A "See More" fit check read `scrollHeight` on fonts.ready and load: forced reflow (64 ms desktop). It now runs in an IntersectionObserver callback when the list is near the screen.
+- Shared `service-new/` card images had only 480/960: phones with a ~620-660 px slot loaded 960. Add `-w720`.
+- Icons shown at 56 px: ship a 56 px file with a 2x `srcset`.
+- Mobile filmstrip: finished first screen in one paint at ~2.6 s; render-blocking and unused CSS left as before.

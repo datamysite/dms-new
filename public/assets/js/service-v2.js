@@ -108,11 +108,23 @@
   /* == 3b · "See More" strips (publications, uni strips): the site's main.js expands them; here we
         (a) hide the strip when the list already fits (nothing hidden), (b) make sure it disappears once expanded */
   var smSel = '.pub-see-more, .uni-strip-see-more, .ser-see-more';
+  var smFits = function (sm) {
+    var list = sm.previousElementSibling;
+    if (list && list.scrollHeight <= list.clientHeight + 4) { sm.classList.add('sv2-sm-done'); list.classList.add('sv2-sm-open'); }
+  };
+  /* each strip is measured only when its list comes near the screen, inside the observer callback (layout is clean there):
+     reading scrollHeight at start-up forced a layout of the whole page (PageSpeed "forced reflow") */
   var smCheck = function () {
-    $$('[data-sv2-legacy] ' + smSel.split(', ').join(', [data-sv2-legacy] ')).forEach(function (sm) {
-      var list = sm.previousElementSibling; if (!list) return;
-      if (list.scrollHeight <= list.clientHeight + 4) { sm.classList.add('sv2-sm-done'); list.classList.add('sv2-sm-open'); }
-    });
+    var strips = $$('[data-sv2-legacy] ' + smSel.split(', ').join(', [data-sv2-legacy] ')).filter(function (sm) { return sm.previousElementSibling; });
+    if (!('IntersectionObserver' in window)) { strips.forEach(smFits); return; }
+    var near = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        near.unobserve(en.target);
+        strips.forEach(function (sm) { if (sm.previousElementSibling === en.target) smFits(sm); });
+      });
+    }, { rootMargin: '600px 0px' });
+    strips.forEach(function (sm) { near.observe(sm.previousElementSibling); });
   };
   root.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest(smSel.split(', ').map(function (s) { return s + ' button'; }).join(', '));
@@ -121,8 +133,7 @@
     if (sm) sm.classList.add('sv2-sm-done');
     if (list) list.classList.add('sv2-sm-open');
   });
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(smCheck, 80); });
-  window.addEventListener('load', smCheck);
+  if (document.readyState === 'complete') smCheck(); else window.addEventListener('load', smCheck, { once: true });
 
   /* == 4 · Whitespace decoration ==============================================
         Light sections get themed CSS-3D objects placed into their REAL empty areas

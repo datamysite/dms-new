@@ -23,7 +23,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30; UX changes 2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
 | 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Live (2026-12-01)**; see "Release 2" |
 | 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
-| 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04; code not committed) | Pending | Pending |
+| 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04) | Rows and meta done (2026-12-04); **name SQL still to run** | Pending |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -620,7 +620,7 @@ Already there (leave as is): `styles`.
 
 ## 14. PR Agency: `/public-relations-pr-coverage`
 
-Service 3 (`public-relations-pr-coverage`). URL and canonical unchanged. **Local DB only (2026-12-04); code is in the working tree, not committed. Staging and production: pending.** Row ids differ per server: match by `section_key`.
+Service 3 (`public-relations-pr-coverage`). URL and canonical unchanged. **Local and staging DB have the same rows and meta (2026-12-04, all 36 rows compared through the API: 0 differences); code `c4614f6` is live on staging. Staging is the production source. Production: pending.** On staging the two `services.name` SQL lines below have **not** been run (no API for it), so its breadcrumb and header menu still show the old names. Old staging rows and meta were saved first to `d:\xampp\htdocs\datamysite-release-backup\2026-12-04-staging-pr\` (that PC only). Staging checked: title, one H1, 11 FAQs, one FAQPage, 4 case studies, 35 outlet tiles, 3 blog cards, the 4 sub pages answer 200, no broken images or sideways scroll at 1440 px, none sideways at 390 px. PageSpeed on staging, 3 runs: mobile 97 / 98 / 97 (FCP 1.4, LCP 2.1 s, TBT 0-50 ms, CLS 0, SI 4.0 / 3.5 / 4.1 s: **over the 3.3 s limit in all three**, filmstrip not checked), desktop 99 / 98 / 99 (LCP 0.4-0.5 s, TBT 0-20 ms, SI 1.2 / 1.5 / 1.2 s), accessibility and best practices 100, SEO 69 (expected: noindex). Row ids differ per server: match by `section_key`.
 
 **Meta title:** PR Agency in Dubai | Media Coverage in UAE Publications
 **Meta description:** DataMySite is a PR agency in Dubai placing brands in Forbes Middle East, Gulf News, Khaleej Times and 30+ outlets. Get a free PR plan in 60 minutes.
@@ -670,6 +670,8 @@ Already there (leave as is): `styles`.
 - Reviews = the shared list `v2_reviews()` (mostly not about PR).
 - **Before release:** check the live page with `inspect_page` for admin snippets: it must have one Service and one FAQPage with 11 questions.
 - **Confirm before release:** 1,000+ features, since 2021, 60-minute reply, 2M+ / 1.8M+ monthly readers; price averages (the linked cost guide gives ranges). `/luxury-pr-agency-...` and the best-agencies post must be published on the server.
+
+**PageSpeed round, 2026-12-04 (local only; code not committed, staging rows pending):** owner's UI report: mobile SI 4.1, desktop 1.9. Rows `pr-intro`, `pr-publications` (new `-w720` in `srcset`) and `pr-services` (56 px icons, `srcset` 2x). **Deploy the files first** (`service-new/{content-marketing,forbes,gulf-news,khaleej-time}-w720.webp`, `img/pr/pr-icon*-w56.webp`, recompressed `content-marketing-w960` / `khaleej-time-w960` / `pr-icon*`, `service-v2.js` + `.min` + manifest), **then update those three rows.** `service-v2.js`: "See More" lists are measured only near the screen (was a forced reflow at start-up). Left as is: render-blocking CSS and unused CSS (the critical/async CSS mode measured worse). Mobile filmstrip: finished first screen in one paint at about 2.6 s.
 
 ## Case studies from the database (all service pages), 2026-11-30
 

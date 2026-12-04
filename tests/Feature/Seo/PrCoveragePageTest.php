@@ -118,6 +118,27 @@ class PrCoveragePageTest extends TestCase
         $this->assertSame(0, $x->query('//div[contains(@class,"sv2h-deco")]')->length, 'no 3D pieces (owner)');
     }
 
+    /* PageSpeed fixes from the staging report of 2026-12-04 */
+    public function test_pagespeed_fixes_stay(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        foreach (['content-marketing', 'forbes', 'gulf-news', 'khaleej-time'] as $name) {
+            $img = $x->query('//main//div[@data-sv2-legacy]//img[contains(@src,"service-new/' . $name . '-w960.webp")]')->item(0);
+            $this->assertNotNull($img, $name);
+            $this->assertStringContainsString("$name-w720.webp", $img->getAttribute('srcset'), "phone size: $name");
+        }
+        $icons = $x->query('//main//img[@class="sv2-pr-ico"]');
+        $this->assertSame(6, $icons->length);
+        foreach ($icons as $icon) {
+            $this->assertStringContainsString('-w56.webp', $icon->getAttribute('src'), 'icons are shown at 56 px');
+            $this->assertStringContainsString(' 2x', $icon->getAttribute('srcset'));
+        }
+        $this->assertLessThan(36 * 1024, filesize(public_path('assets/img/service-new/content-marketing-w960.webp')));
+        $js = file_get_contents(public_path('assets/js/service-v2.js'));
+        $this->assertStringContainsString('near.observe(sm.previousElementSibling)', $js, '"See More" lists are measured only near the screen');
+        $this->assertStringNotContainsString('setTimeout(smCheck', $js, 'no layout read at start-up');
+    }
+
     public function test_image_alt_lazy_loading_and_subset_icons(): void
     {
         $this->assertContains('public-relations-pr-coverage', config('v2.fast_pages'));
