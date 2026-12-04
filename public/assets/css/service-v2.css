@@ -1081,17 +1081,23 @@ html.sv2-modal-open { overflow: hidden; }
 /* six-step timeline: 3 x 2 on desktop, no connector lines */
 @media (min-width: 992px) { .sv2 .sv2-process--six .hv2-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
 
-/* == PR agency page (database sections, .sv2-pr-*): "since" stat, outlet prompt, service icons, industry chips, publication
+/* == PR agency page (database sections, .sv2-pr-*): outlet prompt, service icons, industry tiles, publication
    tiles without a logo, price table button and related reading. Link colour and card grids come from the .sv2-cel rules above. */
-.sv2 .sv2-pr-since { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
 .sv2 .sv2-legacy .sv2-pr-formats .sv2-pr-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 24px; margin-top: var(--space-6); text-align: center; }
 .sv2 .sv2-legacy .sv2-pr-formats .sv2-pr-pick p { margin: 0 !important; font-weight: 800; color: var(--heading-c, #0b3d2e) !important; }
 .sv2 .sv2-legacy .sv2-pr-services img.sv2-pr-ico { display: block; width: 56px !important; height: 56px !important; margin: 0 0 16px !important; border-radius: 0 !important; box-shadow: none !important; object-fit: contain; }
-.sv2 .sv2-legacy ul.sv2-pr-ind { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 !important; padding: 0 !important; list-style: none; }
-.sv2 .sv2-legacy ul.sv2-pr-ind li { display: flex; align-items: center; justify-content: center; min-height: 64px; margin: 0 !important; padding: 12px 14px !important; border-radius: 18px; border: 1px solid rgba(11, 61, 46, .12); border-bottom: 4px solid var(--coral); background: #fff; font-weight: 800; line-height: 1.3; text-align: center; color: var(--heading-c, #0b3d2e) !important; }
+/* industry tiles: the look of the .sv2-ind tiles (icon over name, green on mouse hover) without a text panel; 12 = 6 x 2 */
+.sv2 .sv2-legacy ul.sv2-pr-ind { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0 !important; padding: 0 !important; list-style: none; }
+.sv2 .sv2-legacy ul.sv2-pr-ind li { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; margin: 0 !important; padding: 20px 8px 18px !important; border-radius: 18px; border: 1px solid rgba(11, 61, 46, .12); background: #fff; font-size: 15px; font-weight: 800; line-height: 1.3; text-align: center; color: var(--green, #0b3d2e) !important; transition: background-color .25s, color .25s, border-color .25s; }
 .sv2 .sv2-legacy ul.sv2-pr-ind li::before { display: none; }
-@media (max-width: 991px) { .sv2 .sv2-legacy ul.sv2-pr-ind { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sv2 .sv2-legacy ul.sv2-pr-ind li i { font-size: 28px; line-height: 1; color: #b8302a; transition: color .25s; }
+@media (hover: hover) {
+  .sv2 .sv2-legacy ul.sv2-pr-ind li:hover { background: var(--green, #0b3d2e); border-color: var(--green, #0b3d2e); color: #fff !important; }
+  .sv2 .sv2-legacy ul.sv2-pr-ind li:hover i { color: #f29c90; }
+}
+@media (max-width: 1199px) { .sv2 .sv2-legacy ul.sv2-pr-ind { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 575px) { .sv2 .sv2-legacy ul.sv2-pr-ind { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .sv2 .sv2-legacy ul.sv2-pr-ind li { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .sv2 .sv2-legacy ul.sv2-pr-ind li, .sv2 .sv2-legacy ul.sv2-pr-ind li i { transition: none; } }
 .sv2 .sv2-legacy .sv2-pr-featured .pub-item a, .sv2 .sv2-legacy .sv2-pr-featured .sv2-pr-nolink { display: block; text-decoration: none !important; }
 .sv2 .sv2-legacy .sv2-pr-featured .pub-item .pub-item-img { display: flex; align-items: center; justify-content: center; }
 .sv2 .sv2-legacy .sv2-pr-featured .pub-item h3 { margin: 0 !important; padding: 12px 10px !important; border-top: 1px solid rgba(11, 61, 46, .08); background: rgba(11, 61, 46, .035); font: 800 14px/1.25 var(--font-heading) !important; letter-spacing: 0; color: var(--heading-c) !important; text-align: center; transition: color .25s, background .25s; }

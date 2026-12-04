@@ -32,9 +32,9 @@ class PrCoveragePageTest extends TestCase
         }
         $order = [];
         foreach ($x->query('//main/div[@data-sv2-legacy] | //main/section[contains(@class,"sv2-faq") or @id="hv2-blogs"]') as $n) $order[] = $n->getAttribute('id');
-        $this->assertSame(['sv2-pr-stats', 'sv2-pr-intro', 'sv2-pr-publications', 'sv2-pr-services', 'sv2-pr-industries', 'sv2-pr-featured-in',
+        $this->assertSame(['sv2-brands-we-work-with', 'sv2-pr-stats', 'sv2-pr-intro', 'sv2-pr-publications', 'sv2-pr-services', 'sv2-pr-industries', 'sv2-pr-featured-in',
             'sv2-pr-results', 'sv2-pr-process', 'sv2-pr-team', 'sv2-pr-why', 'sv2-pr-uae-coverage', 'sv2-pr-cost', 'sv2-what-our-clients-say',
-            'sv2-brands-we-work-with', 'sv2-faq', 'sv2-pr-quote-cta', 'hv2-blogs', 'sv2-pr-related-reading'], $order);
+            'sv2-faq', 'sv2-pr-quote-cta', 'hv2-blogs', 'sv2-pr-related-reading'], $order);
         $this->assertSame(1, $x->query('//main//cite[normalize-space(.)="Abhishek, DataMySite Marketing"]')->length);
         /* no word splitting on this heading: it read as "Brandsweworkwith" */
         $this->assertSame(0, $x->query('//main//div[@id="sv2-brands-we-work-with"]//h2[@data-split]')->length);
@@ -50,6 +50,11 @@ class PrCoveragePageTest extends TestCase
         $this->assertSame(['Media Relations', 'Press Release Writing and Distribution', 'Leadership and Executive Positioning', 'Corporate Communications',
             'Crisis Communication', 'Monthly PR Retainers'], $this->cells($x, '//main//div[@id="sv2-pr-services"]//h3'));
         $this->assertCount(12, $this->cells($x, '//main//ul[contains(@class,"sv2-pr-ind")]/li'));
+        $this->assertSame(12, $x->query('//main//ul[contains(@class,"sv2-pr-ind")]/li/i[contains(@class,"bi-")]')->length, 'one icon per industry tile (owner)');
+        /* the 2021 stat is laid out like the other three: number on top, label under it, without "since" (owner) */
+        $stat = $x->query('//main//div[@id="sv2-pr-stats"]//div[contains(@class,"hv2-stat ")][4]/div');
+        $this->assertSame(['hv2-stat-num hv2-display', 'hv2-stat-label'], array_map(fn ($n) => $n->getAttribute('class'), iterator_to_array($stat)));
+        $this->assertSame(['2021', 'Placing UAE coverage'], [trim($stat->item(0)->textContent), trim($stat->item(1)->textContent)]);
         $this->assertSame(['Brief (day 1 to 2).', 'Angle and outlet plan (day 3 to 5).', 'Writing and approval (week 2).', 'Pitching and placement (week 2 to 4).', 'Report.'],
             $this->cells($x, '//main//p[contains(@class,"sv2-step-title")]'));
         $table = '//main//div[@id="sv2-pr-cost"]//table';
@@ -74,8 +79,10 @@ class PrCoveragePageTest extends TestCase
     public function test_four_case_study_picks_and_old_copy_is_gone(): void
     {
         $x = $this->xpath($this->html(self::PATH));
-        $this->assertSame(['Century Financial', 'SKIN111', 'Dubai Duty Free', 'Aswaaq'], $this->cells($x, '//main//div[@id="sv2-pr-results"]//h3'));
-        $this->assertSame(0, $x->query('//main//*[contains(@class,"hv2-cs-viewport")]')->length, 'old case study slider');
+        /* the four picks in the large case-study slider (owner); no second slider from the old shared block */
+        $this->assertSame(['Century Financial', 'SKIN111', 'Dubai Duty Free', 'Aswaaq'], $this->cells($x, '//main//div[@id="sv2-pr-results"]//h3/span[1]'));
+        $this->assertSame(1, $x->query('//main//*[contains(@class,"hv2-cs-viewport")]')->length, 'one case study slider');
+        $this->assertSame(1, $x->query('//main//div[@id="sv2-pr-results"]/section[@id="hv2-cases"]//*[contains(@class,"hv2-cs-viewport")]')->length, 'home-v2.js drives #hv2-cases');
         $main = $x->query('//main')->item(0)->textContent;
         foreach (['PR guides', 'The Impact of', 'Why Choose Datamysite', 'Beyond Coverage', 'What a PR Retainer', 'Outlets We Work With', 'Available Publications',
                   'Khaleej Time ', '[Keep', '[Button', '[Link', '[H'] as $old) {
