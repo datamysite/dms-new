@@ -94,7 +94,7 @@ class SportPersonalitiesPageTest extends TestCase
         }
         /* owner: no source links on this page for now (2026-12-01) */
         $external = array_filter(iterator_to_array($x->query('//main//div[@data-sv2-legacy]//a[starts-with(@href,"http")]')),
-            fn ($a) => !preg_match('#//(localhost|DataMySite Marketing\.com|api\.whatsapp\.com)#', $a->getAttribute('href')));
+            fn ($a) => !preg_match('#//(localhost|datamysite.com|api\.whatsapp\.com)#', $a->getAttribute('href')));
         $this->assertSame([], $external, 'no external source links');
         $cards = '//main//div[@id="sv2-sports-guides"]//a[contains(@class,"hv2-blog")]';
         foreach (['//img', '//h3', '//p', '//small[contains(@class,"hv2-blog-meta")]'] as $part) $this->assertSame(4, $x->query($cards . $part)->length, "blog cards like the other pages: $part");
