@@ -28,7 +28,7 @@ class HumanBillboardsPageTest extends TestCase
         $this->assertSame('Human Billboard Advertising in Dubai', trim($h1->item(0)->textContent));
         $this->assertSame(0, $x->query('//main//h4|//main//h5')->length, 'no H4/H5 headings left');
         foreach (['Brands we work with', 'Walking, Backpack LED and Standing Billboards', 'Where Human Billboards Work in Dubai', 'Human Billboard Cost in Dubai',
-                  'Permits, Supervision and Proof', 'Why Book Human Billboards With DMS', 'Case Studies', 'What our customers say', 'Related Guides',
+                  'Permits, Supervision and Proof', 'Why Book Human Billboards With DataMySite Marketing', 'Case Studies', 'What our customers say', 'Related Guides',
                   'Human Billboard FAQs', 'Put Your Brand Where People Walk'] as $h2) {
             $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="' . $h2 . '"]')->length, "H2: $h2");
         }

@@ -29,7 +29,7 @@ class AltTextAndHeadingsTest extends TestCase
             }
         }
         $about = $this->html('/about-us');
-        $this->assertMatchesRegularExpression('#<img src="[^"]*public/about\.jpg(?:\?v=\d+)?" width="\d+" height="\d+"[^>]*alt="Why Brands Choose DMS"#', $about);
+        $this->assertMatchesRegularExpression('#<img src="[^"]*public/about\.jpg(?:\?v=\d+)?" width="\d+" height="\d+"[^>]*alt="Why Brands Choose DataMySite Marketing"#', $about);
     }
 
     public function test_client_logos_have_a_descriptive_alt_text_in_both_marquee_passes(): void
@@ -41,7 +41,7 @@ class AltTextAndHeadingsTest extends TestCase
             preg_match_all('#<img src="[^"]*clients-final/(\d+)\.(webp|png)(?:\?v=\d+)?" alt="([^"]*)"#', $html, $m, PREG_SET_ORDER);
             $this->assertCount(count($brands) * 2, $m, "$path shows every logo twice (endless loop)");
             foreach ($m as [$all, $no, $ext, $alt]) {
-                $this->assertStringContainsString('DataMySite client', $alt, "$path logo $no");
+                $this->assertStringContainsString('DataMySite Marketing client', $alt, "$path logo $no");
                 $this->assertStringContainsString(html_entity_decode($brands[(int) $no], ENT_QUOTES), html_entity_decode($alt, ENT_QUOTES), "$path logo $no");
             }
         }
@@ -62,7 +62,7 @@ class AltTextAndHeadingsTest extends TestCase
             foreach ($sliders as $slider) {
                 $alts = [];
                 foreach ($xp->query('.//div[contains(@class, "hv2-brand--lg") and not(@aria-hidden)]//img/@alt', $slider) as $a) {
-                    $alts[] = str_replace(' logo – DataMySite client', '', $a->nodeValue);
+                    $alts[] = str_replace(' logo – DataMySite Marketing client', '', $a->nodeValue);
                 }
                 $rowAlts[] = $alts;
             }

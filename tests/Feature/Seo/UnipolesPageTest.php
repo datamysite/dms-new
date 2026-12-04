@@ -27,7 +27,7 @@ class UnipolesPageTest extends TestCase
         $this->assertSame(1, $h1->length, 'exactly one H1');
         $this->assertSame('Unipole Advertising in Dubai', trim($h1->item(0)->textContent));
         $this->assertSame(0, $x->query('//main//h4|//main//h5')->length, 'no H4/H5 headings left');
-        foreach (['Brands we work with', 'Why Brands Book Unipoles', 'What You Get When You Book Unipoles with DMS', 'Unipole Formats',
+        foreach (['Brands we work with', 'Why Brands Book Unipoles', 'What You Get When You Book Unipoles with DataMySite Marketing', 'Unipole Formats',
                   'Digital Unipole Advertising in Dubai', 'Roads Where We Book Unipoles', 'Unipole Advertising Cost in Dubai', 'Unipole or Another Large Format?',
                   'How a Unipole Campaign Runs', 'Unipole Advertising Across the UAE', 'Case Studies', 'Unipole Advertising FAQs',
                   'Get a Shortlist of Available Unipoles'] as $h2) {

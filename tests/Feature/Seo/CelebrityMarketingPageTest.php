@@ -71,7 +71,7 @@ class CelebrityMarketingPageTest extends TestCase
     {
         $x = $this->xpath($this->html(self::PATH));
         $logos = array_map(fn ($n) => $n->getAttribute('alt'), iterator_to_array($x->query('(//main//div[@id="sv2-celebrity-brands"]//div[contains(concat(" ", normalize-space(@class), " "), " hv2-marquee-track ")])[1]//img')));
-        $this->assertSame(['Lenskart logo – DataMySite client', 'Dubai Duty Free logo – DataMySite client'], array_slice($logos, 0, 2));
+        $this->assertSame(['Lenskart logo – DataMySite Marketing client', 'Dubai Duty Free logo – DataMySite Marketing client'], array_slice($logos, 0, 2));
         $this->assertSame(['1,200+', '80+', '60', '5.0'], $this->cells($x, '//main//div[@id="sv2-celebrity-stats"]//div[contains(@class,"hv2-stat-num")]'));
         $this->assertSame(['Approx. avg. AED 100,000', 'Approx. avg. AED 300,000', 'Approx. avg. AED 1,000,000', 'Quoted per deal'],
             $this->cells($x, '//main//section[contains(@class,"sv2-cel-cost")]//tbody//td[2]'));

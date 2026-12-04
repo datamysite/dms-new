@@ -197,7 +197,7 @@ class CaseStudiesTest extends TestCase
         $first = v2_case_studies()[0];
         $this->assertSame('https://staging.datamysite.com/public/case-studies/v2/NIKE%20FINAL.pdf', $first['pdf_url']);
         $this->assertSame('public/case-studies/v2/cover/nike.jpg', $first['cover']);
-        $this->assertSame('NIKE FINAL × DMS case study cover', $first['alt']);
+        $this->assertSame('NIKE FINAL × DataMySite Marketing case study cover', $first['alt']);
     }
 
     private function cards(string $html): \DOMNodeList
@@ -235,7 +235,7 @@ class CaseStudiesTest extends TestCase
 
             $html = $this->html($path); /* also proves the cached section HTML follows the change */
             $this->assertSame(6, $this->cards($html)->length, "$path shows all 6 of its own");
-            $this->assertStringContainsString('<span>Own 6</span> x <span>DMS</span>', $html);
+            $this->assertStringContainsString('<span>Own 6</span> x <span>DataMySite Marketing</span>', $html);
             $this->assertStringNotContainsString('<span>Filler</span>', $html);
         }
     }
@@ -262,7 +262,7 @@ class CaseStudiesTest extends TestCase
             preg_match_all('#<img\b[^>]*(?:case-studies/v2/cover|storage/case-studies)/[^>]*>#', $html, $m);
             $this->assertCount($count, $m[0], $path);
             foreach ($m[0] as $img) {
-                $this->assertMatchesRegularExpression('#alt="[^"]+ × DMS case study cover"#u', $img, "$path alt");
+                $this->assertMatchesRegularExpression('#alt="[^"]+ × DataMySite Marketing case study cover"#u', $img, "$path alt");
                 $this->assertMatchesRegularExpression('#width="1080" height="605"#', $img, "$path has intrinsic size (no layout shift)");
             }
         }
@@ -274,7 +274,7 @@ class CaseStudiesTest extends TestCase
         $html = $this->html('/client-case-studies');
         $this->assertSame($list->count(), preg_match_all('#<a href="https://datamysite\.com/public/[^"]+\.pdf" target="_blank" rel="noopener"#', $html));
         foreach ($list as $c) {
-            $this->assertStringContainsString('<span>' . e($c->name) . '</span> x <span>DMS</span>', $html, $c->name);
+            $this->assertStringContainsString('<span>' . e($c->name) . '</span> x <span>DataMySite Marketing</span>', $html, $c->name);
         }
     }
 }

@@ -35,7 +35,7 @@ class SportPersonalitiesPageTest extends TestCase
         $this->assertSame(['sv2-sports-short-answer', 'sv2-why-sports-personalities-work-in-the-uae', 'sv2-matching-sport-to-audience',
             'sv2-sports-marketing-formats', 'sv2-athlete-endorsement-cost', 'sv2-how-we-sign-an-athlete', 'sv2-athlete-contracts',
             'sv2-athlete-endorsement-rules-uae', 'sv2-sports-expert-note', 'sv2-faq', 'sv2-sports-guides', 'sv2-sports-quote-cta'], $order);
-        $this->assertSame(1, $x->query('//main//cite[normalize-space(.)="Abhishek, DataMySite"]')->length);
+        $this->assertSame(1, $x->query('//main//cite[normalize-space(.)="Abhishek, DataMySite Marketing"]')->length);
     }
 
     public function test_sport_table_formats_steps_fees_and_rules(): void
@@ -84,7 +84,7 @@ class SportPersonalitiesPageTest extends TestCase
     {
         $html = $this->html(self::PATH);
         $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com' . self::PATH . '"', $html);
-        $this->assertStringContainsString('<title>Sports Celebrity Endorsements in Dubai | DataMySite</title>', $html);
+        $this->assertStringContainsString('<title>Sports Celebrity Endorsements in Dubai | DataMySite Marketing</title>', $html);
         $this->assertStringContainsString('Sign athletes for ads, endorsements and event appearances in Dubai and the UAE. Sports that suit your brand, AED fee tiers, contracts and UAE permits.', $html);
         $x = $this->xpath($html);
         $hrefs = array_map(fn ($n) => (string) parse_url($n->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//main//a[@href]')));
@@ -94,7 +94,7 @@ class SportPersonalitiesPageTest extends TestCase
         }
         /* owner: no source links on this page for now (2026-12-01) */
         $external = array_filter(iterator_to_array($x->query('//main//div[@data-sv2-legacy]//a[starts-with(@href,"http")]')),
-            fn ($a) => !preg_match('#//(localhost|datamysite\.com|api\.whatsapp\.com)#', $a->getAttribute('href')));
+            fn ($a) => !preg_match('#//(localhost|DataMySite Marketing\.com|api\.whatsapp\.com)#', $a->getAttribute('href')));
         $this->assertSame([], $external, 'no external source links');
         $cards = '//main//div[@id="sv2-sports-guides"]//a[contains(@class,"hv2-blog")]';
         foreach (['//img', '//h3', '//p', '//small[contains(@class,"hv2-blog-meta")]'] as $part) $this->assertSame(4, $x->query($cards . $part)->length, "blog cards like the other pages: $part");

@@ -28,13 +28,13 @@ class BridgeBannersPageTest extends TestCase
         $this->assertSame('Bridge Banner Advertising in Dubai', trim($h1->item(0)->textContent));
         $this->assertSame(0, $x->query('//main//h4')->length, 'no H4 headings left');
         foreach (['Bridge Banner Locations in Dubai', 'Brands we work with', 'Sizes and Formats', 'How to Choose the Right Bridge', 'Bridge Banner Advertising Cost in Dubai',
-                  'Permits and Lead Times', 'Designing a Bridge Banner That Gets Read', 'Bridge Banner vs Billboard vs Unipole', 'Why Book Your Bridge Banner With DMS',
+                  'Permits and Lead Times', 'Designing a Bridge Banner That Gets Read', 'Bridge Banner vs Billboard vs Unipole', 'Why Book Your Bridge Banner With DataMySite Marketing',
                   'Case Studies', 'What our customers say', 'Bridge Banner FAQs', "Get Your Brand Above Dubai's Busiest Roads"] as $h2) {
             $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="' . $h2 . '"]')->length, "H2: $h2");
         }
         $this->assertSame(1, $x->query('//main//h3[normalize-space(.)="From Booking to Going Live"]')->length);
         $this->assertSame(['Book your bridge', 'Permit', 'Printing', 'Installation'], $this->cells($x, '//main//p[contains(@class,"sv2-step-title")]'));
-        $this->assertSame(6, $x->query('//main//section[contains(@class,"sv2-why")]//article//h3')->length, 'six "why DMS" cards');
+        $this->assertSame(6, $x->query('//main//section[contains(@class,"sv2-why")]//article//h3')->length, 'six "why DataMySite Marketing" cards');
     }
 
     public function test_brands_strip_follows_the_hero_like_the_other_outdoor_pages(): void

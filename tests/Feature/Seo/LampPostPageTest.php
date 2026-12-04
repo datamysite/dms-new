@@ -27,7 +27,7 @@ class LampPostPageTest extends TestCase
         $this->assertSame(1, $h1->length, 'exactly one H1');
         $this->assertSame('Lamppost Advertising in Dubai', trim($h1->item(0)->textContent));
         $this->assertSame(0, $x->query('//main//h4|//main//h5')->length, 'no H4/H5 headings left');
-        foreach (['Brands we work with', 'Why Brands Book Lamp Posts in Dubai', 'What You Get When You Book Lamp Posts with DMS', 'Lamppost Advertising Formats',
+        foreach (['Brands we work with', 'Why Brands Book Lamp Posts in Dubai', 'What You Get When You Book Lamp Posts with DataMySite Marketing', 'Lamppost Advertising Formats',
                   'Roads and Areas We Book', 'How Many Poles Your Campaign Needs', 'Lamp Post Advertising Cost in Dubai', 'Lamp Posts or Billboards?',
                   'Permits, Lead Times and How a Campaign Runs', 'Artwork That Works on a Lamp Post', 'Lamppost Advertising Across the UAE', 'Case Studies',
                   'Lamppost Advertising FAQs', 'Get a Route Plan for Your Lamp Post Campaign'] as $h2) {

@@ -26,7 +26,7 @@ class PrCoveragePageTest extends TestCase
         $this->assertSame(['PR Agency Dubai'], $this->cells($x, '//h1'));
         foreach (['A Dubai PR Agency Built Around Media Placement', 'UAE Publications We Place Brands In', 'PR Services in Dubai', 'Industries We Work With',
                   'Where Our Clients Have Been Featured', 'PR Results for UAE Brands', 'How Our PR Service Works', 'Speak With Our PR Team',
-                  'Why Brands Pick DataMySite Over Other PR Agencies in Dubai', 'PR in Dubai, Abu Dhabi and Across the UAE', 'How Much Does a PR Agency in Dubai Cost?',
+                  'Why Brands Pick DataMySite Marketing Over Other PR Agencies in Dubai', 'PR in Dubai, Abu Dhabi and Across the UAE', 'How Much Does a PR Agency in Dubai Cost?',
                   'What Clients Say About Our PR Team', 'Brands We Work With', 'PR Agency FAQs', 'Ready to Be Featured?', 'Related Reading'] as $h2) {
             $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="' . $h2 . '"]')->length, "H2: $h2");
         }
@@ -35,7 +35,7 @@ class PrCoveragePageTest extends TestCase
         $this->assertSame(['sv2-pr-stats', 'sv2-pr-intro', 'sv2-pr-publications', 'sv2-pr-services', 'sv2-pr-industries', 'sv2-pr-featured-in',
             'sv2-pr-results', 'sv2-pr-process', 'sv2-pr-team', 'sv2-pr-why', 'sv2-pr-uae-coverage', 'sv2-pr-cost', 'sv2-what-our-clients-say',
             'sv2-brands-we-work-with', 'sv2-faq', 'sv2-pr-quote-cta', 'hv2-blogs', 'sv2-pr-related-reading'], $order);
-        $this->assertSame(1, $x->query('//main//cite[normalize-space(.)="Abhishek, DataMySite"]')->length);
+        $this->assertSame(1, $x->query('//main//cite[normalize-space(.)="Abhishek, DataMySite Marketing"]')->length);
         /* no word splitting on this heading: it read as "Brandsweworkwith" */
         $this->assertSame(0, $x->query('//main//div[@id="sv2-brands-we-work-with"]//h2[@data-split]')->length);
     }
@@ -66,7 +66,7 @@ class PrCoveragePageTest extends TestCase
         $this->assertSame(['Forbes', 'Gulf News', 'Khaleej Times', 'Arabian News', 'Arabian Business', 'Campaign Middle East', 'Communicate', 'Zawya'], array_slice($names, 0, 8));
         $this->assertSame(count($names), count(array_unique($names)), 'each outlet once');
         foreach ($x->query('//main//div[@data-sv2-legacy]//a[starts-with(@href,"http")]') as $a) {
-            if (preg_match('#//(localhost|datamysite\.com)[/:]#', $a->getAttribute('href') . '/')) continue;
+            if (preg_match('#//(localhost|datamysite.com)[/:]#', $a->getAttribute('href') . '/')) continue;
             $this->assertSame('_blank', $a->getAttribute('target'), $a->getAttribute('href'));
         }
     }
@@ -103,7 +103,7 @@ class PrCoveragePageTest extends TestCase
         $html = $this->html(self::PATH);
         $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com' . self::PATH . '"', $html);
         $this->assertStringContainsString('<title>PR Agency in Dubai | Media Coverage in UAE Publications</title>', $html);
-        $this->assertStringContainsString('DataMySite is a PR agency in Dubai placing brands in Forbes Middle East, Gulf News, Khaleej Times and 30+ outlets. Get a free PR plan in 60 minutes.', $html);
+        $this->assertStringContainsString('DataMySite Marketing is a PR agency in Dubai placing brands in Forbes Middle East, Gulf News, Khaleej Times and 30+ outlets. Get a free PR plan in 60 minutes.', $html);
         $x = $this->xpath($html);
         $hrefs = array_map(fn ($n) => (string) parse_url($n->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//main//a[@href]')));
         foreach (['/public-relations-pr-coverage/forbes', '/public-relations-pr-coverage/gulf-news', '/public-relations-pr-coverage/khaleej-time',

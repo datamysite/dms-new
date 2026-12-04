@@ -29,7 +29,7 @@ class FlyersDistributionPageTest extends TestCase
         $this->assertSame(0, $x->query('//main//h4|//main//h5')->length, 'no H4/H5 headings left');
         foreach (['Door to Door, Hand to Hand and Event Distribution', 'Brands we work with', 'Every Flyer Tracked by GPS', 'Areas We Cover in Dubai, Sharjah and Abu Dhabi',
                   'Flyer Distribution Cost in Dubai', 'Permits and the Consumer Protection Logo', 'How a Flyer Campaign Runs', 'What Response to Expect',
-                  'Why Run Your Flyer Campaign With DMS', 'Case Studies', 'What our customers say', 'Flyer Distribution Guides', 'Flyer Distribution FAQs',
+                  'Why Run Your Flyer Campaign With DataMySite Marketing', 'Case Studies', 'What our customers say', 'Flyer Distribution Guides', 'Flyer Distribution FAQs',
                   'Get Your Flyers Into the Right Hands'] as $h2) {
             $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="' . $h2 . '"]')->length, "H2: $h2");
         }
@@ -39,7 +39,7 @@ class FlyersDistributionPageTest extends TestCase
         $this->assertSame(['Tell us where you sell.', 'Design and print.', 'Permit and access.', 'Distribution.', 'GPS report.'],
             $this->cells($x, '//main//p[contains(@class,"sv2-step-title")]'));
         $this->assertSame(1, $x->query('//main//section[contains(@class,"sv2-process--five")]')->length, 'five-step timeline');
-        $this->assertSame(5, $x->query('//main//section[contains(@class,"sv2-why")]//article')->length, 'five "why DMS" points');
+        $this->assertSame(5, $x->query('//main//section[contains(@class,"sv2-why")]//article')->length, 'five "why DataMySite Marketing" points');
     }
 
     public function test_section_order_follows_the_brief(): void

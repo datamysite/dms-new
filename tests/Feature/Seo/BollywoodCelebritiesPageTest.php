@@ -41,7 +41,7 @@ class BollywoodCelebritiesPageTest extends TestCase
         $this->assertSame(['approx. AED 2,500,000', 'approx. AED 800,000', 'approx. AED 100,000', 'up to approx. AED 20,000'],
             $this->cells($x, '//main//section[contains(@class,"sv2-bw-cost")]//tbody//td[2]'));
         $this->assertStringContainsString('sv2-price-wrap', $x->query('//main//section[contains(@class,"sv2-bw-cost")]//h2/following-sibling::*[1]')->item(0)->getAttribute('class'), 'nothing between the heading and the table (owner)');
-        $this->assertSame(1, $x->query('//main//cite[normalize-space(.)="Abhishek, DataMySite"]')->length);
+        $this->assertSame(1, $x->query('//main//cite[normalize-space(.)="Abhishek, DataMySite Marketing"]')->length);
     }
 
     public function test_old_copy_slider_logos_and_brief_notes_are_gone(): void
@@ -73,7 +73,7 @@ class BollywoodCelebritiesPageTest extends TestCase
     {
         $html = $this->html(self::PATH);
         $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com' . self::PATH . '"', $html);
-        $this->assertStringContainsString('<title>Bollywood Celebrity Ads in Dubai | Book a Star | DataMySite</title>', $html);
+        $this->assertStringContainsString('<title>Bollywood Celebrity Ads in Dubai | Book a Star | DataMySite Marketing</title>', $html);
         $this->assertStringContainsString('Book Bollywood stars for ads and brand endorsements in Dubai and the UAE. See AED fee tiers, usage rights, UAE permits and how a deal comes together.', $html);
         $x = $this->xpath($html);
         $hrefs = array_map(fn ($n) => (string) parse_url($n->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//main//a[@href]')));

@@ -65,7 +65,7 @@ class ChatWidgetTest extends TestCase
             'whatsappNumber: "971525287259"',
             'supportPhone: "+971 52 528 7259"',
             'connectAfterMessages: 2',
-            'whatsappGreeting: "Hi DataMySite team, I\'d like to talk about my marketing."',
+            'whatsappGreeting: "Hi DataMySite Marketing team, I\'d like to talk about my marketing."',
             "apiBase: (function(){ var m=document.querySelector('meta[name=\"home_url\"]')",
             'Powered by',
         ] as $needle) {
@@ -105,7 +105,7 @@ class ChatWidgetTest extends TestCase
     public function test_copy_labels_and_zones_of_the_new_design(): void
     {
         $w = $this->widget();
-        foreach (['ASK AVA AI', 'GREETING', 'TOPICS', 'GET IN TOUCH', 'ONLINE', 'Usually replies instantly', 'Ava · datamysite', 'Type your message…', 'Powered by <b>Claude</b> · DataMySite', 'Chat on WhatsApp', 'WhatsApp us', 'Call us'] as $text) {
+        foreach (['ASK AVA AI', 'GREETING', 'TOPICS', 'GET IN TOUCH', 'ONLINE', 'Usually replies instantly', 'Ava · DataMySite Marketing', 'Type your message…', 'Powered by <b>Claude</b> · DataMySite Marketing', 'Chat on WhatsApp', 'WhatsApp us', 'Call us'] as $text) {
             $this->assertTrue(str_contains($w, $text) || str_contains($w, str_replace('<b>', '', $text)), "missing: $text");
         }
         foreach (['dms-h-wa', 'dms-h-call', 'dms-reset', 'dms-strip'] as $id) {
