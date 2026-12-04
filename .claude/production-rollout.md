@@ -38,7 +38,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30; UX changes 2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
 | 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Live (2026-12-01)**; see "Release 2" |
 | 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
-| 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04) | Done (2026-12-04) | **Live (2026-12-04)**; see "Release 3" |
+| 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04; 4 UX changes after the release) | Done (2026-12-04); **UX changes pending** | **Live (2026-12-04)**; see "Release 3". **UX changes pending** (section 14) |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -707,6 +707,13 @@ Already there (leave as is): `styles`.
 - **Confirm before release:** 1,000+ features, since 2021, 60-minute reply, 2M+ / 1.8M+ monthly readers; price averages (the linked cost guide gives ranges). `/luxury-pr-agency-...` and the best-agencies post must be published on the server.
 
 **PageSpeed round, 2026-12-04 (code `116239f` and the three rows live on staging; all 36 rows identical to local):** owner's UI report: mobile SI 4.1, desktop 1.9. Rows `pr-intro`, `pr-publications` (new `-w720` in `srcset`) and `pr-services` (56 px icons, `srcset` 2x). **Deploy the files first** (`service-new/{content-marketing,forbes,gulf-news,khaleej-time}-w720.webp`, `img/pr/pr-icon*-w56.webp`, recompressed `content-marketing-w960` / `khaleej-time-w960` / `pr-icon*`, `service-v2.js` + `.min` + manifest), **then update those three rows.** `service-v2.js`: "See More" lists are measured only near the screen (was a forced reflow at start-up). Left as is: render-blocking CSS and unused CSS (the critical/async CSS mode measured worse). Mobile filmstrip: finished first screen in one paint at about 2.6 s. After the rows, 3 runs: mobile 97 / 96 / 97 (FCP 1.4, LCP 2.1 s, TBT 0-50 ms, CLS 0, SI 3.8 / 4.1 / 3.7 s), desktop 97 / 93 / 98 (LCP 0.4 s, TBT 100 / 160 / 60 ms, SI 1.6 / 1.9 / 1.6 s): the image notice is gone, **Speed Index is still over the limits**. Follow-up (in `c5422e0`, live): the side-decoration pass on text-only pages no longer measures every element (`buildMarks` in `service-v2.js`, 34 ms of forced reflow on desktop).
+
+**Owner UX changes, 2026-12-04, after the release: LOCAL DB only. Staging and production rows are still the old version.**
+- `brands-we-work-with`: `sort_order` 48 → 22 (right after the hero).
+- `pr-stats`: the 2021 box has the layout of the other three (number on top), label "Placing UAE coverage" (no "since"); no `data-count` (it would print "2,021"). Class `sv2-pr-since` and its CSS are gone.
+- `pr-industries`: one icon per `li` (icons from `bi-v2.css`), tiles in the look of the celebrity industry tiles, 6 / 4 / 2 columns, no text panel (owner).
+- `pr-results`: the large case-study slider (`section#hv2-cases`, driven by `home-v2.js`) with the same four picks. Rows may not add `@php` blocks through the API, so the list is written twice in the row.
+- **Order:** deploy the code first (`service-v2.css` + `.min` + manifest, test), then copy these four rows by `section_key` (the first needs `sort_order` only) and clear the cache.
 
 ## Case studies from the database (all service pages), 2026-11-30
 
