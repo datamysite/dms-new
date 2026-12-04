@@ -205,7 +205,7 @@
 			/* no alt attribute at all -> derive a readable one from the file name (existing alt text, even empty/decorative, is kept) */
 			if (!preg_match('#\salt\s*=#i', $tag)) {
 				$altFile = preg_match('#([^/"\'?\s]+?)(?:-w\d+)?\.(?:jpe?g|png|webp|gif|svg)(?:\?[^"\']*)?["\']#i', $tag, $af) ? trim(preg_replace('#[-_\s]+#', ' ', $af[1])) : '';
-				$tag = preg_replace('#^<img\b#i', '<img alt="' . e($altFile !== '' ? ucfirst($altFile) : 'DataMySite') . '"', $tag);
+				$tag = preg_replace('#^<img\b#i', '<img alt="' . e($altFile !== '' ? ucfirst($altFile) : 'DataMySite Marketing') . '"', $tag);
 			}
 			/* images are cached for a year under the same URL (browser + CDN) and database rows link them without a version: add ?v=<file time>
 			   to every local WebP in src / srcset, so a recompressed file reaches visitors without editing any row */
@@ -438,7 +438,7 @@
 					<h2 class="hv2-display hv2-h2" data-split>Brands we <span class="hv2-outline">work with</span></h2>
 				</div>
 				<div class="hv2-head-side" data-reveal="up" data-delay="2">
-					<p class="hv2-lead">At DataMySite, we are proud to partner with a diverse range of clients across various industries, from startups to established global brands.</p>
+					<p class="hv2-lead">At DataMySite Marketing, we are proud to partner with a diverse range of clients across various industries, from startups to established global brands.</p>
 				</div>
 			</div>
 		</div>
@@ -455,7 +455,7 @@
 					<h2 class="hv2-display hv2-h2" data-split>Case <span class="hv2-outline">Studies</span></h2>
 				</div>
 				<div class="hv2-head-side" data-reveal="up" data-delay="2">
-					<p class="hv2-lead">At <strong>DataMySite</strong>, we believe in transparency and trust. Sharing case studies allows us to demonstrate the tangible impact of our marketing and advertising solutions.</p>
+					<p class="hv2-lead">At <strong>DataMySite Marketing</strong>, we believe in transparency and trust. Sharing case studies allows us to demonstrate the tangible impact of our marketing and advertising solutions.</p>
 					<div class="hv2-cs-controls">
 						<div class="hv2-cs-nav">
 							<button type="button" class="hv2-nav-btn hv2-cs-prev" aria-label="Previous case study"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
@@ -478,7 +478,7 @@
 							<span class="hv2-case-panel" data-label="View case study" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
 						</div>
 						{{-- same card heading text as the live page (the name is already in the cover image, so it is visually hidden) --}}
-						<h3 class="sv2-sr"><span>{{ $case['name'] }}</span> x <span>DMS</span> |  Case Study</h3>
+						<h3 class="sv2-sr"><span>{{ $case['name'] }}</span> x <span>DataMySite Marketing</span> |  Case Study</h3>
 					</a>
 				@endforeach
 			</div>

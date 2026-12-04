@@ -55,7 +55,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <img src="https://datamysite.com/public/assets/img/logo.png" alt="DataMySite Logo" height="60px">
+            <img src="https://datamysite.com/public/assets/img/logo.png" alt="DataMySite Marketing Logo" height="60px">
             <hr>
             <div class="header-title">Thank You for Contacting Us!</div>
         </div>
@@ -67,10 +67,10 @@
             <p style="margin-bottom: 0;">📞 <strong>Phone:</strong> <a href="tel:042957001">042 957 001</a></p>
             <p style="margin-top: 0;">📧 <strong>Email:</strong> <a href="mailto:contact@datamysite.com">contact@datamysite.com</a></p>
             <p>We look forward to connecting with you!</p>
-            <p>You can also have a look at our services here: <a href="https://datamysite.com/services">DataMySite's Services</a></p>
+            <p>You can also have a look at our services here: <a href="https://datamysite.com/services">DataMySite Marketing's Services</a></p>
         </div>
         <div class="footer">
-            &copy; {{date('Y')}} DataMySite. All Rights Reserved.
+            &copy; {{date('Y')}} DataMySite Marketing. All Rights Reserved.
         </div>
     </div>
 </body>

@@ -150,7 +150,7 @@
 			<div class="abv-intro-grid">
 				<div class="abv-story" data-reveal="up" data-delay="1">
 					<p>
-						Founded in 2021 and proudly based in Dubai, UAE, DataMySite is a full-service marketing and media agency delivering results-driven solutions for ambitious brands. Over the past 5+ years, we have been providing high-quality marketing and advertising services, supported by a team with 20+ years of combined industry experience across marketing strategy, media planning, and brand growth.
+						Founded in 2021 and proudly based in Dubai, UAE, DataMySite Marketing is a full-service marketing and media agency delivering results-driven solutions for ambitious brands. Over the past 5+ years, we have been providing high-quality marketing and advertising services, supported by a team with 20+ years of combined industry experience across marketing strategy, media planning, and brand growth.
 						<br><br>
 						We specialize in high-impact advertising solutions designed to cut through market noise and create lasting brand influence. Our expertise spans brand storytelling, experiential marketing, and multi-channel media execution, ensuring your brand doesn’t just participate in the conversation—it leads it.
 					</p>
@@ -187,7 +187,7 @@
 					<span class="hv2-eyebrow" data-reveal="up">Our Clients</span>
 					<h2 class="hv2-display hv2-h2" data-split>Brands we <span class="hv2-outline">work with</span></h2>
 				</div>
-				<p class="hv2-lead" data-reveal="up" data-delay="2">At DataMySite, we are proud to partner with a diverse range of clients across various industries, from startups to established global brands.</p>
+				<p class="hv2-lead" data-reveal="up" data-delay="2">At DataMySite Marketing, we are proud to partner with a diverse range of clients across various industries, from startups to established global brands.</p>
 			</div>
 		</div>
 		@include('web.home-v2.clients-marquee')
@@ -204,7 +204,7 @@
 			<div class="abv-head abv-head--center">
 				<span class="hv2-eyebrow" data-reveal="up">Our Successful Projects</span>
 				<h2 class="hv2-display hv2-h2" data-split>Our Successful <span class="hv2-outline">Projects</span></h2>
-				<p class="abv-sub" data-reveal="up" data-delay="1">Every great brand has a story. At <strong>DataMySite</strong>, we help you write the next chapter with powerful campaigns across billboards, DOOH, influencer marketing, PR coverage, lead generation, event marketing, and sponsorships. Your success story starts here.</p>
+				<p class="abv-sub" data-reveal="up" data-delay="1">Every great brand has a story. At <strong>DataMySite Marketing</strong>, we help you write the next chapter with powerful campaigns across billboards, DOOH, influencer marketing, PR coverage, lead generation, event marketing, and sponsorships. Your success story starts here.</p>
 			</div>
 			<div class="abv-counters">
 				@foreach([[1219, 'Succesful Project'], [20, 'Team Experience'], [5, 'Winning Awards'], [81, 'Satisfied Clients']] as $k => $c)
@@ -229,7 +229,7 @@
 			<div class="abv-head abv-head--center">
 				<span class="hv2-eyebrow" data-reveal="up">Case Studies</span>
 				<h2 class="hv2-display hv2-h2" data-split>Case <span class="hv2-outline">Studies</span></h2>
-				<p class="abv-sub" data-reveal="up" data-delay="1">At <strong>DataMySite</strong>, we believe in transparency and trust. Sharing case studies allows us to demonstrate the tangible impact of our marketing and advertising solutions.</p>
+				<p class="abv-sub" data-reveal="up" data-delay="1">At <strong>DataMySite Marketing</strong>, we believe in transparency and trust. Sharing case studies allows us to demonstrate the tangible impact of our marketing and advertising solutions.</p>
 			</div>
 			<div class="abv-cs-grid" id="abv-cs-grid">
 				@foreach($abvCases as $c)
@@ -239,7 +239,7 @@
 								<img {!! v2_img($c['cover'], '(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 24vw') !!} class="{{ $loop->iteration % 2 ? 'case-studies-img' : 'case-studies-img-even' }}" alt="{{ $c['alt'] }}" loading="lazy">
 								<span class="abv-cs-go" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
 							</span>
-							<h3><span>{{ $c['name'] }}</span> x <span>DMS</span> |  Case Study</h3>
+							<h3><span>{{ $c['name'] }}</span> x <span>DataMySite Marketing</span> |  Case Study</h3>
 						</a>
 					</div>
 				@endforeach
@@ -258,10 +258,10 @@
 		</div>
 		<div class="hv2-container abv-why-grid">
 			<div class="abv-why-img" data-reveal="up">
-				<span class="abv-why-frame hv2-media"><img {!! v2_img('public/about.jpg', '(max-width: 991px) 92vw, 46vw') !!} alt="Why Brands Choose DMS" loading="lazy"></span>
+				<span class="abv-why-frame hv2-media"><img {!! v2_img('public/about.jpg', '(max-width: 991px) 92vw, 46vw') !!} alt="Why Brands Choose DataMySite Marketing" loading="lazy"></span>
 			</div>
 			<div class="abv-why-copy">
-				<h2 class="hv2-display hv2-h2" data-split>Why Brands Choose <span class="hv2-outline">DataMySite</span></h2>
+				<h2 class="hv2-display hv2-h2" data-split>Why Brands Choose <span class="hv2-outline">DataMySite Marketing</span></h2>
 				<ul class="abv-ticks">
 					<li data-reveal="up" data-delay="1">Multi-channel expertise in both traditional and digital media</li>
 					<li data-reveal="up" data-delay="2">Access to premium media networks across the MENA region</li>
@@ -352,7 +352,7 @@
 		<div class="hv2-container">
 			<div class="abv-head" data-reveal="up">
 				<h2 class="hv2-display hv2-h2" data-split>Partner <span class="hv2-outline">With Us</span></h2>
-				<p class="abv-sub abv-sub--left">At <strong>DataMySite</strong>, we're not just another agency — we’re your <strong>marketing growth partner</strong>. Whether you're looking to launch your brand, scale your reach, or dominate your market, we’re ready to help you make an impact.<br><br>
+				<p class="abv-sub abv-sub--left">At <strong>DataMySite Marketing</strong>, we're not just another agency — we’re your <strong>marketing growth partner</strong>. Whether you're looking to launch your brand, scale your reach, or dominate your market, we’re ready to help you make an impact.<br><br>
 				<strong>Let’s talk</strong> — and let’s bring your brand to life.</p>
 			</div>
 			<div class="abv-partner-grid">

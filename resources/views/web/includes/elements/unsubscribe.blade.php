@@ -55,7 +55,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <img src="https://datamysite.com/public/assets/img/logo.png" alt="DataMySite Logo" height="60px">
+            <img src="https://datamysite.com/public/assets/img/logo.png" alt="DataMySite Marketing Logo" height="60px">
             <hr>
             <div class="header-title">You’ve Successfully Unsubscribed</div>
         </div>
@@ -75,7 +75,7 @@
             </p>
         </div>
         <div class="footer">
-            &copy; 2025 DataMySite. All Rights Reserved.
+            &copy; 2025 DataMySite Marketing. All Rights Reserved.
         </div>
     </div>
 </body>

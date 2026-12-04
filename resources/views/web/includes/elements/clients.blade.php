@@ -8,7 +8,7 @@
                 <h2 class="clients-title">Brands we work with</h2>
             </div>
             <p class="clients-desc">
-                At DataMySite, we are proud to partner with a diverse range of clients across various industries, from startups to established global brands.
+                At DataMySite Marketing, we are proud to partner with a diverse range of clients across various industries, from startups to established global brands.
             </p>
         </div><!-- End Section Header -->
 

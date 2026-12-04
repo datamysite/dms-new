@@ -76,7 +76,7 @@ class BlogController extends Controller
                                         ->orderBy('created_at', 'desc')
                                         ->paginate(25);
                 $data['ametaTags'] = [
-                    'title' => ucwords($tag->tag).' - DataMySite Tag Archives',
+                    'title' => ucwords($tag->tag).' - DataMySite Marketing Tag Archives',
                     'keywords' => $tag->tag,
                     'description' => $rdata->description
                 ];
@@ -166,7 +166,7 @@ class BlogController extends Controller
                                         ->paginate(25);
 
                 $data['ametaTags'] = [
-                    'title' => ucwords($tag->tag).' - DataMySite Tag Archives',
+                    'title' => ucwords($tag->tag).' - DataMySite Marketing Tag Archives',
                     'keywords' => $tag->tag,
                     'description' => $rdata->description
                 ];

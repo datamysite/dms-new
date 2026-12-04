@@ -29,8 +29,8 @@ class EnquiryController extends Controller
 
 
 
-        $mail = Mailer::sendMail('Thank You for Contacting Us | DMS', array($data['email']), 'DMS', 'web.emails.response', $data);
-        $mail = Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DMS', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com'], 'DMS', 'web.emails.enquiry', $data);
+        $mail = Mailer::sendMail('Thank You for Contacting Us | DataMySite Marketing', array($data['email']), 'DataMySite Marketing', 'web.emails.response', $data);
+        $mail = Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DataMySite Marketing', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com'], 'DataMySite Marketing', 'web.emails.enquiry', $data);
 
 
         $response['success'] = 'success';
@@ -57,8 +57,8 @@ class EnquiryController extends Controller
 
 
 
-        $mail = Mailer::sendMail('Thank You for Contacting Us | DMS', array($data['email']), 'DMS', 'web.emails.response', $data);
-        $mail = Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DMS', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com'], 'DMS', 'web.emails.enquiry', $data);
+        $mail = Mailer::sendMail('Thank You for Contacting Us | DataMySite Marketing', array($data['email']), 'DataMySite Marketing', 'web.emails.response', $data);
+        $mail = Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DataMySite Marketing', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com'], 'DataMySite Marketing', 'web.emails.enquiry', $data);
 
 
         $response['success'] = 'success';
@@ -86,8 +86,8 @@ class EnquiryController extends Controller
         $n->preferred_dates = $data['dates'] === '' ? null : $data['dates'];
         $n->save();
 
-        $confirmed = Mailer::sendMail('Thank You for Contacting Us | DMS', array($data['email']), 'DMS', 'web.emails.response', $data);
-        Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DMS', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com'], 'DMS', 'web.emails.enquiry', $data);
+        $confirmed = Mailer::sendMail('Thank You for Contacting Us | DataMySite Marketing', array($data['email']), 'DataMySite Marketing', 'web.emails.response', $data);
+        Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DataMySite Marketing', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com'], 'DataMySite Marketing', 'web.emails.enquiry', $data);
 
         // reference + whether the visitor's confirmation email really went out: the thank-you popup shows both
         return response()->json([
@@ -118,8 +118,8 @@ class EnquiryController extends Controller
         }
 
 
-        $mail = Mailer::sendMail('Thank You for Contacting Us | DMS', array($data['email']), 'DMS', 'web.emails.response', $data);
-        $mail = Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DMS', $recep, 'DMS', 'web.emails.enquiry', $data);
+        $mail = Mailer::sendMail('Thank You for Contacting Us | DataMySite Marketing', array($data['email']), 'DataMySite Marketing', 'web.emails.response', $data);
+        $mail = Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DataMySite Marketing', $recep, 'DataMySite Marketing', 'web.emails.enquiry', $data);
 
 
         $response['success'] = 'success';

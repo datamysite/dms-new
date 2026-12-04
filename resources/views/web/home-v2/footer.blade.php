@@ -13,8 +13,8 @@
 
 	<div class="hs-wrap hs-foot-grid">
 		<div class="hs-foot-brand">
-			<a href="{{ v2_url(route('home')) }}" class="hs-foot-logo" aria-label="DataMySite — Home">
-				<img src="{{ v2_asset('assets/img/logo-white.webp', false) }}" alt="DataMySite" width="150" height="88" loading="lazy">
+			<a href="{{ v2_url(route('home')) }}" class="hs-foot-logo" aria-label="DataMySite Marketing — Home">
+				<img src="{{ v2_asset('assets/img/logo-white.webp', false) }}" alt="DataMySite Marketing" width="150" height="88" loading="lazy">
 			</a>
 			<p>Smarter Marketing, Better Outcomes. Boost your brand’s visibility and campaign performance across Dubai and the UAE.</p>
 			@php
@@ -111,7 +111,7 @@
 
 	<div class="hs-foot-bar">
 		<div class="hs-wrap">
-			<p>© {{ date('Y') }} <strong>DataMySite</strong>. All rights reserved.</p>
+			<p>© {{ date('Y') }} <strong>DataMySite Marketing</strong>. All rights reserved.</p>
 			<p>Powered by <a href="https://daralafkarmarketing.ae/" target="_blank" rel="noopener"><strong>Dar Alafkar Marketing LLC.</strong></a></p>
 		</div>
 	</div>

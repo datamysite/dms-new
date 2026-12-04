@@ -137,6 +137,7 @@ class PrCoveragePageTest extends TestCase
         $js = file_get_contents(public_path('assets/js/service-v2.js'));
         $this->assertStringContainsString('near.observe(sm.previousElementSibling)', $js, '"See More" lists are measured only near the screen');
         $this->assertStringNotContainsString('setTimeout(smCheck', $js, 'no layout read at start-up');
+        $this->assertStringContainsString('if (textOnly) { buildMarks(); return; }', $js, 'clean pages place the page-name text without the measuring pass');
     }
 
     public function test_image_alt_lazy_loading_and_subset_icons(): void

@@ -90,7 +90,7 @@
 
               <p style="margin-bottom:0;">
                 Regards,<br />
-                <strong>DMS Team</strong>
+                <strong>DataMySite Marketing Team</strong>
               </p>
 
             </td>
@@ -99,7 +99,7 @@
           <!-- Footer -->
           <tr>
             <td align="center" bgcolor="#0b1f3a" style="padding:20px; color:#cccccc; font-size:13px;">
-              © 2026 DMS Team. All rights reserved.
+              © 2026 DataMySite Marketing Team. All rights reserved.
             </td>
           </tr>
 

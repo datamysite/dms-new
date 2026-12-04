@@ -157,7 +157,7 @@ if (!function_exists('v2_clients')) {
 			$list[$no] = [
 				'name' => $name,
 				'src'  => $url($full),
-				'alt'  => $name . ' logo – DataMySite client',
+				'alt'  => $name . ' logo – DataMySite Marketing client',
 				'srcset' => is_file(public_path($small)) ? $url($small) . ' 200w, ' . $url($full) . ' 300w' : null,
 			];
 		}
@@ -250,7 +250,7 @@ if (!function_exists('v2_case_studies')) {
 				'pdf_url'   => \Illuminate\Support\Facades\URL::to('/' . implode('/', array_map('rawurlencode', explode('/', $c['pdf'])))),
 				'cover'     => $c['cover'],
 				'cover_url' => \Illuminate\Support\Facades\URL::to('/' . $c['cover']),
-				'alt'       => $c['name'] . ' × DMS case study cover',
+				'alt'       => $c['name'] . ' × DataMySite Marketing case study cover',
 			];
 		}
 		return $out;
@@ -271,7 +271,7 @@ if (!function_exists('v2_case_studies_named')) {
 				'name'    => $c['name'],
 				'pdf_url' => \Illuminate\Support\Facades\URL::to('/' . implode('/', array_map('rawurlencode', explode('/', $c['pdf'])))),
 				'cover'   => $c['cover'],
-				'alt'     => $c['name'] . ' × DMS case study cover',
+				'alt'     => $c['name'] . ' × DataMySite Marketing case study cover',
 			];
 		}
 		return $out;

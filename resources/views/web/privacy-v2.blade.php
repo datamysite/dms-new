@@ -76,7 +76,7 @@
 			<aside class="plv-toc" id="plv-toc" aria-label="Contents" hidden><p class="plv-toc-label">Contents</p><ol></ol></aside>
 			<article class="plv-article" id="plv-article" data-reveal="up">
                     <p>
-                        Welcome to <strong>DMS(DataMySite)</strong> Your privacy is critically important to us. <strong>DMS(DataMySite)</strong>, Dubai, UAE is committed to protecting your personal information and your right to privacy. If you have any questions or concerns about our policy or our practices with regards to your personal information, please contact us at <a href="mailto:{{ v2_biz('email') }}">{{ v2_biz('email') }}</a>. By using our website, you’re agreeing to be bound by this Policy. If you do not agree with the terms of this privacy policy, please do not access the site.
+                        Welcome to <strong>DataMySite Marketing</strong> Your privacy is critically important to us. <strong>DataMySite Marketing</strong>, Dubai, UAE is committed to protecting your personal information and your right to privacy. If you have any questions or concerns about our policy or our practices with regards to your personal information, please contact us at <a href="mailto:{{ v2_biz('email') }}">{{ v2_biz('email') }}</a>. By using our website, you’re agreeing to be bound by this Policy. If you do not agree with the terms of this privacy policy, please do not access the site.
                     </p>
                     <h2>1. Information We Collect</h2>
                     
@@ -99,7 +99,7 @@
                     For legal reasons, including to meet government regulations or law enforcement requests.</p>
                     <h2>4. Third-Party Services</h2>
 
-                    <p>Our Site may contain links to third-party websites or services that are not owned or controlled by <strong>DMS(DataMySite)</strong>. We are not responsible for the privacy practices of these third-party entities.</p>
+                    <p>Our Site may contain links to third-party websites or services that are not owned or controlled by <strong>DataMySite Marketing</strong>. We are not responsible for the privacy practices of these third-party entities.</p>
                     <h2>5. Security</h2>
 
                     <p>We strive to protect your personal information through a system of organizational and technical security measures.</p>

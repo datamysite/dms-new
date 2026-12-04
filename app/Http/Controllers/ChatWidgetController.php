@@ -210,7 +210,7 @@ class ChatWidgetController extends Controller
             'to'       => $to,
             'reply_to' => $lead['email'],
             'subject'  => 'New lead: ' . ($lead['name'] ?? 'website visitor'),
-            'html'     => '<h2>New lead from the Data My Site chat</h2>' . $rows,
+            'html'     => '<h2>New lead from the DataMySite Marketing chat</h2>' . $rows,
         ]);
     }
 }

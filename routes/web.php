@@ -56,7 +56,7 @@ Route::get('/broker-growth-mailer', function(){
 
     $email = filter_var($_GET['email'], FILTER_VALIDATE_EMAIL);
     $data = array('name', $_GET['name']);
-    $mail = Mailer::sendMail('Thank you for confirming your attendance for the Business Networking Session | DMS x Forex.com', array($email), 'DMS', 'web.emails.broker-mailer', $data);
+    $mail = Mailer::sendMail('Thank you for confirming your attendance for the Business Networking Session | DataMySite Marketing x Forex.com', array($email), 'DataMySite Marketing', 'web.emails.broker-mailer', $data);
 
     return redirect('https://broker-growth.datamysite.com/');
 });

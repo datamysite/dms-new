@@ -270,7 +270,7 @@
         'publisher' => [
             '@type' => 'Organization',
             '@id' => $siteUrl . '/#organization',
-            'name' => 'DataMySite',
+            'name' => 'DataMySite Marketing',
             'url' => $siteUrl,
             'logo' => [
                 '@type' => 'ImageObject',

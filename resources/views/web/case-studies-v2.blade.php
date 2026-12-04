@@ -149,8 +149,8 @@
 		<div class="hv2-container csv-intro-grid">
 			<div class="csv-intro-copy">
 				<span class="hv2-eyebrow" data-reveal="up">Client Case Studies</span>
-				<h2 class="hv2-display hv2-h2" data-split>Why Does DataMySite Share <span class="hv2-outline">Case Studies?</span></h2>
-				<p data-reveal="up" data-delay="1">At DataMySite, we believe in transparency and trust. Sharing case studies allows us to demonstrate the tangible impact of our marketing and advertising solutions. They provide a clear, evidence-based view of how we address specific business challenges and deliver measurable results.
+				<h2 class="hv2-display hv2-h2" data-split>Why Does DataMySite Marketing Share <span class="hv2-outline">Case Studies?</span></h2>
+				<p data-reveal="up" data-delay="1">At DataMySite Marketing, we believe in transparency and trust. Sharing case studies allows us to demonstrate the tangible impact of our marketing and advertising solutions. They provide a clear, evidence-based view of how we address specific business challenges and deliver measurable results.
 					<br>
 				By showcasing real-world success stories, we aim to:</p>
 			</div>
@@ -191,7 +191,7 @@
 								<span class="csv-card-no hv2-display" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
 								<span class="csv-card-go" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
 							</span>
-							<h3><span>{{ $c['name'] }}</span> x <span>DMS</span> |  Case Study</h3>
+							<h3><span>{{ $c['name'] }}</span> x <span>DataMySite Marketing</span> |  Case Study</h3>
 						</a>
 					</div>
 				@endforeach
@@ -215,12 +215,12 @@
 			<article class="csv-why-card" data-tilt data-tilt-max="4" data-reveal="up" data-delay="1">
 				<span class="csv-why-no hv2-display" aria-hidden="true">01</span>
 				<h2>Transforming Brands Through Comprehensive Marketing Solutions</h2>
-				<p>At DataMySite, we offer a full suite of marketing and advertising services designed to drive measurable results. From digital advertising to outdoor campaigns, public relations to influencer marketing, we help brands stand out in a competitive market. Below, we highlight the before-and-after transformations our clients experienced through our tailored marketing solutions in Dubai, UAE.</p>
+				<p>At DataMySite Marketing, we offer a full suite of marketing and advertising services designed to drive measurable results. From digital advertising to outdoor campaigns, public relations to influencer marketing, we help brands stand out in a competitive market. Below, we highlight the before-and-after transformations our clients experienced through our tailored marketing solutions in Dubai, UAE.</p>
 			</article>
 			<article class="csv-why-card csv-why-card--hot" data-tilt data-tilt-max="4" data-reveal="up" data-delay="2">
 				<span class="csv-why-no hv2-display" aria-hidden="true">02</span>
-				<h2>Why Choose DataMySite?</h2>
-				<p>Through our comprehensive marketing and advertising services, we help businesses in Dubai achieve remarkable results. Whether you're looking to enhance your online presence with digital advertising, build brand recognition through outdoor ads, or generate qualified leads through event marketing, DataMySite has the expertise to drive success.</p>
+				<h2>Why Choose DataMySite Marketing?</h2>
+				<p>Through our comprehensive marketing and advertising services, we help businesses in Dubai achieve remarkable results. Whether you're looking to enhance your online presence with digital advertising, build brand recognition through outdoor ads, or generate qualified leads through event marketing, DataMySite Marketing has the expertise to drive success.</p>
 			</article>
 		</div>
 	</section>

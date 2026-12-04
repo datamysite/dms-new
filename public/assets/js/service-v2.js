@@ -324,7 +324,33 @@
       });
     };
 
+    /* text-only pages need just the page name on the two tallest sections: their sizes come from observer entries, so nothing
+       forces a layout (the full measuring pass below read every element: PageSpeed "forced reflow") */
+    var buildMarks = function () {
+      if (!('IntersectionObserver' in window)) return;
+      var once = new IntersectionObserver(function (entries) {
+        once.disconnect();
+        var name = root.getAttribute('data-sv2-name') || '', sy = window.pageYOffset;
+        var tall = entries.map(function (e) { return { b: e.target, top: e.boundingClientRect.top + sy, h: e.boundingClientRect.height }; })
+          .sort(function (a, b) { return b.h - a.h; }).slice(0, 2);
+        blocks.forEach(function (b) { var old = b.querySelector(':scope > .sv2-deco'); if (old) old.remove(); });
+        anchors = []; marks = [];
+        tall.forEach(function (t, i) {
+          if (!name || t.h < 420) return;
+          var layer = document.createElement('div'), m = document.createElement('span');
+          layer.className = 'sv2-deco'; layer.setAttribute('aria-hidden', 'true');
+          m.className = 'sv2-amb-mark sv2-amb-mark--' + (i ? 'l' : 'r'); m.textContent = name;
+          layer.appendChild(m); t.b.insertBefore(layer, t.b.firstChild);
+          marks.push({ el: m, host: t.b, top: t.top, h: t.h });
+        });
+        blocks.forEach(function (b) { if (b._live) b.classList.add('is-live'); });
+        if (marks.some(function (m) { return m.host._live; })) requestAnimationFrame(tick);
+      });
+      blocks.forEach(function (b) { once.observe(b); });
+    };
+
     var buildNow = function () {
+      if (textOnly) { buildMarks(); return; }
       anchors = []; marks = []; total = 0;
       /* measure the FINAL layout: elements still waiting to slide/rise in are offset by their reveal transform,
          so switch those transforms off while measuring (no transition, so nothing visibly jumps) */

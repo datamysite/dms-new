@@ -139,7 +139,7 @@
 					<span class="hv2-eyebrow" data-reveal="up">Our Clients</span>
 					<h2 class="hv2-display hv2-h2" data-split>Brands we <span class="hv2-outline">work with</span></h2>
 				</div>
-				<p class="hv2-lead" data-reveal="up" data-delay="2">At DataMySite, we are proud to partner with a diverse range of clients across various industries, from startups to established global brands.</p>
+				<p class="hv2-lead" data-reveal="up" data-delay="2">At DataMySite Marketing, we are proud to partner with a diverse range of clients across various industries, from startups to established global brands.</p>
 			</div>
 		</div>
 		@include('web.home-v2.clients-marquee')

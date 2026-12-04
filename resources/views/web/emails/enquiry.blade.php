@@ -55,7 +55,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <img src="https://datamysite.com/public/assets/img/logo.png" alt="DataMySite Logo" height="60px">
+            <img src="https://datamysite.com/public/assets/img/logo.png" alt="DataMySite Marketing Logo" height="60px">
             <hr>
             <div class="header-title">New Enquiry Received!</div>
         </div>
@@ -87,7 +87,7 @@
             </p>
         </div>
         <div class="footer">
-            &copy; {{date('Y')}} DataMySite. All Rights Reserved.
+            &copy; {{date('Y')}} DataMySite Marketing. All Rights Reserved.
         </div>
     </div>
 </body>

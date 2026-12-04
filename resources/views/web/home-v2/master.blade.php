@@ -89,7 +89,7 @@
   <meta property="og:description" content="{{@$metaTags->description}}{{@$ametaTags['description']}}" />
   <meta property="og:url" content="{{ seo_canonical() }}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="DataMySite" />
+  <meta property="og:site_name" content="DataMySite Marketing" />
 
   <!-- Image OG Tag -->
   <meta property="og:image" content="{{empty($og_img) ? URL::to('/public/og-image-1200x630.jpg') : $og_img}}" />

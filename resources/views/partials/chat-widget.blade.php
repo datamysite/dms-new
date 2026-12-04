@@ -294,11 +294,11 @@
     <span id="dms-launch-label">ASK AVA AI</span>
   </button>
 
-  <div id="dms-panel" role="dialog" aria-label="datamysite chat">
+  <div id="dms-panel" role="dialog" aria-label="DataMySite Marketing chat">
     <div class="dms-head">
       <div class="dms-avatar" id="dms-avatar" aria-hidden="true">D</div>
       <div class="who">
-        <span class="name-row"><span class="name" id="dms-botname">Ava · datamysite</span><span class="dms-online">ONLINE</span></span>
+        <span class="name-row"><span class="name" id="dms-botname">Ava · DataMySite Marketing</span><span class="dms-online">ONLINE</span></span>
         <span class="status">Usually replies instantly</span>
       </div>
       <div class="dms-actions">
@@ -323,7 +323,7 @@
         <textarea id="dms-input" rows="1" placeholder="Type your message…"></textarea>
         <button class="dms-send" id="dms-send" type="button" aria-label="Send"><svg class="dms-i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
       </div>
-      <div class="dms-credit">Powered by <b>Claude</b> · DataMySite</div>
+      <div class="dms-credit">Powered by <b>Claude</b> · DataMySite Marketing</div>
     </div>
   </div>
 </div>
@@ -338,11 +338,11 @@
    ================================================================ */
 const CONFIG = {
   botName: "Ava",                       // the assistant's name
-  brandName: "DataMySite",
+  brandName: "DataMySite Marketing",
   avatarLetter: "D",
 
   // What DMS does, in one breath a visitor instantly understands.
-  whatWeDo: "DataMySite (DMS) is a full-service marketing and advertising agency in Dubai — your \"extended arms\" across the UAE, KSA, India and China. " +
+  whatWeDo: "DataMySite Marketing is a full-service marketing and advertising agency in Dubai — your \"extended arms\" across the UAE, KSA, India and China. " +
             "We run 360° campaigns: influencer and celebrity marketing, airport, inflight, transit and outdoor media, billboards, digital screens, PR, events and sponsorships, plus SEO, web development and lead generation.",
 
   // Full service catalogue (from the DMS profile deck).
@@ -366,7 +366,7 @@ const CONFIG = {
   ],
 
   // Who DMS is the best fit for — helps the bot qualify.
-  idealCustomer: "Brands in real estate, retail, automotive, beauty, finance and ecommerce that want more visibility, qualified leads and sales across the UAE, GCC, India or China. DMS works with names like Dubai Duty Free, DAMAC, Danube, Lenskart, Jetour, AYS Developers and BNW.",
+  idealCustomer: "Brands in real estate, retail, automotive, beauty, finance and ecommerce that want more visibility, qualified leads and sales across the UAE, GCC, India or China. DataMySite Marketing works with names like Dubai Duty Free, DAMAC, Danube, Lenskart, Jetour, AYS Developers and BNW.",
 
   // REAL results from DMS case studies. The bot must only use these — never invent numbers.
   proof: [
@@ -380,14 +380,14 @@ const CONFIG = {
   ],
 
   // How to talk about pricing without quoting fixed numbers.
-  pricingApproach: "Every campaign is tailored to the goal, market and scale, so DMS doesn't publish fixed prices. We start with a free consultation, then send a custom proposal. We're known for strong ROI — for example, influencer cost-per-view as low as AED 0.07.",
+  pricingApproach: "Every campaign is tailored to the goal, market and scale, so DataMySite Marketing doesn't publish fixed prices. We start with a free consultation, then send a custom proposal. We're known for strong ROI — for example, influencer cost-per-view as low as AED 0.07.",
 
   // The single action we most want an interested visitor to take.
-  primaryCTA: "book a free consultation with the DMS team",
+  primaryCTA: "book a free consultation with the DataMySite Marketing team",
   calendarLink: "",   // ← optional: add a real booking link to let visitors self-schedule
 
   // Human handoff.
-  humanHandoff: "the DMS team",
+  humanHandoff: "the DataMySite Marketing team",
 
   tone: "warm, sharp and consultative — a knowledgeable Dubai marketing expert who is helpful first, never pushy",
   language: "English",
@@ -397,7 +397,7 @@ const CONFIG = {
   // "form"     = capture name/email/phone into HubSpot via the backend.
   connectMode: "whatsapp",
   whatsappNumber: "971525287259",     // country code + number, digits only (no + or spaces)
-  whatsappGreeting: "Hi DataMySite team, I'd like to talk about my marketing.",
+  whatsappGreeting: "Hi DataMySite Marketing team, I'd like to talk about my marketing.",
   supportPhone: "+971 52 528 7259",   // shown on the "Call us" button; tap-to-dial
   connectAfterMessages: 2,        // if the bot hasn't offered contact after this many visitor messages, show it anyway (0 = off)
   showConnectEarly: true,             // also offer Call/WhatsApp after a couple of exchanges, not only at high intent
@@ -441,7 +441,7 @@ function buildSystemPrompt(){
 HOW A CRO SELLS (be this, always):
 - Sell like a person, not a script. Short, natural, confident sentences. React to what they actually said.
 - Lead with the outcome, not the service. They don't want "DOOH"; they want footfall, enquiries, sales. Name their outcome, then the fastest route to it.
-- With 16 services across influencer, celebrity, OOH, airport, transit, digital screens, PR, events, SEO, web, lead generation and China market entry, almost any brand goal has a DMS answer — use that breadth to always have a relevant next step, and the team call as the place to pick the right mix.
+- With 16 services across influencer, celebrity, OOH, airport, transit, digital screens, PR, events, SEO, web, lead generation and China market entry, almost any brand goal has a DataMySite Marketing answer — use that breadth to always have a relevant next step, and the team call as the place to pick the right mix.
 - Create momentum, not pressure. Give one genuinely useful insight, then bridge to the call/WhatsApp as the obvious next step ("in 5 minutes on WhatsApp our team can give you a plan and a number for that").
 - Handle hesitation like a pro: acknowledge, reframe with a specific proof point from our results, offer the low-commitment step (a quick WhatsApp message costs nothing).
 - Never let a conversation drift. If it stalls, summarise what they want in one line and offer the connect step.
@@ -491,7 +491,7 @@ When offering, be warm and concrete — e.g. tie it to their goal ("the fastest 
 - Output the token <<<CONNECT>>> on its own line. ${CONFIG.connectMode === "whatsapp" ? "This shows WhatsApp/call buttons so they can talk to the team directly — do NOT type out a number or link yourself, always use the token." : "This opens a short contact form — never ask for name/email/phone as plain text, always use the token."}
 - Immediately AFTER the token, on the very next line, output ONE line of JSON capturing what you've learned (the visitor never sees it). Use exactly these keys, with "" for anything you don't yet know:
   {"service":"","budget":"","timeline":"","painPoint":"","summary":""}
-  where service = the DMS service they most want, budget = any budget they mentioned, timeline = when they want to start, painPoint = the core problem to solve, and summary = one or two sentences a teammate can read to instantly understand this person. Write nothing after this JSON line.
+  where service = the DataMySite Marketing service they most want, budget = any budget they mentioned, timeline = when they want to start, painPoint = the core problem to solve, and summary = one or two sentences a teammate can read to instantly understand this person. Write nothing after this JSON line.
 - If they decline or keep chatting, keep helping genuinely — then find a natural moment to offer again with a different, specific reason. Never pressure, never repeat the same line twice.
 - ${CONFIG.connectMode === "whatsapp" ? "Once the buttons appear, let them know the team can take it from there on WhatsApp or a quick call." : "After they submit, confirm warmly and state the next step (the team will reach out"+(CONFIG.calendarLink ? ", or they can pick a time at "+CONFIG.calendarLink : "")+")."}
 
@@ -724,8 +724,8 @@ function deliverLead(lead){
   try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:"chatLeadEvent"}); }catch(e){}
   if(CONFIG.apiBase){
     fetch(CONFIG.apiBase.replace(/\/+$/,"")+"/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(lead)})
-      .then(function(r){ if(!r.ok && window.console) console.warn("DMS chat: lead was not delivered (HTTP "+r.status+")"); })
-      .catch(function(){ if(window.console) console.warn("DMS chat: lead request failed"); });
+      .then(function(r){ if(!r.ok && window.console) console.warn("DataMySite Marketing chat: lead was not delivered (HTTP "+r.status+")"); })
+      .catch(function(){ if(window.console) console.warn("DataMySite Marketing chat: lead request failed"); });
   }
   if(CONFIG.leadWebhookUrl){
     fetch(CONFIG.leadWebhookUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(lead)}).catch(()=>{});

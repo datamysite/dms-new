@@ -18,9 +18,9 @@ $social = [
 ];
 
 return [
-    'name'        => 'DataMySite',
+    'name'        => 'DataMySite Marketing',
     'legal_name'  => 'DataMySite Marketing',
-    'description' => 'DataMySite is a Dubai marketing and advertising agency: outdoor, digital and transit media, influencer and celebrity marketing, SEO, PR and lead generation.',
+    'description' => 'DataMySite Marketing is a Dubai marketing and advertising agency: outdoor, digital and transit media, influencer and celebrity marketing, SEO, PR and lead generation.',
     'email'       => 'contact@datamysite.com',
 
     // mobile / WhatsApp
