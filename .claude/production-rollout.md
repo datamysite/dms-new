@@ -6,6 +6,20 @@
 
 How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md). Change history: [`project-map.md`](project-map.md).
 
+## Site-wide brand rename: "DataMySite" / "DMS" -> "DataMySite Marketing" (2026-12-04, owner's request)
+
+| Part | Local | Staging | Production |
+|---|---|---|---|
+| Code (live views, config, emails, chat widget, llms files, tests) | Done (commits `c5422e0`, `e3af86a`, `d52d7a8`) | **Live** (checked 2026-12-04) | Pending |
+| `service_sections` (content, title) and `meta_tags` | Done (API) | **Done (API, 2026-12-04)**, cache cleared | Pending |
+| `blogs`, `services.description`, `blog_tags_data`, `authors`, `snippet_code` | Done (`DB::table`, no IndexNow ping) | **SQL still to run** | Pending |
+
+- Staging SQL: `storage/app/private/brand-rename/brand-rename-staging.sql.gz` (git-ignored; 1332 guarded `UPDATE`s: each applies only while the column still holds the text that was read). Back up the five tables, import in phpMyAdmin, then open `/clear-cache`. Blog statements were built from staging; the other four tables have no API, so theirs were built from the local text and skip rows that differ: check the affected-row counts.
+- Same folder: the rename scripts (`brand.php`, `db.php`; run from the folder they were written in, adjust paths before reuse) and the original text of every changed row (`backup-local-original.json.gz`, `backup-staging-original.json.gz`). Section changes also have API revisions.
+- Never changed: domain, emails, URLs, slugs, social handles, `section_key`, client testimonials/review quotes, footer watermark, "DMS" 3D book covers, logo and case-study cover artwork, unused legacy views.
+- 61 meta titles are now over 60 characters.
+- Production: deploy code and rename the production database together (same rules, through the production API and SQL), then `purge_cache`.
+
 ## Pages
 
 | # | Page | Service id / slug | Local | Staging | Production |
