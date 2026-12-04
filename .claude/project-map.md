@@ -108,7 +108,7 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 ## Structural changes log (newest first; read this when setting up a new session or machine)
 **2026-12-04 · brand shown as "DataMySite Marketing"** everywhere visitors read it (live views, `config/business.php`, emails, chat widget, local DB; staging sections + meta). Write the full name in new copy, not "DMS" or "DataMySite". Status, exceptions and pending SQL: `production-rollout.md` "Site-wide brand rename".
 
-**2026-12-04 · PR page UX changes (local + staging DB; code `7dce897`):** logo strip after the hero, 2021 stat like the others, industry icon tiles (`ul.sv2-pr-ind`), case studies in the large slider. Production rows pending: `production-rollout.md` section 14.
+**2026-12-04 · PR page UX changes (live; code `main` = `056e900`, tag `prod-before-pr-ux`):** logo strip after the hero, 2021 stat like the others, industry icon tiles (`ul.sv2-pr-ind`), case studies in the large slider. Rows identical on local, staging and production: `production-rollout.md` section 14 and "Release 4".
 
 **2026-12-04 · /public-relations-pr-coverage rebuilt from the "PR Agency Dubai" copy (local + staging DB; code `c4614f6`)**
 - Service 3 (name now "Public Relations"; id 21 now "Khaleej Times"). 18 new rows + hero rewritten, old rows hidden. New CSS `.sv2-pr-*` in `service-v2.css`; `public/assets/img/pr/` icons; `fast_pages` and `clean_groups` += public-relations-pr-coverage; test `tests/Feature/Seo/PrCoveragePageTest.php`. Rows, SQL and open items: `production-rollout.md` section 14.
