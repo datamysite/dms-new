@@ -23,6 +23,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30; UX changes 2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
 | 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Live (2026-12-01)**; see "Release 2" |
 | 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
+| 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04; code not committed) | Pending | Pending |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -616,6 +617,59 @@ Already there (leave as is): `styles`.
   - The final CTA promises a reply in two working days; the hero line, hero form and quote popup say 60 minutes.
 
 **Owner changes, 2026-12-01 (local and staging; applied to staging through the API the same day, cache cleared, all rows of the page then compared with local: 0 differences, so staging is the production source again):** row `sports-short-answer` is no longer an answer box: it is a light text + picture split (`.sv2-agency.sv2-sp-signing`, picture on the right; new CSS in `service-v2.css`; images `public/assets/img/sport-personalities/athlete-signing-teamwork-w480/720/960.webp`, in Git, cropped from the project's `service-new/corporate.jpg` (the owner tried a new picture the same day and kept this one: the new one looked too AI generated)). Row `athlete-endorsement-cost`: everything between the H2 and the table is gone (intro line, six fee factors, "Average Fees by Tier (AED)" subheading). **Production order:** deploy the code and images first, then publish the rows.
+
+## 14. PR Agency: `/public-relations-pr-coverage`
+
+Service 3 (`public-relations-pr-coverage`). URL and canonical unchanged. **Local DB only (2026-12-04); code is in the working tree, not committed. Staging and production: pending.** Row ids differ per server: match by `section_key`.
+
+**Meta title:** PR Agency in Dubai | Media Coverage in UAE Publications
+**Meta description:** DataMySite is a PR agency in Dubai placing brands in Forbes Middle East, Gulf News, Khaleej Times and 30+ outlets. Get a free PR plan in 60 minutes.
+
+**SQL (no API for `services.name`)**
+```sql
+UPDATE services SET name='Public Relations' WHERE id=3 AND slug='public-relations-pr-coverage';
+UPDATE services SET name='Khaleej Times' WHERE id=21 AND slug='khaleej-time';
+```
+The first changes the breadcrumb ("Home / Public Relations"), the header menu heading and the form's service value.
+
+**Rows to publish**
+
+| Area | Sort | section_key | Type | On staging / production |
+|---|---|---|---|---|
+| main | 20 | `hero` | hero | Update |
+| main | 24 | `pr-stats` | content | Create |
+| main | 26 | `pr-intro` | content | Create |
+| main | 28 | `pr-publications` | content | Create |
+| main | 30 | `pr-services` | content | Create |
+| main | 32 | `pr-industries` | content | Create |
+| main | 34 | `pr-featured-in` | content | Create |
+| main | 36 | `pr-results` | content | Create |
+| main | 38 | `pr-process` | content | Create |
+| main | 39 | `pr-team` | content | Create (holds the quote popup) |
+| main | 40 | `pr-why` | content | Create |
+| main | 42 | `pr-uae-coverage` | content | Create |
+| main | 44 | `pr-cost` | content | Create |
+| main | 46 | `what-our-clients-say` | content | Create |
+| main | 48 | `brands-we-work-with` | content | Create |
+| main | 50 | `pr-faqs` | faq | Create |
+| main | 52 | `pr-quote-cta` | content | Create |
+| main | 54 | `blogs` | blogs | Update `sort_order` only |
+| main | 56 | `pr-related-reading` | content | Create |
+| after_main | 60 | `pr-service-schema` | script | Create |
+
+Already there (leave as is): `styles`.
+
+**Hide** (`is_active=false`): `schema-service`, `pr-guides`, `public-relations-pr-coverage`, `get-featured-in-uae-s-most-trusted-publications`, `available-publications`, `clients`, `case-studies`, `our-public-relations-pr-coverage-services`, `the-impact-of-public-relations-pr-coverage`, `why-choose-datamysite-for-public-relations-pr-coverage`, `pr-agency-services-beyond-coverage`, `what-a-pr-retainer-in-dubai-costs`, `outlets-we-work-with`, `faq`, `scripts`.
+
+**Page notes**
+- **Code it depends on:** the hub and celebrity code, the case-study tables, this page's `.sv2-pr-*` CSS in `service-v2.css`, `config/v2.php` `fast_pages` and `clean_groups` (also removes the 3D pieces from the 4 publication sub pages), `public/assets/img/pr/` (4 icon WebPs). Test: `tests/Feature/Seo/PrCoveragePageTest.php`.
+- Logo grid = table `media_publications` (each server's own; files `public/publications/`) plus five text-only tiles written in row `pr-featured-in` (Arabian News, Arabian Business, Campaign Middle East, Communicate, Zawya: no logo files).
+- Case studies = `v2_case_studies_named(['Century Financial','SKIN111','Dubai Duty Free','Aswaaq'])` (owner's choice, 2026-12-04): cover, name, PDF link. Renaming or switching one off in admin removes its card.
+- Hero: quote line instead of buttons (owner's standing rule), same as the other pages: "Get a Free PR Plan in 60 Minutes →" is plain text with no link (owner, 2026-12-04), then the WhatsApp link. The quote popup has no budget list (its fixed options start at "Under AED 20,000").
+- Stand-in photos: intro = `service-new/content-marketing`; Arabian News card = `al-khail-road-dubai` (the old `service-new/arabian-news` image carries an **"arab news" masthead, a different publication**; it is still the hero of the Arabian News sub page); UAE section = `outdoor-advertising-skyline`. Services: 4 icons for 6 cards.
+- Reviews = the shared list `v2_reviews()` (mostly not about PR).
+- **Before release:** check the live page with `inspect_page` for admin snippets: it must have one Service and one FAQPage with 11 questions.
+- **Confirm before release:** 1,000+ features, since 2021, 60-minute reply, 2M+ / 1.8M+ monthly readers; price averages (the linked cost guide gives ranges). `/luxury-pr-agency-...` and the best-agencies post must be published on the server.
 
 ## Case studies from the database (all service pages), 2026-11-30
 

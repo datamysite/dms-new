@@ -27,6 +27,7 @@ class RewrittenPagesPerfTest extends TestCase
         'celebrity-marketing' => '/celebrity-marketing',
         'bollywood-celebrities' => '/celebrity-marketing/bollywood-celebrities',
         'sport-personalities' => '/celebrity-marketing/sport-personalities',
+        'public-relations-pr-coverage' => '/public-relations-pr-coverage',
     ];
 
     public function test_every_rewritten_page_is_covered(): void

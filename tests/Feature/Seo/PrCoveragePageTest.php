@@ -1,0 +1,136 @@
+<?php
+
+namespace Tests\Feature\Seo;
+
+use Tests\Support\CrawlsPages;
+use Tests\TestCase;
+
+/**
+ * /public-relations-pr-coverage (service 3): rebuilt from the final "PR Agency Dubai" copy in the hub design (DB rows).
+ * Pins the brief's technical checklist so a later section edit cannot silently undo it. URL and canonical stay.
+ */
+class PrCoveragePageTest extends TestCase
+{
+    use CrawlsPages;
+
+    private const PATH = '/public-relations-pr-coverage';
+
+    private function cells(\DOMXPath $x, string $query): array
+    {
+        return array_map(fn ($n) => trim(preg_replace('/\s+/u', ' ', $n->textContent)), iterator_to_array($x->query($query)));
+    }
+
+    public function test_one_h1_headings_and_section_order(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $this->assertSame(['PR Agency Dubai'], $this->cells($x, '//h1'));
+        foreach (['A Dubai PR Agency Built Around Media Placement', 'UAE Publications We Place Brands In', 'PR Services in Dubai', 'Industries We Work With',
+                  'Where Our Clients Have Been Featured', 'PR Results for UAE Brands', 'How Our PR Service Works', 'Speak With Our PR Team',
+                  'Why Brands Pick DataMySite Over Other PR Agencies in Dubai', 'PR in Dubai, Abu Dhabi and Across the UAE', 'How Much Does a PR Agency in Dubai Cost?',
+                  'What Clients Say About Our PR Team', 'Brands We Work With', 'PR Agency FAQs', 'Ready to Be Featured?', 'Related Reading'] as $h2) {
+            $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="' . $h2 . '"]')->length, "H2: $h2");
+        }
+        $order = [];
+        foreach ($x->query('//main/div[@data-sv2-legacy] | //main/section[contains(@class,"sv2-faq") or @id="hv2-blogs"]') as $n) $order[] = $n->getAttribute('id');
+        $this->assertSame(['sv2-pr-stats', 'sv2-pr-intro', 'sv2-pr-publications', 'sv2-pr-services', 'sv2-pr-industries', 'sv2-pr-featured-in',
+            'sv2-pr-results', 'sv2-pr-process', 'sv2-pr-team', 'sv2-pr-why', 'sv2-pr-uae-coverage', 'sv2-pr-cost', 'sv2-what-our-clients-say',
+            'sv2-brands-we-work-with', 'sv2-faq', 'sv2-pr-quote-cta', 'hv2-blogs', 'sv2-pr-related-reading'], $order);
+        $this->assertSame(1, $x->query('//main//cite[normalize-space(.)="Abhishek, DataMySite"]')->length);
+        /* no word splitting on this heading: it read as "Brandsweworkwith" */
+        $this->assertSame(0, $x->query('//main//div[@id="sv2-brands-we-work-with"]//h2[@data-split]')->length);
+    }
+
+    public function test_publication_cards_services_industries_steps_and_prices(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $cards = '//main//div[@id="sv2-pr-publications"]//article[contains(@class,"sv2-format-card")]';
+        $this->assertSame(['Forbes Middle East', 'Gulf News', 'Khaleej Times', 'Arabian News'], $this->cells($x, "$cards//h3"));
+        $links = array_map(fn ($a) => basename((string) parse_url($a->getAttribute('href'), PHP_URL_PATH)), iterator_to_array($x->query("$cards//a[contains(@class,\"hv2-btn\")]")));
+        $this->assertSame(['forbes', 'gulf-news', 'khaleej-time', 'arabian-news'], $links);
+        $this->assertSame(['Media Relations', 'Press Release Writing and Distribution', 'Leadership and Executive Positioning', 'Corporate Communications',
+            'Crisis Communication', 'Monthly PR Retainers'], $this->cells($x, '//main//div[@id="sv2-pr-services"]//h3'));
+        $this->assertCount(12, $this->cells($x, '//main//ul[contains(@class,"sv2-pr-ind")]/li'));
+        $this->assertSame(['Brief (day 1 to 2).', 'Angle and outlet plan (day 3 to 5).', 'Writing and approval (week 2).', 'Pitching and placement (week 2 to 4).', 'Report.'],
+            $this->cells($x, '//main//p[contains(@class,"sv2-step-title")]'));
+        $table = '//main//div[@id="sv2-pr-cost"]//table';
+        $this->assertSame(['Option', 'Approx. average (AED)', 'Best for'], $this->cells($x, "$table//thead//th"));
+        $this->assertSame(['Quoted per outlet', 'Around 10,000 a month', 'Around 25,000 a month', 'Around 25,000 per project', 'Around 60,000+ a month'],
+            $this->cells($x, "$table//tbody//td[1]"));
+    }
+
+    public function test_each_outlet_appears_once_and_external_links_open_a_new_tab(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $grid = '//main//div[@id="sv2-pr-featured-in"]';
+        $names = $this->cells($x, "$grid//h3");
+        $this->assertSame(['Forbes', 'Gulf News', 'Khaleej Times', 'Arabian News', 'Arabian Business', 'Campaign Middle East', 'Communicate', 'Zawya'], array_slice($names, 0, 8));
+        $this->assertSame(count($names), count(array_unique($names)), 'each outlet once');
+        foreach ($x->query('//main//div[@data-sv2-legacy]//a[starts-with(@href,"http")]') as $a) {
+            if (preg_match('#//(localhost|datamysite\.com)[/:]#', $a->getAttribute('href') . '/')) continue;
+            $this->assertSame('_blank', $a->getAttribute('target'), $a->getAttribute('href'));
+        }
+    }
+
+    public function test_four_case_study_picks_and_old_copy_is_gone(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $this->assertSame(['Century Financial', 'SKIN111', 'Dubai Duty Free', 'Aswaaq'], $this->cells($x, '//main//div[@id="sv2-pr-results"]//h3'));
+        $this->assertSame(0, $x->query('//main//*[contains(@class,"hv2-cs-viewport")]')->length, 'old case study slider');
+        $main = $x->query('//main')->item(0)->textContent;
+        foreach (['PR guides', 'The Impact of', 'Why Choose Datamysite', 'Beyond Coverage', 'What a PR Retainer', 'Outlets We Work With', 'Available Publications',
+                  'Khaleej Time ', '[Keep', '[Button', '[Link', '[H'] as $old) {
+            $this->assertStringNotContainsString($old, $main, "old text or brief note: $old");
+        }
+        $this->assertSame(0, $x->query('//main//iframe')->length, 'old video embed is gone');
+    }
+
+    public function test_structured_data_and_eleven_faqs(): void
+    {
+        $html = $this->html(self::PATH);
+        $types = array_count_values($this->jsonLdTypes($html));
+        $this->assertSame(1, $types['FAQPage'] ?? 0, 'one FAQPage block');
+        $this->assertSame(1, $types['Service'] ?? 0, 'one Service block');
+        $this->assertSame(1, $types['BreadcrumbList'] ?? 0, 'one BreadcrumbList block');
+        $faq = collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage');
+        $this->assertSame(['What does a PR agency in Dubai do?', 'How much does PR cost in Dubai?', 'How long does it take to get coverage?',
+            'Can you guarantee a feature in Forbes or Gulf News?', 'Should I choose a retainer or a one off project?', 'Do you write the press release?',
+            'Do you work outside Dubai?', 'Which industries do you work with?', 'How do you measure PR results?', 'What do you need from us to start?',
+            'What is PR coverage in the UAE?'], array_column($faq['mainEntity'], 'name'));
+    }
+
+    public function test_meta_canonical_links_hero_and_quote_form(): void
+    {
+        $html = $this->html(self::PATH);
+        $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com' . self::PATH . '"', $html);
+        $this->assertStringContainsString('<title>PR Agency in Dubai | Media Coverage in UAE Publications</title>', $html);
+        $this->assertStringContainsString('DataMySite is a PR agency in Dubai placing brands in Forbes Middle East, Gulf News, Khaleej Times and 30+ outlets. Get a free PR plan in 60 minutes.', $html);
+        $x = $this->xpath($html);
+        $hrefs = array_map(fn ($n) => (string) parse_url($n->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//main//a[@href]')));
+        foreach (['/public-relations-pr-coverage/forbes', '/public-relations-pr-coverage/gulf-news', '/public-relations-pr-coverage/khaleej-time',
+                  '/public-relations-pr-coverage/arabian-news', '/how-much-does-a-pr-agency-cost-in-dubai-in-2026-full-guide',
+                  '/luxury-pr-agency-dubai-tailored-pr-for-premium-brands', '/best-pr-agencies-in-dubai-for-strong-media-coverage', '/client-case-studies'] as $path) {
+            $this->assertNotEmpty(array_filter($hrefs, fn ($h) => str_ends_with($h, $path)), "internal link: $path");
+        }
+        $this->assertSame(1, substr_count($html, 'Get a Free PR Plan in 60 Minutes → · <a href="https://api.whatsapp.com/'), 'hero quote line as on the other pages: plain text, then WhatsApp (owner)');
+        $this->assertSame(1, $x->query('//*[@id="sv2-quote-modal"]')->length);
+        $this->assertSame(1, $x->query('//input[@name="service" and @value="Public Relations" and ancestor::form[@data-sv2-lead]]')->length);
+        $this->assertSame(0, $x->query('//*[@id="sv2-quote-modal"]//select[@name="budget"]')->length);
+        $this->assertSame(0, $x->query('//div[contains(@class,"sv2h-deco")]')->length, 'no 3D pieces (owner)');
+    }
+
+    public function test_image_alt_lazy_loading_and_subset_icons(): void
+    {
+        $this->assertContains('public-relations-pr-coverage', config('v2.fast_pages'));
+        $html = $this->html(self::PATH);
+        $x = $this->xpath($html);
+        foreach ($x->query('//main//div[@data-sv2-legacy]//img[not(ancestor::*[contains(@class,"hv2-cta-bg") or contains(@class,"hv2-marquee-wrap")])]') as $img) {
+            $this->assertNotSame('', trim($img->getAttribute('alt')), 'descriptive alt text: ' . $img->getAttribute('src'));
+            $this->assertSame('lazy', $img->getAttribute('loading'));
+            $this->assertStringContainsString('.webp', $img->getAttribute('src'));
+        }
+        preg_match_all('/\bbi-[a-z0-9-]+/', $html, $m);
+        preg_match_all('/\.(bi-[a-z0-9-]+)/', file_get_contents(public_path('assets/vendor/bootstrap-icons/bi-v2.css')), $mm);
+        $missing = array_values(array_diff(array_unique($m[0]), array_unique($mm[1]), ['bi-v2', 'bi-subset', 'bi-v2-icons']));
+        $this->assertSame([], $missing, 'every icon on this page must be in bi-v2.css');
+    }
+}

@@ -1080,3 +1080,30 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2-bw-expert .sv2-agency-quote cite { color: #b8302a; }   /* coral #e04a43 is 4.02:1 on this tinted box */
 /* six-step timeline: 3 x 2 on desktop, no connector lines */
 @media (min-width: 992px) { .sv2 .sv2-process--six .hv2-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+
+/* == PR agency page (database sections, .sv2-pr-*): "since" stat, outlet prompt, service icons, industry chips, publication
+   tiles without a logo, price table button and related reading. Link colour and card grids come from the .sv2-cel rules above. */
+.sv2 .sv2-pr-since { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.sv2 .sv2-legacy .sv2-pr-formats .sv2-pr-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 24px; margin-top: var(--space-6); text-align: center; }
+.sv2 .sv2-legacy .sv2-pr-formats .sv2-pr-pick p { margin: 0 !important; font-weight: 800; color: var(--heading-c, #0b3d2e) !important; }
+.sv2 .sv2-legacy .sv2-pr-services img.sv2-pr-ico { display: block; width: 56px !important; height: 56px !important; margin: 0 0 16px !important; border-radius: 0 !important; box-shadow: none !important; object-fit: contain; }
+.sv2 .sv2-legacy ul.sv2-pr-ind { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 !important; padding: 0 !important; list-style: none; }
+.sv2 .sv2-legacy ul.sv2-pr-ind li { display: flex; align-items: center; justify-content: center; min-height: 64px; margin: 0 !important; padding: 12px 14px !important; border-radius: 18px; border: 1px solid rgba(11, 61, 46, .12); border-bottom: 4px solid var(--coral); background: #fff; font-weight: 800; line-height: 1.3; text-align: center; color: var(--heading-c, #0b3d2e) !important; }
+.sv2 .sv2-legacy ul.sv2-pr-ind li::before { display: none; }
+@media (max-width: 991px) { .sv2 .sv2-legacy ul.sv2-pr-ind { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 575px) { .sv2 .sv2-legacy ul.sv2-pr-ind { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .sv2 .sv2-legacy ul.sv2-pr-ind li { font-size: 14px; } }
+.sv2 .sv2-legacy .sv2-pr-featured .pub-item a, .sv2 .sv2-legacy .sv2-pr-featured .sv2-pr-nolink { display: block; text-decoration: none !important; }
+.sv2 .sv2-legacy .sv2-pr-featured .pub-item .pub-item-img { display: flex; align-items: center; justify-content: center; }
+.sv2 .sv2-legacy .sv2-pr-featured .pub-item h3 { margin: 0 !important; padding: 12px 10px !important; border-top: 1px solid rgba(11, 61, 46, .08); background: rgba(11, 61, 46, .035); font: 800 14px/1.25 var(--font-heading) !important; letter-spacing: 0; color: var(--heading-c) !important; text-align: center; transition: color .25s, background .25s; }
+.sv2 .sv2-legacy .sv2-pr-featured .pub-item h3::before { display: none; }
+.sv2 .sv2-legacy .sv2-pr-featured .pub-item:hover h3 { color: #fff !important; background: var(--green); }
+@media (max-width: 575px) { .sv2 .sv2-legacy .sv2-pr-featured .publications-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .sv2 .sv2-legacy .sv2-pr-featured .pub-item .pub-item-img { height: 96px; } .sv2 .sv2-legacy .sv2-pr-featured .pub-item h3 { font-size: 12.5px !important; } .sv2-pr-mark { font-size: 15px !important; } }
+.sv2-pr-mark { padding: 0 12px; font: 800 18px/1.2 var(--font-heading); text-align: center; color: var(--green, #0b3d2e); }
+.sv2 .sv2-legacy .sv2-pr-action { margin-top: var(--space-5); text-align: center; }
+.sv2 .sv2-legacy .sv2-pr-reading ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 !important; padding: 0 !important; list-style: none; }
+.sv2 .sv2-legacy .sv2-wrap-types.sv2-pr-reading ul > li { margin: 0 !important; padding: 0 !important; }
+.sv2 .sv2-legacy .sv2-pr-reading li::before { display: none; }
+.sv2 .sv2-legacy .sv2-pr-reading li a { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 100%; padding: 20px 22px; border-radius: 18px; border: 1px solid rgba(11, 61, 46, .12); background: #fff; font-weight: 800; line-height: 1.35; text-decoration: none; color: var(--heading-c, #0b3d2e) !important; transition: border-color .25s; }
+.sv2 .sv2-legacy .sv2-pr-reading li a i { color: #b8302a; }
+.sv2 .sv2-legacy .sv2-pr-reading li a:hover { border-color: var(--coral); }
+@media (max-width: 767px) { .sv2 .sv2-legacy .sv2-pr-reading ul { grid-template-columns: minmax(0, 1fr); } }

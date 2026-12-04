@@ -106,6 +106,9 @@ Run: `D:\xampp\php\php.exe artisan test` (PHP is not on PATH).
 Work locally → commit on branch `staging` → push `origin staging` (staging server pulls it, `APP_URL=https://staging.datamysite.com`) → user verifies → user merges/pushes to `main` (production). Never push `main` without the user's go-ahead. **Database content (service sections, meta tags, blogs) is NOT in git**: it is changed locally through the local API (`/api/v1`, bearer `BLOG_API_TOKEN` from `.env`, never print it) and on production/staging through the "DMS - Connector" MCP tools (`update_service_section`, `create_service_section`, `purge_cache`, `inspect_page`). Order for a release that needs new DB structure: SQL on the server DB → deploy code → create/update DB sections → `purge_cache` → test.
 
 ## Structural changes log (newest first; read this when setting up a new session or machine)
+**2026-12-04 · /public-relations-pr-coverage rebuilt from the "PR Agency Dubai" copy (LOCAL DB; code not committed)**
+- Service 3 (name now "Public Relations"; id 21 now "Khaleej Times"). 18 new rows + hero rewritten, old rows hidden. New CSS `.sv2-pr-*` in `service-v2.css`; `public/assets/img/pr/` icons; `fast_pages` and `clean_groups` += public-relations-pr-coverage; test `tests/Feature/Seo/PrCoveragePageTest.php`. Rows, SQL and open items: `production-rollout.md` section 14.
+
 **2026-12-01 · production release 2 (celebrity, 3 pages):** code `main` = `a7f874a`; rows and meta copied from staging through the production API. Record: `production-rollout.md` "Release 2".
 
 **2026-12-01 · production release 1 (outdoor advertising, 10 pages):** `main` = `1b1c4ea`, rollback tag `prod-before-outdoor`; rows and meta copied from staging through the production API. Record and pending items: `production-rollout.md` "Release 1". Note: `GET /api/v1/blogs/lookup` answers 404 because `blogs/{blog}` is declared before it in `routes/api.php`.
