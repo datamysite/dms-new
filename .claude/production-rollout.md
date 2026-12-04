@@ -10,15 +10,16 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 
 | Part | Local | Staging | Production |
 |---|---|---|---|
-| Code (live views, config, emails, chat widget, llms files, tests) | Done (commits `c5422e0`, `e3af86a`, `d52d7a8`) | **Live** (checked 2026-12-04) | Pending |
-| `service_sections` (content, title) and `meta_tags` | Done (API) | **Done (API, 2026-12-04)**, cache cleared | Pending |
-| `blogs`, `services.description`, `blog_tags_data`, `authors`, `snippet_code` | Done (`DB::table`, no IndexNow ping) | **SQL still to run** | Pending |
+| Code (live views, config, emails, chat widget, llms files, tests) | Done (commits `c5422e0`, `e3af86a`, `d52d7a8`) | **Live** (checked 2026-12-04) | **Live (2026-12-04)** |
+| `service_sections` (content, title) and `meta_tags` | Done (API) | **Done (API, 2026-12-04)**, cache cleared | **Done (API, 2026-12-04)**, cache purged |
+| `blogs`, `services.description`, `blog_tags_data`, `authors`, `snippet_code` | Done (`DB::table`, no IndexNow ping) | **SQL still to run** | **SQL still to run** (`brand-rename-production.sql.gz`) |
 
 - Staging SQL: `storage/app/private/brand-rename/brand-rename-staging.sql.gz` (git-ignored; 1332 guarded `UPDATE`s: each applies only while the column still holds the text that was read). Back up the five tables, import in phpMyAdmin, then open `/clear-cache`. Blog statements were built from staging; the other four tables have no API, so theirs were built from the local text and skip rows that differ: check the affected-row counts.
 - Same folder: the rename scripts (`brand.php`, `db.php`; run from the folder they were written in, adjust paths before reuse) and the original text of every changed row (`backup-local-original.json.gz`, `backup-staging-original.json.gz`). Section changes also have API revisions.
 - Never changed: domain, emails, URLs, slugs, social handles, `section_key`, client testimonials/review quotes, footer watermark, "DMS" 3D book covers, logo and case-study cover artwork, unused legacy views.
 - 61 meta titles are now over 60 characters.
-- Production: deploy code and rename the production database together (same rules, through the production API and SQL), then `purge_cache`.
+- Production SQL: `storage/app/private/brand-rename/brand-rename-production.sql.gz` (1332 guarded `UPDATE`s; blogs built from production, the other four tables from the local originals: check the affected-row counts). Back up `blogs`, `services`, `blog_tags_data`, `authors`, `snippet_code`, import in phpMyAdmin, then open `/clear-cache`. Original text of the changed rows: `backup-production-original.json.gz` in the same folder.
+- Kept on purpose, so still visible on live pages: client review quotes and the footer watermark say "DataMySite". Blog bylines change when the SQL (`authors`) is run.
 
 ## Pages
 
@@ -37,7 +38,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30; UX changes 2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
 | 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Live (2026-12-01)**; see "Release 2" |
 | 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
-| 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04) | Rows and meta done (2026-12-04); **name SQL still to run** | Pending |
+| 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04) | Done (2026-12-04) | **Live (2026-12-04)**; see "Release 3" |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -103,6 +104,26 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 **Still open (state on 2026-12-01)**
 - [ ] 10 optional blog WebP files of section 12 answer 404: copy to `public/storage/blogs/` (cards use the originals).
 - [ ] The "confirm before release" items in sections 11-13 (permit wording, photo and banner rights, differing fees, facts) went live unchanged.
+
+## Release 3: PR Agency page (14) and the brand rename, live 2026-12-04
+
+- **Code:** `main` fast-forwarded `a7f874a` -> `542b39f` (whole of `staging`). Rollback tag: `prod-before-pr-rename`. Tests before the push: 279 passed, 1 skipped. Live `service-v2.min.css/js` and `min-manifest.json` matched `main` before any content write (files are served under `/public/assets/`). One API call during the deploy returned a 500 (a route file not yet in place); it did not recur.
+- **PR page content (through `https://datamysite.com/api/v1`, source staging):** hero updated, 18 rows created, `blogs` re-sorted, 15 old rows switched off, none deleted; meta upserted. The 21 active rows and the meta read back identical to staging.
+- **Rename on production content:** service sections and meta through the API (production's own text). The rest is in the SQL file, **not run yet** (see the rename section).
+- Cache purged. Backup taken before: `d:\xampp\htdocs\datamysite-release-backup\2026-12-04-prod-pr-rename\` (that PC only: sections, meta, blogs).
+- **Checked live:** PR page 200, new title and description, one H1, one Service, one FAQPage, canonical unchanged, no placeholders, 4 case-study covers, quote popup opens; 4 sub pages, home, About Us, outdoor, Billboards, celebrity, SEO, blogs, case studies and the PR cost post answer 200. No broken images or sideways scroll at 1440 and 390 px (PR, Forbes sub page, outdoor, About). Console: the known sandboxed `about:blank` message. No enquiry sent.
+- **PageSpeed on the live PR page (3 runs):** mobile 81 / 96 / 97 (FCP 1.4, LCP 2.1 s, TBT 580 / 0 / 10 ms, CLS up to 0.001, SI 4.4 / 4.3 / 4.0 s); desktop 99 / 98 / 98 (LCP 0.4 s, TBT 0-50 ms, SI 1.2 / 1.7 / 1.6 s); accessibility, best practices and SEO 100. **Mobile Speed Index is over the 3.3 s limit in all three**; run 1 also failed performance and TBT, not repeated in runs 2-3. Filmstrips not checked, no page change made.
+- **Rename check:** a second dry run found no service section or meta tag left to rename; only the tables in the SQL file remain.
+
+**Still open (state on 2026-12-04)**
+- [ ] Run the production brand SQL; then `/clear-cache`.
+- [ ] Staging brand SQL (`brand-rename-staging.sql.gz`).
+- [ ] Snippet #25: delete (Flyers still has two Service blocks). Snippet #24: still "Billboard Advertising Company in Dubai". Run the brand SQL first: it also updates `snippet_code`.
+- [ ] Hub schema: cost answer still says lamp post AED 30,000 and highway unipole AED 100,000; two Service blocks.
+- [ ] `services.name` of id 16 is still "Billboards Advertising" on production.
+- [ ] Blog WebP files of sections 7, 8 and 12 (sampled: still 404).
+- [ ] Production `.env`: `APP_DEBUG` still true (the API returned a full error trace with server paths). Set false and clear the cache.
+- Done since release 1: Billboards FAQ schema now has the 10 page questions (snippet #63 item).
 
 ## Release order
 
@@ -634,7 +655,7 @@ Already there (leave as is): `styles`.
 
 ## 14. PR Agency: `/public-relations-pr-coverage`
 
-Service 3 (`public-relations-pr-coverage`). URL and canonical unchanged. **Local and staging DB have the same rows and meta (2026-12-04, all 36 rows compared through the API: 0 differences); code `c4614f6` is live on staging. Staging is the production source. Production: pending.** On staging the two `services.name` SQL lines below have **not** been run (no API for it), so its breadcrumb and header menu still show the old names. Old staging rows and meta were saved first to `d:\xampp\htdocs\datamysite-release-backup\2026-12-04-staging-pr\` (that PC only). Staging checked: title, one H1, 11 FAQs, one FAQPage, 4 case studies, 35 outlet tiles, 3 blog cards, the 4 sub pages answer 200, no broken images or sideways scroll at 1440 px, none sideways at 390 px. PageSpeed on staging, 3 runs: mobile 97 / 98 / 97 (FCP 1.4, LCP 2.1 s, TBT 0-50 ms, CLS 0, SI 4.0 / 3.5 / 4.1 s: **over the 3.3 s limit in all three**, filmstrip not checked), desktop 99 / 98 / 99 (LCP 0.4-0.5 s, TBT 0-20 ms, SI 1.2 / 1.5 / 1.2 s), accessibility and best practices 100, SEO 69 (expected: noindex). Row ids differ per server: match by `section_key`.
+Service 3 (`public-relations-pr-coverage`). URL and canonical unchanged. **Local and staging DB have the same rows and meta (2026-12-04, all 36 rows compared through the API: 0 differences); code `c4614f6` is live on staging. Staging is the production source.** **Live on production since 2026-12-04 (see "Release 3").** `services.name` of ids 3 and 21 is correct on staging and production (read through the API). Old staging rows and meta were saved first to `d:\xampp\htdocs\datamysite-release-backup\2026-12-04-staging-pr\` (that PC only). Staging checked: title, one H1, 11 FAQs, one FAQPage, 4 case studies, 35 outlet tiles, 3 blog cards, the 4 sub pages answer 200, no broken images or sideways scroll at 1440 px, none sideways at 390 px. PageSpeed on staging, 3 runs: mobile 97 / 98 / 97 (FCP 1.4, LCP 2.1 s, TBT 0-50 ms, CLS 0, SI 4.0 / 3.5 / 4.1 s: **over the 3.3 s limit in all three**, filmstrip not checked), desktop 99 / 98 / 99 (LCP 0.4-0.5 s, TBT 0-20 ms, SI 1.2 / 1.5 / 1.2 s), accessibility and best practices 100, SEO 69 (expected: noindex). Row ids differ per server: match by `section_key`.
 
 **Meta title:** PR Agency in Dubai | Media Coverage in UAE Publications
 **Meta description:** DataMySite is a PR agency in Dubai placing brands in Forbes Middle East, Gulf News, Khaleej Times and 30+ outlets. Get a free PR plan in 60 minutes.
@@ -685,7 +706,7 @@ Already there (leave as is): `styles`.
 - **Before release:** check the live page with `inspect_page` for admin snippets: it must have one Service and one FAQPage with 11 questions.
 - **Confirm before release:** 1,000+ features, since 2021, 60-minute reply, 2M+ / 1.8M+ monthly readers; price averages (the linked cost guide gives ranges). `/luxury-pr-agency-...` and the best-agencies post must be published on the server.
 
-**PageSpeed round, 2026-12-04 (code `116239f` and the three rows live on staging; all 36 rows identical to local):** owner's UI report: mobile SI 4.1, desktop 1.9. Rows `pr-intro`, `pr-publications` (new `-w720` in `srcset`) and `pr-services` (56 px icons, `srcset` 2x). **Deploy the files first** (`service-new/{content-marketing,forbes,gulf-news,khaleej-time}-w720.webp`, `img/pr/pr-icon*-w56.webp`, recompressed `content-marketing-w960` / `khaleej-time-w960` / `pr-icon*`, `service-v2.js` + `.min` + manifest), **then update those three rows.** `service-v2.js`: "See More" lists are measured only near the screen (was a forced reflow at start-up). Left as is: render-blocking CSS and unused CSS (the critical/async CSS mode measured worse). Mobile filmstrip: finished first screen in one paint at about 2.6 s. After the rows, 3 runs: mobile 97 / 96 / 97 (FCP 1.4, LCP 2.1 s, TBT 0-50 ms, CLS 0, SI 3.8 / 4.1 / 3.7 s), desktop 97 / 93 / 98 (LCP 0.4 s, TBT 100 / 160 / 60 ms, SI 1.6 / 1.9 / 1.6 s): the image notice is gone, **Speed Index is still over the limits**. Follow-up (local, not committed): the side-decoration pass on text-only pages no longer measures every element (`buildMarks` in `service-v2.js`, 34 ms of forced reflow on desktop). The `services.name` SQL had still not been run on staging.
+**PageSpeed round, 2026-12-04 (code `116239f` and the three rows live on staging; all 36 rows identical to local):** owner's UI report: mobile SI 4.1, desktop 1.9. Rows `pr-intro`, `pr-publications` (new `-w720` in `srcset`) and `pr-services` (56 px icons, `srcset` 2x). **Deploy the files first** (`service-new/{content-marketing,forbes,gulf-news,khaleej-time}-w720.webp`, `img/pr/pr-icon*-w56.webp`, recompressed `content-marketing-w960` / `khaleej-time-w960` / `pr-icon*`, `service-v2.js` + `.min` + manifest), **then update those three rows.** `service-v2.js`: "See More" lists are measured only near the screen (was a forced reflow at start-up). Left as is: render-blocking CSS and unused CSS (the critical/async CSS mode measured worse). Mobile filmstrip: finished first screen in one paint at about 2.6 s. After the rows, 3 runs: mobile 97 / 96 / 97 (FCP 1.4, LCP 2.1 s, TBT 0-50 ms, CLS 0, SI 3.8 / 4.1 / 3.7 s), desktop 97 / 93 / 98 (LCP 0.4 s, TBT 100 / 160 / 60 ms, SI 1.6 / 1.9 / 1.6 s): the image notice is gone, **Speed Index is still over the limits**. Follow-up (in `c5422e0`, live): the side-decoration pass on text-only pages no longer measures every element (`buildMarks` in `service-v2.js`, 34 ms of forced reflow on desktop).
 
 ## Case studies from the database (all service pages), 2026-11-30
 
