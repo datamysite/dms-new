@@ -28,9 +28,13 @@ Owner's choice: Google reCAPTCHA **v2 "I'm not a robot" Checkbox** (v3 keys will
 - **Not tested:** a successful submit with the box ticked, the image puzzle inside the quote popup, PageSpeed.
 - Headless test note: focus events need `Emulation.setFocusEmulationEnabled`; close leftover headless Chrome processes between runs.
 
+## Re-added and rolled back again (2026-12-04)
+Restored from this file, then rolled back at the owner's request; nothing was committed or deployed. The full suite passed on the restored code (291 passed, 1 skipped).
+The saved code below now also adds the checkbox to the old layout `web.includes.master` (missing before: its forms would have been rejected) with a test for it; the 21 captcha tests passed. The box was not rechecked in a browser.
+
 ## How to bring it back
 1. Copy the new files below to their paths.
-2. Re-apply the diff below. The surrounding code may have changed, so apply by hand where `git apply` fails. The diff was made on commit `b0955c5`.
+2. Re-apply the diff below. The surrounding code may have changed, so apply by hand where `git apply` fails. The diff was made on commit `fa909a0`.
 3. Run `powershell -ExecutionPolicy Bypass -File tools/build-assets.ps1` (rebuilds the `.min` files and manifest), then `D:\xampp\php\php.exe artisan config:clear` and `D:\xampp\php\php.exe artisan test`.
 4. Send one real test enquiry (it emails the team) and try the quote popup twice.
 5. Staging, then production: deploy, add both keys to `.env`, `php artisan config:clear`, **purge the page cache**.
@@ -296,6 +300,14 @@ class RecaptchaTest extends TestCase
         $this->assertStringNotContainsString('test-secret', $html);
     }
 
+    public function test_every_public_layout_includes_the_checkbox(): void
+    {
+        /* a layout without it would have every enquiry rejected, with no box to tick */
+        foreach (['home-v2/master', 'includes/master', 'includes/ad-master'] as $layout) {
+            $this->assertStringContainsString("@include('web.includes.recaptcha'", file_get_contents(resource_path("views/web/{$layout}.blade.php")), $layout);
+        }
+    }
+
     public function test_every_submit_handler_resets_the_single_use_token(): void
     {
         foreach (['home-v2.js' => 1, 'service-v2.js' => 1, 'enquiry.js' => 5, 'newsletter.js' => 1] as $file => $count) {
@@ -455,10 +467,10 @@ index cf9f5c5..7172683 100644
              if (data.success == "success") {
                  Toast.fire({
 diff --git a/public/assets/js/service-v2.js b/public/assets/js/service-v2.js
-index acd1957..d6992a3 100644
+index 025e6f2..93aab22 100644
 --- a/public/assets/js/service-v2.js
 +++ b/public/assets/js/service-v2.js
-@@ -625,7 +625,7 @@
+@@ -649,7 +649,7 @@
            }
          })
          .catch(function () { say('is-err', 'Something went wrong. Please try again.'); })
@@ -467,7 +479,7 @@ index acd1957..d6992a3 100644
      });
    });
  })();
-@@ -647,6 +647,7 @@
+@@ -671,6 +671,7 @@
      frozen = [];
      for (var node = m; node && node !== document.documentElement; node = node.parentNode) {
        Array.prototype.forEach.call(node.parentNode.children, function (sib) {
@@ -500,6 +512,18 @@ index 7c38ef6..3886497 100644
    @yield('addScript')
  </body>
  
+diff --git a/resources/views/web/includes/master.blade.php b/resources/views/web/includes/master.blade.php
+index 5ed81b0..da1140a 100644
+--- a/resources/views/web/includes/master.blade.php
++++ b/resources/views/web/includes/master.blade.php
+@@ -458,6 +458,7 @@
+   @endforeach
+   
+   @include('web.includes.scripts')
++  @include('web.includes.recaptcha', ['src' => URL::to('/public') . '/assets/js/recaptcha-forms.js?v=' . filemtime(public_path('assets/js/recaptcha-forms.js'))])
+   @yield('addScript')
+   
+   
 diff --git a/routes/web.php b/routes/web.php
 index 3221a87..e2ff1fa 100644
 --- a/routes/web.php
