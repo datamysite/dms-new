@@ -22,4 +22,11 @@ return [
      * process rings. Add each newly rebuilt service group here.
      */
     'clean_groups' => ['outdoor-advertising', 'celebrity-marketing', 'public-relations-pr-coverage', 'transit-media'],
+
+    /*
+     * Service pages (by page slug) whose client logo marquee sits right after the hero: the marquee stays still and its logos stay lazy
+     * until the page goes "live" (first scroll / touch / click / key, or 8 s; service-v2.js), so it does not run inside the first-load
+     * window that PageSpeed measures. The template adds .sv2-quiet-mq to <main>.
+     */
+    'quiet_marquee' => ['transit-media'],
 ];

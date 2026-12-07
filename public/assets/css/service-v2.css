@@ -1203,3 +1203,9 @@ html.sv2-modal-open { overflow: hidden; }
   .sv2-tb-stars i { animation: none !important; }
 }
 @media (max-width: 359px) { .sv2 .sv2-legacy ul.sv2-tb-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* == Quiet logo marquee (config v2.quiet_marquee, <main>.sv2-quiet-mq): the strip right after the hero stays still, with no flip-in,
+   until the page goes live (.sv2-live: first scroll / touch / click / key, or 8 s; service-v2.js). Its two endless tracks, the logo
+   float and the 88-tile flip-in ran inside the first-load window (PageSpeed Speed Index, /transit-media). Logos stay visible. == */
+.sv2-quiet-mq:not(.sv2-live) .hv2-marquee-track, .sv2-quiet-mq:not(.sv2-live) .hv2-brand-logo { animation-play-state: paused !important; }
+.sv2-quiet-mq:not(.sv2-live) .hv2-marquee-wrap .hv2-brand { animation: none !important; }

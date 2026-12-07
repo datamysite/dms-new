@@ -39,7 +39,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Live (2026-12-01)**; see "Release 2" |
 | 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
 | 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04; 4 UX changes after the release) | Done (2026-12-04, incl. the UX changes) | **Live (2026-12-04, incl. the UX changes)**; see "Release 3" and "Release 4" |
-| 15 | [`/transit-media`](https://datamysite.com/transit-media) | 7 / `transit-media` | Done (2026-12-07; rows + code; 10 tests pass) | Not yet (waiting for the API token and the owner's go-ahead) | Not yet |
+| 15 | [`/transit-media`](https://datamysite.com/transit-media) | 7 / `transit-media` | Done (2026-12-07; rows + code; tests pass) | Done (2026-12-07): rows applied, cache cleared, 15 FAQs and one FAQPage checked | Not yet (owner go-ahead needed) |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -727,7 +727,7 @@ Already there (leave as is): `styles`.
 
 ## 15. Transit Media: `/transit-media`
 
-Service 7 (`transit-media`). URL and canonical unchanged. Built on the local DB only (2026-12-07). **Staging and production: not touched yet.** Local rows are not on staging or production; production still shows the old copy.
+Service 7 (`transit-media`). URL and canonical unchanged. Built 2026-12-07 on local, then applied to the staging DB (commit `a7390fa` on branch `staging`; rows matched by `section_key`; cache cleared; staging checked: H1, trust strip, 15 FAQs in one FAQPage, 22 active rows). **Production: not touched yet**; production still shows the old copy.
 
 **Meta:** unchanged (title "Transit Advertising Dubai: Metro, Taxi, Bus & Airport Media", 59 characters; description 156 characters).
 

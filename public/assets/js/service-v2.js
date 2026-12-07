@@ -23,11 +23,15 @@
     return l;
   };
   /* ALL style reads first, ALL class writes after them: adding a class between two getComputedStyle calls made the browser recalculate
-     the styles again before the next read (PageSpeed "forced reflow", 67 ms on phones) */
-  var reset = [], dark = [], marked = new Set();
+     the styles again before the next read (PageSpeed "forced reflow", 67 ms on phones).
+     Rows are classified when they come near the screen (IntersectionObserver), not all at start-up: the first getComputedStyle at
+     start-up forced a full style recalculation of the whole page (PageSpeed forced reflow, 126 ms on phones, /transit-media).
+     Same result: rows on the first screen are done in the first frame, under the loading curtain. toneRow(b) also runs on demand. */
+  var marked = new Set(), toned = new WeakSet();
   var inDark = function (el) { for (; el && el !== root; el = el.parentElement) { if (marked.has(el) || el.classList.contains('sv2-on-dark')) return true; } return false; };
-  var markDark = function (el) { marked.add(el); dark.push(el); };
-  $$('[data-sv2-legacy]').forEach(function (block) {
+  var toneRead = function (block) {   /* reads only; returns the writes */
+    var reset = [], dark = [];
+    var markDark = function (el) { marked.add(el); dark.push(el); };
     $$(':scope > section, :scope > .section, :scope > section .section', block).forEach(function (sec) {
       var l = bgLum(sec);
       if (l === null || l > 0.6) reset.push(sec); else if (l < 0.2) markDark(sec);
@@ -36,9 +40,42 @@
       if (inDark(el)) return;
       var l = bgLum(el); if (l !== null && l < 0.2) markDark(el);
     });
-  });
-  reset.forEach(function (el) { el.classList.add('sv2-bg-reset'); });
-  dark.forEach(function (el) { el.classList.add('sv2-on-dark'); });
+    return function () {
+      reset.forEach(function (el) { el.classList.add('sv2-bg-reset'); });
+      dark.forEach(function (el) { el.classList.add('sv2-on-dark'); });
+    };
+  };
+  var toneRows = function (list) {
+    var writes = [];
+    list.forEach(function (b) { if (toned.has(b)) return; toned.add(b); writes.push(toneRead(b)); });
+    writes.forEach(function (w) { w(); });
+  };
+  var toneRow = function (b) { toneRows([b]); };
+  (function () {
+    var rows = $$('[data-sv2-legacy]');
+    if (!('IntersectionObserver' in window)) { toneRows(rows); return; }
+    var tio = new IntersectionObserver(function (entries) {
+      var near = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      near.forEach(function (b) { tio.unobserve(b); });
+      toneRows(near);
+    }, { rootMargin: '150% 0px 150% 0px' });
+    rows.forEach(function (b) { tio.observe(b); });
+  })();
+
+  /* == Page goes "live": first scroll / wheel / touch / click / key, or 8 s after the fonts (same rule as the third-party tags).
+     Work not needed for the first view waits for it, e.g. the client logo marquee on pages in config v2.quiet_marquee
+     (#hv2.sv2-quiet-mq: service-v2.css keeps it still, home-v2.js keeps its logos lazy until #hv2 gets .sv2-live). == */
+  (function () {
+    var live = false;
+    var go = function () {
+      if (live) return; live = true;
+      root.classList.add('sv2-live');
+      var ev; try { ev = new CustomEvent('sv2:live'); } catch (e) { ev = document.createEvent('Event'); ev.initEvent('sv2:live', false, false); }
+      document.dispatchEvent(ev);
+    };
+    ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (t) { window.addEventListener(t, go, { passive: true, once: true }); });
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(go, 8000); });
+  })();
 
   /* == 1 · Motion tags for the legacy sections ============================ */
   $$('[data-sv2-legacy]').forEach(function (block) {
@@ -209,11 +246,14 @@
     var rng = function (seed) { return function () { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 
     var CONTENT_SEL = 'h1, h2, h3, h4, h5, h6, p, ul, ol, table, img, iframe, video, .faq, .card, .btn, a[class*="btn"], .badge, blockquote, form, [class*="col-"] > div';
-    var blocks = $$('[data-sv2-legacy]').filter(function (b) {
-      if (b.querySelector('.sv2-on-dark')) return false;
+    var candidates = $$('[data-sv2-legacy]').filter(function (b) {
       var key = (b.id || '').replace(/^sv2-/, '');
       return DECO.SKIP.indexOf(key) === -1;
     });
+    /* dark rows are never decorated; a row's tone is read late (toneRow), so the dark check happens when the decorations are built */
+    var notDark = function (b) { toneRow(b); return !b.querySelector('.sv2-on-dark'); };
+    var blocks = candidates;
+    var refreshBlocks = function () { blocks = candidates.filter(notDark); };
     var anchors = [], marks = [], total = 0;
 
     var rectIn = function (r, br) { return { l: r.left - br.left, t: r.top - br.top, r: r.right - br.left, b: r.bottom - br.top }; };
@@ -328,6 +368,7 @@
        forces a layout (the full measuring pass below read every element: PageSpeed "forced reflow") */
     var buildMarks = function () {
       if (!('IntersectionObserver' in window)) return;
+      refreshBlocks();
       var once = new IntersectionObserver(function (entries) {
         once.disconnect();
         var name = root.getAttribute('data-sv2-name') || '', sy = window.pageYOffset;
@@ -350,7 +391,9 @@
     };
 
     var buildNow = function () {
+      if (lastW === null) lastW = window.innerWidth;
       if (textOnly) { buildMarks(); return; }
+      refreshBlocks();
       anchors = []; marks = []; total = 0;
       /* measure the FINAL layout: elements still waiting to slide/rise in are offset by their reveal transform,
          so switch those transforms off while measuring (no transition, so nothing visibly jumps) */
@@ -375,7 +418,10 @@
     /* in-view: entry animation once, loops only while visible */
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (en) {
-        en.forEach(function (e) { e.target._live = e.isIntersecting; e.target.classList.toggle('is-live', e.isIntersecting); if (e.isIntersecting) e.target.classList.add('sv2-d-in-view'); });
+        en.forEach(function (e) {
+          if (e.isIntersecting && !notDark(e.target)) return;   /* dark rows are never decorated (was: filtered out at start-up) */
+          e.target._live = e.isIntersecting; e.target.classList.toggle('is-live', e.isIntersecting); if (e.isIntersecting) e.target.classList.add('sv2-d-in-view');
+        });
       }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
       blocks.forEach(function (b) { io.observe(b); });
     } else { blocks.forEach(function (b) { b._live = true; b.classList.add('is-live', 'sv2-d-in-view'); }); }
@@ -444,8 +490,9 @@
     ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, arm, { passive: true, once: true }); });
     fontsReady.then(function () { setTimeout(arm, 8000); });
     if (document.readyState !== 'complete') window.addEventListener('load', rebuild);
-    var lastW = window.innerWidth;
-    window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; rebuild(); } });
+    /* width is read at the first build, not at start-up (window.innerWidth forced a layout before first paint) */
+    var lastW = null;
+    window.addEventListener('resize', function () { if (lastW !== null && window.innerWidth !== lastW) { lastW = window.innerWidth; rebuild(); } });
     /* lazy images change the layout when they arrive: re-measure so nothing ends up over an image */
     blocks.forEach(function (b) {
       $$('img', b).forEach(function (img) { if (!img.complete) img.addEventListener('load', rebuild, { once: true }); });

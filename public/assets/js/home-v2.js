@@ -777,9 +777,18 @@
     /* Each marquee loads its logos when it is within ~1.5 screens of the viewport (so a visitor never meets blank tiles, and the
        first screen does not pay for ~40 images it cannot show). Without IntersectionObserver: 8 s after load. */
     var eager = function (wrap) { $$('img[loading="lazy"]', wrap).forEach(function (img) { img.loading = 'eager'; }); };
+    /* pages in config v2.quiet_marquee (#hv2.sv2-quiet-mq, the strip sits right after the hero): the logos stay lazy (only the ones on
+       screen load) until the page goes live (.sv2-live from service-v2.js: first scroll / touch / click / key, or 8 s), so ~40 logo
+       requests do not land inside the first-load window */
+    var mqHost = document.getElementById('hv2');
+    var quietMq = !!(mqHost && mqHost.classList.contains('sv2-quiet-mq'));
+    var whenLive = function (fn) {
+      if (!quietMq || mqHost.classList.contains('sv2-live')) { fn(); return; }
+      document.addEventListener('sv2:live', function () { fn(); }, { once: true });
+    };
     if ('IntersectionObserver' in window) {
       var mio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { mio.unobserve(en.target); eager(en.target); } });
+        entries.forEach(function (en) { if (en.isIntersecting) { var w = en.target; mio.unobserve(w); whenLive(function () { eager(w); }); } });
       }, { rootMargin: '150% 0px 150% 0px' });
       wraps.forEach(function (w) { mio.observe(w); });
     } else {

@@ -27,6 +27,8 @@
 	/* ---------- page + sections (same query as the live master-service) ---------- */
 	$sv2Page = $subservice ?? $service;
 	$sv2Clean = in_array(($mainservice ?? $service)->slug, (array) config('v2.clean_groups', []), true);
+	/* config v2.quiet_marquee: the logo marquee stays still and lazy until the page goes live (service-v2.js .sv2-live) */
+	$sv2QuietMq = in_array($sv2Page->slug, (array) config('v2.quiet_marquee', []), true);
 	$sv2All = \App\Models\ServiceSection::where('service_id', $sv2Page->id)->where('is_active', 1)->orderBy('sort_order')->get();
 	/* this page's case studies: v2_case_studies() returns them here and inside the database rows (CaseStudySelector) */
 	request()->attributes->set('v2_case_service', $sv2Page->id);
@@ -167,6 +169,10 @@
 			if (stripos($m[0], 'srcdoc') !== false) return $m[0];
 			$play = $m[1] . (strpos($m[3], '?') === false ? '?' : $m[3] . '&') . 'autoplay=1';
 			$thumb = 'https://i.ytimg.com/vi/' . $m[2] . '/hqdefault.jpg';
+			/* a self-hosted WebP of the thumbnail (public/assets/img/video/<id>.webp) is cached a year and ~40% smaller (PageSpeed
+			   "image delivery" + "cache lifetimes" on the YouTube JPG); without the file the YouTube thumbnail is used as before */
+			$localThumb = 'assets/img/video/' . $m[2] . '.webp';
+			if (is_file(public_path($localThumb))) $thumb = URL::to('/public/' . $localThumb) . '?v=' . filemtime(public_path($localThumb));
 			$doc = '<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#000}a{position:relative;display:block;height:100%}'
 				. 'img{width:100%;height:100%;object-fit:cover}span{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:#f00;opacity:.9}'
 				. 'span:after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}a:hover span{opacity:1}</style>'
@@ -305,7 +311,7 @@
 
 @section('content')
 @if($sv2ServiceSchema)@include('partials.service-schema', ['page' => $sv2Page])@endif
-<main class="main hv2 sv2{{ $sv2Clean ? ' sv2-clean' : '' }}" id="hv2" data-sv2-group="{{ ($mainservice ?? $service)->slug }}" data-sv2-page="{{ $sv2Page->slug }}" data-sv2-name="{{ $sv2Page->name }}">
+<main class="main hv2 sv2{{ $sv2Clean ? ' sv2-clean' : '' }}{{ $sv2QuietMq ? ' sv2-quiet-mq' : '' }}" id="hv2" data-sv2-group="{{ ($mainservice ?? $service)->slug }}" data-sv2-page="{{ $sv2Page->slug }}" data-sv2-name="{{ $sv2Page->name }}">
 
 	<div class="hv2-progress" aria-hidden="true"><span></span></div>
 	<div class="hv2-cursor" aria-hidden="true"><span class="hv2-cursor-dot"></span><span class="hv2-cursor-ring"></span></div>
