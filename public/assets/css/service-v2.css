@@ -1295,3 +1295,9 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2-split-tiles strong { display: block; margin-bottom: 6px; color: #fff; font-size: 17px; }
 @media (max-width: 991px) { .sv2 .sv2-legacy .sv2-planner--split .sv2-planner-copy { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 575px) { .sv2 .sv2-legacy .sv2-planner--split ul.sv2-split-tiles { grid-template-columns: minmax(0, 1fr); } }
+/* Dubai / Sharjah Airport (2026-12-07): same split without a list: text left, a larger quote card with the button right */
+.sv2 .sv2-legacy .sv2-planner--quote .sv2-planner-copy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sv2 .sv2-legacy .sv2-planner--quote .sv2-planner-quote { padding: clamp(24px, 3vw, 36px) clamp(24px, 3vw, 40px); border-radius: 22px; }
+.sv2 .sv2-legacy .sv2-planner--quote .sv2-planner-quote blockquote p { font-size: clamp(18px, 1.6vw, 22px) !important; line-height: 1.5 !important; }
+.sv2 .sv2-legacy .sv2-planner--quote .sv2-split-r .sv2-pr-action { text-align: left; }
+@media (max-width: 991px) { .sv2 .sv2-legacy .sv2-planner--quote .sv2-planner-copy { grid-template-columns: minmax(0, 1fr); } }

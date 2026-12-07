@@ -33,6 +33,7 @@ class RewrittenPagesPerfTest extends TestCase
         'airport-advertising' => '/transit-media/airport-advertising',
         'dubai-airport' => '/transit-media/airport-advertising/dubai-airport',
         'sharjah-airport' => '/transit-media/airport-advertising/sharjah-airport',
+        'indian-airport' => '/transit-media/airport-advertising/indian-airport',
     ];
 
     public function test_every_rewritten_page_is_covered(): void

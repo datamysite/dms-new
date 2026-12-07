@@ -39,6 +39,11 @@ class TransitAirPagesTest extends TestCase
                 'Zones Inside the Terminal', 'Airport Advertising Sharjah: SHJ Rates 2026', 'Sharjah or Dubai Airport: Which Should You Pick?',
                 'From Brief to Live in Four Steps', 'Brands That Do Well at SHJ', 'Why Book Sharjah Airport With DataMySite',
                 'More Airport and Airline Advertising', 'Sharjah Airport Advertising FAQs', 'Ready to Advertise at Sharjah Airport?']],
+            'indian-airport' => ['/transit-media/airport-advertising/indian-airport', 'Indian Airport Advertising Dubai', 9, [
+                'Brands that advertise with us', 'What Is Indian Airport Advertising?', 'Where UAE Brands Meet Indian Travellers', 'Indian Airports We Cover',
+                'Indian Airport Advertising Formats', 'Indian Airport Advertising Rates in AED', 'How to Book Indian Airport Ads from Dubai',
+                'Who Indian Airport Advertising Suits', 'Why Choose DataMySite for Indian Airport Advertising', 'Case Studies',
+                'Related Airport Advertising Services', 'Indian Airport Advertising FAQs', 'Start Your Indian Airport Advertising Dubai Campaign']],
         ];
     }
 
@@ -116,6 +121,59 @@ class TransitAirPagesTest extends TestCase
 
         $links = array_map(fn ($a) => [trim($a->textContent), preg_replace('#^/datamysite#', '', parse_url($a->getAttribute('href'), PHP_URL_PATH))], iterator_to_array($x->query('//div[contains(@class,"hv2-faq-a")]//a')));
         $this->assertSame([['creative team', '/creative-and-cgi-advertising'], ['airline advertising', '/transit-media/airline-advertising'], ['transit media', '/transit-media']], $links);
+    }
+
+    /* owner UX changes on the Dubai and Sharjah Airport pages, 2026-12-07: why-us in two columns (quote right),
+       related links as photo cards with a description, Sharjah comparison as cards, no blogs */
+    public function test_dubai_and_sharjah_owner_changes(): void
+    {
+        $air = '/transit-media/airport-advertising';
+        foreach ([
+            'dubai-airport' => ['dxb-related', [$air, "$air/sharjah-airport", '/transit-media/airline-advertising']],
+            'sharjah-airport' => ['shj-related', [$air, "$air/dubai-airport", '/transit-media/airline-advertising']],
+        ] as $slug => [$related, $paths]) {
+            $x = $this->xpath($this->html("$air/$slug"));
+            $this->assertSame(1, $x->query('//section[contains(@class,"sv2-planner--split")]//div[contains(@class,"sv2-split-r")]/figure[contains(@class,"sv2-planner-quote")]')->length, "$slug: quote in the right column");
+            $this->assertSame(1, $x->query('//div[contains(@class,"sv2-split-r")]//button[@data-sv2-open="sv2-quote-modal"]')->length, "$slug: why-us button opens the quote modal");
+            $this->assertNotContains('Blogs', $this->texts($x, '//main//h2'), "$slug: blogs section removed");
+
+            $cards = $x->query("//*[@id=\"sv2-$related\"]//article[contains(@class,\"sv2-format-card\")]");
+            $this->assertSame(3, $cards->length, "$slug: three related cards");
+            foreach ($cards as $c) {
+                $this->assertSame(1, $x->query('.//img', $c)->length, "$slug: card photo");
+                $this->assertNotSame('', trim($x->query('.//p', $c)->item(0)?->textContent ?? ''), "$slug: card description");
+            }
+            $hrefs = array_map(fn ($a) => preg_replace('#^/datamysite#', '', parse_url($a->getAttribute('href'), PHP_URL_PATH)), iterator_to_array($x->query("//*[@id=\"sv2-$related\"]//a[contains(@class,\"hv2-btn\")]")));
+            $this->assertSame($paths, $hrefs, "$slug: related links");
+        }
+
+        $x = $this->xpath($this->html("$air/sharjah-airport"));
+        $this->assertSame(0, $x->query('//*[@id="sv2-shj-vs-dxb"]//table')->length, 'Sharjah comparison without a table');
+        $this->assertSame(['Sharjah (SHJ)', 'Dubai (DXB)'], $this->texts($x, '//*[@id="sv2-shj-vs-dxb"]//article/h3'));
+    }
+
+    /* Indian Airport (service 71, 2026-12-07): one table per page (the rates), airports as cards, five-step process,
+       why-us in two columns without a button, related links as photo cards, no blogs */
+    public function test_indian_airport_owner_changes(): void
+    {
+        $air = '/transit-media/airport-advertising';
+        $x = $this->xpath($this->html("$air/indian-airport"));
+
+        $this->assertSame(1, $x->query('//main//table')->length, 'one table per page');
+        $this->assertSame(1, $x->query('//*[@id="sv2-ind-rates"]//table')->length, 'the table is the rates');
+        $this->assertSame(1, $x->query('//*[@id="sv2-ind-rates"]//button[@data-sv2-open="sv2-quote-modal"]')->length, 'rates button opens the quote modal');
+        $this->assertSame(8, $x->query('//*[@id="sv2-ind-airports"]//article[contains(@class,"sv2-cmp-card")]')->length, 'eight airport cards');
+        $this->assertSame(1, $x->query('//section[contains(@class,"sv2-process--five")]')->length, 'five-step layout');
+        $this->assertSame(5, $x->query('//section[contains(@class,"sv2-process--five")]//div[contains(concat(" ",@class," ")," hv2-step ")]')->length, 'five steps');
+
+        $this->assertSame(1, $x->query('//section[contains(@class,"sv2-planner--split")]//div[contains(@class,"sv2-split-r")]/figure[contains(@class,"sv2-planner-quote")]')->length, 'quote in the right column');
+        $this->assertNotContains('Blogs', $this->texts($x, '//main//h2'), 'blogs section removed');
+
+        $cards = $x->query('//*[@id="sv2-ind-related"]//article[contains(@class,"sv2-format-card")]');
+        $this->assertSame(3, $cards->length, 'three related photo cards');
+        foreach ($cards as $c) $this->assertSame(1, $x->query('.//img', $c)->length, 'related card photo');
+        $hrefs = array_map(fn ($a) => preg_replace('#^/datamysite#', '', parse_url($a->getAttribute('href'), PHP_URL_PATH)), iterator_to_array($x->query('//*[@id="sv2-ind-related"]//a[contains(@class,"hv2-btn")]')));
+        $this->assertSame([$air, "$air/dubai-airport", "$air/sharjah-airport"], $hrefs, 'related links');
     }
 
     /* long carousel button labels wrap inside the card (the card clips overflow), see service-v2.css */
