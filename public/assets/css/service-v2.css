@@ -1273,3 +1273,25 @@ html.sv2-modal-open { overflow: hidden; }
 @media (max-width: 575px) {
   .sv2-tr-price-grid, .sv2-tr-aud-grid, .sv2 .sv2-legacy ul.sv2-tr-driver-list, .sv2 .sv2-legacy ul.sv2-tr-why-points { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Airline page (2026-12-07): comparison as two cards instead of a table */
+.sv2-wrap-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 767px) { .sv2-wrap-grid--2 { grid-template-columns: minmax(0, 1fr); } }
+.sv2 .sv2-legacy ul.sv2-cmp-list { margin: 0 !important; }
+.sv2 .sv2-legacy ul.sv2-cmp-list > li { padding: 12px 0 !important; margin: 0; border-bottom: 1px solid rgba(11, 61, 46, .08); font-size: 15.5px !important; line-height: 1.6 !important; color: #52625d !important; }
+.sv2 .sv2-legacy ul.sv2-cmp-list > li:last-child { border-bottom: 0; padding-bottom: 0 !important; }
+.sv2 .sv2-legacy ul.sv2-cmp-list > li::before { display: none; }
+.sv2-cmp-list strong { display: block; margin-bottom: 2px; color: #0b3d2e; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.sv2 .sv2-legacy .sv2-cmp-note { margin: var(--space-5, 28px) 0 0 !important; max-width: 78ch; }
+
+/* Airline page (2026-12-07): why-us block in two columns (text + quote | points as tiles), no empty side space */
+.sv2 .sv2-legacy .sv2-planner--split .sv2-planner-copy { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: center; text-align: left; }
+.sv2 .sv2-legacy .sv2-planner--split .sv2-planner-copy p { margin-left: 0 !important; margin-right: 0 !important; max-width: none; }
+.sv2 .sv2-legacy .sv2-planner--split .sv2-planner-quote { max-width: none; margin: 0 !important; }
+.sv2 .sv2-legacy .sv2-planner--split .sv2-split-lead { margin-bottom: var(--space-4, 20px) !important; color: #fff !important; font-weight: 700; }
+.sv2 .sv2-legacy .sv2-planner--split ul.sv2-split-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: none; margin: 0 !important; }
+.sv2 .sv2-legacy .sv2-planner--split ul.sv2-split-tiles > li { margin: 0; padding: 20px 20px 22px !important; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); border-top: 3px solid #f29c90; font-size: 15.5px !important; line-height: 1.6 !important; color: rgba(255, 255, 255, .88) !important; }
+.sv2 .sv2-legacy .sv2-planner--split ul.sv2-split-tiles > li::before { display: none; }
+.sv2-split-tiles strong { display: block; margin-bottom: 6px; color: #fff; font-size: 17px; }
+@media (max-width: 991px) { .sv2 .sv2-legacy .sv2-planner--split .sv2-planner-copy { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 575px) { .sv2 .sv2-legacy .sv2-planner--split ul.sv2-split-tiles { grid-template-columns: minmax(0, 1fr); } }

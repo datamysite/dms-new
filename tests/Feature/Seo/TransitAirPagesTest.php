@@ -75,4 +75,26 @@ class TransitAirPagesTest extends TestCase
         $this->assertStringContainsString('sv2-quiet-mq', $html, "$path: quiet logo marquee (config v2.quiet_marquee)");
         $this->assertDoesNotMatchRegularExpression('#\[(Button|H[23]|Case study|Client logo)#', $html, "$path: no copy placeholders");
     }
+
+    /* owner UX changes, 2026-12-07: rate buttons (airline sub pages redirect back on production), cards not a table,
+       two-column why-us block, no blogs, FAQ links */
+    public function test_airline_page_owner_changes(): void
+    {
+        $path = '/transit-media/airline-advertising';
+        $x = $this->xpath($this->html($path));
+
+        $this->assertSame(['Get Emirates Rates', 'Get Etihad Rates', 'Get flydubai Rates', 'Get Air Arabia Rates', 'Get SpiceJet Rates'],
+            $this->texts($x, '//*[@id="sv2-airline-carriers"]//button[@data-sv2-open="sv2-quote-modal"]'));
+        $this->assertSame(0, $x->query('//a[contains(@href,"-airline")]')->length, 'no links to the airline sub pages');
+
+        $this->assertSame(0, $x->query('//*[@id="sv2-airline-magazine-vs-screen"]//table')->length, 'comparison without a table');
+        $this->assertSame(['Inflight magazine', 'Seatback screen'], $this->texts($x, '//*[@id="sv2-airline-magazine-vs-screen"]//h3'));
+
+        $this->assertSame(4, $x->query('//section[contains(@class,"sv2-planner--split")]//ul[contains(@class,"sv2-split-tiles")]/li')->length, 'why-us: two columns, four tiles');
+        $this->assertNotContains('Blogs', $this->texts($x, '//main//h2'), 'blogs section removed');
+
+        $faq = '//div[contains(@class,"hv2-faq-a")]//a';   // the template rebuilds the FAQ row as an accordion
+        $links = array_map(fn ($a) => [trim($a->textContent), parse_url($a->getAttribute('href'), PHP_URL_PATH)], iterator_to_array($x->query($faq)));
+        $this->assertSame([['airport advertising', '/transit-media/airport-advertising'], ['creative team', '/creative-and-cgi-advertising'], ['transit media', '/transit-media']], $links);
+    }
 }
