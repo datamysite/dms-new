@@ -40,28 +40,50 @@ class TransitMediaPageTest extends TestCase
         $this->assertSame($positions, array_values(array_filter($positions, fn ($p, $i) => $i === 0 || $p > $positions[$i - 1], ARRAY_FILTER_USE_BOTH)), 'in order');
     }
 
-    /* trust strip (micro-bento): only the six copy strings, verbatim, no headings or extra words (owner's SEO rule) */
-    public function test_trust_strip_has_only_the_six_copy_strings(): void
+    /* owner, round 3: trust strip removed; "Dubai transit in numbers" is the only table on the page */
+    public function test_no_trust_strip_and_only_one_table(): void
     {
         $x = $this->xpath($this->html(self::PATH));
-        $strip = '//main//section[contains(@class,"sv2-tb") and @aria-label="Key Credentials and Reach"]';
-        $this->assertSame(1, $x->query($strip)->length);
-        $this->assertSame(['802.1M riders in 2025 (RTA)', '95.2M DXB passengers in 2025', '5.0 Google rating', 'Dubai, Abu Dhabi, Sharjah and Ajman',
-            'RTA approved formats', 'Permits handled for you'], $this->texts($x, "$strip//li"));
-        $this->assertSame(0, $x->query("$strip//h1 | $strip//h2 | $strip//h3 | $strip//h4 | $strip//p")->length, 'no titles or extra copy');
-        $this->assertSame(1, $x->query('//*[@id="sv2-transit-trust"]')->length, 'no duplicate id');
+        $this->assertSame(0, $x->query('//main//section[contains(@class,"sv2-tb")]')->length, 'trust strip removed (owner)');
         $order = array_map(fn ($n) => $n->getAttribute('id'), iterator_to_array($x->query('//main/div[@data-sv2-legacy]')));
-        $this->assertSame(['sv2-brands-we-work-with', 'sv2-transit-trust'], array_slice($order, 0, 2), 'logos right after the hero, then the trust strip (owner)');
+        $this->assertSame(['sv2-brands-we-work-with', 'sv2-transit-what-is'], array_slice($order, 0, 2), 'logos right after the hero, then "What is transit media?"');
+        $this->assertSame(1, $x->query('//main//table')->length, 'one table on the page');
+        $this->assertSame(1, $x->query('//main//*[@id="sv2-transit-numbers"]//table')->length, 'the numbers table is the one kept');
     }
 
-    public function test_price_table_and_audience_rows(): void
+    public function test_price_cards_and_audience_cards(): void
     {
         $x = $this->xpath($this->html(self::PATH));
-        $rows = $this->texts($x, '//main//*[contains(@class,"sv2-transit-costs")]//table//tbody//tr/th');
-        $this->assertCount(12, $rows, 'twelve formats in the cost table');
-        $this->assertSame('Taxi rooftop screen', $rows[0]);
-        $this->assertSame('Truck mobile billboard', $rows[11]);
-        $this->assertCount(7, $this->texts($x, '//main//*[contains(@class,"sv2-transit-audience")]//table//tbody//tr'));
+        $cost = '//main//*[contains(@class,"sv2-transit-costs")]';
+        $this->assertSame(['Taxi', 'Bus', 'Dubai Metro', 'Dubai Tram', 'Airport', 'Truck'], $this->texts($x, "$cost//*[contains(@class,\"sv2-tr-price-top\")]/h3"));
+        $rows = $this->texts($x, "$cost//ul[contains(@class,\"sv2-tr-price-list\")]/li/span");
+        $this->assertCount(12, $rows, 'the same twelve formats');
+        $this->assertSame(['Taxi rooftop screen', 'Truck mobile billboard'], [$rows[0], $rows[11]]);
+        $this->assertSame(array_fill(0, 6, 'Approx. AED per month'), $this->texts($x, "$cost//p[contains(@class,\"sv2-tr-price-unit\")]"));
+        $html = $x->query($cost)->item(0)->textContent;
+        foreach (['Usual minimum', 'Starting from (AED per month)'] as $gone) $this->assertStringNotContainsString($gone, $html);
+        $this->assertCount(5, $this->texts($x, "$cost//ul[contains(@class,\"sv2-tr-driver-list\")]/li"));
+        $aud = '//main//*[contains(@class,"sv2-transit-audience")]';
+        $this->assertSame(['Office workers', 'Tourists', 'Families and residents', 'Shoppers', 'Students', 'Business travellers', 'Trade and industry'],
+            $this->texts($x, "$aud//article[contains(@class,\"sv2-tr-aud-card\")]/h3"));
+        $this->assertSame(0, $x->query("$aud//table")->length);
+    }
+
+    public function test_areas_map_and_industries(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $map = '//main//*[@id="sv2-transit-areas"]//section[@data-sv2-locations]';
+        $this->assertSame(1, $x->query("$map//div[contains(concat(' ', @class, ' '), ' sv2-loc-map ')]")->length, 'map block like /outdoor-advertising');
+        $cards = $x->query("$map//article[contains(@class,\"sv2-loc-card\") and @data-lat and @data-lng]");
+        $this->assertSame(11, $cards->length, 'one marker card per area');
+        $this->assertSame(7, $x->query("$map//article//figure[contains(@class,\"sv2-loc-photo\")]/img[@width and @height and @loading=\"lazy\"]")->length, 'photos where they exist');
+        $ind = '//main//*[@id="sv2-transit-industries"]';
+        $labels = $this->texts($x, "$ind//button[contains(@class,\"sv2-ind-tile\")]/span");
+        $this->assertCount(8, $labels);
+        $this->assertContains('Healthcare and pharmaceuticals', $labels);
+        foreach (array_merge($labels, $this->texts($x, "$ind//div[contains(@class,\"sv2-ind-panel\")]/p")) as $t) {
+            $this->assertStringEndsNotWith('.', $t, "no trailing full stop: $t");
+        }
     }
 
     public function test_services_cards_link_to_each_format(): void

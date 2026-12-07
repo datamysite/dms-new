@@ -29,6 +29,10 @@ class RewrittenPagesPerfTest extends TestCase
         'sport-personalities' => '/celebrity-marketing/sport-personalities',
         'public-relations-pr-coverage' => '/public-relations-pr-coverage',
         'transit-media' => '/transit-media',
+        'airline-advertising' => '/transit-media/airline-advertising',
+        'airport-advertising' => '/transit-media/airport-advertising',
+        'dubai-airport' => '/transit-media/airport-advertising/dubai-airport',
+        'sharjah-airport' => '/transit-media/airport-advertising/sharjah-airport',
     ];
 
     public function test_every_rewritten_page_is_covered(): void

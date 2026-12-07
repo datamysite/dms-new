@@ -40,6 +40,10 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
 | 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04; 4 UX changes after the release) | Done (2026-12-04, incl. the UX changes) | **Live (2026-12-04, incl. the UX changes)**; see "Release 3" and "Release 4" |
 | 15 | [`/transit-media`](https://datamysite.com/transit-media) | 7 / `transit-media` | Done (2026-12-07; rows + code; tests pass) | Done (2026-12-07): rows applied, cache cleared, 15 FAQs and one FAQPage checked | **Live 2026-12-07** (rows identical to staging); open: delete the old FAQ snippet, see "Release 5" |
+| 16 | [`/transit-media/airline-advertising`](https://datamysite.com/transit-media/airline-advertising) | 30 / `airline-advertising` | Done (2026-12-07; rows + meta + code; tests pass) | Not yet | Not touched; production shows the old copy |
+| 17 | [`/transit-media/airport-advertising`](https://datamysite.com/transit-media/airport-advertising) | 67 / `airport-advertising` | Done (2026-12-07; rows + meta + code; tests pass) | Not yet | Not touched; production shows the old copy |
+| 18 | [`/transit-media/airport-advertising/dubai-airport`](https://datamysite.com/transit-media/airport-advertising/dubai-airport) | 69 / `dubai-airport` | Done (2026-12-07; rows + meta + code; tests pass) | Not yet | Not touched; production shows the old copy |
+| 19 | [`/transit-media/airport-advertising/sharjah-airport`](https://datamysite.com/transit-media/airport-advertising/sharjah-airport) | 70 / `sharjah-airport` | Done (2026-12-07; rows + meta + code; tests pass) | Not yet | Not touched; production shows the old copy |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -789,6 +793,10 @@ Already there (left as is): `styles`.
 
 **Follow-up (2026-12-07, owner UI report after the deploy: SI 4.1 -> 3.6 s, accessibility 97):** the contrast failures (process heading words, "why us" list, testimonials heading) came from the lazy tone pass: Lighthouse does not scroll, so dark rows far below were never marked and kept dark text. `service-v2.js` now also tones the remaining rows after load, one row per idle callback. Checked at phone size without scrolling: all 26 dark marks present (same set as before the round), contrast 12-15:1 on the flagged elements. **Deploy** `service-v2.js` + `.min` + manifest again.
 
+**Owner change (2026-12-07, LOCAL DB only so far; staging and production pending):** row `transit-what-is` is now side by side: text left, video right (`.sv2-agency` + `.sv2-sp-signing`, video frame `aspect-ratio:16/9` inline; stacks on phones). Row only, no code. To publish: update that one row by `section_key` on staging, then production, and purge `/transit-media`.
+
+**Owner UX round 3 (2026-12-07, LOCAL DB + code; staging and production pending):** trust strip removed (`transit-trust` hidden); "Dubai transit in numbers" is now the only table; costs = six price cards by vehicle labelled "Approx. AED per month" (no usual minimum) + "What changes the price" cards + closing band (`.sv2-tr-price*`); audience = 7 cards with format pills + the "Moving or fixed?" note (`.sv2-tr-aud*`); areas = the /outdoor-advertising map block (`[data-sv2-locations]`, 11 markers; photos for 7 areas reused from existing billboard/hoarding/wallscape files; text-only for DIFC, Palm Jumeirah, Al Barsha and MoE, Silicon Oasis and Academic City: **open item, photos**); industries + "Healthcare and pharmaceuticals", no trailing full stops; "why us" = full-width two columns (points 2 x 2, quote card with the plan button; `.sv2-tr-why*`). **Publish order:** deploy `service-v2.css` + `.min` + manifest first, then rows by `section_key`: hide `transit-trust`; update `transit-costs`, `transit-audience`, `transit-areas`, `transit-industries`, `transit-why-dms` and `transit-what-is` (the side-by-side change above); purge `/transit-media`. Test `TransitMediaPageTest` updated (one table, price/audience cards, 11 map cards, no trailing full stops).
+
 **Before staging:** the local page must pass the tests; then apply the same rows to staging by `section_key` (the script used locally is `apply.php` in the scratchpad: create or update by key, hide by key), `clear-cache`, check the page at 1440 and 390 px. PageSpeed was not run (owner: no PageSpeed until the token issue is solved).
 
 **Open items:**
@@ -803,6 +811,56 @@ Already there (left as is): `styles`.
 - Snippet #18 ("Rating Schema - Transit Media", head, old 3-question FAQPage with answers that contradict the copy) was deleted from the LOCAL DB only (backup: scratchpad `transit/backup-local/snippet-18.json`). Production does not serve it today (`inspect_page` found no FAQPage on /transit-media). Before any push, check the staging and production snippets for this URL in the admin panel: a FAQPage snippet would make the template skip the row-built FAQ schema.
 - Logo strip is the PR page's row (`brands-we-work-with`); the owner's copy said "keep current client logo slider": confirm the logo set.
 - `schema-service` is hidden; the template still adds Breadcrumb JSON-LD. Check the live page with `inspect_page` for admin snippets: it must show one Service, one FAQPage, one BreadcrumbList.
+
+## 16-19. Airline, Airport, Dubai Airport, Sharjah Airport (built together, 2026-12-07)
+
+Services 30 `airline-advertising`, 67 `airport-advertising`, 69 `dubai-airport`, 70 `sharjah-airport`. URLs and canonicals unchanged. Built from the owner's final copy (one batch) on **local** only. **Staging: not yet. Production: not touched.**
+
+**How:** rows generated by `build.php` + `pages.php` and applied by `apply.php` (scratchpad `transit-sub/`; create or update by `section_key`, hide by key; `php apply.php <base>/api/v1 <token-file> dry|run [slug]`). Backups of the old rows: scratchpad `transit-sub/backup-local/svc-<id>.json`. For staging, run the same script with `https://staging.datamysite.com/api/v1`, then `clear-cache`.
+
+**Meta:** only Dubai Airport changes (title "Dubai Airport Advertising: DXB Rates & Terminals 2026", 53 characters; description 149 characters; applied locally through `meta-tags/upsert`). The other three keep their meta (the copy gives none).
+
+**services.name:** unchanged (breadcrumbs: Airline Advertising, Airport Advertising, Dubai Airport, Sharjah Airport). No SQL.
+
+**Rows per page (all `main` unless noted; same blocks on every page):**
+
+| Sort | Airline (30) | Airport (67) | Dubai Airport (69) | Sharjah Airport (70) | Block |
+|---|---|---|---|---|---|
+| 20 | `hero` (update) | `hero` (update) | `hero` (update) | `hero` (update) | H1 + H2 sub line + intro + quote line / WhatsApp |
+| 21 | `brands-we-work-with` | same | same | same | logo marquee, heading "Trusted by brands across the UAE"; quiet marquee |
+| 24 | `airline-explained` | `airport-explained` | `dxb-explained` | `shj-explained` | text + "in numbers" list |
+| 26 | `airline-pair-airport` (3 link cards, H3 head) | `airport-airports` (photo carousel) | `dxb-terminals` (3 cards) | `shj-audience` (4 cards) | |
+| 28 | `airline-carriers` (photo carousel, 5 airlines) | `airport-formats` (7 cards) | `dxb-formats` (7 cards) | `shj-formats` (8 cards) | `.sv2-formats` / `.sv2-wrap-grid` |
+| 30 | `airline-formats` (4 cards) | `airport-zones` | `dxb-zones` | `shj-zones` | |
+| 32 | `airline-prices` | `airport-prices` | `dxb-rates` | `shj-rates` | `.sv2-price-table` + notes (+ quote button on 69/70) |
+| 34 | `airline-magazine-vs-screen` | `airport-choose` | `dxb-process` | `shj-vs-dxb` | comparison table / 4-step process |
+| 36 | `airline-who-it-suits` | `airport-process` | `dxb-who-it-suits` | `shj-process` | |
+| 38 | `airline-targeting` | `airport-case-studies` | `dxb-why-dms` | `shj-who-it-suits` | |
+| 40 | `airline-process` | `airport-why-dms` | `dxb-case-studies` | `shj-why-dms` | why-us block holds the quote modal `#sv2-quote-modal` |
+| 42 | `airline-case-studies` | `airport-speak` | `dxb-related` | `shj-case-studies` | case-study slider `v2_case_studies()` |
+| 44 | `airline-why-dms` | | | `shj-related` | |
+| 46 | `airline-speak` | | | | |
+| 48 | `blogs` (sort only) | `blogs` (sort only) | `blogs` (sort only) | `blogs` (sort only) | content unchanged, not checked |
+| 50 | `airline-faqs` (12 Q) | `airport-faqs` (12 Q) | `dxb-faqs` (9 Q) | `shj-faqs` (8 Q) | `type=faq`, one FAQPage |
+| 52 | `airline-quote-cta` | `airport-quote-cta` | `dxb-quote-cta` | `shj-quote-cta` | CTA band, modal + WhatsApp |
+| 60 | `airline-service-schema` | `airport-service-schema` | `dxb-service-schema` | `shj-service-schema` | `after_main`, `script`: Service JSON-LD |
+
+**Hide** (`is_active=false`): 30: `schema-service`, `strategic-airport-advertising-dubai-solutions`, `clients`, `case-studies`, `the-impact-of-airline-advertising-dubai`, `why-choose-datamysite-for-airline-advertising-uae`, `faq`. 67: `schema`, `mobile-hero-clamp`, `why-choose-airport-advertising`, `clients`, `case-studies`, `airport-advertising-options`, `why-choose-datamysite-for-airport-advertising`, `benefits-of-partnering-with-datamysite`, `faq`. 69: `why-choose-dubai-airport-for-advertising`, `clients`, `case-studies`, `types-of-advertising-at-dubai-airport`, `advantages-of-dubai-airport-advertising`, `why-choose-datamysite-for-dubai-airport-advertising`, `campaign-planning-and-execution`, `faq`. 70: `why-choose-sharjah-airport-for-advertising`, `clients`, `case-studies`, `types-of-sharjah-airport-advertising`, `key-benefits-of-sharjah-airport-advertising`, `why-choose-datamysite-for-sharjah-airport-advertising`, `why-brands-love-airport-advertising-in-sharjah`, `faq`. Kept: `styles`, `blogs`.
+
+**Code it depends on:** `config/v2.php` `fast_pages` and `quiet_marquee` += the four slugs (`clean_groups` already covers them through `transit-media`). Tests: `tests/Feature/Seo/TransitAirPagesTest.php` (new), `RewrittenPagesPerfTest` PAGES += the four paths. No new CSS, JS or images (card photos are the existing `service-new/<slug>-w480/960/1440.webp`). **Deploy order:** code first, then rows, then meta, then clear the cache.
+
+**Checked locally:** one H1, H2s in copy order, one FAQPage / Service / BreadcrumbList each, one quote modal, no placeholders, no console errors; headless browser at 1440 and 390 px (no sideways scroll).
+
+**Open items:**
+- Case-study cards "to be added by the DMS team": the slider shows service-linked studies, or 4 random ones until links exist. Dubai Airport copy asks for Dubai Duty Free first (logos and case studies): not done (logo order and slider are shared).
+- Dubai and Sharjah copy say "[Existing case study section]" with no heading: used "Dubai Airport Campaigns We Have Run" / "Sharjah Airport Campaigns We Have Run". Confirm.
+- Buttons without a link in the copy ("Get Emirates / flydubai / SpiceJet Rates", "Get Abu Dhabi Airport Rates", "Get DWC Rates", "Get Live DXB Availability", "Talk to Our Airport Team", ...) open the quote modal.
+- Abu Dhabi (AUH) and DWC carousel cards reuse the `airport-advertising` / `private-airport` photos. Replace when real photos exist.
+- Quote cite is "Abhishek, DataMySite" as in the copy (the hub uses "DataMySite Marketing").
+- Prices and passenger figures are the owner's; confirm before production.
+- `blogs` rows: category not checked for these pages.
+- Before production: check admin snippets for the four URLs (none in the local DB); a FAQPage or Service snippet would make the template skip its own.
+
 
 ## Case studies from the database (all service pages), 2026-11-30
 

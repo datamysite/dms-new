@@ -1209,3 +1209,67 @@ html.sv2-modal-open { overflow: hidden; }
    float and the 88-tile flip-in ran inside the first-load window (PageSpeed Speed Index, /transit-media). Logos stay visible. == */
 .sv2-quiet-mq:not(.sv2-live) .hv2-marquee-track, .sv2-quiet-mq:not(.sv2-live) .hv2-brand-logo { animation-play-state: paused !important; }
 .sv2-quiet-mq:not(.sv2-live) .hv2-marquee-wrap .hv2-brand { animation: none !important; }
+
+/* == /transit-media round 3 (2026-12-07): price cards (no table), audience cards, two-column "why us", text-only map cards ==
+   Compact card headings: no legacy heading bar / top padding; card lists: no legacy bullets. */
+.sv2 .sv2-legacy .sv2-tr-price-top h3, .sv2 .sv2-legacy .sv2-tr-aud-card h3, .sv2 .sv2-legacy .sv2-tr-drivers h3 { padding-top: 0; margin: 0 !important; font-size: clamp(19px, 1.5vw, 22px) !important; line-height: 1.2 !important; }
+.sv2 .sv2-legacy .sv2-tr-price-top h3::before, .sv2 .sv2-legacy .sv2-tr-aud-card h3::before, .sv2 .sv2-legacy .sv2-tr-drivers h3::before { display: none; }
+.sv2 .sv2-legacy ul.sv2-tr-price-list > li::before, .sv2 .sv2-legacy ul.sv2-tr-driver-list > li::before, .sv2 .sv2-legacy ul.sv2-tr-why-points > li::before { display: none; }
+
+/* price cards: 3 / 2 / 1 columns; one row per format, price right-aligned */
+.sv2-tr-price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.sv2-tr-price-card { display: flex; flex-direction: column; padding: 22px 22px 14px; border: 1px solid rgba(11, 61, 46, .12); border-radius: 20px; background: #fff; transition: transform .35s var(--ease, ease), border-color .35s; }
+.sv2-tr-price-top { display: flex; align-items: center; gap: 12px; }
+.sv2-tr-price-ico, .sv2-tr-aud-ico, .sv2-tr-why-ico { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--green, #0b3d2e); color: #fff; font-size: 20px; }
+.sv2 .sv2-legacy p.sv2-tr-price-unit { margin: 14px 0 4px !important; font-size: 11.5px !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4 !important; color: #b8302a !important; }
+.sv2 .sv2-legacy ul.sv2-tr-price-list { margin: 0 !important; }
+.sv2 .sv2-legacy ul.sv2-tr-price-list > li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin: 0 !important; padding: 11px 0 !important; padding-inline-start: 0 !important; border-top: 1px solid rgba(11, 61, 46, .08); font-size: 15.5px !important; line-height: 1.45 !important; }
+.sv2 .sv2-legacy ul.sv2-tr-price-list > li:first-child { border-top: 0; }
+.sv2-tr-price-list b { flex: none; max-width: 55%; text-align: right; font-weight: 800; color: var(--green, #0b3d2e); }
+.sv2-tr-drivers { margin-top: clamp(28px, 3vw, 40px); }
+.sv2 .sv2-legacy .sv2-tr-drivers h3 { margin-bottom: 14px !important; }
+.sv2 .sv2-legacy ul.sv2-tr-driver-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 0 !important; }
+.sv2 .sv2-legacy ul.sv2-tr-driver-list > li { display: flex; flex-direction: column; gap: 10px; margin: 0 !important; padding: 18px !important; padding-inline-start: 18px !important; border-radius: 16px; background: rgba(11, 61, 46, .05); font-size: 15px !important; line-height: 1.55 !important; }
+.sv2-tr-driver-list li > i { font-size: 22px; color: #b8302a; }
+.sv2-tr-price-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: clamp(24px, 2.6vw, 36px); padding: 20px 24px; border-radius: 20px; background: var(--green, #0b3d2e); }
+.sv2 .sv2-legacy .sv2-tr-price-cta p { margin: 0 !important; color: rgba(255, 255, 255, .9) !important; font-weight: 700; }
+
+/* audience cards: 4 / 2 / 1 columns; the 8th cell is the "Moving or fixed?" note */
+.sv2-tr-aud-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.sv2-tr-aud-card { display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid rgba(11, 61, 46, .12); border-radius: 20px; background: #fff; transition: transform .35s var(--ease, ease), border-color .35s; }
+.sv2 .sv2-legacy .sv2-tr-aud-card ul.sv2-format-tags { margin: 0 !important; }
+.sv2 .sv2-legacy p.sv2-tr-aud-where { display: flex; gap: 8px; margin: auto 0 0 !important; padding-top: 12px; border-top: 1px solid rgba(11, 61, 46, .08); font-size: 14.5px !important; line-height: 1.5 !important; }
+.sv2-tr-aud-where i { flex: none; margin-top: 2px; color: #b8302a; }
+.sv2-tr-aud-note { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 20px; background: var(--green, #0b3d2e); }
+.sv2-tr-aud-note .sv2-tr-aud-ico { background: rgba(255, 255, 255, .12); }
+.sv2 .sv2-legacy .sv2-tr-aud-note p { margin: 0 !important; font-size: 15.5px !important; line-height: 1.6 !important; color: rgba(255, 255, 255, .88) !important; }
+.sv2 .sv2-legacy .sv2-tr-aud-note strong { color: #fff !important; }
+@media (hover: hover) {
+  .sv2-tr-price-card:hover, .sv2-tr-aud-card:hover { transform: translate3d(0, -4px, 0); border-color: rgba(11, 61, 46, .3); }
+}
+
+/* "why us": full-width two columns on the dark band (points 2 x 2 left, quote card right) */
+.sv2 .sv2-legacy .sv2-tr-why { background: var(--green-d, #082e23); }
+.sv2-tr-why-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.sv2 .sv2-legacy .sv2-tr-why h2 { color: #fff !important; }
+.sv2 .sv2-legacy ul.sv2-tr-why-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 !important; }
+.sv2 .sv2-legacy ul.sv2-tr-why-points > li { display: flex; flex-direction: column; gap: 12px; margin: 0 !important; padding: 20px !important; padding-inline-start: 20px !important; border: 1px solid rgba(255, 255, 255, .1); border-radius: 18px; background: rgba(255, 255, 255, .05); }
+.sv2 .sv2-legacy .sv2-tr-why-points p { margin: 0 !important; font-size: 15.5px !important; line-height: 1.6 !important; color: rgba(255, 255, 255, .86) !important; }
+.sv2-tr-why-ico { background: rgba(255, 255, 255, .1); color: #f29c90; }
+.sv2-tr-why-quote { position: relative; margin: 0; padding: clamp(28px, 3vw, 44px); border-radius: 24px; background: #fff; }
+.sv2-tr-why-mark { position: absolute; top: 12px; left: 26px; font: normal 800 96px/1 var(--font-heading); color: var(--coral, #e04a43); }
+.sv2-tr-why-quote blockquote { margin: 0 0 24px; padding-top: 52px; }
+.sv2 .sv2-legacy .sv2-tr-why-quote blockquote p { margin: 0 0 14px !important; font: 700 clamp(19px, 1.6vw, 23px)/1.5 var(--font-body) !important; color: var(--heading-c, #1b2f45) !important; }
+.sv2-tr-why-quote cite { font-style: normal; font-weight: 800; color: #b8302a; }
+
+/* map cards without a photo (transit areas): same card, a little more inner space */
+.sv2-loc-card--text .sv2-loc-body { padding-top: 28px; }
+
+@media (max-width: 1199px) { .sv2 .sv2-legacy ul.sv2-tr-driver-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 991px) {
+  .sv2-tr-price-grid, .sv2-tr-aud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sv2-tr-why-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 575px) {
+  .sv2-tr-price-grid, .sv2-tr-aud-grid, .sv2 .sv2-legacy ul.sv2-tr-driver-list, .sv2 .sv2-legacy ul.sv2-tr-why-points { grid-template-columns: minmax(0, 1fr); }
+}
