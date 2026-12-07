@@ -709,7 +709,7 @@
 .sv2-format-body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 26px; }
 .sv2 .sv2-legacy .sv2-format-body h3 { margin: 0 0 10px !important; font-size: clamp(20px, 1.7vw, 24px) !important; line-height: 1.2 !important; }
 .sv2 .sv2-legacy .sv2-format-body p { margin: 0 0 20px !important; font-size: 15.5px !important; line-height: 1.65 !important; color: #52625d !important; }
-.sv2-format-body .hv2-btn { margin-top: auto; align-self: flex-start; }
+.sv2-format-body .hv2-btn { margin-top: auto; align-self: flex-start; max-width: 100%; white-space: normal; text-align: left; line-height: 1.35; padding-block: 14px; }   /* long labels ("Explore Sharjah Airport Advertising") wrap inside the card instead of being clipped by its overflow:hidden */
 @media (min-width: 1200px) { .sv2-car-viewport { --peek: 72px; } }
 @media (max-width: 991px) { .sv2-car-track { grid-auto-columns: calc((100% - var(--gap)) / 2); } }
 @media (max-width: 767px) {

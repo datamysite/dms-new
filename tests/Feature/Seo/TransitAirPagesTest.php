@@ -97,4 +97,31 @@ class TransitAirPagesTest extends TestCase
         $links = array_map(fn ($a) => [trim($a->textContent), parse_url($a->getAttribute('href'), PHP_URL_PATH)], iterator_to_array($x->query($faq)));
         $this->assertSame([['airport advertising', '/transit-media/airport-advertising'], ['creative team', '/creative-and-cgi-advertising'], ['transit media', '/transit-media']], $links);
     }
+
+    /* owner UX changes on the airport page, 2026-12-07: explore buttons fit their cards, comparison as cards,
+       two-column why-us block, no blogs, FAQ links (same as the airline page) */
+    public function test_airport_page_owner_changes(): void
+    {
+        $x = $this->xpath($this->html('/transit-media/airport-advertising'));
+
+        $hrefs = array_map(fn ($a) => parse_url($a->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//*[@id="sv2-airport-airports"]//a[contains(@class,"hv2-btn")]')));
+        $this->assertSame(['/transit-media/airport-advertising/dubai-airport', '/transit-media/airport-advertising/sharjah-airport', '/transit-media/airport-advertising/indian-airport'],
+            array_map(fn ($p) => preg_replace('#^/datamysite#', '', $p), $hrefs));
+
+        $this->assertSame(0, $x->query('//*[@id="sv2-airport-choose"]//table')->length, 'comparison without a table');
+        $this->assertSame(['DXB', 'Sharjah', 'Abu Dhabi', 'DWC'], $this->texts($x, '//*[@id="sv2-airport-choose"]//article[contains(@class,"sv2-cmp-card")]/h3'));
+
+        $this->assertSame(4, $x->query('//section[contains(@class,"sv2-planner--split")]//ul[contains(@class,"sv2-split-tiles")]/li')->length, 'why-us: two columns, four tiles');
+        $this->assertNotContains('Blogs', $this->texts($x, '//main//h2'), 'blogs section removed');
+
+        $links = array_map(fn ($a) => [trim($a->textContent), preg_replace('#^/datamysite#', '', parse_url($a->getAttribute('href'), PHP_URL_PATH))], iterator_to_array($x->query('//div[contains(@class,"hv2-faq-a")]//a')));
+        $this->assertSame([['creative team', '/creative-and-cgi-advertising'], ['airline advertising', '/transit-media/airline-advertising'], ['transit media', '/transit-media']], $links);
+    }
+
+    /* long carousel button labels wrap inside the card (the card clips overflow), see service-v2.css */
+    public function test_format_card_buttons_wrap(): void
+    {
+        $css = file_get_contents(public_path('assets/css/service-v2.css'));
+        $this->assertMatchesRegularExpression('/\.sv2-format-body \.hv2-btn \{[^}]*max-width: 100%;[^}]*white-space: normal;/', $css);
+    }
 }
