@@ -60,6 +60,16 @@
       toneRows(near);
     }, { rootMargin: '150% 0px 150% 0px' });
     rows.forEach(function (b) { tio.observe(b); });
+    /* rows far below are toned after load, one row per idle callback: tools that read the page without scrolling (Lighthouse's
+       accessibility / contrast check) must see the final colours. Without this, dark rows kept dark text (accessibility 97, staging). */
+    var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 200); };
+    var rest = function () {
+      var next = null;
+      for (var i = 0; i < rows.length; i++) { if (!toned.has(rows[i])) { next = rows[i]; break; } }
+      if (!next) return;
+      idle(function () { tio.unobserve(next); toneRow(next); rest(); }, { timeout: 1000 });
+    };
+    if (document.readyState === 'complete') rest(); else window.addEventListener('load', rest, { once: true });
   })();
 
   /* == Page goes "live": first scroll / wheel / touch / click / key, or 8 s after the fonts (same rule as the third-party tags).
