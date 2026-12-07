@@ -79,7 +79,7 @@ Legacy (non-`New`) methods in `WebController`/`BlogController` and `ServiceContr
 - Commands: `app:generate-sitemap`, `seo:pagespeed` (`--base=staging --strategy=both --path=/ --fresh`).
 
 ## Config worth knowing
-`v2.php` (critical CSS switch; `fast_pages` = service slugs that use the icon subset + non-blocking custom/responsive CSS, icons verified by a test), `business.php` (name/phone/WhatsApp/social for V2 + schema), `services.php` (anthropic, hubspot, `chatbot.enabled` = `CHATBOT_ENABLED`, default off; blog_api), `clients.php`/`clients_featured.php`, `seo.php`, `sitemap.php`, `redirects.php`, `claude_mcp.php`, `dms_admin.php`.
+`v2.php` (critical CSS switch; `fast_pages` = service slugs that use the icon subset + non-blocking custom/responsive CSS, icons verified by a test; `clean_groups`; `quiet_marquee` = page slugs whose logo marquee stays still and lazy until the page goes live, `main.sv2-quiet-mq` + `.sv2-live`), `business.php` (name/phone/WhatsApp/social for V2 + schema), `services.php` (anthropic, hubspot, `chatbot.enabled` = `CHATBOT_ENABLED`, default off; blog_api), `clients.php`/`clients_featured.php`, `seo.php`, `sitemap.php`, `redirects.php`, `claude_mcp.php`, `dms_admin.php`.
 Env key names (values in `.env`, never copy): `APP_URL`, `DB_*`, `GOOGLE_PLACES_*`, `ANTHROPIC_API_KEY`, `HUBSPOT_TOKEN`, `BLOG_API_*`, `CLAUDE_MCP_*`, `DMS_ADMIN_*`, `DMS_SITE_URL`, `INDEXNOW_KEY`, `PAGESPEED_*`, `V2_CRITICAL_CSS`, `CHATBOT_ENABLED`.
 
 ## Tests (`tests/Feature`)
@@ -106,7 +106,9 @@ Run: `D:\xampp\php\php.exe artisan test` (PHP is not on PATH).
 Work locally → commit on branch `staging` → push `origin staging` (staging server pulls it, `APP_URL=https://staging.datamysite.com`) → user verifies → user merges/pushes to `main` (production). Never push `main` without the user's go-ahead. **Database content (service sections, meta tags, blogs) is NOT in git**: it is changed locally through the local API (`/api/v1`, bearer `BLOG_API_TOKEN` from `.env`, never print it) and on production/staging through the "DMS - Connector" MCP tools (`update_service_section`, `create_service_section`, `purge_cache`, `inspect_page`). Order for a release that needs new DB structure: SQL on the server DB → deploy code → create/update DB sections → `purge_cache` → test.
 
 ## Structural changes log (newest first; read this when setting up a new session or machine)
-**2026-12-07 · /transit-media rebuilt in the hub design (LOCAL DB only; code: `config/v2.php` fast_pages + clean_groups += transit-media)**
+**2026-12-07 · transit PageSpeed round (code only):** `quiet_marquee` (config + template class + `service-v2.js` `.sv2-live` trigger + `home-v2.js` lazy logos + CSS), section tone read per row near view (`service-v2.js` `toneRows`/`toneRow`), self-hosted YouTube thumbnails `public/assets/img/video/<id>.webp` (template uses them when present). Tests in `AssetPipelineTest`. Details: `production-rollout.md` section 15, playbook "Transit media".
+
+**2026-12-07 · /transit-media rebuilt in the hub design (local + staging DB; code: `config/v2.php` fast_pages + clean_groups += transit-media)**
 - Service 7 (name unchanged: local shows "Transit Media", production keeps the long name). 19 new rows, hero rewritten, 12 old rows hidden, snippet #18 (old FAQPage) deleted locally. Test `tests/Feature/Seo/TransitMediaPageTest.php`; `RewrittenPagesPerfTest` PAGES += transit-media. Staging and production not touched. Details and open items: `production-rollout.md` section 15.
 
 **2026-12-04 · brand shown as "DataMySite Marketing"** everywhere visitors read it (live views, `config/business.php`, emails, chat widget, local DB; staging sections + meta). Write the full name in new copy, not "DMS" or "DataMySite". Status, exceptions and pending SQL: `production-rollout.md` "Site-wide brand rename".

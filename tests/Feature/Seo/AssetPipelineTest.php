@@ -577,4 +577,39 @@ class AssetPipelineTest extends TestCase
         $this->assertStringContainsString('.hv2-cta .hv2-cta-bg, .hv2-cta .hv2-globe { display: none; }', $home);
         $this->assertStringContainsString('.hs-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr))', file_get_contents(public_path('assets/css/home-v2-shell.css')));
     }
+
+    /* /transit-media PageSpeed round (2026-12-07, staging UI report: mobile SI 4.1 s, forced reflow service-v2.min.js:1:510 126 ms) */
+    public function test_section_tone_is_read_per_row_near_view_not_at_start_up(): void
+    {
+        $js = file_get_contents(public_path('assets/js/service-v2.js'));
+        $this->assertStringContainsString('var toneRows = function (list)', $js, 'tone of DB rows is read per row (reads, then writes)');
+        $this->assertStringContainsString("rows.forEach(function (b) { tio.observe(b); });", $js, 'rows are toned when they come near the screen (IntersectionObserver)');
+        $this->assertStringContainsString('var notDark = function (b) { toneRow(b);', $js, 'decorations tone a row on demand before skipping dark rows');
+        $this->assertStringNotContainsString("\$\$('[data-sv2-legacy]').forEach(function (block) {\n    \$\$(':scope > section", $js, 'no start-up getComputedStyle loop over every row');
+        $this->assertStringNotContainsString('var lastW = window.innerWidth;', $js, 'no window.innerWidth read at start-up (forced layout)');
+    }
+
+    public function test_quiet_logo_marquee_waits_for_the_page_to_go_live(): void
+    {
+        $this->assertContains('transit-media', config('v2.quiet_marquee'));
+        $this->assertStringContainsString('class="main hv2 sv2 sv2-clean sv2-quiet-mq"', $this->html('/transit-media'));
+        $this->assertStringNotContainsString('sv2-quiet-mq', $this->html('/outdoor-advertising'), 'other pages keep the moving marquee (owner: transit only)');
+        $js = file_get_contents(public_path('assets/js/service-v2.js'));
+        $this->assertStringContainsString("root.classList.add('sv2-live');", $js);
+        $this->assertStringContainsString("['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (t) { window.addEventListener(t, go, { passive: true, once: true }); });", $js);
+        $this->assertStringContainsString('setTimeout(go, 8000)', $js, 'same 8 s fallback as the third-party tags (never earlier)');
+        $this->assertStringContainsString('whenLive(function () { eager(w); })', file_get_contents(public_path('assets/js/home-v2.js')), 'logos stay lazy until the page is live');
+        $css = file_get_contents(public_path('assets/css/service-v2.css'));
+        $this->assertStringContainsString('.sv2-quiet-mq:not(.sv2-live) .hv2-marquee-track, .sv2-quiet-mq:not(.sv2-live) .hv2-brand-logo { animation-play-state: paused !important; }', $css);
+        $this->assertStringContainsString('.sv2-quiet-mq:not(.sv2-live) .hv2-marquee-wrap .hv2-brand { animation: none !important; }', $css, 'no flip-in before live; tiles stay visible');
+    }
+
+    public function test_youtube_facade_uses_the_self_hosted_thumbnail(): void
+    {
+        $this->assertFileExists(public_path('assets/img/video/Slt71QddNGc.webp'));
+        $this->assertLessThan(25 * 1024, filesize(public_path('assets/img/video/Slt71QddNGc.webp')));
+        $html = $this->html('/transit-media');
+        $this->assertStringContainsString('assets/img/video/Slt71QddNGc.webp?v=', html_entity_decode($html), 'facade thumbnail is the local WebP (cached a year)');
+        $this->assertStringNotContainsString('i.ytimg.com/vi/Slt71QddNGc', html_entity_decode($html));
+    }
 }

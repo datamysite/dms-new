@@ -109,3 +109,10 @@ Rewritten pages = `config/v2.php` `fast_pages`; `tests/Feature/Seo/RewrittenPage
 - Shared `service-new/` card images had only 480/960: phones with a ~620-660 px slot loaded 960. Add `-w720`.
 - Icons shown at 56 px: ship a 56 px file with a 2x `srcset`.
 - Mobile filmstrip: finished first screen in one paint at ~2.6 s; render-blocking and unused CSS left as before.
+
+### Transit media (2026-12-07, UI report mobile SI 4.1, desktop 1.9; ~2,450-node page)
+- **A logo marquee placed right after the hero runs inside the test window:** its IntersectionObserver (~1.5 screens) made 88 logos eager at once, plus two endless tracks, the logo float and an 88-tile flip-in. Pages in `config/v2.php` `quiet_marquee` (`main.sv2-quiet-mq`) keep it still and lazy until `.sv2-live` (first scroll / touch / click / key, or 8 s; `service-v2.js`). Logo requests before interaction 44 -> 6-11.
+- **The section tone pass** (`service-v2.js`, `getComputedStyle` on every div/a/li of every DB row) forced a full-page style recalc at start-up (126 ms phone). It now runs per row from an IntersectionObserver (read all, then write); prove the same marks by dumping `.sv2-on-dark` / `.sv2-bg-reset` paths before/after on several pages (identical on 5).
+- Local tools for this (scratch, re-create when needed): a CDP `Performance.getMetrics` loop (fresh headless Chrome per run, 4x CPU, 412 px; pause ~3 s between runs or the port is still busy) and a `Tracing` capture grouped by `LayoutInvalidationTracking` reason. Back-to-back totals were within noise; the trace is what shows causes.
+- **Trace finding:** most layout time on a long page is the web fonts swapping AFTER first paint (two full relayouts, 470-690 ms each at 4x, reason "Fonts changed"), even though the fonts are preloaded. Only `font-display: optional` (or fewer font files) removes it: a brand decision, not taken yet.
+- YouTube facade thumbnails can be self-hosted: `public/assets/img/video/<id>.webp` is used by the template when it exists (34 -> 20 KB, cached a year).
