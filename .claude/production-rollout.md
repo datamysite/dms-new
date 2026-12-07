@@ -39,7 +39,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Live (2026-12-01)**; see "Release 2" |
 | 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
 | 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04; 4 UX changes after the release) | Done (2026-12-04, incl. the UX changes) | **Live (2026-12-04, incl. the UX changes)**; see "Release 3" and "Release 4" |
-| 15 | [`/transit-media`](https://datamysite.com/transit-media) | 7 / `transit-media` | Done (2026-12-07; rows + code; tests pass) | Done (2026-12-07): rows applied, cache cleared, 15 FAQs and one FAQPage checked | Not yet (owner go-ahead needed) |
+| 15 | [`/transit-media`](https://datamysite.com/transit-media) | 7 / `transit-media` | Done (2026-12-07; rows + code; tests pass) | Done (2026-12-07): rows applied, cache cleared, 15 FAQs and one FAQPage checked | **Live 2026-12-07** (rows identical to staging); open: delete the old FAQ snippet, see "Release 5" |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -134,6 +134,14 @@ mpp\htdocs\datamysite-release-backup‚6-12-04-prod-pr-ux\` (that PC only). Page p
 - **Checked live:** 200, indexable, one H1, logo strip after the hero, 2021 box, 12 icon tiles, slider auto-plays through 4, no broken images or sideways scroll at 1440 and 390 px; home, celebrity, outdoor and the Forbes sub page answer 200. Console: the known sandboxed `about:blank` message.
 - **PageSpeed (3 runs):** mobile 96 / 97 / 97 (FCP 1.4, LCP 2.1 s, TBT 0-50 ms, CLS up to 0.001, SI 4.4 / 3.7 / 4.0 s: **over 3.3 s, as in release 3**); desktop 99 / 97 / 95 (LCP 0.3-0.4 s, TBT 0 / 30 / 150 ms, SI 1.2 / 1.8 / 1.5 s); accessibility, best practices and SEO 100. Filmstrips not checked.
 - The brand SQL and the other open items of "Release 3" are unchanged.
+
+## Release 5: Transit Media page (15), live 2026-12-07
+
+- Code: `main` fast-forwarded `056e900` -> `a892d85` (same commits as `staging`: transit page, trust strip, UX rounds, PageSpeed round, idle tone pass). Rollback tag: `prod-before-transit` (= `056e900`). Full PHPUnit suite before the push: 290 passed, 1 skipped.
+- Waited until production served the new `service-v2.min.css` / `.min.js` and template (`sv2-quiet-mq` in the page), then applied the rows through the production API by `section_key`: 19 created, `hero` updated, `blogs` sort 56, 12 old rows hidden (none deleted). The 20 rows sent were compared with staging first: identical. Old production rows saved to the scratchpad `transit/backup-production/` (that PC only).
+- `purge_cache` for `/transit-media`. Live check (`inspect_page` + HTML): H1, all H2s in order, 15 FAQ cards, trust strip, quiet marquee, local video thumbnail (no i.ytimg.com), one Service + one BreadcrumbList, no "[" placeholders, no redirect links.
+- **Open (owner, admin panel only; no API for snippets):** production still has the admin snippet "Rating Schema - Transit Media" (head, FAQPage `@id .../transit-media#faq`, 3 old questions; one answer says metro from 2 weeks, the copy says 4 weeks). Because a FAQPage already exists, the template does not print the page's 15-question FAQPage. Delete that snippet in `/admin/panel/seo/snippet`, then `purge_cache` `/transit-media`; afterwards the live page must show one FAQPage with 15 questions. (Local snippet #18 was deleted earlier; staging has none.)
+- Meta and `services.name` unchanged (owner).
 
 ## Release order
 
