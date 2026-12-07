@@ -1113,3 +1113,93 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy .sv2-pr-reading li a i { color: #b8302a; }
 .sv2 .sv2-legacy .sv2-pr-reading li a:hover { border-color: var(--coral); }
 @media (max-width: 767px) { .sv2 .sv2-legacy .sv2-pr-reading ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* A bullet list inside the centred planner block (transit "why us"): left-aligned text in a centred column */
+.sv2 .sv2-legacy .sv2-planner-copy ul:not(.nav) { max-width: 720px; margin: 0 auto var(--space-5, 28px); text-align: left; }
+
+/* /transit-media: "Best for" tag labels on the format carousel cards */
+.sv2 .sv2-legacy ul.sv2-format-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 22px !important; padding: 0 !important; list-style: none; }
+.sv2 .sv2-legacy ul.sv2-format-tags > li { margin: 0 !important; padding: 5px 11px !important; padding-inline-start: 11px !important; border-radius: 999px; background: rgba(11, 61, 46, .08); color: var(--heading-c, #0b3d2e) !important; font-size: 12.5px !important; font-weight: 700; line-height: 1.3 !important; }
+.sv2 .sv2-legacy ul.sv2-format-tags > li::before { display: none; }
+.sv2 .sv2-legacy ul.sv2-format-tags > li.sv2-format-tags-label { padding: 0 4px 0 0 !important; padding-inline-start: 0 !important; background: none; color: #b8302a !important; font-size: 11.5px !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+
+/* six steps in ONE row on desktop, with the connector lines between the badges (transit); the 3 x 2 --six layout stays without lines */
+@media (min-width: 992px) {
+  .sv2 .sv2-process--six-line .hv2-steps { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .sv2 .sv2-process--six-line .hv2-step { padding-left: 12px; padding-right: 12px; }
+  .sv2 .sv2-process--six-line .hv2-step-link { --g: 14px; left: calc((100% - 5 * var(--g)) / 6 * (var(--i) + .5) + var(--g) * var(--i) + 48px); width: calc((100% - 5 * var(--g)) / 6 + var(--g) - 96px); }
+}
+
+/* transit "why us" planner block: less space above and below than the default section padding */
+.sv2-legacy > section.sv2-transit-why-dms { padding: clamp(44px, 5vw, 72px) 0 !important; }
+
+/* == Trust strip, micro-bento (transit, row transit-trust): one dark anchor tile (2 rows) + 5 tiles, text only from the copy ==
+   Desktop: 4 columns x 2 rows (anchor | 3 top tiles | bottom: one tile over 2 columns + one). Tablet/phone: 2 columns. */
+.sv2-legacy > section.sv2-tb { padding: clamp(20px, 2vw, 24px) 0 !important; background: #fff; }
+.sv2 .sv2-legacy ul.sv2-tb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 !important; padding: 0 !important; list-style: none; }
+.sv2 .sv2-legacy ul.sv2-tb-grid > li { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 8px; min-width: 0; margin: 0 !important; padding: 16px 18px !important; padding-inline-start: 18px !important; border: 1px solid rgba(11, 61, 46, .12); border-radius: 16px; background: #fff; color: var(--green, #0b3d2e) !important; font: 700 15px/1.35 var(--font-body) !important; }
+.sv2 .sv2-legacy ul.sv2-tb-grid > li::before { display: none; }
+.sv2 .sv2-legacy ul.sv2-tb-grid > li.sv2-tb-anchor { grid-column: 1 / -1; background: var(--green, #0b3d2e); border-color: var(--green, #0b3d2e); color: #fff !important; }
+.sv2 .sv2-legacy ul.sv2-tb-grid > li.sv2-tb-soft { background: rgba(11, 61, 46, .05); }
+.sv2 .sv2-legacy ul.sv2-tb-grid > li.sv2-tb-loc { grid-column: 1 / -1; }    /* 2 columns: anchor, 2 + 2, places, 2 + 2 */
+.sv2-tb-num { display: block; font: 800 clamp(26px, 2.6vw, 36px)/1 var(--font-heading); letter-spacing: -.01em; color: var(--green, #0b3d2e); }
+.sv2-tb-anchor .sv2-tb-num { font-size: clamp(40px, 4.4vw, 60px); color: #fff; }
+.sv2-tb-key { color: #b8302a; }                                       /* "RTA": coral that passes 4.5:1 on light tiles */
+.sv2-tb-ico { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border-radius: 10px; background: rgba(11, 61, 46, .07); color: var(--green, #0b3d2e); font-size: 18px; }
+.sv2-tb-ico svg { width: 20px; height: 20px; }
+.sv2-tb-anchor .sv2-tb-ico { background: rgba(255, 255, 255, .12); color: #fff; }
+.sv2-tb-stars { display: inline-flex; gap: 3px; color: #a8780c; font-size: 15px; line-height: 1; }   /* gold, 3:1+ on white (icons) */
+.sv2-tb-row { display: flex; align-items: center; gap: 12px; }
+@media (min-width: 992px) {
+  .sv2 .sv2-legacy ul.sv2-tb-grid { grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(96px, auto)); gap: 14px; }
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li.sv2-tb-anchor { grid-column: 1; grid-row: 1 / span 2; padding: 24px 26px !important; justify-content: space-between; font-size: 17px !important; }
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li.sv2-tb-loc { grid-column: auto; }
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li.sv2-tb-wide { grid-column: span 2; }
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li { padding: 18px 20px !important; }
+}
+@media (max-width: 575px) { .sv2-tb-soft .sv2-tb-row { flex-direction: column; align-items: flex-start; gap: 10px; } }
+
+/* Trust strip motion: one-shot only, transform/opacity (+ SVG stroke offset), started by the shared [data-reveal] system (.is-in).
+   Tiles rise in a stagger; the number inside each tile rises a beat later; stars pop one by one; the anchor gets one light sweep;
+   the two check marks draw themselves. Text is never changed (the six copy strings stay verbatim). No endless animations. */
+.sv2-tb-num, .sv2-tb-ico, .sv2-tb-stars i { transition: transform .75s var(--ease, cubic-bezier(.22, 1, .36, 1)) .18s, opacity .6s ease .18s; }
+.hv2-js .sv2-tb li:not(.is-in) .sv2-tb-num { opacity: 0; transform: translate3d(0, 18px, 0); }
+.hv2-js .sv2-tb li:not(.is-in) .sv2-tb-ico { opacity: 0; transform: scale(.6) rotate(-8deg); }
+.sv2-tb-stars i { transition-timing-function: cubic-bezier(.34, 1.56, .64, 1), ease; }
+.sv2-tb-stars i:nth-child(1) { transition-delay: .30s; } .sv2-tb-stars i:nth-child(2) { transition-delay: .38s; } .sv2-tb-stars i:nth-child(3) { transition-delay: .46s; }
+.sv2-tb-stars i:nth-child(4) { transition-delay: .54s; } .sv2-tb-stars i:nth-child(5) { transition-delay: .62s; }
+.hv2-js .sv2-tb li:not(.is-in) .sv2-tb-stars i { opacity: 0; transform: scale(0); }
+.sv2-tb-stars i { display: inline-block; }
+.sv2-tb-tick { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .55s ease .55s; }
+.hv2-js .sv2-tb li:not(.is-in) .sv2-tb-tick { stroke-dashoffset: 1; }
+.sv2 .sv2-legacy ul.sv2-tb-grid > li.sv2-tb-anchor { overflow: hidden; isolation: isolate; }
+.sv2-tb-anchor::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .13) 50%, transparent 70%); transform: translate3d(-110%, 0, 0); }
+.sv2-tb-anchor.is-in::after { animation: sv2-tb-sweep 1.6s cubic-bezier(.4, 0, .2, 1) .5s 1 both; }
+@keyframes sv2-tb-sweep { to { transform: translate3d(110%, 0, 0); } }
+@media (hover: hover) {
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li.is-in:hover { transform: translate3d(0, -3px, 0); border-color: rgba(11, 61, 46, .28); }
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li.sv2-tb-anchor.is-in:hover { border-color: var(--green, #0b3d2e); }
+  .sv2-tb li:hover .sv2-tb-ico { transform: scale(1.08); transition-delay: 0s; }
+}
+/* Highlights on hover (run once per hover, never loop): accent bar on the tile edge, a marker sweep under the figure,
+   and the stars pulse once. transform/opacity only. */
+.sv2 .sv2-legacy ul.sv2-tb-grid > li:not(.sv2-tb-anchor)::before { display: block; content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; background: var(--coral, #e04a43); transform: scaleY(0); transform-origin: center; transition: transform .45s var(--ease, cubic-bezier(.22, 1, .36, 1)); }
+.sv2-tb-num { position: relative; display: block; width: max-content; max-width: 100%; isolation: isolate; }
+.sv2-tb-num::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: 2px; height: .28em; z-index: -1; border-radius: 4px; background: rgba(224, 74, 67, .22); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease, cubic-bezier(.22, 1, .36, 1)); }
+.sv2-tb-anchor .sv2-tb-num::after { background: rgba(232, 119, 106, .38); }
+@media (hover: hover) {
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li:not(.sv2-tb-anchor).is-in:hover::before { transform: scaleY(1); }
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li.is-in:hover .sv2-tb-num::after { transform: scaleX(1); }
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li.is-in:hover .sv2-tb-stars i { animation: sv2-tb-pulse .5s var(--ease, ease) both; }
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li.is-in:hover .sv2-tb-stars i:nth-child(2) { animation-delay: .06s; }
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li.is-in:hover .sv2-tb-stars i:nth-child(3) { animation-delay: .12s; }
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li.is-in:hover .sv2-tb-stars i:nth-child(4) { animation-delay: .18s; }
+  .sv2 .sv2-legacy ul.sv2-tb-grid > li.is-in:hover .sv2-tb-stars i:nth-child(5) { animation-delay: .24s; }
+}
+@keyframes sv2-tb-pulse { 0% { transform: scale(1); } 45% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .sv2-tb-num, .sv2-tb-ico, .sv2-tb-stars i, .sv2-tb-tick { transition: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
+  .sv2-tb-anchor::after, .sv2-tb-num::after, .sv2 .sv2-legacy ul.sv2-tb-grid > li::before { display: none !important; }
+  .sv2-tb-stars i { animation: none !important; }
+}
+@media (max-width: 359px) { .sv2 .sv2-legacy ul.sv2-tb-grid { grid-template-columns: minmax(0, 1fr); } }

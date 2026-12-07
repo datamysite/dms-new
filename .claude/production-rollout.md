@@ -39,6 +39,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Live (2026-12-01)**; see "Release 2" |
 | 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
 | 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04; 4 UX changes after the release) | Done (2026-12-04, incl. the UX changes) | **Live (2026-12-04, incl. the UX changes)**; see "Release 3" and "Release 4" |
+| 15 | [`/transit-media`](https://datamysite.com/transit-media) | 7 / `transit-media` | Done (2026-12-07; rows + code; 10 tests pass) | Not yet (waiting for the API token and the owner's go-ahead) | Not yet |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -723,6 +724,73 @@ Already there (leave as is): `styles`.
 - `pr-industries`: one icon per `li` (icons from `bi-v2.css`), tiles in the look of the celebrity industry tiles, 6 / 4 / 2 columns, no text panel (owner).
 - `pr-results`: the large case-study slider (`section#hv2-cases`, driven by `home-v2.js`) with the same four picks. Rows may not add `@php` blocks through the API, so the list is written twice in the row.
 - **Order:** deploy the code first (`service-v2.css` + `.min` + manifest, test), then copy these four rows by `section_key` (the first needs `sort_order` only) and clear the cache.
+
+## 15. Transit Media: `/transit-media`
+
+Service 7 (`transit-media`). URL and canonical unchanged. Built on the local DB only (2026-12-07). **Staging and production: not touched yet.** Local rows are not on staging or production; production still shows the old copy.
+
+**Meta:** unchanged (title "Transit Advertising Dubai: Metro, Taxi, Bus & Airport Media", 59 characters; description 156 characters).
+
+**services.name:** kept as the owner asked ("Transit Media Advertising in Dubai and the UAE" on production). Local shows "Transit Media" (local only; not synced). No SQL.
+
+**Rows (local, applied through `/api/v1`; match by `section_key`):**
+
+| Area | Sort | section_key | Type | Notes |
+|---|---|---|---|---|
+| main | 20 | `hero` | hero | Update: new H1 and intro; quote line (no link) then WhatsApp |
+| main | 22 | `transit-trust` | content | Create: trust strip as a micro-bento grid (`section.sv2-tb`, 6 verbatim copy strings, no headings; 2026-12-07) |
+| main | 21 | `brands-we-work-with` | content | Create: logo marquee copied from the PR page; right after the hero (owner, 2026-12-07) |
+| main | 24 | `transit-what-is` | content | Create: text + YouTube embed (same video id as the old page) |
+| main | 26 | `transit-numbers` | content | Create: ridership table + sources |
+| main | 28 | `transit-why-works` | content | Create |
+| main | 30 | `transit-services` | content | Create: 8 cards with "Best for" and links; sub page text links under the taxi, bus, metro, airport and airline cards |
+| main | 32 | `transit-costs` | content | Create: price table (12 formats) + "what changes the price" + quote button |
+| main | 34 | `transit-audience` | content | Create: audience table |
+| main | 36 | `transit-areas` | content | Create: areas table |
+| main | 38 | `transit-uae` | content | Create: links to Abu Dhabi taxi and Sharjah Airport |
+| main | 40 | `transit-industries` | content | Create: 7 tiles (`ul.sv2-pr-ind`) |
+| main | 42 | `transit-rta-rules` | content | Create |
+| main | 44 | `transit-process` | content | Create: six steps (`sv2-process--six`) |
+| main | 46 | `transit-results` | content | Create: case-study slider `v2_case_studies()` (service-linked, 4 random fill-ins until links are added) |
+| main | 48 | `transit-why-dms` | content | Create: "why us" list, Abhishek quote, quote modal `#sv2-quote-modal` |
+| main | 50 | `what-our-clients-say` | content | Create: shared review slider (owner decision); heading "What our clients say" |
+| main | 52 | `transit-faqs` | faq | Create: 15 questions, one FAQPage |
+| main | 54 | `transit-quote-cta` | content | Create: closing CTA, quote modal + WhatsApp |
+| main | 56 | `blogs` | blogs | Update `sort_order` only (120 -> 56); content still shows category 10, not checked (see open items) |
+| after_main | 60 | `transit-service-schema` | script | Create: Service JSON-LD, areaServed UAE / Dubai / Abu Dhabi / Sharjah / Ajman |
+
+Already there (left as is): `styles`.
+
+**Hide** (`is_active=false`, never deleted): `schema-service`, `transit-advertising-guides`, `about-transit-media`, `clients`, `case-studies`, `why-transit-media-advertising-in-dubai-is-a-strategic-advant`, `who-benefits-most-from-transit-advertising-in-dubai`, `our-transit-media-advertising-services`, `how-we-plan-and-execute-your-transit-media-campaign`, `captive-audiences-zero-scroll-past`, `faq`, `scripts` (the old `local-schema` include; replaced by the Service row).
+
+**Code it depends on:** `config/v2.php` `fast_pages` and `clean_groups` += `transit-media` (clean_groups also removes the 3D pieces from the transit sub pages, as the owner's standing rule asks for rebuilt groups; check the sub pages visually). `tests/Feature/Seo/TransitMediaPageTest.php` (new); `RewrittenPagesPerfTest` PAGES += `/transit-media`. No new CSS: the blocks reuse existing classes.
+
+**Owner UX changes, 2026-12-07 (local DB + code):** `transit-services` is now the `/outdoor-advertising` format carousel (`.sv2-formats`, photo from `service-new/<format>-w480/w960/w1440.webp`, one button to the format page, no sub page links) with "Best for" tag pills (`ul.sv2-format-tags`, new CSS in `service-v2.css`); `transit-industries` uses the celebrity industry tiles (`.sv2-ind [data-sv2-reveal]`); `transit-process` has no `hv2-step-link` lines (they break the 3-column six-step grid, as on the Bollywood page); `transit-why-dms` is the celebrity planner block (`sv2-planner sv2-planner--cta`, H2 + list + quote) right after the case studies and still holds the quote modal (new CSS: left-aligned list inside `.sv2-planner-copy`); `transit-quote-cta` matches the celebrity CTA (eyebrow, one paragraph, no list). Checked with the headless browser at 1440 and 390 px. **Deploy order:** `service-v2.css` + `.min` + manifest first, then the five rows.
+
+**Image re-encoded (2026-12-07):** `public/assets/img/service-new/taxi-advertising-w1440.webp` 216 -> 156 KB (quality 0.5 from `taxi-advertising.jpg`, same 1440x851 size), so the carousel stays under the 175 KB image budget (`RewrittenPagesPerfTest`). Deploy this file with the code; the template adds `?v=<filemtime>`, so no row edit is needed. The original is backed up in the scratchpad (`transit/backup-local/`).
+
+**Owner UX changes, second round (2026-12-07, local DB + code):** `transit-process` uses the new `sv2-process--six-line` (six steps in one row on desktop with five connector lines, like the other service pages; lines hidden below 992 px as everywhere; the 3 x 2 `sv2-process--six` of the Bollywood page is unchanged); `transit-why-dms` section padding reduced to clamp(44px, 5vw, 72px) (`.sv2-legacy > section.sv2-transit-why-dms` in `service-v2.css`); `brands-we-work-with` moved to sort 21, right after the hero. Checked in the headless browser at 1440 and 390 px.
+
+**Trust strip redesign (2026-12-07, local DB + code):** row `transit-trust` is a micro-bento grid (`section.sv2-tb[aria-label="Key Credentials and Reach"]`, CSS `.sv2-tb-*` in `service-v2.css`): dark anchor tile "802.1M riders in 2025 (RTA)" over two rows, then 95.2M DXB / 5.0 Google (gold stars) / emirates (pin), and RTA approved formats (2 columns) + Permits handled for you; 2 columns on tablet and phone. Only the six copy strings, verbatim (numbers styled with spans; text content unchanged); shield and document icons are inline SVG because they are not in the `bi-v2.css` subset. Placed after the logo strip (owner chose: hero, logos, trust strip; no overlap with the hero). Desktop height 276 px with padding. Site green token `#0b3d2e` used instead of the brief's #063B27 (same brand colour as every other page). Test: `TransitMediaPageTest::test_trust_strip_has_only_the_six_copy_strings`.
+
+**Trust strip motion (2026-12-07, local DB + code):** tiles use the shared `[data-reveal="up"]` stagger (the shared reveal blur stays); inside each tile the number rises a beat later, icons pop, the five stars pop one by one, the two check marks draw (`path.sv2-tb-tick`, `pathLength=1`), the dark tile gets one light sweep. One-shot, transform/opacity/stroke-offset only, nothing endless, off with prefers-reduced-motion; hover lifts a tile 3 px. Text is never changed (the six strings stay verbatim). Measured locally: everything settles about 1.6 s after the strip scrolls into view.
+
+**Trust strip hover highlights (2026-12-07):** on hover (mouse devices only) a tile shows a coral accent bar on its left edge, a marker sweep under its figure (`.sv2-tb-num::after`), and the stars pulse once; each runs once per hover and is off with reduced motion. The figure is a block with `width: max-content` so the label stays on its own line.
+
+**Before staging:** the local page must pass the tests; then apply the same rows to staging by `section_key` (the script used locally is `apply.php` in the scratchpad: create or update by key, hide by key), `clear-cache`, check the page at 1440 and 390 px. PageSpeed was not run (owner: no PageSpeed until the token issue is solved).
+
+**Open items:**
+- Abhishek's job title (quote shows "Abhishek, DataMySite Marketing" for now).
+- Author name for the byline (not in the copy).
+- Reviews: the shared review slider is used (owner decision). Replace with three written reviews when supplied.
+- Emirates covered: copy assumes Dubai, Abu Dhabi, Sharjah and Ajman (the trust strip says "4"). Confirm.
+- Minimum periods: copy uses 4 weeks for metro, 1 month for everything else. Confirm.
+- Prices are the owner's ("checked in December 2026"): confirm before publishing.
+- Blog cards: the copy asks for three transit posts (2026 transit cost guide, taxi ads vs bus ads, metro cost guide). The `blogs` row still uses category 10, which is not the transit category in the local DB; check the posts or build a static card row with their banners (banners live in git-ignored `public/storage/blogs/`).
+- Hero and section images: no new photos; the hero is the existing `transit-media.jpg` (its `.webp` and `-w960` siblings are used).
+- Snippet #18 ("Rating Schema - Transit Media", head, old 3-question FAQPage with answers that contradict the copy) was deleted from the LOCAL DB only (backup: scratchpad `transit/backup-local/snippet-18.json`). Production does not serve it today (`inspect_page` found no FAQPage on /transit-media). Before any push, check the staging and production snippets for this URL in the admin panel: a FAQPage snippet would make the template skip the row-built FAQ schema.
+- Logo strip is the PR page's row (`brands-we-work-with`); the owner's copy said "keep current client logo slider": confirm the logo set.
+- `schema-service` is hidden; the template still adds Breadcrumb JSON-LD. Check the live page with `inspect_page` for admin snippets: it must show one Service, one FAQPage, one BreadcrumbList.
 
 ## Case studies from the database (all service pages), 2026-11-30
 

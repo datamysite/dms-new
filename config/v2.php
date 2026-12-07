@@ -14,12 +14,12 @@ return [
      * Service pages (by slug) that use the bootstrap-icons SUBSET and non-blocking custom.css/responsive.css (see @section v2icons / v2cssasync in master).
      * Only add a page after checking its icons against assets/vendor/bootstrap-icons/bi-v2.css: tests/Feature/Seo/AssetPipelineTest does it for every page listed here.
      */
-    'fast_pages' => ['outdoor-advertising', 'billboards-advertising', 'building-wraps', 'hoarding', 'wallscapes', 'bridge-banners', 'flyers-distribution', 'human-billboards', 'lamp-post', 'unipoles', 'celebrity-marketing', 'bollywood-celebrities', 'sport-personalities', 'public-relations-pr-coverage'],
+    'fast_pages' => ['outdoor-advertising', 'billboards-advertising', 'building-wraps', 'hoarding', 'wallscapes', 'bridge-banners', 'flyers-distribution', 'human-billboards', 'lamp-post', 'unipoles', 'celebrity-marketing', 'bollywood-celebrities', 'sport-personalities', 'public-relations-pr-coverage', 'transit-media'],
 
     /*
      * Rebuilt service pages without 3D / space-filling pieces, by MAIN service slug (covers the page and every page under it):
      * no 3D pieces in the hero, no 3D objects, glows or dots beside the sections (the large page-name text stays), no globe or
      * process rings. Add each newly rebuilt service group here.
      */
-    'clean_groups' => ['outdoor-advertising', 'celebrity-marketing', 'public-relations-pr-coverage'],
+    'clean_groups' => ['outdoor-advertising', 'celebrity-marketing', 'public-relations-pr-coverage', 'transit-media'],
 ];
