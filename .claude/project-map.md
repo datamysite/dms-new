@@ -64,6 +64,7 @@ Legacy (non-`New`) methods in `WebController`/`BlogController` and `ServiceContr
 ## Assets (`public/assets`)
 - Per page: `css/<page>-v2.css` + `js/<page>-v2.js` and `.min` siblings (pages: about, blog-detail, blogs, blogs-categories, case-studies, contact, faq, privacy, service, services-landing, terms).
 - Shared: `home-v2.css/js` (design system), `home-v2-shell.css/js`, `v2-fonts.css`, `enquiry.js`, `input.js` (phone), `newsletter.js`, `aside.js`.
+- Page loader: every V2 page shows the green `html.hv2-loading` curtain (`home-v2.css` ~731-761, `home-v2.js` "PAGE LOADER"). **Home only** (`web/home-v2.blade.php`) uses the split curtain instead: `html.hv2-split` + `#hv2-split` node, CSS timeline in `home-v2.css` ("Home-only split loader"), JS lifts reveals at 750 ms and removes the node at 1650 ms.
 - `css/*.critical.css` (only used when `V2_CRITICAL_CSS=true`). Legacy: `main`, `custom`, `responsive`, `header`, `service.css`.
 - Images: `img/` (WebP siblings `-w480/960/1440`), `vendor/` (Bootstrap, Swiper, intl-tel-input).
 

@@ -760,6 +760,50 @@ html.hv2-loading.hv2-leaving::before { transform: translateY(-100%); }
 html.hv2-loading.hv2-leaving::after { opacity: 0; animation: none; }
 @keyframes hv2-load-breathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: .92; } 50% { transform: translate(-50%, -50%) scale(1.035); opacity: 1; } }
 
+/* Home-only split loader: html.hv2-split is set by the home view's head script (the green curtain above is not shown there).
+   Timeline is CSS-only: 0-550 ms seam grows, 750 ms the panels part and the text leaves with them; 1650 ms the node is removed by home-v2.js.
+   Only transform and opacity are animated. Hidden without the class (reduced motion). */
+html.hv2-split.hv2-loading::before, html.hv2-split.hv2-loading::after { display: none; }
+html:not(.hv2-split) #hv2-split { display: none; }
+#hv2-split { position: fixed; inset: 0; z-index: 10100; pointer-events: auto; animation: hv2s-pe 0s linear .75s forwards; }
+#hv2-split span { position: absolute; }
+#hv2-split .hv2s-panel { top: 0; width: 50vw; height: 100%; will-change: transform; }
+/* Literal colours on purpose: the design tokens (--green, --font-heading...) are scoped to .hv2, and this node sits outside <main class="hv2">, so var() there is invalid and the panels render transparent.
+   Site primary green with the hero's navy and coral glows, a faint grid, and one slow drifting glow per side (transform + opacity only) */
+#hv2-split .hv2s-l, #hv2-split .hv2s-r { overflow: hidden; background:
+  linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 48px 48px,
+  linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 48px 48px,
+  radial-gradient(620px 420px at 18% 12%, rgba(28, 58, 94, .6), transparent 65%),
+  radial-gradient(520px 380px at 82% 92%, rgba(224, 74, 67, .28), transparent 65%),
+  linear-gradient(160deg, #082e23 0%, #0b3d2e 60%, #124f3c 100%); }
+#hv2-split .hv2s-panel::before { content: ""; position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 74, 67, .32), transparent 62%); animation: hv2s-drift 6s ease-in-out infinite; }
+#hv2-split .hv2s-r::before { background: radial-gradient(circle, rgba(28, 58, 94, .75), transparent 62%); animation-delay: -3s; }
+#hv2-split .hv2s-l { left: 0; animation: hv2s-l .9s cubic-bezier(.77, 0, .175, 1) .75s forwards; }
+#hv2-split .hv2s-r { right: 0; animation: hv2s-r .9s cubic-bezier(.77, 0, .175, 1) .75s forwards; }
+#hv2-split .hv2s-line { top: 50%; left: 50%; width: 2px; height: 140px; background: #e04a43; box-shadow: 0 0 18px rgba(224, 74, 67, .7); transform: translate(-50%, -50%) scaleY(0);
+  animation: hv2s-ignite .55s cubic-bezier(.65, 0, .35, 1) forwards, hv2s-fade .25s linear .75s forwards; }
+#hv2-split .hv2s-brand { top: 50%; width: 50vw; padding: 0 16px; box-sizing: border-box; transform: translateY(-50%); color: #ffffff;
+  font: 800 clamp(26px, 4.4vw, 52px)/1 'League Spartan', 'Poppins', system-ui, sans-serif; letter-spacing: .04em; white-space: nowrap;
+  animation: hv2s-in .6s cubic-bezier(.2, .7, .2, 1) .15s both; }
+/* the brand text rides with its panel as it slides off (the separate `translate` property does not clash with the entry transform) */
+#hv2-split .hv2s-brand--l { left: 0; text-align: right; animation: hv2s-in .6s cubic-bezier(.2, .7, .2, 1) .15s both, hv2s-out-l .9s cubic-bezier(.77, 0, .175, 1) .75s forwards; }
+#hv2-split .hv2s-brand--r { left: 50vw; text-align: left; color: #e04a43; animation: hv2s-in .6s cubic-bezier(.2, .7, .2, 1) .15s both, hv2s-out-r .9s cubic-bezier(.77, 0, .175, 1) .75s forwards; }
+html.hv2-split.hv2-loading.hv2-js .hv2 .hv2-hero--fast [data-reveal]:not(.is-in) { translate: 0 20px; }
+@keyframes hv2s-ignite { to { transform: translate(-50%, -50%) scaleY(1); } }
+@keyframes hv2s-fade { to { opacity: 0; } }
+@keyframes hv2s-out-l { to { translate: -100% 0; } }
+@keyframes hv2s-out-r { to { translate: 100% 0; } }
+@keyframes hv2s-drift { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: .6; } 50% { transform: translate(-40%, -60%) scale(1.15); opacity: 1; } }
+@keyframes hv2s-in { from { opacity: 0; transform: translateY(calc(-50% + 14px)); } to { opacity: 1; transform: translateY(-50%); } }
+@keyframes hv2s-l { to { transform: translate3d(-100%, 0, 0); } }
+@keyframes hv2s-r { to { transform: translate3d(100%, 0, 0); } }
+@keyframes hv2s-pe { to { pointer-events: none; } }
+/* ?loader=hold: keep the curtain on screen for inspection (no timeline, no removal; the page below is still there) */
+html.hv2-hold #hv2-split { pointer-events: none; }
+html.hv2-hold #hv2-split span { animation: none; }
+html.hv2-hold #hv2-split .hv2s-line { transform: translate(-50%, -50%); }
+
 /* Render-on-approach: sections far below the first screen (.hv2-cv, only ones whose content never overflows the section box
    and has no sticky parts) are skipped by the browser's style/layout/paint until they come near the viewport.
    This removes the large render tasks right after the first paint (TBT). `auto` remembers each section's real height once seen. */

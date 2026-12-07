@@ -108,6 +108,27 @@ class AssetPipelineTest extends TestCase
         $this->assertGreaterThan(strpos($css, '.hv2-js .hv2 .hv2-hero--fast [data-split]:not(.is-in) .hv2-w > span { transform: translateY(35%)'), strpos($css, '.hv2-js .hv2 .hv2-hero--fast [data-split]:not(.is-in) .hv2-w > span { opacity: 1; transform: none; }'));
     }
 
+    public function test_home_split_loader_is_home_only_css_timed_and_removed_by_js(): void
+    {
+        $view = $this->src('resources/views/web/home-v2.blade.php');
+        $css = $this->src('assets/css/home-v2.css');
+        $js = $this->src('assets/js/home-v2.js');
+        // markup + head flag only on the home page
+        $this->assertStringContainsString('id="hv2-split"', $view);
+        $this->assertStringContainsString("classList.add('hv2-loading','hv2-split')", $view);
+        $this->assertStringNotContainsString('hv2-split', $this->src('resources/views/web/about-v2.blade.php'));
+        // CSS-driven timeline: ignition, panels slide off-screen with the spec easing, pointer-events released
+        $this->assertStringContainsString('translate3d(-100%, 0, 0)', $css);
+        $this->assertStringContainsString('translate3d(100%, 0, 0)', $css);
+        $this->assertStringContainsString('cubic-bezier(.77, 0, .175, 1) .75s forwards', $css);
+        $this->assertStringContainsString('cubic-bezier(.65, 0, .35, 1) forwards', $css);
+        $this->assertStringContainsString('@keyframes hv2s-pe { to { pointer-events: none; } }', $css);
+        // JS lifts the reveal at 750 ms and removes the node at 1650 ms
+        $this->assertStringContainsString("splitAt(750, finishIntro);", $js);
+        $this->assertStringContainsString("splitAt(1650,", $js);
+        $this->assertStringContainsString("splitNode.remove()", $js);
+    }
+
     public function test_critical_css_keeps_the_hidden_state_of_the_drawer_and_the_first_paint_loader(): void
     {
         $css = $this->src('assets/css/home.critical.css');

@@ -108,6 +108,15 @@
   var afterIntro = function (fn) { if (introQueue === true) fn(); else introQueue.push(fn); };
   var finishIntro = function () { if (introQueue === true) return; var q = introQueue; introQueue = true; q.forEach(function (fn) { fn(); }); };
   (function () {
+    /* home: the split loader is timed by CSS; JS only lifts the page reveals (750 ms) and removes the node (1650 ms) */
+    if (docEl.classList.contains('hv2-split')) {
+      var splitNode = document.getElementById('hv2-split');
+      var splitAt = function (ms, fn) { setTimeout(fn, Math.max(0, ms - (performance.now() - (window.hv2SplitT0 || performance.now())))); };
+      if (!docEl.classList.contains('hv2-loading')) { if (splitNode) splitNode.remove(); finishIntro(); return; } /* inline fallback already lifted it */
+      splitAt(750, finishIntro);
+      if (!docEl.classList.contains('hv2-hold')) splitAt(1650, function () { if (splitNode) splitNode.remove(); docEl.classList.remove('hv2-loading', 'hv2-leaving', 'hv2-split'); finishIntro(); });
+      return;
+    }
     if (!docEl.classList.contains('hv2-loading')) { finishIntro(); return; } /* reduced motion / inline flag missing */
     var t0 = performance.now(), MIN = 200, SOFT = 350, MAX = 500;
     var fontsOk = !(document.fonts && document.fonts.load), loadOk = document.readyState === 'complete';

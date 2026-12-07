@@ -21,7 +21,7 @@
 @section('v2crit', 'assets/css/home.critical.css')
 
 @section('metaAddition')
-	<script>(function(){var d=document.documentElement;try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}d.classList.add('hv2-loading');setTimeout(function(){d.classList.remove('hv2-loading','hv2-leaving');},500);})();</script>
+	<script>(function(){var d=document.documentElement;try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}window.hv2SplitT0=performance.now();d.classList.add('hv2-loading','hv2-split');if(/[?&]loader=hold\b/.test(location.search))d.classList.add('hv2-hold');setTimeout(function(){d.classList.remove('hv2-loading','hv2-leaving');},2000);})();</script>
 	<link rel="preload" as="image" href="{{ v2_asset('assets/img/logo-white.webp', false) }}">
 	{{-- self-hosted fonts: the two key files are preloaded, @font-face is inlined (font-display: swap) --}}
 	<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ URL::to('/public/assets/fonts/league-spartan-latin.woff2') }}">
@@ -130,6 +130,14 @@
 @endphp
 
 @section('content')
+{{-- Home-only split loader: CSS drives the timeline (home-v2.css "Home-only split loader"); home-v2.js removes this node after ~1.65 s --}}
+<div id="hv2-split" aria-hidden="true">
+	<span class="hv2s-panel hv2s-l"></span>
+	<span class="hv2s-panel hv2s-r"></span>
+	<span class="hv2s-line"></span>
+	<span class="hv2s-brand hv2s-brand--l">DataMySite</span>
+	<span class="hv2s-brand hv2s-brand--r">Marketing</span>
+</div>
 {{--
 	Section pattern used everywhere (copy this for other pages):
 	<section class="hv2-section hv2-{light|tint|dark|green}">
