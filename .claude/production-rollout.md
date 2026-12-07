@@ -44,6 +44,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 17 | [`/transit-media/airport-advertising`](https://datamysite.com/transit-media/airport-advertising) | 67 / `airport-advertising` | Done (2026-12-07; rows + meta + code; tests pass) | Not yet | Not touched; production shows the old copy |
 | 18 | [`/transit-media/airport-advertising/dubai-airport`](https://datamysite.com/transit-media/airport-advertising/dubai-airport) | 69 / `dubai-airport` | Done (2026-12-07; rows + meta + code; tests pass) | Not yet | Not touched; production shows the old copy |
 | 19 | [`/transit-media/airport-advertising/sharjah-airport`](https://datamysite.com/transit-media/airport-advertising/sharjah-airport) | 70 / `sharjah-airport` | Done (2026-12-07; rows + meta + code; tests pass) | Not yet | Not touched; production shows the old copy |
+| 20 | [`/transit-media/airport-advertising/indian-airport`](https://datamysite.com/transit-media/airport-advertising/indian-airport) | 71 / `indian-airport` | Done (2026-12-07; rows + code; tests pass) | Not yet | Not touched; production shows the old copy |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -134,7 +135,7 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 
 - **Code:** `main` fast-forwarded `542b39f` -> `056e900`. Rollback tag: `prod-before-pr-ux`. Last full test run before the push: 279 passed, 1 skipped. Live `service-v2.min.css` matched `main` before any content write.
 - **Content (through `https://datamysite.com/api/v1`):** four rows of section 14 patched; all four matched the old local rows first (no live edits) and read back identical to local. Old rows saved to `d:
-mpp\htdocs\datamysite-release-backup‚6-12-04-prod-pr-ux\` (that PC only). Page purged.
+mpp\htdocs\datamysite-release-backup\2026-12-04-prod-pr-ux\` (that PC only). Page purged.
 - **Checked live:** 200, indexable, one H1, logo strip after the hero, 2021 box, 12 icon tiles, slider auto-plays through 4, no broken images or sideways scroll at 1440 and 390 px; home, celebrity, outdoor and the Forbes sub page answer 200. Console: the known sandboxed `about:blank` message.
 - **PageSpeed (3 runs):** mobile 96 / 97 / 97 (FCP 1.4, LCP 2.1 s, TBT 0-50 ms, CLS up to 0.001, SI 4.4 / 3.7 / 4.0 s: **over 3.3 s, as in release 3**); desktop 99 / 97 / 95 (LCP 0.3-0.4 s, TBT 0 / 30 / 150 ms, SI 1.2 / 1.8 / 1.5 s); accessibility, best practices and SEO 100. Filmstrips not checked.
 - The brand SQL and the other open items of "Release 3" are unchanged.
@@ -866,6 +867,51 @@ Services 30 `airline-advertising`, 67 `airport-advertising`, 69 `dubai-airport`,
 - Prices and passenger figures are the owner's; confirm before production.
 - `blogs` rows: category not checked for these pages.
 - Before production: check admin snippets for the four URLs (none in the local DB); a FAQPage or Service snippet would make the template skip its own.
+
+
+## 20. Indian Airport (2026-12-07)
+
+Service 71 `indian-airport` (`ServiceController@transitMediaAirportIndian`). URL and canonical unchanged. Built from the owner's final copy on **local** only, after the sibling pages, so it already has their UX round. **Staging: not yet. Production: not touched.**
+
+**How:** same generator as 16-19, in this session's scratchpad `transit-sub/` (`pages-indian.php` holds the copy; `build.php` gained `logos($heading)`, a five-step `process()` (`sv2-process--five`, icons `chat-dots, list-check, patch-check, building-check, clipboard-data`), `grid(..., 5)` = `sv2-wrap-grid--5`, and `whyQuoteSplit()` without a button). `$PAGES` holds only `indian-airport`. Apply: `php apply.php <base>/api/v1 token.txt dry|run indian-airport`. Backups of the old rows 759-770: `transit-sub/backup-local/row-<id>.json`.
+
+**Meta:** unchanged (copy gives none): title "Indian Airport Advertising Dubai - Pan-India Reach" (50), description 115 characters (weak; ask the owner for a new one). **services.name:** unchanged. No SQL.
+
+**Rows (all `main` unless noted):**
+
+| Sort | Key | Block |
+|---|---|---|
+| 20 | `hero` (update) | H1 + H2 sub line + intro + quote line / WhatsApp; background `service-new/indian-airport.jpg` |
+| 21 | `brands-we-work-with` | logo marquee, heading "Brands that advertise with us"; quiet marquee |
+| 24 | `ind-explained` | text + H3 "India's airports in numbers" list |
+| 26 | `ind-corridor` | 3 cards (Kerala / Mumbai and Delhi / Hyderabad and Chennai) |
+| 28 | `ind-airports` | 8 airport cards (`sv2-cmp-card`: City, Passengers, Works well for) + source note. **Not a table** (owner rule: one table per page) |
+| 30 | `ind-formats` | 9 format cards (3 columns) |
+| 32 | `ind-rates` | `.sv2-price-table` (the only table) + note + "Get Indian Airport Rates in AED" (opens the quote modal) |
+| 34 | `ind-process` | 5-step process (`sv2-process--five`) |
+| 36 | `ind-who-it-suits` | 5 cards (`sv2-wrap-grid--5`) |
+| 38 | `ind-why-dms` | two columns, text left, quote right, no button (`sv2-planner--split sv2-planner--quote`); holds `#sv2-quote-modal` |
+| 40 | `ind-case-studies` | case-study slider + "View all case studies" (`route('caseStudies')`) |
+| 42 | `ind-related` | 3 photo cards: Airport Advertising in the UAE, Dubai Airport, Sharjah Airport |
+| 50 | `ind-faqs` (`faq`) | 9 Q, one FAQPage |
+| 52 | `ind-quote-cta` | CTA band, modal + WhatsApp |
+| 60 | `ind-service-schema` (`after_main`, `script`) | Service JSON-LD (Indian cities + India + UAE) |
+
+**Hide** (`is_active=false`): `why-advertise-in-indian-airports`, `clients`, `case-studies`, `major-airports-for-advertising-in-india`, `why-indian-airport-advertising-works-for-uae-brands`, `types-of-airport-advertising-in-india`, `why-choose-datamysite-for-indian-airport-advertising`, `key-advantages-of-airport-advertising-in-india`, `faq`, `blogs` (owner: no blogs). Kept: `styles` (links `service.css`, as on the sibling pages).
+
+**Code it depends on:** `config/v2.php` `fast_pages`, `clean_groups`, `quiet_marquee` += `indian-airport`. Tests: `TransitAirPagesTest` (data set `indian-airport` + `test_indian_airport_owner_changes`), `RewrittenPagesPerfTest` PAGES. No new CSS, JS or images: the why-us split uses the `.sv2-planner--quote` CSS from the Dubai/Sharjah round (`service-v2.css`), so that CSS change must ship first. **Deploy order:** `service-v2.css` + `.min` + `min-manifest.json` + config first, then rows, then clear the cache.
+
+**Checked locally:**
+- One H1, the H2s in copy order, one table, one quote modal, and one FAQPage, Service and BreadcrumbList.
+- No placeholders.
+- Headless browser at 1440, 1024 and 390 px: the why-us block has the same side gutters as the sections around it (103 / 41-51 / 20 px), and there is no sideways scroll.
+
+**Open items:**
+- Case-study cards are "to be confirmed" in the copy: the slider shows the shared studies for now.
+- The copy's rates button says "link to contact form"; it opens the quote modal, as on the other pages.
+- Passenger figures and AED rates are the owner's. Confirm them before production.
+- Before production, check the admin snippets for this URL. A FAQPage or Service snippet would make the template skip its own.
+- The meta description is weak (see above).
 
 
 ## Case studies from the database (all service pages), 2026-11-30
