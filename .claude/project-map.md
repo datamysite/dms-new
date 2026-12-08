@@ -63,6 +63,7 @@ Legacy (non-`New`) methods in `WebController`/`BlogController` and `ServiceContr
 
 ## Assets (`public/assets`)
 - Per page: `css/<page>-v2.css` + `js/<page>-v2.js` and `.min` siblings (pages: about, blog-detail, blogs, blogs-categories, case-studies, contact, faq, privacy, service, services-landing, terms).
+- Home only: `js/shatter-v2.js` (glass-shatter click effect on the "Best Solutions" cards: clip-path clones of the card, then navigation after 650 ms; target prefetched on click; from 430 ms the branded exit curtain `.hv2-exit` (same look/geometry as the `html.hv2-loading` page loader) covers the wait for the next page; skipped for reduced motion / modified clicks / drags; reset on bfcache `pageshow`; CSS `.hv2-shards` in `home-v2.css`; pinned by `AssetPipelineTest::test_best_solutions_cards_shatter_on_click_then_navigate`).
 - Shared: `home-v2.css/js` (design system), `home-v2-shell.css/js`, `v2-fonts.css`, `enquiry.js`, `input.js` (phone), `newsletter.js`, `aside.js`.
 - Page loader: every V2 page shows the green `html.hv2-loading` curtain (`home-v2.css` ~731-761, `home-v2.js` "PAGE LOADER"). **Home only** (`web/home-v2.blade.php`) uses the split curtain instead: `html.hv2-split` + `#hv2-split` node, CSS timeline in `home-v2.css` ("Home-only split loader"), JS lifts reveals at 750 ms and removes the node at 1650 ms.
 - `css/*.critical.css` (only used when `V2_CRITICAL_CSS=true`). Legacy: `main`, `custom`, `responsive`, `header`, `service.css`.
