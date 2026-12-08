@@ -46,6 +46,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 19 | [`/transit-media/airport-advertising/sharjah-airport`](https://datamysite.com/transit-media/airport-advertising/sharjah-airport) | 70 / `sharjah-airport` | Done (2026-12-07; rows + meta + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
 | 20 | [`/transit-media/airport-advertising/indian-airport`](https://datamysite.com/transit-media/airport-advertising/indian-airport) | 71 / `indian-airport` | Done (2026-12-07; rows + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
 | 21 | [`/seo-services`](https://datamysite.com/seo-services) | 38 / `seo-services` | Done (2026-12-08; SEO team's brief: meta, headings, content fixes, schema; V2 rows + code; tests pass) | Not started | Not started; see "21. SEO Services" |
+| 22 | [`/public-relations-pr-coverage/khaleej-time`](https://datamysite.com/public-relations-pr-coverage/khaleej-time) | 21 / `khaleej-time` | Done (2026-12-08; owner edited rows by hand: headings, hero, FAQ tags) | Done (2026-12-08): 8 rows synced from local by `section_key` through the API, cache cleared, page checked | Not started; see "22. Khaleej Times" |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -965,6 +966,27 @@ Service id 38 (same id on local and production; check staging). Rebuilt 2026-12-
 - The brief's H3 tags for the carousel title and the trust block are kept as given (they sit under H2 sections).
 - The blogs row's "See All Blogs" button still links to `/blogs/pr-and-media-relations` (unchanged from before).
 - Before production, check the admin snippets for this URL: a FAQPage/LocalBusiness/Service snippet would duplicate or suppress the row's schema.
+
+## 22. Khaleej Times: `/public-relations-pr-coverage/khaleej-time`
+
+Service id 21 (same id on local and staging; row ids 366-375 identical on both). Not a V2 rebuild: the owner edited the existing rows by hand on local (2026-12-08); staging was synced to them the same day. Meta not changed.
+
+| Area | Sort | section_key | Type | Change | On production |
+|---|---|---|---|---|---|
+| main | 20 | `hero` | hero | H1 "Khaleej Times PR Coverage for UAE Brands" (was `{{$subservice->name}}`), H2 "About Khaleej Times and Its Readers", class `sv2-hero-title-first`, quote line added | Update |
+| main | 21 | `clients` | include | sort 50 -> 21 (right after the hero) | Update |
+| main | 30 | `why-the-khaleej-times` | content | H4 -> H2 "Why Get Featured in Khaleej Times"; title | Update |
+| main | 40 | `available-publications` | content | H2 "Other Publications We Place Brands In"; title | Update |
+| main | 70 | `what-we-offer` | content | H4 -> H2 "Our Khaleej Times PR Services"; accordion titles `h5` -> `h3`; title | Update |
+| main | 80 | `benefits-of-hiring-a-khaleej-times-pr-agency-dubai` | content | H4 -> H2 "Benefits of a Khaleej Times Press Release"; title | Update |
+| main | 90 | `blogs` | blogs | H2 "Latest PR Insights"; title | Update |
+| main | 100 | `faq` | faq | H4 -> H2 "Frequently Asked Questions"; questions `h5` -> `h3` (the template's FAQ parser reads `.faq-title` on any tag, so the FAQPage still has every question); title | Update |
+
+**How it was synced:** compare local and staging rows by `section_key` (`GET /api/v1/services/khaleej-time/sections?with_content=1`), then `PATCH /api/v1/service-sections/{id}` for each changed field. The staging web server answered **405 to the PATCH of the `hero` row** (rejected before Laravel); a `PUT` to the same URL worked. Use PUT for hero rows on production too.
+
+**Checked on staging:** page 200, the new H1/H2s in order, one FAQPage.
+
+**Open items:** none code-related; production needs the same 8 rows (the old ones there still have H4/H5 headings).
 
 ## Case studies from the database (all service pages), 2026-11-30
 
