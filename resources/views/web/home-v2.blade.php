@@ -749,4 +749,5 @@
 
 @section('addScript')
 	<script src="{{ v2_asset('assets/js/home-v2.js') }}" defer></script>
+	<script src="{{ v2_asset('assets/js/shatter-v2.js') }}" defer></script>
 @endsection

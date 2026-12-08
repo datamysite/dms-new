@@ -427,6 +427,39 @@ a.hv2-brand { cursor: pointer; }
 .hv2-tile-arrow { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .92); color: var(--green); transition: all .45s var(--ease); }
 .hv2-tile--feature .hv2-tile-arrow { position: absolute; top: var(--space-5); right: var(--space-5); z-index: 3; }
 .hv2-tile:hover .hv2-tile-arrow { background: var(--coral); color: #fff; transform: rotate(45deg); }
+/* glass-shatter click effect (shatter-v2.js): cracks, then clip-path clones of the card fall; transform/opacity only */
+.hv2-best { position: relative; }
+.hv2-tile.is-shattering { visibility: hidden; }
+.hv2-shards { position: absolute; z-index: 5; pointer-events: none; perspective: 900px; }
+.hv2-shard { position: absolute; inset: 0; will-change: transform, opacity; backface-visibility: visible; }
+.hv2-shard *, .hv2-shard *::before, .hv2-shard *::after, .hv2-shard .hv2-tile::before { transition: none !important; animation: none !important; }
+.hv2-shard-edge, .hv2-cracks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.hv2-shard-edge { z-index: 4; }
+.hv2-shard-sheen { opacity: .3; }
+.hv2-shard-line { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 1.6; }
+.hv2-cracks { z-index: 6; }
+.hv2-cracks polyline { fill: none; stroke: rgba(255, 255, 255, .92); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: hv2-crack .09s linear var(--d, 0ms) forwards; }
+.hv2-crack-core { fill: rgba(255, 255, 255, .95); }
+.hv2-crack-flash { position: absolute; z-index: 7; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .95) 0, rgba(255, 255, 255, .35) 35%, transparent 70%); animation: hv2-flash .26s ease-out forwards; }
+.hv2-shards.is-broken .hv2-cracks { animation: hv2-fade .14s ease-out forwards; }
+@keyframes hv2-crack { to { stroke-dashoffset: 0; } }
+@keyframes hv2-flash { from { opacity: 1; transform: scale(.2); } to { opacity: 0; transform: scale(1.4); } }
+@keyframes hv2-fade { to { opacity: 0; } }
+@media (hover: hover) { .hv2-shard .hv2-tile--feature .hv2-media img { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .hv2-shards { display: none; } .hv2-tile.is-shattering { visibility: visible; } }
+/* exit curtain after the shatter: same look and geometry as the page loader (html.hv2-loading), so the next page's loader takes over seamlessly */
+.hv2-exit {
+  position: fixed; inset: 0; z-index: 10100; transform: translate3d(0, 100%, 0); transition: transform .26s cubic-bezier(.76, 0, .24, 1);
+  background: radial-gradient(620px 420px at 18% 12%, rgba(28, 58, 94, .6), transparent 65%), radial-gradient(520px 380px at 86% 92%, rgba(224, 74, 67, .28), transparent 65%), #0b3d2e;
+}
+.hv2-exit.is-in { transform: none; }
+.hv2-exit-logo { position: absolute; left: 50%; top: calc(50% - 20px); width: min(300px, 64vw); height: 150px; transform: translate(-50%, -50%); background: url('../img/logo-white-300.webp') no-repeat center top / auto 92px; animation: hv2-load-breathe 1.8s ease-in-out infinite; }
+.hv2-exit-bar { position: absolute; left: calc(50vw - min(160px, 35vw)); top: calc(50vh + 96px); width: min(320px, 70vw); height: 4px; overflow: hidden; background: rgba(255, 255, 255, .18); }
+.hv2-exit-bar i { position: absolute; inset: 0; width: 38%; background: #e04a43; animation: hv2-exit-run 1.05s cubic-bezier(.65, 0, .35, 1) infinite; }
+.hv2-exit-label { position: absolute; left: 16px; right: 16px; top: calc(50vh + 118px); text-align: center; color: rgba(255, 255, 255, .86); font: 700 13px/1.4 'League Spartan', system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+@keyframes hv2-exit-run { from { transform: translateX(-100%); } to { transform: translateX(265%); } }
+html.hv2-exiting { overflow: hidden; }
+html.hv2-exiting #dms-root, html.hv2-exiting #dms-teaser, html.hv2-exiting .whatsapp-chat, html.hv2-exiting .whatsapp-icon-position, html.hv2-exiting .wa { visibility: hidden !important; }
 .hv2-best-cta { margin-top: var(--space-5); display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; padding: var(--space-5) var(--space-6); }
 .hv2-best-cta h3 { font-size: clamp(22px, 2vw, 30px); font-weight: 800; }
 .hv2-best-cta p { color: var(--muted); margin-top: 2px; }
