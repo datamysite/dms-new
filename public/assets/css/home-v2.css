@@ -1396,10 +1396,8 @@ html.hv2-loading.hv2-js .hv2 .hv2-hero--fast [data-split]:not(.is-in) .hv2-w > s
 }
 
 
-/* == WhatsApp on the RIGHT ==
-   The chat widget that used the bottom-right corner is gone, so the WhatsApp button moves there from the bottom-left. The back-to-top
-   button stays bottom-centre (rule above), level with it. */
-.hs-body .whatsapp-chat { left: auto; right: -16px; bottom: -16px; }
+/* Keep the WhatsApp button at the bottom-left, clear of the bottom-centre back-to-top button. */
+.hs-body .whatsapp-chat { left: -16px; right: auto; bottom: -16px; }
 
 /* == WhatsApp button: pop-in, soft ripples, a "ringing" shake every few seconds ==
    transform/opacity only (compositor), no box-shadow/size animation. Replaces the old green glow of custom.css (.whatsapp-icon-position:before/:after). */

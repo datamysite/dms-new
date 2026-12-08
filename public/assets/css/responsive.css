@@ -336,7 +336,8 @@
 	}
 	.whatsapp-chat {
         bottom: -30px;
-        right: -30px;
+        left: -30px;
+        right: auto;
     }
 	.m-footer-bg {
 		display: block;
