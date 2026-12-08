@@ -105,6 +105,16 @@ https://datamysite.com/outdoor-advertising
 </script>
 ```
 
+## Local only — Mall Activations, OTT, and DOOH (2026-12-08)
+
+Each page has one `Service` JSON-LD script in its `after_main` / `service-schema` section row. The old local OTT and DOOH production-only schema snippet records were replaced with comments to avoid two Service nodes when this content is later synchronized. FAQPage and BreadcrumbList remain template-generated from the visible FAQ and service hierarchy.
+
+| Page | Schema name | serviceType | areaServed | starting price |
+|---|---|---|---|---|
+| `/experiential-marketing/mall-activations-dubai` | Mall Activation Services in Dubai | Mall activation | Dubai; United Arab Emirates | AED 15,000 |
+| `/digital-advertising/ott-advertising` | OTT Advertising in Dubai & UAE | OTT advertising | Dubai; United Arab Emirates | AED 15,000 |
+| `/digital-advertising/dooh-advertising` | DOOH Advertising in Dubai & UAE | Digital out-of-home advertising | Dubai; United Arab Emirates | AED 10,000 |
+
 ### Service (1 of 2)
 
 ```html

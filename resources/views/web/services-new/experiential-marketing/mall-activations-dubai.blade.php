@@ -119,7 +119,7 @@
                     </ul>
                     <p>Mall activations are ideal for product launches, awareness campaigns, lead generation, and brand experiences.</p>
                     <br>
-                    <i><p>Browse <a href="/mall-activation-ideas-dubai">12 mall activation ideas for Dubai malls</a>.</p></i>
+                    <i><p>Browse <a href="/experiential-marketing/mall-activations-dubai">12 mall activation ideas for Dubai malls</a>.</p></i>
                 </div>
                 <div class="col-lg-6 vertical-center">
                     <iframe class="service-iframe" src="https://www.youtube.com/embed/re2nXszkJcI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

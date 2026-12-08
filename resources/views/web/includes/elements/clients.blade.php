@@ -5,7 +5,7 @@
         <div class="clients-head">
             <div class="clients-head-left">
                 <span class="clients-eyebrow">Our Clients</span>
-                <h2 class="clients-title">Brands we work with</h2>
+                <h2 class="clients-title">{{ in_array(($subservice ?? $service)->slug ?? '', ['mall-activations-dubai', 'ott-advertising', 'dooh-advertising'], true) ? 'Brands We Work With' : 'Brands we work with' }}</h2>
             </div>
             <p class="clients-desc">
                 At DataMySite Marketing, we are proud to partner with a diverse range of clients across various industries, from startups to established global brands.

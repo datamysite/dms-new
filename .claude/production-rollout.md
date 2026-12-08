@@ -1015,3 +1015,15 @@ Per server, in this order:
 ## Adding a new page to this file
 
 Copy a section above and fill in: URL, service id and slug, meta title and description, rows to publish (area, sort, key, type, Create/Update), rows to hide, `services.name` or other SQL, snippets to change (check the live page's JSON-LD, local copies can differ), files that Git does not carry, code it depends on, and open items. Add its line to the "Pages" table.
+
+## Local-only service page updates pending review (2026-12-08)
+
+These edits are in the local database and local code only. Staging and production are unchanged.
+
+| Page | Local changes | Staging / Production |
+|---|---|---|
+| `/experiential-marketing/mall-activations-dubai` | Updated hero, section copy and heading levels; added one pricing table, 8 FAQs and a Service schema row; pinned three published related blog cards; metadata updated, keywords omitted. Reviews/CTA and 301 redirects retained. | Pending owner review |
+| `/digital-advertising/ott-advertising` | Updated hero, copy and heading levels; added OTT platform and cost sections, 8 FAQs and a Service schema row; metadata updated, keywords omitted. The local legacy Service snippet now defers to the section row. Reviews/CTA retained. | Pending owner review |
+| `/digital-advertising/dooh-advertising` | Updated copy and heading levels; added company-selection and cost sections, 8 FAQs and a Service schema row; pinned three requested published DOOH blogs; metadata updated, keywords omitted. The local legacy Service snippet now defers to the section row. Reviews/CTA retained. | Pending owner review |
+
+Implementation detail: section content was changed by `service_id` + `section_key` with revisions; no unrelated service rows were changed. The selected Mall companion posts are the closest published experiential/event activation posts available locally. DOOH blog Part B was not included in the source brief and remains out of scope.

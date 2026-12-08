@@ -17,7 +17,7 @@ trait CrawlsPages
     public const TEMPLATE_PAGES = ['/', '/services', '/about-us', '/contact-us', '/faq', '/blogs', '/blogs/categories', '/client-case-studies', '/privacy-policy', '/terms-conditions'];
 
     /** a few service pages (their section text comes from the database) */
-    public const SERVICE_PAGES = ['/seo-services', '/outdoor-advertising', '/lead-generation'];
+    public const SERVICE_PAGES = ['/seo-services', '/outdoor-advertising', '/lead-generation', '/experiential-marketing/mall-activations-dubai', '/digital-advertising/ott-advertising', '/digital-advertising/dooh-advertising'];
 
     protected function page(string $path, string $host = self::PRODUCTION): TestResponse
     {

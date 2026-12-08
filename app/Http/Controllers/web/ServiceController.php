@@ -167,7 +167,11 @@ class ServiceController extends Controller
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'digital-advertising')->first();
             $data['subservice'] = Services::where('slug', 'dooh-advertising')->first();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '2')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', [
+                'dooh-advertising-dubai-complete-guide-2026',
+                'the-secret-to-crafting-high-converting-dooh-ads-in-dubai',
+                'why-dooh-advertising-is-a-must-for-product-launches-in-dubai',
+            ])->orderByRaw("FIELD(slug, 'dooh-advertising-dubai-complete-guide-2026', 'the-secret-to-crafting-high-converting-dooh-ads-in-dubai', 'why-dooh-advertising-is-a-must-for-product-launches-in-dubai')")->with('author')->get();
 
             return view('web.services-new.master-service')->with($data);
         }
@@ -988,7 +992,11 @@ class ServiceController extends Controller
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'experiential-marketing')->first();
             $data['subservice'] = Services::where('slug', 'mall-activations-dubai')->first();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '5')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', [
+                'dubai-mall-activations-experiential-marketing-guide',
+                'hot-air-balloon-advertising-dubai-experiential-marketing',
+                'entertainment-events-dubai-dynamic-brand-activations',
+            ])->orderByRaw("FIELD(slug, 'dubai-mall-activations-experiential-marketing-guide', 'hot-air-balloon-advertising-dubai-experiential-marketing', 'entertainment-events-dubai-dynamic-brand-activations')")->with('author')->get();
 
             return view('web.services-new.master-service')->with($data);
         }

@@ -82,7 +82,10 @@
   @if(\App\Http\Middleware\StagingNoindex::isStaging())<meta name="robots" content="noindex, nofollow">@endif
   <title>{{@$metaTags->title}}{{@$ametaTags['title']}}{{empty($metaTags->title) && empty($ametaTags['title']) ? env('APP_NAME') : ''}}</title>
   <meta name="description" content="{{@$metaTags->description}}{{@$ametaTags['description']}}">
-  <meta name="keywords" content="{{@$metaTags->keywords}}{{@$ametaTags['keywords']}}">
+  @php
+    $metaKeywords = trim((string) ($metaTags->keywords ?? '') . (string) ($ametaTags['keywords'] ?? ''));
+  @endphp
+  @if($metaKeywords !== '')<meta name="keywords" content="{{ $metaKeywords }}">@endif
   @yield('metaAddition')
   <!-- Basic OG Tags -->
   <meta property="og:title" content="{{@$metaTags->title}}{{@$ametaTags['title']}}{{empty($metaTags->title) && empty($ametaTags['title']) ? env('APP_NAME') : ''}}" />

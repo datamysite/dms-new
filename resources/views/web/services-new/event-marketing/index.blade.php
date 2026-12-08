@@ -93,7 +93,7 @@
 
         <div class="container">
             <section class="hub-guides"><h2>Event marketing guides</h2><ul>
-            <li><a href="/mall-activation-ideas-dubai">Mall activation ideas that draw crowds</a></li>
+            <li><a href="/experiential-marketing/mall-activations-dubai">Mall activation ideas that draw crowds</a></li>
             </ul></section>
         </div>
 
