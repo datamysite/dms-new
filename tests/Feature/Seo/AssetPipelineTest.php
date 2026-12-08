@@ -612,42 +612,4 @@ class AssetPipelineTest extends TestCase
         $this->assertStringContainsString('assets/img/video/Slt71QddNGc.webp?v=', html_entity_decode($html), 'facade thumbnail is the local WebP (cached a year)');
         $this->assertStringNotContainsString('i.ytimg.com/vi/Slt71QddNGc', html_entity_decode($html));
     }
-
-    public function test_best_solutions_cards_shatter_on_click_then_navigate(): void
-    {
-        $home = $this->html('/');
-        $this->assertMatchesRegularExpression('~<script src="[^"]*assets/js/shatter-v2(\.min)?\.js\?v=[^"]*" defer></script>~', $home, 'home loads the shatter script, deferred');
-        $this->assertStringNotContainsString('shatter-v2', $this->html('/about-us'), 'other pages get no extra bytes');
-        $this->assertMatchesRegularExpression('~id="hv2-best-solutions".*?<a href="[^"]+" class="hv2-tile hv2-tile--feature~s', $home, 'cards stay plain links (work without JS)');
-
-        $js = $this->src('assets/js/shatter-v2.js');
-        foreach ([
-            "document.getElementById('hv2-best-solutions')",
-            'e.preventDefault();',
-            "prefers-reduced-motion: reduce",
-            'e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey',
-            "busy || card.classList.contains('is-shattering')",
-            "Math.hypot(e.clientX - down.x, e.clientY - down.y) > 10",
-            "window.addEventListener('pageshow', function (e) { if (e.persisted) reset(); });",
-            'window.location.assign(href); }, TOTAL_MS);',
-            'TOTAL_MS = 650',
-            "showCurtain(title ? title.textContent.trim() : '')",        /* loading curtain covers the wait for the next page */
-            "l.rel = 'prefetch'",
-            'safeTimer = setTimeout(reset, 20000);',                     /* a slow server must not bring the card back before the redirect */
-        ] as $needle) {
-            $this->assertStringContainsString($needle, $js);
-        }
-        /* no layout reads while the script starts: the only rect reads live inside the click handler */
-        $clickAt = strpos($js, "sec.addEventListener('click'");
-        $this->assertNotFalse($clickAt);
-        foreach (['getBoundingClientRect', 'offsetHeight', 'offsetWidth', 'innerHeight', 'scrollY', 'getComputedStyle'] as $read) {
-            $at = strpos($js, $read);
-            $this->assertTrue($at === false || $at > $clickAt, "$read must only run on click");
-        }
-
-        $css = $this->src('assets/css/home-v2.css');
-        $this->assertStringContainsString('.hv2-tile.is-shattering { visibility: hidden; }', $css);
-        $this->assertStringContainsString('@media (prefers-reduced-motion: reduce) { .hv2-shards { display: none; }', $css);
-        $this->assertStringContainsString(".hv2-exit-logo { position: absolute; left: 50%; top: calc(50% - 20px);", $css, 'exit curtain matches the page loader geometry');
-    }
 }

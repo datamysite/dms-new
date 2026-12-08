@@ -42,7 +42,7 @@ Legacy (non-`New`) methods in `WebController`/`BlogController` and `ServiceContr
 - `routes/dms_admin.php` (token `DMS_ADMIN_API_TOKEN`, controllers `Api/DmsAdmin/{Template,FileRedirect,Ops}Controller`): template read/edit/revisions (allow-list in `config/dms_admin.php`), file redirects, cache purge (LiteSpeed), IndexNow, sitemap audit/rebuild, page inspect, duplicate meta, blogs hidden by redirect.
 
 ## Service pages (most of the site)
-**Content workflow, environments, API access, snippets and per-page state: [`.claude/service-pages-db.md`](service-pages-db.md)** — read it before changing any service page content. **Rebuild guide (owner rules + component catalog + recipe): [`.claude/service-pages-style-guide.md`](service-pages-style-guide.md).**
+**Content workflow, environments, API access, snippets and per-page state: [`.claude/service-pages-db.md`](service-pages-db.md)** — read it before changing any service page content.
 - `ServiceController`: one method per URL; loads `Services` by slug (`mainservice`/`service`/`subservice` + `subservices`) and 3 `Blogs`, returns `web.services-new.master-service`.
 - That name resolves to `resources/views/_v2-overrides/web/services-new/master-service.blade.php` → `@include('web.services-v2.page')`.
 - `web/services-v2/page.blade.php` (~560 lines) renders the DB rows `service_sections` (active, `sort_order`) inside the V2 design; sets `v2lite/v2crit/v2form/v2keep`.
@@ -63,7 +63,6 @@ Legacy (non-`New`) methods in `WebController`/`BlogController` and `ServiceContr
 
 ## Assets (`public/assets`)
 - Per page: `css/<page>-v2.css` + `js/<page>-v2.js` and `.min` siblings (pages: about, blog-detail, blogs, blogs-categories, case-studies, contact, faq, privacy, service, services-landing, terms).
-- Home only: `js/shatter-v2.js` (glass-shatter click effect on the "Best Solutions" cards: clip-path clones of the card, then navigation after 650 ms; target prefetched on click; from 430 ms the branded exit curtain `.hv2-exit` (same look/geometry as the `html.hv2-loading` page loader) covers the wait for the next page; skipped for reduced motion / modified clicks / drags; reset on bfcache `pageshow`; CSS `.hv2-shards` in `home-v2.css`; pinned by `AssetPipelineTest::test_best_solutions_cards_shatter_on_click_then_navigate`).
 - Shared: `home-v2.css/js` (design system), `home-v2-shell.css/js`, `v2-fonts.css`, `enquiry.js`, `input.js` (phone), `newsletter.js`, `aside.js`.
 - `css/*.critical.css` (only used when `V2_CRITICAL_CSS=true`). Legacy: `main`, `custom`, `responsive`, `header`, `service.css`.
 - Images: `img/` (WebP siblings `-w480/960/1440`), `vendor/` (Bootstrap, Swiper, intl-tel-input).
