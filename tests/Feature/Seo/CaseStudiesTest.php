@@ -218,7 +218,7 @@ class CaseStudiesTest extends TestCase
     public function test_service_pages_show_their_own_case_studies_or_at_least_four(): void
     {
         /* both kinds of section: the shared template block and a rebuilt page whose database row calls the helper */
-        foreach (['/seo-services' => 'seo-services', '/outdoor-advertising' => 'outdoor-advertising'] as $path => $slug) {
+        foreach (['/lead-generation' => 'lead-generation', '/outdoor-advertising' => 'outdoor-advertising'] as $path => $slug) {
             $service = (int) DB::table('services')->where('slug', $slug)->value('id');
             $rows = [];
             foreach (range(1, 9) as $i) {

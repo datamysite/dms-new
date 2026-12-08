@@ -55,8 +55,8 @@ URL /transit-media/bus-advertising
 
 1. **Clean structure.** There are no 3D pieces, glows, globe or process rings. Add the MAIN service slug to `config/v2.php`
    `clean_groups`; it covers every page under it. Outdoor, celebrity, PR and transit (incl. bus, metro, taxi, tram, truck, boat
-   and private airport) are already in. New groups: digital-advertising, digital-marketing, event-marketing,
-   experiential-marketing, global-marketing, influencer-marketing, lead-generation, radio-advertising, seo-services, sponsorships,
+   and private airport) and seo-services are already in. New groups: digital-advertising, digital-marketing, event-marketing,
+   experiential-marketing, global-marketing, influencer-marketing, lead-generation, radio-advertising, sponsorships,
    website-development, creative-and-cgi-advertising. Add each one when its first page is rebuilt.
 2. **Hero: no buttons, no badges or chips**, even when the content brief asks for them. The hero text ends with one quote line:
    ```html

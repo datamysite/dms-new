@@ -42,7 +42,7 @@ class StructuredDataTest extends TestCase
         foreach (['/', '/contact-us'] as $path) {
             $this->assertContains('ProfessionalService', $this->jsonLdTypes($this->html($path, self::STAGING)), $path);
         }
-        foreach (['/about-us', '/faq', '/seo-services'] as $path) {
+        foreach (['/about-us', '/faq', '/lead-generation'] as $path) {
             $this->assertNotContains('ProfessionalService', $this->jsonLdTypes($this->html($path, self::STAGING)), $path);
         }
         $local = collect($this->jsonLd($this->html('/contact-us', self::STAGING)))->firstWhere('@type', 'ProfessionalService');
@@ -50,6 +50,23 @@ class StructuredDataTest extends TestCase
         $this->assertSame('09:30', $local['openingHoursSpecification'][0]['opens']);
         $this->assertArrayNotHasKey('aggregateRating', $local, 'never invent ratings');
         $this->assertArrayNotHasKey('geo', $local, 'no coordinates until confirmed');
+    }
+
+    public function test_seo_services_has_its_own_local_business_with_the_google_rating(): void
+    {
+        /* SEO brief 2026-12-08: /seo-services carries LocalBusiness (hours + Google rating) and Service in its schema row; FAQPage and
+           BreadcrumbList come from the template, exactly once each, and there is no Person (no reviewer is shown on the page) */
+        $ld = collect($this->jsonLd($this->html('/seo-services', self::STAGING)));
+        $local = $ld->firstWhere('@type', 'ProfessionalService');
+        $this->assertNotNull($local, 'LocalBusiness block');
+        $this->assertSame('09:30', $local['openingHoursSpecification'][0]['opens']);
+        $this->assertSame('AggregateRating', $local['aggregateRating']['@type']);
+        $this->assertSame(number_format(v2_google_score()['rating'], 1), $local['aggregateRating']['ratingValue'], 'the rating shown on the page');
+        $this->assertCount(1, $ld->where('@type', 'FAQPage'));
+        $this->assertCount(5, $ld->firstWhere('@type', 'FAQPage')['mainEntity']);
+        $this->assertCount(1, $ld->where('@type', 'BreadcrumbList'));
+        $this->assertCount(1, $ld->where('@type', 'Service'));
+        $this->assertNull($ld->firstWhere('@type', 'Person'));
     }
 
     public function test_faq_pages_have_one_faqpage_matching_the_visible_questions(): void

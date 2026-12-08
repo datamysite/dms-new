@@ -45,6 +45,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 18 | [`/transit-media/airport-advertising/dubai-airport`](https://datamysite.com/transit-media/airport-advertising/dubai-airport) | 69 / `dubai-airport` | Done (2026-12-07; rows + meta + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked (meta too) | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
 | 19 | [`/transit-media/airport-advertising/sharjah-airport`](https://datamysite.com/transit-media/airport-advertising/sharjah-airport) | 70 / `sharjah-airport` | Done (2026-12-07; rows + meta + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
 | 20 | [`/transit-media/airport-advertising/indian-airport`](https://datamysite.com/transit-media/airport-advertising/indian-airport) | 71 / `indian-airport` | Done (2026-12-07; rows + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
+| 21 | [`/seo-services`](https://datamysite.com/seo-services) | 38 / `seo-services` | Done (2026-12-08; SEO team's brief: meta, headings, content fixes, schema; V2 rows + code; tests pass) | Not started | Not started; see "21. SEO Services" |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -924,6 +925,46 @@ Service 71 `indian-airport` (`ServiceController@transitMediaAirportIndian`). URL
 - Before production, check the admin snippets for this URL. A FAQPage or Service snippet would make the template skip its own.
 - The meta description is weak (see above).
 
+
+## 21. SEO Services: `/seo-services`
+
+Service id 38 (same id on local and production; check staging). Rebuilt 2026-12-08 from the SEO team's brief ("SEO Services Page: Changes for the Tech Team") plus the owner's changes: brands right after the hero, the "SEO insights" row removed, services as a carousel, a reviews section added, V2 layout like the other rebuilt pages. Text and heading tags follow the brief.
+
+**Meta** (`meta_tags` url `https://datamysite.com/seo-services`; OG/Twitter read the same row):
+- Title: `SEO Services in Dubai That Bring Leads | DataMySite`
+- Description: `SEO services in Dubai from a team that reports leads, not just rankings. Local, technical and AI SEO with AED packages and no lock-in.`
+
+**Rows** (match by `section_key`; production has the same ids as local for the old rows):
+
+| Area | Sort | section_key | Type | On production |
+|---|---|---|---|---|
+| main | 20 | `hero` | hero | Update (H1/H2 from the brief, H4 "1st Page or Money Back Guaranteed" removed, quote line instead of "Get a Free SEO Audit" + old form, class `sv2-hero-title-first`) |
+| main | 22 | `brands-we-work-with` | content | Create (client marquee, H2 "Brands We Work With") |
+| main | 24 | `seo-services-include` | content | Create (H2 "What Our SEO Services Include" + YouTube facade) |
+| main | 26 | `seo-services-list` | content | Create (carousel, H3 "Choose the SEO Service in Dubai You Need", 5 cards with H4 titles) |
+| main | 28 | `seo-case-studies` | content | Create (H2 "Case Studies", SKIN111 / Lenskart KSA / Géant / StoneX via `v2_case_studies_named`, one result line each) |
+| main | 30 | `seo-why-matters` | content | Create (H2 "Why SEO in Dubai Matters for Your Business", audit button) |
+| main | 32 | `seo-why-renew` | content | Create (H2 "Why 9 in 10 Clients Renew With Us", 5 tiles, audit button; holds `#sv2-quote-modal`) |
+| main | 34 | `seo-industries` | content | Create (H2 "Industries We Serve", fixed paragraph, 8 H4 tiles) |
+| main | 36 | `seo-trust` | content | Create (H3 "Why Dubai Businesses Trust Us for SEO", live Google rating + review count) |
+| main | 38 | `what-our-clients-say` | content | Create (reviews slider, copy of hub row; intro uses `v2_google_score()`) |
+| main | 40 | `blogs` | blogs | Update (sort 40, H2 "Latest SEO Insights") |
+| main | 50 | `faq` | faq | Update (sort 50, H2 "Frequently Asked Questions", same 5 questions; template builds FAQPage) |
+| main | 52 | `seo-quote-cta` | content | Create (H2 "Get a Free SEO Audit", fix-3 text, "Who We Work With" text as plain `<p>`, button "Want more enquiries from Google? Let's talk" + WhatsApp) |
+| after_main | 60 | `schema` | script | Update (hand-written FAQPage and `local-schema` include removed; now ProfessionalService/LocalBusiness with hours + `aggregateRating` from `v2_google_score()`, and Service) |
+
+**Hide** (`is_active=false`): `seo-insights`, `our-seo-services-in-dubai-include`, `clients`, `case-studies`, `why-seo-matters-for-uae-businesses`, `what-makes-datamysite-different`, `we-work-with`, `why-dubai-businesses-trust-us`, `don-t-settle-for-an-average-website-let-s-build-something-po`. Kept: `styles`, `mobile-hero-clamp`.
+
+**Files / code it depends on (deploy first):** `public/assets/css/service-v2.css` (block "SEO services (database sections, .sv2-seo-*)") + `.min` + `public/assets/min-manifest.json`; `public/assets/img/seo/technical-seo-w480.webp` / `-w720.webp` (new); `config/v2.php` `fast_pages`, `clean_groups`, `quiet_marquee` += `seo-services` (`clean_groups` also removes the 3D pieces on the not-yet-rebuilt `/seo-services/*` sub-pages). Tests: `RewrittenPagesPerfTest` PAGES, `StructuredDataTest::test_seo_services_has_its_own_local_business_with_the_google_rating`; controls that used `/seo-services` as a "not rebuilt" page now use `/lead-generation` (`AssetPipelineTest`, `CaseStudiesTest`, `StructuredDataTest`). **Deploy order:** files + config, then rows + meta, then clear the cache.
+
+**Checked locally:** one H1, headings in the brief's order and tags; one FAQPage (5 Q), one BreadcrumbList (Home > SEO Services), Organization (master), ProfessionalService with rating, one Service, no Person; carousel arrows, all 3 modal buttons and the FAQ accordion work at 1440 px.
+
+**Open items:**
+- **Owner to approve the case-study result lines** (written from the PDFs): SKIN111 "2,200 new top-10 keyword rankings in 90 days, plus 61 editorial placements."; Lenskart KSA "359,115 Reel views, 5.66% engagement and 200+ tracked orders in 5 days."; Géant "12 months of door-to-door flyer campaigns across Dubai, Abu Dhabi and Sharjah."; StoneX "2 Capital Club VIP events with 50 real estate brokers each, plus 6 Burj2Burj creators." Only SKIN111 is an SEO campaign.
+- Person schema skipped (owner, 2026-12-08): no reviewer is shown under the H1.
+- The brief's H3 tags for the carousel title and the trust block are kept as given (they sit under H2 sections).
+- The blogs row's "See All Blogs" button still links to `/blogs/pr-and-media-relations` (unchanged from before).
+- Before production, check the admin snippets for this URL: a FAQPage/LocalBusiness/Service snippet would duplicate or suppress the row's schema.
 
 ## Case studies from the database (all service pages), 2026-11-30
 

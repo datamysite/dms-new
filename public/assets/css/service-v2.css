@@ -1301,3 +1301,26 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy .sv2-planner--quote .sv2-planner-quote blockquote p { font-size: clamp(18px, 1.6vw, 22px) !important; line-height: 1.5 !important; }
 .sv2 .sv2-legacy .sv2-planner--quote .sv2-split-r .sv2-pr-action { text-align: left; }
 @media (max-width: 991px) { .sv2 .sv2-legacy .sv2-planner--quote .sv2-planner-copy { grid-template-columns: minmax(0, 1fr); } }
+
+/* == SEO services (database sections, .sv2-seo-*) == */
+/* industry tiles keep the brief's H4 names: inherit the tile text style instead of the legacy h4 rules */
+.sv2 .sv2-legacy ul.sv2-pr-ind.sv2-seo-ind { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sv2 .sv2-legacy ul.sv2-pr-ind li h4 { margin: 0 !important; padding: 0 !important; font: inherit !important; color: inherit !important; letter-spacing: 0 !important; text-transform: none !important; }
+@media (max-width: 575px) { .sv2 .sv2-legacy ul.sv2-pr-ind.sv2-seo-ind { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Google rating line in the light trust section */
+.sv2 .sv2-legacy .sv2-seo-rating { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 var(--space-5, 24px); padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(11, 61, 46, .14); background: #fff; color: var(--green, #0b3d2e) !important; font-weight: 800; text-decoration: none; }
+.sv2 .sv2-legacy .sv2-seo-rating strong { font-size: 22px; line-height: 1; }
+.sv2 .sv2-legacy .sv2-seo-rating .hv2-stars svg { width: 18px; height: 18px; fill: #a8780c; }
+.sv2 .sv2-legacy .sv2-seo-rating small { font-size: 14px; font-weight: 700; color: #b8302a; }
+/* one result line under each case-study title */
+.sv2 .sv2-legacy .sv2-seo-case-result { margin: 6px 0 var(--space-4, 16px) !important; font-weight: 800; color: #b8302a !important; }
+/* the audit buttons that replaced the legacy h5 lines */
+.sv2 .sv2-legacy .sv2-seo-audit { margin-top: var(--space-5, 24px); }
+/* the include block shows a 16:9 video, not a 4:5 photo */
+.sv2-seo-include .sv2-agency-media { aspect-ratio: 16 / 9; align-self: center; }
+.sv2 .sv2-legacy .sv2-seo-include .sv2-agency-media iframe { width: 100% !important; height: 100% !important; border-radius: 0 !important; }
+.sv2 .sv2-legacy ul.sv2-pr-ind li h4::before, .sv2 .sv2-legacy ul.sv2-pr-ind li h4::after { display: none !important; }
+.sv2 .sv2-legacy .sv2-seo-why .sv2-pr-action, .sv2 .sv2-legacy .sv2-seo-renew .sv2-pr-action { text-align: left; }
+.sv2 .sv2-legacy .sv2-seo-why .sv2-wrap-head p + p { margin-top: 12px !important; }
+.sv2 .sv2-legacy .sv2-seo-rating { margin-top: 18px; }
+.sv2 .sv2-legacy .sv2-seo-rating strong { color: var(--green, #0b3d2e) !important; }

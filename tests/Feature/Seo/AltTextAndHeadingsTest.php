@@ -36,7 +36,7 @@ class AltTextAndHeadingsTest extends TestCase
     {
         $brands = config('clients');
         $this->assertGreaterThanOrEqual(44, count($brands));
-        foreach (['/', '/about-us', '/services', '/seo-services'] as $path) {
+        foreach (['/', '/about-us', '/services', '/lead-generation'] as $path) {
             $html = $this->html($path);
             preg_match_all('#<img src="[^"]*clients-final/(\d+)\.(webp|png)(?:\?v=\d+)?" alt="([^"]*)"#', $html, $m, PREG_SET_ORDER);
             $this->assertCount(count($brands) * 2, $m, "$path shows every logo twice (endless loop)");
@@ -52,7 +52,7 @@ class AltTextAndHeadingsTest extends TestCase
         $expected = ['Nike', 'e&', 'Dubai Duty Free', 'Dubai Holding', 'SKIN111', 'JD Sports', 'Aswaaq', 'Géant', "Haldiram's", 'Lenskart', 'Jetour', 'GMG', 'Elite Group Holding', 'BNW Developments', 'Tranquil Developers', 'AYS Developers'];
         $this->assertSame($expected, array_map(fn ($no) => config('clients')[$no], config('clients_featured')), 'config lists the 16 priority brands in order');
 
-        foreach (['/', '/about-us', '/services', '/seo-services'] as $path) {
+        foreach (['/', '/about-us', '/services', '/lead-generation'] as $path) {
             $html = $this->html($path);
             // the two sliders are the two .hv2-marquee blocks; only the first pass of each row (tiles without aria-hidden) is read
             $xp = $this->xpath($html);

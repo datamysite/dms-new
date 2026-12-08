@@ -232,7 +232,7 @@ class AssetPipelineTest extends TestCase
             $this->assertStringNotContainsString('class="sv2-hero-ctas"', $html, $path);
             $this->assertStringNotContainsString('class="sv2-hero-chips"', $html, $path);
         }
-        $this->assertStringContainsString('sv2h-deco', $this->html('/seo-services'), 'other service groups keep their hero pieces');
+        $this->assertStringContainsString('sv2h-deco', $this->html('/lead-generation'), 'other service groups keep their hero pieces');
         $js = file_get_contents(public_path('assets/js/service-v2.js'));
         $this->assertStringContainsString("var textOnly = root.classList.contains('sv2-clean');", $js, 'clean pages keep only the large page-name text');
         $this->assertStringContainsString("if (!textOnly) layer.innerHTML = '<span class=\"sv2-amb-glow", $js, 'no glow or dot grid');
