@@ -38,15 +38,15 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30; UX changes 2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
 | 12 | [`/celebrity-marketing/bollywood-celebrities`](https://datamysite.com/celebrity-marketing/bollywood-celebrities) | 24 / `bollywood-celebrities` | Done | Done (2026-12-01, incl. later row edits; blog WebP files still missing) | **Live (2026-12-01)**; see "Release 2" |
 | 13 | [`/celebrity-marketing/sport-personalities`](https://datamysite.com/celebrity-marketing/sport-personalities) | 23 / `sport-personalities` | Done | Done (2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
-| 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04; 4 UX changes after the release) | Done (2026-12-04, incl. the UX changes) | **Live (2026-12-04, incl. the UX changes)**; see "Release 3" and "Release 4" |
-| 15 | [`/transit-media`](https://datamysite.com/transit-media) | 7 / `transit-media` | Done (2026-12-07; rows + code; tests pass) | Done (2026-12-07): rows applied, cache cleared, 15 FAQs and one FAQPage checked | **Live 2026-12-07**; the 8 later row edits live too (Release 6, rows identical to staging); open: delete the old FAQ snippet, see "Release 5" |
+| 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | Done (2026-12-04; 4 UX changes after the release) | Done (2026-12-04, incl. the UX changes; shared Reviews/final CTA rows refreshed 2026-12-08) | **Live (2026-12-08; shared Reviews/final CTA rows refreshed)**; see "Release 3", "Release 4" and "Release 7" |
+| 15 | [`/transit-media`](https://datamysite.com/transit-media) | 7 / `transit-media` | Done (2026-12-07; rows + code; latest UX edits retained locally) | Done (2026-12-08): latest owner UX rows and shared Reviews/final CTA synced; cache purged | **Live 2026-12-08** (latest rows + code; one FAQPage with all 15 questions); open: add remaining area photos, see "Release 5" and "Release 7" |
 | 16 | [`/transit-media/airline-advertising`](https://datamysite.com/transit-media/airline-advertising) | 30 / `airline-advertising` | Done (2026-12-07; rows + meta + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
 | 17 | [`/transit-media/airport-advertising`](https://datamysite.com/transit-media/airport-advertising) | 67 / `airport-advertising` | Done (2026-12-07; rows + meta + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
 | 18 | [`/transit-media/airport-advertising/dubai-airport`](https://datamysite.com/transit-media/airport-advertising/dubai-airport) | 69 / `dubai-airport` | Done (2026-12-07; rows + meta + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked (meta too) | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
 | 19 | [`/transit-media/airport-advertising/sharjah-airport`](https://datamysite.com/transit-media/airport-advertising/sharjah-airport) | 70 / `sharjah-airport` | Done (2026-12-07; rows + meta + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
 | 20 | [`/transit-media/airport-advertising/indian-airport`](https://datamysite.com/transit-media/airport-advertising/indian-airport) | 71 / `indian-airport` | Done (2026-12-07; rows + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
-| 21 | [`/seo-services`](https://datamysite.com/seo-services) | 38 / `seo-services` | Done (2026-12-08; SEO team's brief: meta, headings, content fixes, schema; V2 rows + code; tests pass) | Not started | Not started; see "21. SEO Services" |
-| 22 | [`/public-relations-pr-coverage/khaleej-time`](https://datamysite.com/public-relations-pr-coverage/khaleej-time) | 21 / `khaleej-time` | Done (2026-12-08; owner edited rows by hand: headings, hero, FAQ tags) | Done (2026-12-08): 8 rows synced from local by `section_key` through the API, cache cleared, page checked | Not started; see "22. Khaleej Times" |
+| 21 | [`/seo-services`](https://datamysite.com/seo-services) | 38 / `seo-services` | Done (2026-12-08; SEO team's brief: meta, headings, content fixes, schema; V2 rows + code) | Done (2026-12-08): rows + meta synced by `section_key`, cache purged, page checked | **Live 2026-12-08** (code merged from staging; rows + meta synced); see "21. SEO Services" and "Release 7" |
+| 22 | [`/public-relations-pr-coverage/khaleej-time`](https://datamysite.com/public-relations-pr-coverage/khaleej-time) | 21 / `khaleej-time` | Done (2026-12-08; owner edits + local Reviews/CTA/publication changes) | Done (2026-12-08): all updates synced by `section_key`, cache purged, page checked | **Live 2026-12-08** (all updates synced); see "22. Khaleej Times" and "Release 7" |
 
 State read from the three environments' APIs on 2026-11-27: the active rows and the meta title/description of pages 1-7 are identical on local and staging; page 8 was applied to staging later that day from the same row files and checked there; production still has the old rows.
 
@@ -147,7 +147,7 @@ mpp\htdocs\datamysite-release-backup\2026-12-04-prod-pr-ux\` (that PC only). Pag
 - Code: `main` fast-forwarded `056e900` -> `a892d85` (same commits as `staging`: transit page, trust strip, UX rounds, PageSpeed round, idle tone pass). Rollback tag: `prod-before-transit` (= `056e900`). Full PHPUnit suite before the push: 290 passed, 1 skipped.
 - Waited until production served the new `service-v2.min.css` / `.min.js` and template (`sv2-quiet-mq` in the page), then applied the rows through the production API by `section_key`: 19 created, `hero` updated, `blogs` sort 56, 12 old rows hidden (none deleted). The 20 rows sent were compared with staging first: identical. Old production rows saved to the scratchpad `transit/backup-production/` (that PC only).
 - `purge_cache` for `/transit-media`. Live check (`inspect_page` + HTML): H1, all H2s in order, 15 FAQ cards, trust strip, quiet marquee, local video thumbnail (no i.ytimg.com), one Service + one BreadcrumbList, no "[" placeholders, no redirect links.
-- **Open (owner, admin panel only; no API for snippets):** production still has the admin snippet "Rating Schema - Transit Media" (head, FAQPage `@id .../transit-media#faq`, 3 old questions; one answer says metro from 2 weeks, the copy says 4 weeks). Because a FAQPage already exists, the template does not print the page's 15-question FAQPage. Delete that snippet in `/admin/panel/seo/snippet`, then `purge_cache` `/transit-media`; afterwards the live page must show one FAQPage with 15 questions. (Local snippet #18 was deleted earlier; staging has none.)
+- **Resolved 2026-12-08:** staging and production HTML each show one FAQPage with all 15 current questions; no stale three-question schema is suppressing the page FAQ.
 - Meta and `services.name` unchanged (owner).
 - **Later edits (2026-12-07, after the release):** later owner edits on local, now on staging too (synced by `section_key`, staging = local checked by content hash): content of `transit-what-is`, `transit-costs`, `transit-audience`, `transit-areas`, `transit-industries`, `transit-process`, `transit-why-dms`; `transit-trust` hidden. **Live on production since Release 6 (same day).**
 
@@ -805,11 +805,11 @@ Already there (left as is): `styles`.
 
 **Follow-up (2026-12-07, owner UI report after the deploy: SI 4.1 -> 3.6 s, accessibility 97):** the contrast failures (process heading words, "why us" list, testimonials heading) came from the lazy tone pass: Lighthouse does not scroll, so dark rows far below were never marked and kept dark text. `service-v2.js` now also tones the remaining rows after load, one row per idle callback. Checked at phone size without scrolling: all 26 dark marks present (same set as before the round), contrast 12-15:1 on the flagged elements. **Deploy** `service-v2.js` + `.min` + manifest again.
 
-**Owner change (2026-12-07, LOCAL DB only so far; staging and production pending):** row `transit-what-is` is now side by side: text left, video right (`.sv2-agency` + `.sv2-sp-signing`, video frame `aspect-ratio:16/9` inline; stacks on phones). Row only, no code. To publish: update that one row by `section_key` on staging, then production, and purge `/transit-media`.
+**Owner change (2026-12-07):** row `transit-what-is` is side by side: text left, video right (`.sv2-agency` + `.sv2-sp-signing`, video frame `aspect-ratio:16/9` inline; stacks on phones). Synced to staging and production on 2026-12-08 (Release 7).
 
-**Owner UX round 3 (2026-12-07, LOCAL DB + code; staging and production pending):** trust strip removed (`transit-trust` hidden); "Dubai transit in numbers" is now the only table; costs = six price cards by vehicle labelled "Approx. AED per month" (no usual minimum) + "What changes the price" cards + closing band (`.sv2-tr-price*`); audience = 7 cards with format pills + the "Moving or fixed?" note (`.sv2-tr-aud*`); areas = the /outdoor-advertising map block (`[data-sv2-locations]`, 11 markers; photos for 7 areas reused from existing billboard/hoarding/wallscape files; text-only for DIFC, Palm Jumeirah, Al Barsha and MoE, Silicon Oasis and Academic City: **open item, photos**); industries + "Healthcare and pharmaceuticals", no trailing full stops; "why us" = full-width two columns (points 2 x 2, quote card with the plan button; `.sv2-tr-why*`). **Publish order:** deploy `service-v2.css` + `.min` + manifest first, then rows by `section_key`: hide `transit-trust`; update `transit-costs`, `transit-audience`, `transit-areas`, `transit-industries`, `transit-why-dms`, `transit-what-is` (the side-by-side change above) and `transit-process` (step titles without the bracketed days, owner 2026-12-07); purge `/transit-media`. Test `TransitMediaPageTest` updated (one table, price/audience cards, 11 map cards, no trailing full stops).
+**Owner UX round 3 (2026-12-07):** trust strip removed (`transit-trust` hidden); "Dubai transit in numbers" is now the only table; costs = six price cards by vehicle labelled "Approx. AED per month" (no usual minimum) + "What changes the price" cards + closing band (`.sv2-tr-price*`); audience = 7 cards with format pills + the "Moving or fixed?" note (`.sv2-tr-aud*`); areas = the /outdoor-advertising map block (`[data-sv2-locations]`, 11 markers; photos for 7 areas reused from existing billboard/hoarding/wallscape files; text-only for DIFC, Palm Jumeirah, Al Barsha and MoE, Silicon Oasis and Academic City: **open item, photos**); industries + "Healthcare and pharmaceuticals", no trailing full stops; "why us" = full-width two columns (points 2 x 2, quote card with the plan button; `.sv2-tr-why*`). Synced to staging and production on 2026-12-08 (Release 7). `TransitMediaPageTest` covers the layout.
 
-**Before staging:** the local page must pass the tests; then apply the same rows to staging by `section_key` (the script used locally is `apply.php` in the scratchpad: create or update by key, hide by key), `clear-cache`, check the page at 1440 and 390 px. PageSpeed was not run (owner: no PageSpeed until the token issue is solved).
+**Published 2026-12-08:** the latest rows and code are on staging and production; cache purged. PageSpeed remains unrun (owner: no PageSpeed until the token issue is solved).
 
 **Open items:**
 - Abhishek's job title (quote shows "Abhishek, DataMySite Marketing" for now).
@@ -820,7 +820,7 @@ Already there (left as is): `styles`.
 - Prices are the owner's ("checked in December 2026"): confirm before publishing.
 - Blog cards: the copy asks for three transit posts (2026 transit cost guide, taxi ads vs bus ads, metro cost guide). The `blogs` row still uses category 10, which is not the transit category in the local DB; check the posts or build a static card row with their banners (banners live in git-ignored `public/storage/blogs/`).
 - Hero and section images: no new photos; the hero is the existing `transit-media.jpg` (its `.webp` and `-w960` siblings are used).
-- Snippet #18 ("Rating Schema - Transit Media", head, old 3-question FAQPage with answers that contradict the copy) was deleted from the LOCAL DB only (backup: scratchpad `transit/backup-local/snippet-18.json`). Production does not serve it today (`inspect_page` found no FAQPage on /transit-media). Before any push, check the staging and production snippets for this URL in the admin panel: a FAQPage snippet would make the template skip the row-built FAQ schema.
+- Snippet #18 ("Rating Schema - Transit Media", head, old 3-question FAQPage) was deleted locally. **Staging and production verified 2026-12-08:** each renders exactly one FAQPage with all 15 questions; no follow-up snippet action needed.
 - Logo strip is the PR page's row (`brands-we-work-with`); the owner's copy said "keep current client logo slider": confirm the logo set.
 - `schema-service` is hidden; the template still adds Breadcrumb JSON-LD. Check the live page with `inspect_page` for admin snippets: it must show one Service, one FAQPage, one BreadcrumbList.
 
@@ -965,7 +965,7 @@ Service id 38 (same id on local and production; check staging). Rebuilt 2026-12-
 - Person schema skipped (owner, 2026-12-08): no reviewer is shown under the H1.
 - The brief's H3 tags for the carousel title and the trust block are kept as given (they sit under H2 sections).
 - The blogs row's "See All Blogs" button still links to `/blogs/pr-and-media-relations` (unchanged from before).
-- Before production, check the admin snippets for this URL: a FAQPage/LocalBusiness/Service snippet would duplicate or suppress the row's schema.
+- After release, verified one FAQPage (5 questions), one ProfessionalService with AggregateRating, one BreadcrumbList, one Service, and no Person schema on staging and production.
 
 ## 22. Khaleej Times: `/public-relations-pr-coverage/khaleej-time`
 
@@ -973,20 +973,31 @@ Service id 21 (same id on local and staging; row ids 366-375 identical on both).
 
 | Area | Sort | section_key | Type | Change | On production |
 |---|---|---|---|---|---|
-| main | 20 | `hero` | hero | H1 "Khaleej Times PR Coverage for UAE Brands" (was `{{$subservice->name}}`), H2 "About Khaleej Times and Its Readers", class `sv2-hero-title-first`, quote line added | Update |
-| main | 21 | `clients` | include | sort 50 -> 21 (right after the hero) | Update |
-| main | 30 | `why-the-khaleej-times` | content | H4 -> H2 "Why Get Featured in Khaleej Times"; title | Update |
-| main | 40 | `available-publications` | content | H2 "Other Publications We Place Brands In"; title | Update |
-| main | 70 | `what-we-offer` | content | H4 -> H2 "Our Khaleej Times PR Services"; accordion titles `h5` -> `h3`; title | Update |
-| main | 80 | `benefits-of-hiring-a-khaleej-times-pr-agency-dubai` | content | H4 -> H2 "Benefits of a Khaleej Times Press Release"; title | Update |
-| main | 90 | `blogs` | blogs | H2 "Latest PR Insights"; title | Update |
-| main | 100 | `faq` | faq | H4 -> H2 "Frequently Asked Questions"; questions `h5` -> `h3` (the template's FAQ parser reads `.faq-title` on any tag, so the FAQPage still has every question); title | Update |
+| main | 20 | `hero` | hero | H1 "Khaleej Times PR Coverage for UAE Brands" (was `{{$subservice->name}}`), H2 "About Khaleej Times and Its Readers", class `sv2-hero-title-first`, quote line added | Done 2026-12-08 |
+| main | 21 | `clients` | include | sort 50 -> 21 (right after the hero) | Done 2026-12-08 |
+| main | 30 | `why-the-khaleej-times` | content | H4 -> H2 "Why Get Featured in Khaleej Times"; title | Done 2026-12-08 |
+| main | 40 | `available-publications` | content | H2 "Other Publications We Place Brands In"; Forbes, Gulf News, Arabian News first; remove Khaleej Times; logo 31.png; first three cards link to their PR service pages | Done 2026-12-08 |
+| main | 70 | `what-we-offer` | content | H4 -> H2 "Our Khaleej Times PR Services"; accordion titles `h5` -> `h3`; title | Done 2026-12-08 |
+| main | 80 | `benefits-of-hiring-a-khaleej-times-pr-agency-dubai` | content | H4 -> H2 "Benefits of a Khaleej Times Press Release"; title | Done 2026-12-08 |
+| main | 90 | `blogs` | blogs | H2 "Latest PR Insights"; title | Done 2026-12-08 |
+| main | 100 | `faq` | faq | H4 -> H2 "Frequently Asked Questions"; questions `h5` -> `h3` (the template's FAQ parser reads `.faq-title` on any tag, so the FAQPage still has every question); title | Done 2026-12-08 |
+| main | 110 | `what-our-clients-say` | content | Shared review slider and Google score | Done 2026-12-08 |
+| main | 120 | `khaleej-time-quote-cta` | content | Final quote CTA and WhatsApp link | Done 2026-12-08 |
 
-**How it was synced:** compare local and staging rows by `section_key` (`GET /api/v1/services/khaleej-time/sections?with_content=1`), then `PATCH /api/v1/service-sections/{id}` for each changed field. The staging web server answered **405 to the PATCH of the `hero` row** (rejected before Laravel); a `PUT` to the same URL worked. Use PUT for hero rows on production too.
+**How it was synced:** rows copied by `service slug` + `section_key` through the API; API revisions were retained. Cache purged on staging and production.
 
-**Checked on staging:** page 200, the new H1/H2s in order, one FAQPage.
+**Checked on staging and production:** page 200, one H1, review content rendered, first three publication cards use the requested internal links and 31.png logo.
 
-**Open items:** none code-related; production needs the same 8 rows (the old ones there still have H4/H5 headings).
+**Open items:** none for these page changes.
+
+## Release 7: Shared reviews, final CTAs, SEO, Khaleej Times, and Transit Media (2026-12-08)
+
+- **Code:** fast-forward merged `origin/staging` into `main` at `76e9729`, then pushed `origin/main`. The updated service CSS and the SEO page assets are served on production.
+- **Shared sections:** synced 273 selected section rows by service slug and `section_key` to both staging and production. This covers one active `what-our-clients-say` review slider and one final `*-quote-cta` per service across all 117 service pages, plus the SEO rebuild, Khaleej Times edits, and the latest Transit Media rows. Existing rows were updated and missing rows created; no unrelated rows were changed.
+- **SEO:** synced its rows and meta title/description. The case-study markup uses the shared case-study helper and avoids inline PHP; the schema uses `v2_biz()` and no duplicate local-schema include.
+- **Transit Media:** synced the latest root-page UX round and shared review/CTA rows.
+- **Cache:** staging and production cache purges completed after the updates.
+- **Verified:** both APIs report all 117 pages with exactly one active review and final CTA, with zero missing sections, duplicates, or content mismatches. `/seo-services`, `/public-relations-pr-coverage/khaleej-time`, and `/transit-media` returned 200 on both hosts; each showed one H1 and review content. SEO has one FAQPage (5 questions) and one AggregateRating; Transit Media has one FAQPage with all 15 questions. The three Khaleej Times PR destinations also returned 200 on both hosts.
 
 ## Case studies from the database (all service pages), 2026-11-30
 
