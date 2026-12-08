@@ -160,10 +160,37 @@
 </head>
 
 <body class="index-page hs-body{{ $v2Lite ? ' v2-lite' : '' }}">
-
   @include('web.home-v2.header')
 
   @yield('content')
+
+  @if($v2Lite && config('services.chatbot.enabled'))
+  <button id="ava-launcher-proxy" type="button" aria-label="Open Ava chat" aria-expanded="false" title="Ask Ava">
+    <span class="ava-launcher-avatar" aria-hidden="true"><span class="ava-launcher-shadow"></span><img src="{{ URL::to('/public/assets/img/ava-avatar.jpg') }}" alt="" width="180" height="180" decoding="async"><span class="ava-launcher-status"></span></span>
+  </button>
+  <script>
+  (function(){
+    var proxy=document.getElementById('ava-launcher-proxy');
+    if(!proxy)return;
+    var root=document.documentElement;
+    var homeFlight=root.classList.contains('hv2-split')&&root.classList.contains('hv2-loading')&&!root.classList.contains('hv2-hold');
+    if(homeFlight) proxy.classList.add('is-flying'); else proxy.classList.add('is-docked');
+    proxy.addEventListener('animationstart',function(e){if(e.animationName==='ava-flight-to-dock')proxy.classList.add('is-flying');});
+    proxy.addEventListener('animationend',function(e){
+      if(e.animationName!=='ava-flight-to-dock')return;
+      proxy.classList.remove('is-flying');
+      proxy.classList.add('is-docked');
+    });
+    proxy.addEventListener('pointermove',function(e){
+      if(!proxy.classList.contains('is-docked'))return;
+      var r=proxy.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      proxy.style.setProperty('--ava-rx',((.5-y)*8).toFixed(2)+'deg');
+      proxy.style.setProperty('--ava-ry',((x-.5)*8).toFixed(2)+'deg');
+    });
+    proxy.addEventListener('pointerleave',function(){proxy.style.setProperty('--ava-rx','0deg');proxy.style.setProperty('--ava-ry','0deg');});
+  })();
+  </script>
+  @endif
 
   @include('web.home-v2.footer')
 
@@ -262,11 +289,26 @@
             if (!tpl) return;
             document.body.appendChild(tpl.content.cloneNode(true));
             var more = [].slice.call(document.body.querySelectorAll('script[type="text/v2-delayed"]'));
-            runList(more);
+            runList(more, function () {
+              if (!window.dmsAvaOpenPending) return;
+              window.dmsAvaOpenPending = false;
+              var avaChatButton = document.getElementById('dms-launcher');
+              if (avaChatButton) avaChatButton.click();
+            });
           });
         });
       });
     }
+    var avaProxy = document.getElementById('ava-launcher-proxy');
+    if (avaProxy) avaProxy.addEventListener('click', function () {
+      if (window.dmsAvaReady) {
+        var avaChatButton = document.getElementById('dms-launcher');
+        if (avaChatButton) avaChatButton.click();
+        return;
+      }
+      window.dmsAvaOpenPending = true;
+      start();
+    });
     evs.forEach(function (e) { addEventListener(e, start, { capture: true, passive: true, once: false }); });
     /* fallback: 8 s after load (outside the window synthetic speed tests measure); touching a form releases them at once so tags are live before a submit */
     addEventListener('load', function () { setTimeout(function () { whenCalm(start, true); }, 8000); });

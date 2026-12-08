@@ -768,6 +768,39 @@ a.hv2-contact:hover { color: var(--coral); border-color: rgba(224, 74, 67, .4); 
 @property --hv2-p { syntax: '<number>'; inherits: false; initial-value: 0.04; }
 @property --hv2-n { syntax: '<integer>'; inherits: false; initial-value: 0; }
 html.hv2-loading { overflow: hidden; }
+/* Ava launcher: the home page's existing split curtain carries the same button from center stage to its docked position. */
+#ava-launcher-proxy { position:fixed;right:24px;bottom:24px;z-index:2147483000;width:64px;height:64px;padding:0;border:1px solid rgba(255,255,255,.88);border-radius:50%;
+  display:grid;place-items:center;overflow:visible;cursor:pointer;color:inherit;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  box-shadow:inset 0 1px 1px #fff,0 12px 28px -8px rgba(8,46,35,.38),0 3px 9px rgba(8,46,35,.18);transition:transform .24s ease,box-shadow .3s ease; }
+#ava-launcher-proxy .ava-launcher-avatar { position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:visible;perspective:1200px;transform-style:preserve-3d; }
+#ava-launcher-proxy img { position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;border-radius:50%;filter:drop-shadow(0 5px 5px rgba(8,46,35,.25));animation:ava-pop-in .52s cubic-bezier(.2,.8,.2,1) both; }
+#ava-launcher-proxy .ava-launcher-shadow { position:absolute;z-index:0;left:25%;bottom:3px;width:50%;height:6px;border-radius:50%;background:rgba(8,46,35,.28);filter:blur(5px); }
+#ava-launcher-proxy .ava-launcher-status { position:absolute;z-index:2;right:1px;bottom:1px;width:13px;height:13px;border:2px solid #fff;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px rgba(34,197,94,.16);opacity:0;transition:opacity .2s ease; }
+#ava-launcher-proxy.is-docked .ava-launcher-status { opacity:1; }
+#ava-launcher-proxy:focus-visible { outline:3px solid #e04a43;outline-offset:4px; }
+#ava-launcher-proxy.is-docked:hover { transform:perspective(1200px) rotateX(var(--ava-rx,0deg)) rotateY(var(--ava-ry,0deg)) translateY(-2px);box-shadow:inset 0 1px 1px #fff,0 18px 34px -8px rgba(8,46,35,.45),0 5px 12px rgba(8,46,35,.2); }
+#ava-launcher-proxy.is-docked:hover .ava-launcher-avatar { animation:ava-hover-float 2.2s ease-in-out infinite; }
+#ava-launcher-proxy.is-docked::after { content:"";position:absolute;inset:-3px;border:2px solid rgba(34,197,94,.55);border-radius:50%;pointer-events:none;animation:ava-touchdown .5s ease-out both; }
+#ava-launcher-proxy.is-flying { transform-origin:0 0;will-change:transform; }
+#ava-launcher-proxy.is-flying img { animation:none !important; }
+body.v2-lite #dms-root #dms-launcher { display:none !important; }
+html.hv2-split.hv2-loading #ava-launcher-proxy:not(.is-docked) { left:50%;top:50%;right:auto;bottom:auto;width:180px;height:180px;z-index:10102;border-color:transparent;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transform:translate(-50%,-50%); }
+html.hv2-split.hv2-loading #ava-launcher-proxy:not(.is-docked) .ava-launcher-avatar { animation:ava-zero-g 2.4s ease-in-out .52s infinite; }
+html.hv2-split.hv2-loading #ava-launcher-proxy.is-flying { animation:ava-flight-to-dock .9s cubic-bezier(.2,.78,.24,1) .75s both; }
+html.hv2-split.hv2-loading #ava-launcher-proxy.is-flying .ava-launcher-avatar { animation:none !important; }
+html.hv2-hold #ava-launcher-proxy:not(.is-docked) { animation:none !important; }
+@keyframes ava-pop-in { from { opacity:0;transform:scale(.7); } to { opacity:1;transform:scale(1); } }
+@keyframes ava-zero-g { 0%,100% { transform:translateY(-8px) rotateY(-6deg) rotateX(3deg); } 50% { transform:translateY(8px) rotateY(6deg) rotateX(-3deg); } }
+@keyframes ava-flight-to-dock {
+  0% { transform:perspective(1200px) translate(-90px,-90px) scale(1) rotateY(0) rotateZ(0); }
+  38% { transform:perspective(1200px) translate(calc(17.5vw - 89px),calc(15vh - 89px)) scale(.68) rotateY(18deg) rotateZ(10deg); }
+  76% { transform:perspective(1200px) translate(calc(37.5vw - 88px),calc(37.5vh - 88px)) scale(.43) rotateY(-10deg) rotateZ(-6deg); }
+  92% { transform:perspective(1200px) translate(calc(50vw - 88px),calc(50vh - 92px)) scale(.37) rotateY(2deg) rotateZ(-2deg); }
+  100% { transform:perspective(1200px) translate(calc(50vw - 88px),calc(50vh - 88px)) scale(.355) rotateY(0) rotateZ(0); }
+}
+@keyframes ava-touchdown { from { transform:scale(.7);opacity:.8; } to { transform:scale(1.65);opacity:0; } }
+@keyframes ava-hover-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
+@media (prefers-reduced-motion:reduce) { #ava-launcher-proxy,#ava-launcher-proxy *,#ava-launcher-proxy::after { animation:none !important;transition:none !important; } }
 /* keep the site's floating widgets (chat, WhatsApp) out of the loader */
 html.hv2-loading #dms-root, html.hv2-loading #dms-teaser, html.hv2-loading .whatsapp-chat, html.hv2-loading .whatsapp-icon-position, html.hv2-loading .wa { visibility: hidden !important; }
 html.hv2-loading::before {

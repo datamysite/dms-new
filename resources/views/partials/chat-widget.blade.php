@@ -44,31 +44,27 @@
   /* ============================ LAUNCHER ============================ */
   /* a solid pill (no backdrop blur): this layer is on screen on every page, so it must stay cheap to draw */
   #dms-launcher{
-    position:fixed;right:22px;bottom:22px;z-index:2147483000;
-    height:58px;padding:0 24px 0 9px;border:1px solid rgba(255,255,255,.14);border-top-color:rgba(255,255,255,.38);border-left-color:rgba(255,255,255,.26);
-    cursor:pointer;border-radius:999px;color:#fff;
-    display:flex;align-items:center;gap:13px;
-    background:linear-gradient(180deg,#14503f 0%,var(--dms-green) 52%,var(--dms-green-d) 100%);
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -3px 6px rgba(0,0,0,.28),0 16px 32px -10px rgba(8,46,35,.6),0 5px 12px rgba(8,46,35,.28);
-    transition:transform .45s var(--dms-ease),box-shadow .45s var(--dms-ease);
-    animation:dms-launch-in .55s var(--dms-ease) backwards;
+    position:fixed;right:24px;bottom:24px;z-index:2147483000;
+    width:64px;height:64px;padding:0;border:1px solid rgba(255,255,255,.86);border-radius:50%;
+    cursor:pointer;display:grid;place-items:center;overflow:visible;
+    background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.98),0 12px 28px -8px rgba(8,46,35,.38),0 3px 9px rgba(8,46,35,.18);
+    transition:transform .25s ease,box-shadow .35s var(--dms-ease);
   }
-  #dms-launcher:hover{transform:translateY(-4px);
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.34),inset 0 -3px 6px rgba(0,0,0,.28),0 22px 38px -10px rgba(8,46,35,.62),0 8px 16px rgba(8,46,35,.3);}
-  #dms-launcher:active{transform:translateY(-1px) scale(.97);}
+  #dms-launcher:hover{transform:perspective(1200px) rotateX(var(--ava-rx,0deg)) rotateY(var(--ava-ry,0deg)) translateY(-2px);
+    box-shadow:inset 0 1px 1px #fff,0 18px 34px -8px rgba(8,46,35,.45),0 5px 12px rgba(8,46,35,.2);}
+  #dms-launcher:active{transform:scale(.96);}
   #dms-launcher:focus-visible,#dms-root .dms-ic:focus-visible,#dms-root .dms-card:focus-visible,#dms-root .dms-send:focus-visible,#dms-root .dms-reset:focus-visible{
     outline:2px solid var(--dms-coral);outline-offset:3px;}
-  #dms-launcher .dms-l-badge{position:relative;width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;
-    background:radial-gradient(circle at 32% 24%,#ff8f89 0,var(--dms-coral) 46%,var(--dms-coral-d) 100%);
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -3px 5px rgba(120,20,16,.35),0 6px 12px -3px rgba(224,74,67,.65);}
-  #dms-launcher .dms-l-badge .dms-i{transition:transform .5s var(--dms-ease);}
-  #dms-launcher:hover .dms-l-badge .dms-i{transform:rotate(12deg) scale(1.08);}
-  /* ambient pulse behind the badge */
-  #dms-launcher .dms-l-ring{position:absolute;inset:0;border-radius:50%;background:var(--dms-coral);opacity:.35;z-index:-1;animation:dms-pulse 2.8s ease-out infinite;}
-  #dms-launcher .pulse{position:absolute;right:-1px;top:-1px;width:12px;height:12px;border-radius:50%;background:#22C55E;border:2px solid var(--dms-green);}
-  #dms-launch-label{font-family:var(--dms-display);font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;line-height:1;}
-  @keyframes dms-pulse{0%{transform:scale(1);opacity:.4;}70%,100%{transform:scale(1.9);opacity:0;}}
-  @keyframes dms-launch-in{from{opacity:0;transform:translate3d(0,14px,0) scale(.92);}}
+  #dms-launcher .dms-l-badge{position:relative;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;overflow:hidden;}
+  #dms-launcher .dms-l-astronaut{width:100%;height:100%;object-fit:cover;object-position:center 42%;border-radius:50%;}
+  #dms-launcher:hover .dms-l-astronaut{animation:dms-ava-hover-float 2.2s ease-in-out infinite;}
+  #dms-launcher .dms-l-ring{position:absolute;inset:-5px;z-index:2;border-radius:50%;border:2px solid rgba(34,197,94,.5);opacity:0;pointer-events:none;}
+  #dms-launcher .pulse{position:absolute;right:1px;top:1px;width:13px;height:13px;border-radius:50%;background:#22C55E;border:2px solid #fff;box-shadow:0 0 0 2px rgba(34,197,94,.16);}
+  #dms-launch-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  #dms-launcher .dms-l-ring{animation:dms-pulse 2.8s ease-out infinite;}
+  @keyframes dms-pulse{0%{transform:scale(.8);opacity:.55;}100%{transform:scale(1.6);opacity:0;}}
+  @keyframes dms-ava-hover-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
 
   /* proactive teaser bubble (disabled by default in CONFIG) */
   #dms-teaser{position:fixed;right:22px;bottom:94px;z-index:2147482999;width:300px;max-width:calc(100vw - 32px);
@@ -266,7 +262,7 @@
 
   /* phones: a bottom sheet */
   @media (max-width:480px){
-    #dms-launcher{right:14px;bottom:14px;height:54px;}
+    #dms-launcher{right:24px;bottom:24px;width:64px;height:64px;}
     #dms-panel{right:0;bottom:0;width:100%;max-width:100%;height:min(92vh,720px);max-height:calc(100dvh - 8px);border-radius:28px 28px 0 0;}
     #dms-panel .dms-card{flex-basis:126px;height:126px;}
     #dms-teaser{right:14px;}
@@ -288,9 +284,10 @@
   }
 </style>
 
+@endverbatim
 <div id="dms-root">
-  <button id="dms-launcher" type="button" aria-label="Open chat">
-    <span class="dms-l-badge" aria-hidden="true"><span class="dms-l-ring"></span><svg class="dms-i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span class="pulse"></span></span>
+  <button id="dms-launcher" type="button" aria-label="Open Ava chat" aria-expanded="false">
+    <span class="dms-l-badge" aria-hidden="true"><span class="dms-l-ring"></span><img class="dms-l-astronaut" src="{{ URL::to('/public/assets/img/ava-avatar.jpg') }}" alt="" width="64" height="64" decoding="async"><span class="pulse"></span></span>
     <span id="dms-launch-label">ASK AVA AI</span>
   </button>
 
@@ -328,6 +325,7 @@
   </div>
 </div>
 
+@verbatim
 <script>
 (function(){
 /* ================================================================
@@ -572,6 +570,8 @@ let closeTimer=0;
 function openPanel(auto){
   clearTimeout(closeTimer); panel.classList.remove("closing");
   panel.classList.add("open"); launcher.style.display="none";
+  launcher.setAttribute("aria-expanded","true");
+  const proxy=document.getElementById("ava-launcher-proxy"); if(proxy) proxy.setAttribute("aria-expanded","true");
   if(!tracked.open){ tracked.open=true; track("open",{mode:auto?"auto":"manual"}); }
   if(!greeted){ greeted=true; renderGreeting(); addChips(INTENT_CHIPS); scroll.scrollTop=0; }   // the intro starts at the top
   setTimeout(()=>input.focus(),120);
@@ -579,9 +579,17 @@ function openPanel(auto){
 function closePanel(){
   if(!panel.classList.contains("open") || panel.classList.contains("closing")) return;
   panel.classList.add("closing"); launcher.style.display="flex";          // the panel animates out (220 ms), then is hidden
+  launcher.setAttribute("aria-expanded","false");
+  const proxy=document.getElementById("ava-launcher-proxy"); if(proxy) proxy.setAttribute("aria-expanded","false");
   closeTimer=setTimeout(()=>{ panel.classList.remove("open","closing"); },230);
 }
 launcher.addEventListener("click",()=>openPanel(false));
+launcher.addEventListener("pointermove",e=>{
+  const r=launcher.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  launcher.style.setProperty("--ava-rx",((.5-y)*8).toFixed(2)+"deg");
+  launcher.style.setProperty("--ava-ry",((x-.5)*8).toFixed(2)+"deg");
+});
+launcher.addEventListener("pointerleave",()=>{launcher.style.setProperty("--ava-rx","0deg");launcher.style.setProperty("--ava-ry","0deg");});
 $("dms-close").addEventListener("click",closePanel);
 
 /* ---------- rendering ---------- */
@@ -928,6 +936,7 @@ catch(e){ track("loaded"); }
     addChips(INTENT_CHIPS);
   });
 })();
+window.dmsAvaReady = true;
 })();
 </script>
 @endverbatim
