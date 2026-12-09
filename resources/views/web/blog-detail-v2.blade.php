@@ -259,8 +259,13 @@
         ],
         'author' => [
             '@type' => 'Person',
-            'name' => 'Osama Usmani',
-            'url' => 'https://www.linkedin.com/in/osama-usmani/',
+            'name' => $data->author->name ?? 'Osama Usmani',
+            'url' => $data->author->profile_url ?? $siteUrl . '/#author',
+        ],
+        'reviewedBy' => [
+            '@type' => 'Person',
+            'name' => $data->author->name ?? 'Osama Usmani',
+            'url' => $data->author->linkedin_url ?? $siteUrl . '/#author',
         ],
         // Fix 3: link to the site-wide WebSite and Organization entities.
         // The publisher keeps its full details so it still validates
