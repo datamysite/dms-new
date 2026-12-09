@@ -744,6 +744,37 @@
 .sv2-wrap-card--link:hover { box-shadow: 0 30px 55px -28px rgba(11, 61, 46, .55); }
 .sv2-wrap-more { display: inline-block; margin-top: 14px; font: 800 15px/1.4 var(--font-body); color: #b8302a; text-decoration: underline; text-underline-offset: 3px; }
 
+/* DOOH: keep the network and services as separate blocks; use native disclosure for the remaining service cards. */
+.sv2-dooh-why-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.sv2-dooh-why-grid > :first-child { max-width: 68ch; }
+.sv2-dooh-why-grid p { margin: 0 !important; }
+.sv2-dooh-network-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: stretch; }
+.sv2-dooh-network-grid .sv2-wrap-card { min-width: 0; }
+.sv2 .sv2-legacy .sv2-dooh-network-grid h3 { font-size: clamp(19px, 1.55vw, 23px) !important; }
+.sv2 .sv2-legacy .sv2-dooh-network-grid h3 a { color: inherit !important; }
+.sv2 .sv2-legacy .sv2-dooh-network-grid p { margin: 0 0 12px !important; }
+.sv2 .sv2-legacy .sv2-dooh-network-grid .sv2-dooh-card-link { display: inline-block; font-size: 14px; }
+.sv2 .sv2-legacy .sv2-dooh-network-guide { margin: 24px 0 0 !important; }
+.sv2-dooh-service-grid { align-items: stretch; }
+.sv2-dooh-service-grid > .sv2-wrap-card { min-width: 0; }
+.sv2-dooh-more { margin-top: 26px; }
+.sv2-dooh-more > summary { display: flex; width: fit-content; min-height: 48px; margin-inline: auto; padding: 14px 24px; align-items: center; gap: 12px;
+  border-radius: 999px; background: var(--green); color: #fff; cursor: pointer; list-style: none; font: 800 13px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase;
+  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 -3px 0 rgba(0,0,0,.2) inset, 0 16px 30px -14px rgba(8,46,35,.8); transition: transform .3s var(--ease), background .25s; }
+.sv2-dooh-more > summary::-webkit-details-marker { display: none; }
+.sv2-dooh-more > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s; }
+.sv2-dooh-more > summary:hover { background: var(--coral); transform: translateY(-2px); }
+.sv2-dooh-more > summary:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+.sv2-dooh-more[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.sv2-dooh-more[open] > .sv2-dooh-service-grid { margin-top: 24px; }
+.sv2-dooh-more-open { display: inline; }
+.sv2-dooh-more-close { display: none; }
+.sv2-dooh-more[open] .sv2-dooh-more-open { display: none; }
+.sv2-dooh-more[open] .sv2-dooh-more-close { display: inline; }
+@media (max-width: 1199px) { .sv2-dooh-network-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 991px) { .sv2-dooh-why-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 575px) { .sv2-dooh-network-grid { grid-template-columns: minmax(0, 1fr); } .sv2-dooh-more > summary { width: 100%; justify-content: center; } }
+
 /* "Prime Outdoor Advertising Locations in Dubai" (database section): illustrated SVG map + markers, the chosen location's card on the right */
 .sv2-loc-head { max-width: 780px; margin-bottom: clamp(24px, 3vw, 40px); }
 .sv2 .sv2-legacy .sv2-loc-head h2 { margin: 0 0 var(--space-3) !important; }

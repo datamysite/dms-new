@@ -51,6 +51,32 @@ class ThreeServicePagesUpdateTest extends TestCase
             $serviceSchema = $jsonLd->firstWhere('@type', 'Service');
             $this->assertSame($expected['price'], $serviceSchema['offers']['lowPrice'], "$path starting price");
             $this->assertCount(8, $jsonLd->firstWhere('@type', 'FAQPage')['mainEntity'], "$path FAQ count");
+
+            if ($path === '/digital-advertising/dooh-advertising') {
+                foreach ([
+                    'DOOH Ads in Dubai and the UAE That Get Seen',
+                    'Why Choose Digital Out-of-Home Advertising?',
+                    'Our DOOH Screen Network in Dubai',
+                    'Our DOOH Advertising Services',
+                    'How to Choose Between Digital Out-of-Home Advertising Companies',
+                    'How Much Does DOOH Advertising Cost in Dubai?',
+                    'Brands We Work With',
+                    'Case Studies',
+                    'DOOH Advertising FAQs',
+                ] as $heading) {
+                    $this->assertSame(1, $xpath->query('//main//h2[normalize-space(.)="' . $heading . '"]')->length, "$path H2: $heading");
+                }
+                $this->assertSame(8, $xpath->query('//main//section[contains(@class,"sv2-faq")]//h3')->length, "$path FAQ has eight H3 questions");
+                $this->assertSame(1, $xpath->query('//main//a[contains(@href,"/dooh-advertising-dubai-complete-guide-2026") and normalize-space(.)="full DOOH rates by network"]')->length, "$path cost guide link");
+                $this->assertStringNotContainsString('Improve Your Brand\'s Visibility', $html, "$path removes old H2");
+                $this->assertStringNotContainsString('Why Choose Digital Out-of-Home Ads UAE?', $html, "$path removes old H2");
+                $this->assertStringNotContainsString('Our DOOH Network', $html, "$path removes old network H2");
+                $this->assertStringNotContainsString('Our Digital out of home ads Services', $html, "$path removes old services H2");
+                $this->assertStringNotContainsString('&quot;Cold Drink&quot;', $html, "$path removes Cold Drink quote marks");
+                $this->assertStringNotContainsString('&quot;Impression&quot;', $html, "$path removes Impression quote marks");
+                $this->assertStringNotContainsString('&quot;viewing cone&quot;', $html, "$path removes viewing cone quote marks");
+                $this->assertStringNotContainsString('Yes!', $html, "$path uses Yes. instead of Yes!");
+            }
         }
     }
 
@@ -64,5 +90,37 @@ class ThreeServicePagesUpdateTest extends TestCase
         foreach (['dooh-advertising-dubai-complete-guide-2026', 'the-secret-to-crafting-high-converting-dooh-ads-in-dubai', 'why-dooh-advertising-is-a-must-for-product-launches-in-dubai'] as $slug) {
             $this->assertStringContainsString('/' . $slug, $dooh);
         }
+    }
+
+    public function test_dooh_network_is_separate_and_services_expand_in_a_responsive_grid(): void
+    {
+        $html = $this->html('/digital-advertising/dooh-advertising', self::PRODUCTION);
+        $xpath = $this->xpath($html);
+
+        $why = $xpath->query('//main//div[@id="sv2-why-choose-digital-out-of-home-ads-uae"]');
+        $network = $xpath->query('//main//div[@id="sv2-dooh-screen-network"]');
+        $services = $xpath->query('//main//div[@id="sv2-our-digital-out-of-home-ads-services"]');
+        $this->assertSame(1, $why->length);
+        $this->assertSame(1, $network->length);
+        $this->assertSame(1, $services->length);
+        $sectionIds = [];
+        foreach ($xpath->query('//main/div[@data-sv2-legacy]') as $section) $sectionIds[] = $section->getAttribute('id');
+        $this->assertLessThan(array_search('sv2-dooh-screen-network', $sectionIds, true), array_search('sv2-why-choose-digital-out-of-home-ads-uae', $sectionIds, true));
+        $this->assertLessThan(array_search('sv2-our-digital-out-of-home-ads-services', $sectionIds, true), array_search('sv2-dooh-screen-network', $sectionIds, true));
+        $this->assertSame(0, $xpath->query('.//h2[normalize-space(.)="Our DOOH Screen Network in Dubai"]', $why->item(0))->length);
+        $this->assertSame(1, $xpath->query('.//h2[normalize-space(.)="Our DOOH Screen Network in Dubai"]', $network->item(0))->length);
+        $this->assertSame(4, $xpath->query('.//section[contains(concat(" ",normalize-space(@class)," ")," sv2-dooh-network ")]//div[contains(concat(" ",normalize-space(@class)," ")," sv2-dooh-network-grid ")]/article', $network->item(0))->length);
+
+        $details = $xpath->query('.//details[contains(concat(" ",normalize-space(@class)," ")," sv2-dooh-more ")]', $services->item(0));
+        $this->assertSame(1, $details->length, 'native details disclosure keeps the expanded grid accessible');
+        $this->assertSame(1, $xpath->query('.//summary/span[contains(concat(" ",normalize-space(@class)," ")," sv2-dooh-more-open ") and normalize-space(.)="See More"]', $details->item(0))->length);
+        $this->assertSame(1, $xpath->query('.//summary/span[contains(concat(" ",normalize-space(@class)," ")," sv2-dooh-more-close ") and normalize-space(.)="See Less"]', $details->item(0))->length);
+        $this->assertSame(4, $xpath->query('.//section[contains(concat(" ",normalize-space(@class)," ")," sv2-dooh-services ")]/div[contains(concat(" ",normalize-space(@class)," ")," container ")]/div[contains(concat(" ",normalize-space(@class)," ")," sv2-dooh-service-grid ")]/article', $services->item(0))->length);
+        $this->assertSame(4, $xpath->query('.//details//div[contains(concat(" ",normalize-space(@class)," ")," sv2-dooh-service-grid ")]/article', $services->item(0))->length);
+        $this->assertSame(0, $xpath->query('.//div[contains(concat(" ",normalize-space(@class)," ")," outdoor-service-col-section ") or contains(concat(" ",normalize-space(@class)," ")," uni-strip-see-more ")]', $services->item(0))->length);
+
+        $css = file_get_contents(public_path('assets/css/service-v2.css'));
+        $this->assertStringContainsString('.sv2-dooh-service-grid { align-items: stretch; }', $css);
+        $this->assertStringContainsString('.sv2-dooh-more[open] > .sv2-dooh-service-grid { margin-top: 24px; }', $css);
     }
 }
