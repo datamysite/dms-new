@@ -121,6 +121,8 @@ class ThreeServicePagesUpdateTest extends TestCase
 
         $css = file_get_contents(public_path('assets/css/service-v2.css'));
         $this->assertStringContainsString('.sv2-dooh-service-grid { align-items: stretch; }', $css);
-        $this->assertStringContainsString('.sv2-dooh-more[open] > .sv2-dooh-service-grid { margin-top: 24px; }', $css);
+        $this->assertStringContainsString('.sv2-dooh-more[open] { display: flex; flex-direction: column; }', $css);
+        $this->assertStringContainsString('.sv2-dooh-more[open] > .sv2-dooh-service-grid { order: 1; margin-top: 0; }', $css);
+        $this->assertStringContainsString('.sv2-dooh-more[open] > summary { order: 2; margin-top: 24px; }', $css);
     }
 }

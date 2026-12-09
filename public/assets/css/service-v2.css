@@ -766,7 +766,9 @@
 .sv2-dooh-more > summary:hover { background: var(--coral); transform: translateY(-2px); }
 .sv2-dooh-more > summary:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
 .sv2-dooh-more[open] > summary::after { transform: translateY(2px) rotate(225deg); }
-.sv2-dooh-more[open] > .sv2-dooh-service-grid { margin-top: 24px; }
+.sv2-dooh-more[open] { display: flex; flex-direction: column; }
+.sv2-dooh-more[open] > .sv2-dooh-service-grid { order: 1; margin-top: 0; }
+.sv2-dooh-more[open] > summary { order: 2; margin-top: 24px; }
 .sv2-dooh-more-open { display: inline; }
 .sv2-dooh-more-close { display: none; }
 .sv2-dooh-more[open] .sv2-dooh-more-open { display: none; }
