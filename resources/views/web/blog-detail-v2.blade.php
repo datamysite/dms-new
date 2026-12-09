@@ -260,7 +260,7 @@
         'author' => [
             '@type' => 'Person',
             'name' => $data->author->name ?? 'Osama Usmani',
-            'url' => $data->author->profile_url ?? $siteUrl . '/#author',
+            'url' => $data->author->linkedin_url ?? $siteUrl . '/#author',
         ],
         'reviewedBy' => [
             '@type' => 'Person',
