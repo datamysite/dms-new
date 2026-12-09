@@ -17,7 +17,6 @@
 @section('v2form', '1')
 
 @section('metaAddition')
-	<script>(function(){var d=document.documentElement;try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}d.classList.add('hv2-loading');setTimeout(function(){d.classList.remove('hv2-loading','hv2-leaving');},2500);})();</script>
 	<link rel="preload" as="image" href="{{ v2_asset('assets/img/logo-white.webp', false) }}">
 	{{-- self-hosted fonts: the two key files are preloaded, @font-face is inlined (font-display: swap) --}}
 	<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ URL::to('/public/assets/fonts/league-spartan-latin.woff2') }}">
@@ -94,7 +93,7 @@
 					<h1 data-reveal="up" data-delay="1">{{ $data->heading }}</h1>
 					<div class="bdv-hero-meta">
 						<span class="bdv-hero-author"><i class="bi bi-person" aria-hidden="true"></i> Author: <strong>{{ $data->author->name }}</strong></span>
-						<time datetime="{{ date('Y-m-d', strtotime($data->created_at)) }}"><i class="bi bi-calendar2-week" aria-hidden="true"></i> {{ date('F d, Y', strtotime($data->created_at)) }}</time>
+						<time datetime="{{ date('Y-m-d', strtotime($data->updated_at)) }}"><i class="bi bi-calendar2-week" aria-hidden="true"></i> Updated, {{ date('F Y', strtotime($data->updated_at)) }}</time>
 						@php $bdvRead = (int) preg_replace('/\D+/', '', (string) ($data->read_time ?? '')); @endphp
 						@if($bdvRead > 0)<span class="bdv-hero-read"><i class="bi bi-clock" aria-hidden="true"></i> {{ $bdvRead }} min read</span>@endif
 					</div>
