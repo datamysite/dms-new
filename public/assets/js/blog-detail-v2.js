@@ -10,6 +10,13 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  /* Reveal the article as soon as the reader starts scrolling, rather than
+     waiting for the long article block to enter the viewport observer. */
+  addEventListener('scroll', function revealArticleOnScroll() {
+    document.querySelectorAll('#bdv-article .bdv-cover[data-reveal], #bdv-article .bdv-article[data-reveal]')
+      .forEach(function (el) { el.classList.add('is-in'); });
+  }, { once: true, passive: true });
+
   /* glow that follows the pointer on the related cards */
   var grid = document.getElementById('bdv-grid');
   if (grid && fine && !reduce) {
