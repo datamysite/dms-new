@@ -66,6 +66,24 @@ class ThreeServicePagesUpdateTest extends TestCase
                 ] as $heading) {
                     $this->assertSame(1, $xpath->query('//main//h2[normalize-space(.)="' . $heading . '"]')->length, "$path H2: $heading");
                 }
+                $layoutOrder = [];
+                foreach ($xpath->query('//main/div[@data-sv2-legacy] | //main/section[@id="hv2-clients" or @id="hv2-cases" or @id="hv2-blogs" or contains(concat(" ", normalize-space(@class), " "), " sv2-faq ")]') as $section) {
+                    $layoutOrder[] = $section->getAttribute('id');
+                }
+                $this->assertSame([
+                    'hv2-clients',
+                    'sv2-make-every-view-count-with-us',
+                    'sv2-ott-advertising-platforms',
+                    'sv2-beyond-basic-advertising-what-we-do-to-grow-your-brand',
+                    'sv2-the-impact-of-ott-advertisement',
+                    'sv2-ott-advertising-costs-uae',
+                    'sv2-why-choose-datamysite-for-ott-advertising',
+                    'hv2-cases',
+                    'sv2-what-our-clients-say',
+                    'sv2-faq',
+                    'sv2-ott-advertising-quote-cta',
+                    'hv2-blogs',
+                ], $layoutOrder, "$path follows the service-page section order");
                 foreach ([
                     'Real-Time Performance Tracking',
                     'Premium Ad Placements',
