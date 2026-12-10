@@ -52,6 +52,63 @@ class ThreeServicePagesUpdateTest extends TestCase
             $this->assertSame($expected['price'], $serviceSchema['offers']['lowPrice'], "$path starting price");
             $this->assertCount(8, $jsonLd->firstWhere('@type', 'FAQPage')['mainEntity'], "$path FAQ count");
 
+            if ($path === '/digital-advertising/ott-advertising') {
+                foreach ([
+                    'Run OTT Ads in Dubai Where Your Viewers Stream',
+                    'Make Every View Count',
+                    'OTT Ads Platforms in Dubai We Advertise On',
+                    'What Our OTT Advertising Service Includes',
+                    'The Impact of OTT Advertising',
+                    'OTT Advertising Cost in the UAE',
+                    'Why Choose DataMySite as Your OTT Advertising Agency in Dubai',
+                    'OTT Advertising Guides',
+                    'OTT Advertising FAQs',
+                ] as $heading) {
+                    $this->assertSame(1, $xpath->query('//main//h2[normalize-space(.)="' . $heading . '"]')->length, "$path H2: $heading");
+                }
+                foreach ([
+                    'Real-Time Performance Tracking',
+                    'Premium Ad Placements',
+                    'Advanced Audience Targeting',
+                    'Brand Safety Assurance',
+                    'Regular Optimisation',
+                    'Transparent Reporting',
+                    'Maximum Impact through Smart Targeting',
+                    'What Sets Our Approach Apart?',
+                    'Your Brand Deserves Premium Placement',
+                    'Clear Results You Can Track',
+                    'Making Your Investment Count',
+                ] as $subheading) {
+                    $this->assertSame(1, $xpath->query('//main//h3[normalize-space(.)="' . $subheading . '"]')->length, "$path H3: $subheading");
+                }
+                $this->assertSame(8, $xpath->query('//main//section[contains(@class,"sv2-faq")]//h3')->length, "$path FAQ has eight H3 questions");
+                $this->assertSame(1, $xpath->query('//main//a[contains(@href,"/digital-advertising/ott-advertising/starzplay-advertising") and normalize-space(.)="StarzPlay"]')->length, "$path StarzPlay link");
+                $this->assertSame(1, $xpath->query('//main//a[contains(@href,"/digital-advertising/ott-advertising/netflix-advertising") and normalize-space(.)="Netflix"]')->length, "$path Netflix link");
+                $this->assertSame(1, $xpath->query('//main//a[contains(@href,"/digital-advertising/ott-advertising/abudhabitv-advertising") and normalize-space(.)="Abu Dhabi TV (ADtv)"]')->length, "$path ADtv link");
+                $this->assertSame(1, $xpath->query('//main//a[contains(@href,"/ott-advertising-costs-in-uae-2026-starzplay-netflix-and-more") and normalize-space(.)="OTT advertising costs in the UAE"]')->length, "$path cost guide link");
+                $includes = $xpath->query('//main//div[@id="sv2-beyond-basic-advertising-what-we-do-to-grow-your-brand"]');
+                $this->assertSame(4, $xpath->query('.//div[contains(concat(" ",normalize-space(@class)," ")," sv2-ott-includes-grid ") and not(contains(concat(" ",normalize-space(@class)," ")," sv2-ott-includes-extra "))]/article', $includes->item(0))->length, "$path shows four service cards initially");
+                $this->assertSame(3, $xpath->query('.//details[contains(concat(" ",normalize-space(@class)," ")," sv2-ott-includes-more ")]/div[contains(concat(" ",normalize-space(@class)," ")," sv2-ott-includes-extra ")]/article', $includes->item(0))->length, "$path has three additional service cards in a native disclosure");
+                $this->assertSame(0, $xpath->query('.//*[contains(concat(" ",normalize-space(@class)," ")," uni-strip-see-more ") or contains(concat(" ",normalize-space(@class)," ")," outdoor-service-col-section ")]', $includes->item(0))->length, "$path removes the clipped legacy service-card disclosure");
+                $impact = $xpath->query('//main//div[@id="sv2-the-impact-of-ott-advertisement"]');
+                $this->assertSame(4, $xpath->query('.//article[contains(concat(" ",normalize-space(@class)," ")," sv2-ott-impact-card ")]', $impact->item(0))->length, "$path uses four distinct impact cards");
+                $this->assertSame(0, $xpath->query('.//img[contains(concat(" ",normalize-space(@class)," ")," mob-not-visible ")]', $impact->item(0))->length, "$path removes the unrelated hidden impact image");
+                $this->assertSame(1, $xpath->query('//main//div[@id="sv2-ott-advertising-costs-uae"]//section[contains(concat(" ",normalize-space(@class)," ")," sv2-ott-cost ")]')->length, "$path scopes cost-section spacing");
+                $css = file_get_contents(public_path('assets/css/service-v2.css'));
+                $this->assertStringContainsString('.sv2-ott-includes-more[open] { display: flex; flex-direction: column; }', $css);
+                $this->assertStringContainsString('.sv2-ott-includes-more[open] .sv2-ott-includes-extra { display: grid; order: 1; }', $css);
+                $this->assertStringContainsString('.sv2 .sv2-legacy .sv2-ott-cost { padding: clamp(58px, 6vw, 82px) 0 !important; }', $css);
+                $this->assertStringContainsString('.sv2 .sv2-legacy .sv2-ott-cost p { width: 100%; max-width: none; margin: 0 !important; }', $css);
+                $this->assertStringNotContainsString('.sv2 .sv2-legacy .sv2-ott-cost .container { max-width: 1100px; }', $css);
+                $this->assertStringNotContainsString('&quot;Over-The-Top&quot;', $html, "$path removes Over-The-Top quote marks");
+                $this->assertStringNotContainsString('&quot;Non-Skippable,&quot;', $html, "$path removes Non-Skippable quote marks");
+                $this->assertStringNotContainsString('&quot;Clickable&quot;', $html, "$path removes Clickable quote marks");
+                $this->assertStringNotContainsString('&quot;snackable&quot;', $html, "$path removes snackable quote marks");
+                $this->assertStringNotContainsString('OTT platform advertising UAE', $html, "$path removes forced OTT keyword repetition");
+                $this->assertStringNotContainsString('* For streaming-side budgets', $html, "$path removes the first italic note");
+                $this->assertStringNotContainsString('* YouTube sits inside', $html, "$path removes the second italic note");
+            }
+
             if ($path === '/digital-advertising/dooh-advertising') {
                 foreach ([
                     'DOOH Ads in Dubai and the UAE That Get Seen',

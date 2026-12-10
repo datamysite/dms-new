@@ -798,6 +798,41 @@
 @media (max-width: 991px) { .sv2-dooh-why-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 575px) { .sv2-dooh-network-grid { grid-template-columns: minmax(0, 1fr); } .sv2-dooh-more > summary { width: 100%; justify-content: center; } }
 
+/* OTT: remove the clipped legacy fade and keep the first four service cards balanced. */
+.sv2 .sv2-legacy .sv2-ott-includes > section { padding-block: clamp(56px, 7vw, 88px) !important; }
+.sv2-ott-includes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.sv2-ott-includes-grid > article, .sv2-ott-impact-card { min-width: 0; padding: 26px 24px 28px; border: 1px solid rgba(11, 61, 46, .1); border-top: 5px solid var(--coral); border-radius: 20px; background: #fff; box-shadow: 0 18px 40px -28px rgba(11, 61, 46, .42); }
+.sv2 .sv2-legacy .sv2-ott-includes-grid h3, .sv2 .sv2-legacy .sv2-ott-impact-card h3 { margin: 0 0 10px !important; padding: 0 !important; font-size: clamp(19px, 1.65vw, 24px) !important; line-height: 1.2 !important; }
+.sv2 .sv2-legacy .sv2-ott-includes-grid h3::before, .sv2 .sv2-legacy .sv2-ott-impact-card h3::before { display: none; }
+.sv2 .sv2-legacy .sv2-ott-includes-grid p, .sv2 .sv2-legacy .sv2-ott-impact-card p { margin: 0 !important; font-size: 15.5px !important; line-height: 1.65 !important; color: #52625d !important; }
+.sv2-ott-includes-more { display: block; margin-top: 24px; }
+.sv2-ott-includes-more[open] { display: flex; flex-direction: column; }
+.sv2-ott-includes-extra { display: none; }
+.sv2-ott-includes-more[open] .sv2-ott-includes-extra { display: grid; order: 1; }
+.sv2-ott-includes-more > summary { order: 2; display: flex; width: fit-content; min-height: 48px; margin: 0 auto; padding: 14px 24px; align-items: center; gap: 12px;
+  border-radius: 999px; background: var(--green); color: #fff; cursor: pointer; list-style: none; font: 800 13px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase;
+  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 -3px 0 rgba(0,0,0,.2) inset, 0 16px 30px -14px rgba(8,46,35,.8); transition: transform .3s var(--ease), background .25s; }
+.sv2-ott-includes-more[open] > summary { margin-top: 24px; }
+.sv2-ott-includes-more > summary::-webkit-details-marker { display: none; }
+.sv2-ott-includes-more > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s; }
+.sv2-ott-includes-more[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.sv2-ott-includes-more > summary:hover { background: var(--coral); transform: translateY(-2px); }
+.sv2-ott-includes-more > summary:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+.sv2-ott-includes-open { display: inline; }
+.sv2-ott-includes-close { display: none; }
+.sv2-ott-includes-more[open] .sv2-ott-includes-open { display: none; }
+.sv2-ott-includes-more[open] .sv2-ott-includes-close { display: inline; }
+.sv2-ott-impact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(24px, 3vw, 40px); }
+.sv2 .sv2-legacy .sv2-ott-impact h2 { margin: 0 !important; }
+.sv2 .sv2-legacy .sv2-ott-impact-card h3 { font-size: clamp(21px, 1.8vw, 26px) !important; }
+.sv2 .sv2-legacy .sv2-ott-cost { padding: clamp(58px, 6vw, 82px) 0 !important; }
+.sv2 .sv2-legacy .sv2-ott-cost h2 { margin-bottom: 16px !important; }
+.sv2 .sv2-legacy .sv2-ott-cost p { width: 100%; max-width: none; margin: 0 !important; }
+@media (max-width: 767px) {
+  .sv2-ott-includes-grid, .sv2-ott-impact-grid { grid-template-columns: minmax(0, 1fr); }
+  .sv2-ott-includes-more > summary { width: 100%; justify-content: center; }
+}
+
 /* "Prime Outdoor Advertising Locations in Dubai" (database section): illustrated SVG map + markers, the chosen location's card on the right */
 .sv2-loc-head { max-width: 780px; margin-bottom: clamp(24px, 3vw, 40px); }
 .sv2 .sv2-legacy .sv2-loc-head h2 { margin: 0 0 var(--space-3) !important; }
