@@ -39,6 +39,7 @@ class RewrittenPagesPerfTest extends TestCase
         'ott-advertising' => '/digital-advertising/ott-advertising',
         'dooh-advertising' => '/digital-advertising/dooh-advertising',
         'influencer-marketing' => '/influencer-marketing',
+        'cost-per-lead' => '/lead-generation/cost-per-lead',
     ];
 
     public function test_every_rewritten_page_is_covered(): void

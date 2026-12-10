@@ -116,7 +116,8 @@
 	$sv2Crumbs = [['Home', URL::to('/')]];
 	if (!empty($mainservice)) $sv2Crumbs[] = [$mainservice->name, $sv2CrumbUrl([$mainservice->slug])];
 	if (!empty($subservice)) $sv2Crumbs[] = [$service->name, $sv2CrumbUrl([optional($mainservice ?? null)->slug, $service->slug])];
-	$sv2Crumbs[] = [$sv2Page->name, null];
+	/* the last crumb can read differently from the service name (menus and the form keep the stored name) */
+	$sv2Crumbs[] = [['cost-per-lead' => 'Cost Per Lead'][$sv2Page->slug] ?? $sv2Page->name, null];
 	$sv2CrumbSchema = !$sv2All->contains(fn ($x) => stripos((string) $x->content, 'BreadcrumbList') !== false);
 	/* structured data this template adds itself — skipped when the page's own (database) sections already carry it */
 	/* ... and by the database snippets (table snippet_code) that production shows for this URL ($headSnippet / $bodySnippet) */
@@ -441,7 +442,7 @@
 			<div class="hv2-head hv2-head--split">
 				<div>
 					<span class="hv2-eyebrow" data-reveal="up">Our Clients</span>
-					@if($sv2Page->slug === 'influencer-marketing')
+					@if(in_array($sv2Page->slug, ['influencer-marketing', 'cost-per-lead'], true))
 						<h2 class="hv2-display hv2-h2" data-split>Brands We <span class="hv2-outline">Work With</span></h2>
 					@else
 						<h2 class="hv2-display hv2-h2" data-split>Brands we <span class="hv2-outline">work with</span></h2>
@@ -520,7 +521,9 @@
 						@foreach($blogs as $val)
 							<a href="{{ route('blogs.detail', [$val->slug]) }}" class="hv2-blog" data-reveal="up" data-delay="{{ $loop->index + 1 }}" data-distort>
 								<div class="hv2-media hv2-media--blog">
-									<img {!! v2_img('public/storage/blogs/' . $val->banner, '(max-width: 640px) 92vw, 31vw', URL::to('public/storage/blogs/' . $val->banner)) !!} alt="{{ $val->banner_alt ?: $val->heading }}" loading="lazy">
+									{{-- a post without a banner shows the page's own photo instead of a broken image --}}
+									@php $sv2BlogPic = $val->banner ? 'public/storage/blogs/' . $val->banner : 'public/assets/img/service-new/' . $sv2Page->slug . '.webp'; @endphp
+									<img {!! v2_img($sv2BlogPic, '(max-width: 640px) 92vw, 31vw', URL::to($sv2BlogPic)) !!} alt="{{ $val->banner_alt ?: $val->heading }}" loading="lazy">
 								</div>
 								{{-- same tags/text as the live card: h6 title, short description, "by Author - Date" --}}
 								<h3 class="sv2-blog-h" title="{{ $val->heading }}">{{ $val->heading }}</h3>
