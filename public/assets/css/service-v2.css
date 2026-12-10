@@ -734,10 +734,10 @@
 /* three cards (Wallscape Formats): 3 per row, then one per row (2 per row would leave a lone card) */
 .sv2-wrap-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 991px) { .sv2-wrap-grid--3 { grid-template-columns: minmax(0, 1fr); } }
-/* Mall Activation Process: show the first four cards, then reveal the final two in a native disclosure */
+/* Mall Activation Process: show the first three cards, then reveal the final three in a native disclosure */
 .sv2-mall-process-more { display: block; }
-.sv2-mall-process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
-.sv2-mall-process-extra { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(16px, 2vw, 28px); }
+.sv2-mall-process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.sv2-mall-process-extra { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(16px, 2vw, 28px); }
 .sv2-mall-process-more[open] .sv2-mall-process-extra { display: grid; }
 .sv2-mall-process-more > summary { order: 2; display: flex; width: fit-content; min-height: 48px; margin: 26px auto 0; padding: 14px 24px; align-items: center; justify-content: center;
   border-radius: 999px; background: var(--green); color: #fff; cursor: pointer; list-style: none; font: 800 13px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase;

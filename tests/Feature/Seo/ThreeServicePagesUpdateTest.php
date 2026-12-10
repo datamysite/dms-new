@@ -104,8 +104,8 @@ class ThreeServicePagesUpdateTest extends TestCase
                     $this->assertSame(1, $xpath->query('//main//h3[normalize-space(.)="' . $step . '"]')->length, "$path process step: $step");
                 }
                 $this->assertSame(1, $xpath->query('//main//details[contains(concat(" ",normalize-space(@class)," ")," sv2-mall-process-more ")]')->length, "$path process uses native disclosure");
-                $this->assertSame(4, $xpath->query('//main//details[contains(@class,"sv2-mall-process-more")]//div[contains(@class,"sv2-mall-process-grid")][not(contains(@class,"sv2-mall-process-extra"))]/div[contains(@class,"sv2-wrap-card")]')->length, "$path process shows four cards initially");
-                $this->assertSame(2, $xpath->query('//main//details[contains(@class,"sv2-mall-process-more")]//div[contains(@class,"sv2-mall-process-extra")]/div[contains(@class,"sv2-wrap-card")]')->length, "$path process reveals two extra cards");
+                $this->assertSame(3, $xpath->query('//main//details[contains(@class,"sv2-mall-process-more")]//div[contains(@class,"sv2-mall-process-grid")][not(contains(@class,"sv2-mall-process-extra"))]/div[contains(@class,"sv2-wrap-card")]')->length, "$path process shows three cards initially");
+                $this->assertSame(3, $xpath->query('//main//details[contains(@class,"sv2-mall-process-more")]//div[contains(@class,"sv2-mall-process-extra")]/div[contains(@class,"sv2-wrap-card")]')->length, "$path process reveals three extra cards");
                 $this->assertSame(8, $xpath->query('//main//section[contains(@class,"sv2-faq")]//h3')->length, "$path FAQ has eight H3 questions");
                 $this->assertStringContainsString('Mall activation booth in a Dubai mall', $html, "$path has the first adjusted image alt");
                 $this->assertStringContainsString('Shoppers at a brand activation in Dubai', $html, "$path has the second adjusted image alt");
