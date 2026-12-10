@@ -46,6 +46,7 @@ Legacy (non-`New`) methods in `WebController`/`BlogController` and `ServiceContr
 - `ServiceController`: one method per URL; loads `Services` by slug (`mainservice`/`service`/`subservice` + `subservices`) and 3 `Blogs`, returns `web.services-new.master-service`.
 - That name resolves to `resources/views/_v2-overrides/web/services-new/master-service.blade.php` → `@include('web.services-v2.page')`.
 - `web/services-v2/page.blade.php` (~560 lines) renders the DB rows `service_sections` (active, `sort_order`) inside the V2 design; sets `v2lite/v2crit/v2form/v2keep`.
+- The V2 renderer owns selected row types (clients, case studies, blogs, FAQ) rather than rendering their Blade unchanged; the clients heading has a title-case override for Influencer Marketing. Guide cards come from the controller's `$blogs` (some pages pin three slugs with `whereIn` + `FIELD`).
 - Section HTML is Blade stored in the DB (edit via MCP/API, revisions kept). Old per-service views remain in `web/services-new/<category>/`.
 - `renderService()` (→ `web.services-new.db-page`) is used by one method only; that view file does not exist.
 
