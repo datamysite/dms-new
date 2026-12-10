@@ -98,6 +98,8 @@ class ThreeServicePagesUpdateTest extends TestCase
                 $this->assertStringContainsString('.sv2-ott-includes-more[open] { display: flex; flex-direction: column; }', $css);
                 $this->assertStringContainsString('.sv2-ott-includes-more[open] .sv2-ott-includes-extra { display: grid; order: 1; }', $css);
                 $this->assertStringContainsString('.sv2 .sv2-legacy .sv2-ott-cost { padding: clamp(58px, 6vw, 82px) 0 !important; }', $css);
+                $this->assertStringContainsString('.sv2 .sv2-legacy .sv2-ott-cost p { width: 100%; max-width: none; margin: 0 !important; }', $css);
+                $this->assertStringNotContainsString('.sv2 .sv2-legacy .sv2-ott-cost .container { max-width: 1100px; }', $css);
                 $this->assertStringNotContainsString('&quot;Over-The-Top&quot;', $html, "$path removes Over-The-Top quote marks");
                 $this->assertStringNotContainsString('&quot;Non-Skippable,&quot;', $html, "$path removes Non-Skippable quote marks");
                 $this->assertStringNotContainsString('&quot;Clickable&quot;', $html, "$path removes Clickable quote marks");

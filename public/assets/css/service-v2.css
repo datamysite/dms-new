@@ -826,9 +826,8 @@
 .sv2 .sv2-legacy .sv2-ott-impact h2 { margin: 0 !important; }
 .sv2 .sv2-legacy .sv2-ott-impact-card h3 { font-size: clamp(21px, 1.8vw, 26px) !important; }
 .sv2 .sv2-legacy .sv2-ott-cost { padding: clamp(58px, 6vw, 82px) 0 !important; }
-.sv2 .sv2-legacy .sv2-ott-cost .container { max-width: 1100px; }
 .sv2 .sv2-legacy .sv2-ott-cost h2 { margin-bottom: 16px !important; }
-.sv2 .sv2-legacy .sv2-ott-cost p { max-width: 84ch; margin: 0 !important; }
+.sv2 .sv2-legacy .sv2-ott-cost p { width: 100%; max-width: none; margin: 0 !important; }
 @media (max-width: 767px) {
   .sv2-ott-includes-grid, .sv2-ott-impact-grid { grid-template-columns: minmax(0, 1fr); }
   .sv2-ott-includes-more > summary { width: 100%; justify-content: center; }
