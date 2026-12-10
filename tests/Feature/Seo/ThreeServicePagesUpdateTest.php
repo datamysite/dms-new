@@ -77,6 +77,43 @@ class ThreeServicePagesUpdateTest extends TestCase
                 $this->assertStringNotContainsString('&quot;viewing cone&quot;', $html, "$path removes viewing cone quote marks");
                 $this->assertStringNotContainsString('Yes!', $html, "$path uses Yes. instead of Yes!");
             }
+
+            if ($path === '/experiential-marketing/mall-activations-dubai') {
+                foreach ([
+                    'Mall Activations in Dubai That Engage, Inspire and Convert',
+                    'What Our Mall Activations Include',
+                    'Our Mall Activation Process',
+                    'Why Mall Activations Work in Dubai',
+                    'Types of Mall Activations We Offer',
+                    'Benefits of a Mall Activation for Your Brand',
+                    'Why Choose DataMySite as Your Mall Activation Agency',
+                    'How Much Does a Mall Activation Cost in Dubai?',
+                    'Mall Activation Guides and Ideas',
+                    'Mall Activation FAQs',
+                ] as $heading) {
+                    $this->assertSame(1, $xpath->query('//main//h2[normalize-space(.)="' . $heading . '"]')->length, "$path H2: $heading");
+                }
+                foreach ([
+                    'Concept Development & Strategy',
+                    'Mall Selection & Permissions',
+                    'Design & Production',
+                    'Execution & Engagement',
+                    'Data Capture & Lead Management',
+                    'Reporting & Analytics',
+                ] as $step) {
+                    $this->assertSame(1, $xpath->query('//main//h3[normalize-space(.)="' . $step . '"]')->length, "$path process step: $step");
+                }
+                $this->assertSame(1, $xpath->query('//main//details[contains(concat(" ",normalize-space(@class)," ")," sv2-mall-process-more ")]')->length, "$path process uses native disclosure");
+                $this->assertSame(3, $xpath->query('//main//div[contains(@class,"sv2-mall-process-grid")][not(contains(@class,"sv2-mall-process-extra"))]/div[contains(@class,"sv2-wrap-card")]')->length, "$path process shows three cards initially");
+                $this->assertSame(3, $xpath->query('//main//details[contains(@class,"sv2-mall-process-more")]//div[contains(@class,"sv2-mall-process-extra")]/div[contains(@class,"sv2-wrap-card")]')->length, "$path process reveals three extra cards");
+                $this->assertSame(8, $xpath->query('//main//section[contains(@class,"sv2-faq")]//h3')->length, "$path FAQ has eight H3 questions");
+                $this->assertStringContainsString('Mall activation booth in a Dubai mall', $html, "$path has the first adjusted image alt");
+                $this->assertStringContainsString('Shoppers at a brand activation in Dubai', $html, "$path has the second adjusted image alt");
+                $this->assertStringContainsString('DataMySite mall activation team', $html, "$path has the team image alt");
+                $this->assertStringNotContainsString('Why choose us', $html, "$path removes generic image alt text");
+                $this->assertStringContainsString('/dubai-mall-activations-experiential-marketing-guide', $html, "$path links the Mall guide");
+                $this->assertStringContainsString('Send us your mall shortlist, dates and goal', $html, "$path includes the cost closing line");
+            }
         }
     }
 
