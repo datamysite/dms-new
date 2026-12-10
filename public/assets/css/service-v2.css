@@ -724,6 +724,13 @@
 .sv2-wrap-head { max-width: 780px; margin-bottom: clamp(24px, 3vw, 40px); }
 .sv2 .sv2-legacy .sv2-wrap-head h2 { margin: 0 0 var(--space-3) !important; }
 .sv2 .sv2-legacy .sv2-wrap-head p { margin: 0 !important; }
+/* Influencer Marketing rules + Cost Per Lead cost sections: the section description spans the full container width. */
+#sv2-how-much-does-influencer-marketing-cost-in-dubai .sv2-wrap-head,
+#sv2-how-much-does-influencer-marketing-cost-in-dubai .sv2-wrap-head p,
+#sv2-key-factors-affecting-cost-per-lead-services-dubai .sv2-wrap-head,
+#sv2-key-factors-affecting-cost-per-lead-services-dubai .sv2-wrap-head p {
+  max-width: none;
+}
 .sv2-wrap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
 .sv2-wrap-card { padding: 26px 24px 28px; border-radius: 24px; background: #fff; border: 1px solid rgba(11, 61, 46, .08); border-top: 5px solid var(--coral); box-shadow: 0 18px 40px -26px rgba(11, 61, 46, .4); }
 .sv2 .sv2-legacy .sv2-wrap-card h3 { margin: 0 0 10px !important; padding: 0 !important; font-size: clamp(20px, 1.7vw, 24px) !important; line-height: 1.2 !important; }

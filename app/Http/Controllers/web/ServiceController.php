@@ -382,7 +382,11 @@ class ServiceController extends Controller
         $data['nav'] = 'services';
         $data['service'] = Services::where('slug', 'influencer-marketing')->first();
         $data['subservices'] = Services::where('parent_id', $data['service']->id)->get();
-        $data['blogs'] = Blogs::where('status', '1')->where('category_id', '8')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+        $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', [
+            'micro-vs-macro-influencers-dubai-roi',
+            'influencer-marketing-dubai-guide-2026',
+            'how-much-do-influencers-charge-in-dubai-2027-rate-guide',
+        ])->orderByRaw("FIELD(slug, 'micro-vs-macro-influencers-dubai-roi', 'influencer-marketing-dubai-guide-2026', 'how-much-do-influencers-charge-in-dubai-2027-rate-guide')")->with('author')->get();
 
         return view('web.services-new.master-service')->with($data);
     }
@@ -780,7 +784,11 @@ class ServiceController extends Controller
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'lead-generation')->first();
             $data['subservice'] = Services::where('slug', 'cost-per-lead')->first();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '15')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', [
+                'cost-per-lead-dubai',
+                'how-much-does-lead-generation-really-cost-in-dubai-in-2026',
+                'cpl-vs-cpa-uae',
+            ])->orderByRaw("FIELD(slug, 'cost-per-lead-dubai', 'how-much-does-lead-generation-really-cost-in-dubai-in-2026', 'cpl-vs-cpa-uae')")->with('author')->get();
 
             return view('web.services-new.master-service')->with($data);
         }
