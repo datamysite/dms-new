@@ -42,18 +42,6 @@
 	};
 	$bdvMotifs = '<span class="bdv-dots" data-bdv-depth="-0.06"></span><span class="bdv-plus p1" data-bdv-depth="0.18">+</span><span class="bdv-plus p2" data-bdv-depth="-0.14">+</span><span class="bdv-plus p3" data-bdv-depth="0.12">+</span><span class="bdv-tri t1" data-bdv-depth="-0.2"></span><span class="bdv-tri t2" data-bdv-depth="0.16"></span><span class="bdv-glow g1" data-bdv-depth="0.08"></span><span class="bdv-glow g2" data-bdv-depth="-0.1"></span><span class="bdv-bar b1" data-bdv-depth="0.2"></span><span class="bdv-bar b2" data-bdv-depth="-0.18"></span>';
 
-	/* related posts: same category, nearest by id, topped up with the newest (same logic as the live page) */
-	try {
-		$relatedCat = \App\Models\Blogs::where('status', 1)
-			->where('id', '!=', $data->id)
-			->where('category_id', $data->category_id)
-			->orderByRaw('ABS(CAST(id AS SIGNED) - ?)', [(int) $data->id])
-			->limit(3)->get();
-		if ($relatedCat->count() < 3) {
-			$relatedCat = $relatedCat->concat($related->whereNotIn('id', $relatedCat->pluck('id')->push($data->id)))->take(3);
-		}
-		$related = $relatedCat;
-	} catch (\Throwable $e) { /* keep the controller's list */ }
 @endphp
 
 @section('content')

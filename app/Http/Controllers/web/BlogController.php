@@ -104,7 +104,18 @@ class BlogController extends Controller
     public function detailsNew($blog_slug){
         $data['nav'] = 'blogs';
         $data['data'] = Blogs::where('slug', $blog_slug)->where('status', '1')->firstOrFail();
-        $data['related'] = Blogs::where('slug', '!=', $blog_slug)->where('status', '1')->orderBy('created_at', 'desc')->limit(3)->get();
+        $relatedQuery = Blogs::where('id', '!=', $data['data']->id)->where('status', '1');
+        $data['related'] = (clone $relatedQuery)
+            ->where('category_id', $data['data']->category_id)
+            ->orderBy('created_at', 'desc')
+            ->limit(3)
+            ->get();
+        if ($data['related']->isEmpty()) {
+            $data['related'] = $relatedQuery
+                ->orderBy('created_at', 'desc')
+                ->limit(3)
+                ->get();
+        }
         $data['og_img'] = URL::to('public/storage/blogs/'.$data['data']->banner);
 
         return view('web.blog-detail-v2')->with($data);
