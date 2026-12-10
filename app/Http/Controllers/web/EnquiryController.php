@@ -30,7 +30,7 @@ class EnquiryController extends Controller
 
 
         $mail = Mailer::sendMail('Thank You for Contacting Us | DataMySite Marketing', array($data['email']), 'DataMySite Marketing', 'web.emails.response', $data);
-        $mail = Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DataMySite Marketing', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com'], 'DataMySite Marketing', 'web.emails.enquiry', $data);
+        $mail = Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DataMySite Marketing', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com', 'adnan.a@datamysite.com'], 'DataMySite Marketing', 'web.emails.enquiry', $data);
 
 
         $response['success'] = 'success';
@@ -58,7 +58,7 @@ class EnquiryController extends Controller
 
 
         $mail = Mailer::sendMail('Thank You for Contacting Us | DataMySite Marketing', array($data['email']), 'DataMySite Marketing', 'web.emails.response', $data);
-        $mail = Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DataMySite Marketing', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com'], 'DataMySite Marketing', 'web.emails.enquiry', $data);
+        $mail = Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DataMySite Marketing', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com', 'adnan.a@datamysite.com'], 'DataMySite Marketing', 'web.emails.enquiry', $data);
 
 
         $response['success'] = 'success';
@@ -87,7 +87,7 @@ class EnquiryController extends Controller
         $n->save();
 
         $confirmed = Mailer::sendMail('Thank You for Contacting Us | DataMySite Marketing', array($data['email']), 'DataMySite Marketing', 'web.emails.response', $data);
-        Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DataMySite Marketing', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com'], 'DataMySite Marketing', 'web.emails.enquiry', $data);
+        Mailer::sendMail('#'.$n->id.' - New Inquiry Received! | DataMySite Marketing', ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com', 'adnan.a@datamysite.com'], 'DataMySite Marketing', 'web.emails.enquiry', $data);
 
         // reference + whether the visitor's confirmation email really went out: the thank-you popup shows both
         return response()->json([
@@ -103,7 +103,7 @@ class EnquiryController extends Controller
         $response = [];
         $status = 200;
 
-        $recep = ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com'];
+        $recep = ['waseem@datamysite.com', 'pooja.u@datamysite.com', 'abhishek@datamysite.com', 'adnan.a@datamysite.com'];
 
         $n = new Enquiry;
         $n->name = $data['name'];
