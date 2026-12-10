@@ -86,6 +86,18 @@ class ThreeServicePagesUpdateTest extends TestCase
                 $this->assertSame(1, $xpath->query('//main//a[contains(@href,"/digital-advertising/ott-advertising/netflix-advertising") and normalize-space(.)="Netflix"]')->length, "$path Netflix link");
                 $this->assertSame(1, $xpath->query('//main//a[contains(@href,"/digital-advertising/ott-advertising/abudhabitv-advertising") and normalize-space(.)="Abu Dhabi TV (ADtv)"]')->length, "$path ADtv link");
                 $this->assertSame(1, $xpath->query('//main//a[contains(@href,"/ott-advertising-costs-in-uae-2026-starzplay-netflix-and-more") and normalize-space(.)="OTT advertising costs in the UAE"]')->length, "$path cost guide link");
+                $includes = $xpath->query('//main//div[@id="sv2-beyond-basic-advertising-what-we-do-to-grow-your-brand"]');
+                $this->assertSame(4, $xpath->query('.//div[contains(concat(" ",normalize-space(@class)," ")," sv2-ott-includes-grid ") and not(contains(concat(" ",normalize-space(@class)," ")," sv2-ott-includes-extra "))]/article', $includes->item(0))->length, "$path shows four service cards initially");
+                $this->assertSame(3, $xpath->query('.//details[contains(concat(" ",normalize-space(@class)," ")," sv2-ott-includes-more ")]/div[contains(concat(" ",normalize-space(@class)," ")," sv2-ott-includes-extra ")]/article', $includes->item(0))->length, "$path has three additional service cards in a native disclosure");
+                $this->assertSame(0, $xpath->query('.//*[contains(concat(" ",normalize-space(@class)," ")," uni-strip-see-more ") or contains(concat(" ",normalize-space(@class)," ")," outdoor-service-col-section ")]', $includes->item(0))->length, "$path removes the clipped legacy service-card disclosure");
+                $impact = $xpath->query('//main//div[@id="sv2-the-impact-of-ott-advertisement"]');
+                $this->assertSame(4, $xpath->query('.//article[contains(concat(" ",normalize-space(@class)," ")," sv2-ott-impact-card ")]', $impact->item(0))->length, "$path uses four distinct impact cards");
+                $this->assertSame(0, $xpath->query('.//img[contains(concat(" ",normalize-space(@class)," ")," mob-not-visible ")]', $impact->item(0))->length, "$path removes the unrelated hidden impact image");
+                $this->assertSame(1, $xpath->query('//main//div[@id="sv2-ott-advertising-costs-uae"]//section[contains(concat(" ",normalize-space(@class)," ")," sv2-ott-cost ")]')->length, "$path scopes cost-section spacing");
+                $css = file_get_contents(public_path('assets/css/service-v2.css'));
+                $this->assertStringContainsString('.sv2-ott-includes-more[open] { display: flex; flex-direction: column; }', $css);
+                $this->assertStringContainsString('.sv2-ott-includes-more[open] .sv2-ott-includes-extra { display: grid; order: 1; }', $css);
+                $this->assertStringContainsString('.sv2 .sv2-legacy .sv2-ott-cost { padding: clamp(58px, 6vw, 82px) 0 !important; }', $css);
                 $this->assertStringNotContainsString('&quot;Over-The-Top&quot;', $html, "$path removes Over-The-Top quote marks");
                 $this->assertStringNotContainsString('&quot;Non-Skippable,&quot;', $html, "$path removes Non-Skippable quote marks");
                 $this->assertStringNotContainsString('&quot;Clickable&quot;', $html, "$path removes Clickable quote marks");
