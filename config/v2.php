@@ -1,6 +1,9 @@
 <?php
 
 return [
+    /* open-book / notepad styling of the "process" sections (App\Support\ProcessBook). Off unless the server's .env says so */
+    'process_book' => (bool) env('V2_PROCESS_BOOK', false),
+
     /*
      * Inline "critical" first-screen CSS + non-blocking stylesheets (pages declare @section('v2crit', ...), files made by tools/make-critical-all.ps1).
      * OFF by default: in PageSpeed the plain blocking-CSS pages scored 98/98 (TBT 0 ms) while the critical + async mode scored 76-85 (TBT 460-800 ms),

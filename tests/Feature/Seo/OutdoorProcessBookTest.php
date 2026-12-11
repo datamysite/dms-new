@@ -6,12 +6,81 @@ use Tests\Support\CrawlsPages;
 use Tests\TestCase;
 
 /**
- * /outdoor-advertising "How We Run Your Outdoor Campaign": the open-book page-flip block (DB row
- * how-we-run-your-outdoor-campaign + assets/{css,js}/book-v2.*). Pins the copy, which must not change.
+ * The open-book / notepad process block: App\Support\ProcessBook builds it from the stored step cards when
+ * config('v2.process_book') is on (assets/{css,js}/book-v2.*). Pins the copy, which must not change.
  */
 class OutdoorProcessBookTest extends TestCase
 {
     use CrawlsPages;
+
+    /** every page with a process section; their drawings are in app/Support/process-art.php */
+    private const PAGES = [
+        'outdoor-advertising', 'outdoor-advertising/billboards-advertising', 'outdoor-advertising/billboards-advertising/building-wraps',
+        'outdoor-advertising/billboards-advertising/hoarding', 'outdoor-advertising/billboards-advertising/wallscapes',
+        'outdoor-advertising/bridge-banners', 'outdoor-advertising/flyers-distribution', 'outdoor-advertising/lamp-post', 'outdoor-advertising/unipoles',
+        'transit-media', 'transit-media/airline-advertising', 'transit-media/airport-advertising', 'transit-media/airport-advertising/dubai-airport',
+        'transit-media/airport-advertising/sharjah-airport', 'transit-media/airport-advertising/indian-airport',
+        'celebrity-marketing', 'celebrity-marketing/bollywood-celebrities', 'celebrity-marketing/sport-personalities',
+        'digital-advertising', 'influencer-marketing', 'public-relations-pr-coverage',
+    ];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config(['v2.process_book' => true]);
+    }
+
+    public function test_every_process_page_keeps_its_step_copy_and_labels_drawings_from_it(): void
+    {
+        foreach (self::PAGES as $path) {
+            $x = $this->xpath($this->html('/' . $path));
+            $spreads = $x->query('//div[@data-sv2-book]//article[contains(@class,"sv2-bk-spread")]');
+            $this->assertGreaterThanOrEqual(4, $spreads->length, "$path: no book");
+            $slug = basename($path);
+            $row = \App\Models\ServiceSection::where('is_active', 1)->where('content', 'like', '%hv2-steps%')
+                ->whereIn('service_id', \Illuminate\Support\Facades\DB::table('services')->where('slug', $slug)->pluck('id'))->first();
+            $this->assertNotNull($row, "$path: stored row keeps its step cards");
+            $stored = html_entity_decode(strip_tags($row->content), ENT_QUOTES | ENT_HTML5);
+
+            foreach ($spreads as $i => $spread) {
+                $page = $x->query('./div[contains(@class,"sv2-bk-text")]', $spread)->item(0);
+                $copy = '';
+                foreach ($page->childNodes as $node) {
+                    if (in_array($node->nodeName, ['h3', 'p'], true)) {
+                        $this->assertStringContainsString(trim($node->textContent), $stored, "$path step " . ($i + 1));
+                        $copy .= ' ' . mb_strtolower($node->textContent);
+                    }
+                }
+                $art = $x->query('./div[contains(@class,"sv2-bk-art")]', $spread)->item(0);
+                $this->assertSame('true', $art->getAttribute('aria-hidden'), $path);
+                $this->assertDoesNotMatchRegularExpression('/\d/', $art->textContent, "$path: no made-up figures");
+                foreach ($x->query('.//div[contains(@class,"sv2-ill-chip") or contains(@class,"sv2-ill-stamp") or contains(@class,"sv2-ill-done") or contains(@class,"sv2-ill-item")]|.//div[contains(@class,"sv2-ill-field")]/div[1]', $art) as $label) {
+                    foreach (preg_split('/[^a-z]+/', mb_strtolower($label->textContent), -1, PREG_SPLIT_NO_EMPTY) as $word) {
+                        if (strlen($word) < 3 || in_array($word, ['aed', 'held', 'the', 'and'], true)) {
+                            continue;
+                        }
+                        $this->assertStringContainsString(substr($word, 0, 4), $copy, "$path step " . ($i + 1) . ": '$word' is not in the step's own words");
+                    }
+                }
+            }
+        }
+    }
+
+    public function test_text_after_the_steps_sits_outside_the_held_book(): void
+    {
+        $x = $this->xpath($this->html('/outdoor-advertising/unipoles'));
+        $book = '//div[@id="sv2-how-a-unipole-campaign-runs"]';
+        $this->assertSame(0, $x->query($book . '//p[contains(@class,"sv2-process-foot")]')->length, 'inside the wrapper the held book was scrolled over');
+        $this->assertSame(1, $x->query($book . '/following-sibling::div[1][contains(@class,"sv2-bk-tailwrap")]//p[contains(@class,"sv2-process-foot")]')->length);
+    }
+
+    public function test_the_switch_off_leaves_the_step_cards(): void
+    {
+        config(['v2.process_book' => false]);
+        $html = $this->html('/outdoor-advertising');
+        $this->assertStringContainsString('hv2-step hv2-step--1', $html);
+        $this->assertStringNotContainsString('book-v2', $html);
+    }
 
     private const STEPS = [
         '01' => ['Brief and planning', 'You tell us your audience, budget, dates and goal. We shortlist the sites that fit and send a costed plan, usually within 60 minutes.'],
@@ -54,7 +123,7 @@ class OutdoorProcessBookTest extends TestCase
         $hub = $this->html('/outdoor-advertising');
         $this->assertStringContainsString('assets/css/book-v2', $hub);
         $this->assertStringContainsString('assets/js/book-v2', $hub);
-        $this->assertStringNotContainsString('book-v2', $this->html('/outdoor-advertising/billboards-advertising'));
+        $this->assertStringNotContainsString('book-v2', $this->html('/seo-services'));
 
         $manifest = json_decode(file_get_contents(public_path('assets/min-manifest.json')), true);
         foreach (['assets/css/book-v2.css', 'assets/js/book-v2.js'] as $asset) {
@@ -85,7 +154,7 @@ class OutdoorProcessBookTest extends TestCase
     {
         $js = file_get_contents(public_path('assets/js/book-v2.js'));
         $this->assertStringContainsString('FOLD_X = 160, FOLD_Y = 8, FOLD_Z = 16', $js, 'owner: the sheet lifts out towards the reader, not away');
-        $this->assertStringContainsString('TRACK = 3.2', $js, 'owner spec: 320vh scroll track');
+        $this->assertStringContainsString('PER_STEP = 0.8', $js, 'owner spec: 320vh scroll track for four cards, the same pace for five or six');
         $this->assertStringContainsString('!pinned || phone.matches || e.button !== 0', $js, 'phones are scroll only');
 
         $css = file_get_contents(public_path('assets/css/book-v2.css'));

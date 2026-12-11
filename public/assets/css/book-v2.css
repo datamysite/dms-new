@@ -40,6 +40,17 @@
 .sv2 .sv2-legacy .sv2-book .sv2-bk-page h3::after { content: ""; display: block; width: 52px; height: 3px; margin-top: 18px; border-radius: 3px; background: var(--bk-coral); }
 .sv2 .sv2-legacy .sv2-book .sv2-bk-page p { margin: 0 !important; max-width: 46ch; font-size: 17px !important; line-height: 1.75 !important; color: var(--bk-ink) !important; }
 
+/* some sections store the step title as <p>: it looks like the heading */
+.sv2 .sv2-legacy .sv2-book .sv2-bk-page p.sv2-step-title { margin: 0 0 18px !important; font-family: var(--heading-font); font-weight: 800; font-size: clamp(26px, 2.7vw, 38px) !important; line-height: 1.08 !important; letter-spacing: -.02em; text-align: left; }
+.sv2 .sv2-legacy .sv2-book .sv2-bk-page p.sv2-step-title::after { content: ""; display: block; width: 52px; height: 3px; margin-top: 18px; border-radius: 3px; background: var(--bk-coral); }
+.sv2 .sv2-legacy .sv2-book .sv2-bk-page h3, .sv2 .sv2-legacy .sv2-book .sv2-bk-page p { text-align: left; }
+
+/* text that was under the steps, now below the held block */
+.sv2 .sv2-legacy .hv2-process.sv2-bk-tail { padding-top: 0 !important; }
+/* the row wrappers are white behind their content: green here, so no pale strip shows around the book or the text after it */
+.sv2 .sv2-legacy:has([data-sv2-book]), .sv2 .sv2-legacy.sv2-bk-tailwrap { background: #0b3d2e; }
+.sv2 .sv2-legacy.sv2-bk-tailwrap { margin-top: -1px; }
+
 /* right page: one illustration per step */
 .sv2 .sv2-book .sv2-ill { width: 100%; max-width: 380px; padding: 20px; border-radius: 16px; background: #fff; border: 1px solid rgba(20, 66, 52, .16); box-shadow: 0 20px 34px -24px rgba(14, 51, 40, .55); color: var(--bk-ink); font: 700 13px/1.3 var(--font-body); }
 .sv2 .sv2-book .sv2-ill em { font-style: normal; }
@@ -85,11 +96,81 @@
 .sv2 .sv2-book .sv2-bk-stage:focus-visible:not(.is-pointer) { outline: 3px solid #f29c90; outline-offset: 3px; }
 .sv2 .sv2-book .sv2-bk-stage.is-pointer:focus { outline: none; }
 
+/* more drawings (App\Support\ProcessBook) */
+.sv2 .sv2-book .sv2-ill-art + .sv2-ill-chips, .sv2 .sv2-book .sv2-ill-doc + .sv2-ill-chips, .sv2 .sv2-book .sv2-ill-press + .sv2-ill-chips, .sv2 .sv2-book .sv2-ill-site + .sv2-ill-chips, .sv2 .sv2-book .sv2-ill-map + .sv2-ill-chips, .sv2 .sv2-book .sv2-ill-shots + .sv2-ill-chips { margin-top: 14px; }
+.sv2 .sv2-book .sv2-ill-item { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 0; }
+.sv2 .sv2-book .sv2-ill-item > em { height: 36px; border-radius: 7px; background: linear-gradient(180deg, #cfe0da 0 62%, #7d8c86 62%); box-shadow: inset 14px 9px 0 -4px var(--bk-edge); }
+.sv2 .sv2-book .sv2-ill-item > i { color: var(--bk-coral-ink); font-size: 17px; }
+.sv2 .sv2-book .sv2-ill-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 14px; border-radius: 4px; background: linear-gradient(135deg, #0E3328, #1d5a47); }
+.sv2 .sv2-book .sv2-ill-wall em { height: 30px; border-radius: 3px; background: rgba(255, 255, 255, .22); }
+.sv2 .sv2-book .sv2-ill-wall em:nth-child(6) { background: var(--bk-coral); }
+.sv2 .sv2-book .sv2-ill-doc { position: relative; display: grid; gap: 11px; padding: 18px 16px 26px; border: 1px solid rgba(20, 66, 52, .18); border-radius: 8px; background: var(--bk-paper); }
+.sv2 .sv2-book .sv2-ill-stamp { position: absolute; right: 12px; bottom: 6px; padding: 7px 14px; border: 2.5px solid var(--bk-coral-ink); border-radius: 8px; color: var(--bk-coral-ink); background: rgba(255, 255, 255, .85); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-8deg); }
+.sv2 .sv2-book .sv2-ill-press, .sv2 .sv2-book .sv2-ill-site { position: relative; height: 138px; }
+.sv2 .sv2-book .sv2-ill-press .roll { position: absolute; left: 0; right: 0; height: 24px; border-radius: 12px; background: linear-gradient(180deg, #1d5a47, #0E3328); }
+.sv2 .sv2-book .sv2-ill-press .roll:first-child { top: 0; }
+.sv2 .sv2-book .sv2-ill-press .roll:last-child { bottom: 0; }
+.sv2 .sv2-book .sv2-ill-press .sheet, .sv2 .sv2-book .sv2-ill-site .sheet { position: absolute; overflow: hidden; border-radius: 4px; background: linear-gradient(135deg, #E84A43, #b8302a); }
+.sv2 .sv2-book .sv2-ill-press .sheet { left: 26px; right: 26px; top: 20px; bottom: 20px; }
+.sv2 .sv2-book .sv2-ill-site .sheet { left: 12%; right: 12%; top: 12px; height: 78px; }
+.sv2 .sv2-book .sv2-ill-press .sheet em, .sv2 .sv2-book .sv2-ill-site .sheet em { position: absolute; left: 16px; bottom: 34px; width: 48%; height: 9px; border-radius: 9px; background: rgba(255, 255, 255, .9); }
+.sv2 .sv2-book .sv2-ill-press .sheet em + em, .sv2 .sv2-book .sv2-ill-site .sheet em + em { bottom: 16px; width: 30%; background: rgba(255, 255, 255, .55); }
+.sv2 .sv2-book .sv2-ill-site { border-bottom: 3px solid var(--bk-edge); }
+.sv2 .sv2-book .sv2-ill-site .post { position: absolute; top: 0; bottom: 0; width: 6px; background: var(--bk-edge); }
+.sv2 .sv2-book .sv2-ill-site .post:first-child { left: 8%; }
+.sv2 .sv2-book .sv2-ill-site .post:nth-child(2) { right: 8%; }
+.sv2 .sv2-book .sv2-ill-map { position: relative; overflow: hidden; height: 146px; border-radius: 10px; background: #e7eeeb; }
+.sv2 .sv2-book .sv2-ill-map .road { position: absolute; left: -10%; width: 120%; height: 9px; background: #fff; }
+.sv2 .sv2-book .sv2-ill-map .road:nth-child(1) { top: 36px; transform: rotate(8deg); }
+.sv2 .sv2-book .sv2-ill-map .road:nth-child(2) { top: 96px; transform: rotate(-6deg); }
+.sv2 .sv2-book .sv2-ill-map .road:nth-child(3) { top: 68px; transform: rotate(72deg); }
+.sv2 .sv2-book .sv2-ill-map i { position: absolute; color: var(--bk-coral-ink); font-size: 24px; }
+.sv2 .sv2-book .sv2-ill-map i:nth-of-type(1) { left: 12%; top: 14px; }
+.sv2 .sv2-book .sv2-ill-map i:nth-of-type(2) { left: 40%; top: 46px; }
+.sv2 .sv2-book .sv2-ill-map i:nth-of-type(3) { left: 62%; top: 72px; }
+.sv2 .sv2-book .sv2-ill-map i:nth-of-type(4) { left: 82%; top: 58px; }
+.sv2 .sv2-book .sv2-ill-map .spot { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(232, 74, 67, .85), rgba(232, 74, 67, .35) 45%, rgba(232, 74, 67, 0) 70%); }
+.sv2 .sv2-book .sv2-ill-map .spot:nth-of-type(4) { left: 6%; top: 4px; width: 96px; height: 96px; }
+.sv2 .sv2-book .sv2-ill-map .spot:nth-of-type(5) { left: 42%; top: 54px; width: 80px; height: 80px; }
+.sv2 .sv2-book .sv2-ill-map .spot:nth-of-type(6) { right: 4%; top: 12px; width: 64px; height: 64px; }
+
+.sv2 .sv2-book .sv2-ill-chat + .sv2-ill-chips, .sv2 .sv2-book .sv2-ill-frame + .sv2-ill-chips, .sv2 .sv2-book .sv2-ill-news + .sv2-ill-chips, .sv2 .sv2-book .sv2-ill-chart + .sv2-ill-chips, .sv2 .sv2-book .sv2-ill-screens + .sv2-ill-chips { margin-top: 14px; }
+.sv2 .sv2-book .sv2-ill-item > em.sv2-ill-tile { display: grid; place-items: center; height: 40px; border-radius: 10px; background: rgba(20, 66, 52, .09); box-shadow: none; color: var(--bk-edge); font-style: normal; font-size: 17px; }
+.sv2 .sv2-book .sv2-ill-item > em.sv2-ill-person { justify-self: center; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 50% 37%, #fff 0 7px, transparent 7.5px), radial-gradient(ellipse 16px 13px at 50% 94%, #fff 0 98%, transparent), var(--bk-edge); box-shadow: none; }
+.sv2 .sv2-book .sv2-ill-chat { display: grid; gap: 10px; }
+.sv2 .sv2-book .sv2-ill-chat > div { display: grid; gap: 7px; width: 72%; padding: 12px 14px; border-radius: 14px 14px 14px 3px; background: rgba(20, 66, 52, .07); }
+.sv2 .sv2-book .sv2-ill-chat > div.me { justify-self: end; border-radius: 14px 14px 3px 14px; background: var(--bk-cover); }
+.sv2 .sv2-book .sv2-ill-chat > div.me .sv2-ill-bar { background: rgba(255, 255, 255, .5); }
+.sv2 .sv2-book .sv2-ill-frame { position: relative; display: grid; place-items: center; height: 138px; border-radius: 8px; background: linear-gradient(135deg, #0E3328, #1d5a47); }
+.sv2 .sv2-book .sv2-ill-frame > i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--bk-coral); color: #fff; font-size: 26px; }
+.sv2 .sv2-book .sv2-ill-frame em { position: absolute; width: 22px; height: 22px; border: 3px solid rgba(255, 255, 255, .85); }
+.sv2 .sv2-book .sv2-ill-frame em:nth-child(1) { left: 12px; top: 12px; border-right: 0; border-bottom: 0; }
+.sv2 .sv2-book .sv2-ill-frame em:nth-child(2) { right: 12px; top: 12px; border-left: 0; border-bottom: 0; }
+.sv2 .sv2-book .sv2-ill-frame em:nth-child(3) { left: 12px; bottom: 12px; border-right: 0; border-top: 0; }
+.sv2 .sv2-book .sv2-ill-frame em:nth-child(4) { right: 12px; bottom: 12px; border-left: 0; border-top: 0; }
+.sv2 .sv2-book .sv2-ill-news { display: grid; grid-template-columns: 42% minmax(0, 1fr); gap: 12px; padding: 14px; border: 1px solid rgba(20, 66, 52, .18); border-radius: 8px; background: var(--bk-paper); }
+.sv2 .sv2-book .sv2-ill-news .headline { grid-column: 1 / -1; height: 16px; width: 82%; border-radius: 4px; background: var(--bk-cover); }
+.sv2 .sv2-book .sv2-ill-news .photo { height: 74px; border-radius: 5px; background: linear-gradient(135deg, #E84A43, #b8302a); }
+.sv2 .sv2-book .sv2-ill-news > div { display: grid; align-content: space-between; }
+.sv2 .sv2-book .sv2-ill-chart { display: flex; align-items: flex-end; gap: 10px; height: 132px; padding: 0 6px; border-bottom: 3px solid var(--bk-edge); }
+.sv2 .sv2-book .sv2-ill-chart em { flex: 1; border-radius: 5px 5px 0 0; background: var(--bk-edge); }
+.sv2 .sv2-book .sv2-ill-chart em:last-child { background: var(--bk-coral); }
+.sv2 .sv2-book .sv2-ill-screens { display: flex; align-items: flex-end; gap: 14px; }
+.sv2 .sv2-book .sv2-ill-screens .tv { display: grid; place-items: center; flex: 1; height: 118px; border: 6px solid var(--bk-ink); border-radius: 10px; background: linear-gradient(135deg, #0E3328, #1d5a47); color: #fff; font-size: 30px; }
+.sv2 .sv2-book .sv2-ill-screens .mobile { position: relative; overflow: hidden; width: 66px; height: 118px; border: 5px solid var(--bk-ink); border-radius: 13px; background: linear-gradient(160deg, #E84A43, #b8302a); }
+.sv2 .sv2-book .sv2-ill-screens .mobile em { position: absolute; left: 8px; bottom: 22px; width: 36px; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .9); }
+.sv2 .sv2-book .sv2-ill-screens .mobile em + em { bottom: 10px; width: 24px; background: rgba(255, 255, 255, .55); }
+
 /* scroll flow: book-v2.js holds the whole section below the header and adds the scroll distance. "clip", unlike "hidden",
    lets sticky work. The heading is compact here so heading + book fit one window */
 .sv2 .sv2-legacy .hv2-process.sv2-bk-host { display: flex; flex-direction: column; justify-content: center; overflow: clip; padding-block: 0 !important; }
 .sv2 .sv2-legacy .hv2-process.sv2-bk-host .hv2-head { max-width: none; margin-bottom: clamp(16px, 3vh, 34px); }
 .sv2 .sv2-legacy .hv2-process.sv2-bk-host .hv2-eyebrow { margin-bottom: 8px; }
+/* tablet and up: the heading block sits centred over the centred book, not in a narrow left column */
+@media (min-width: 768px) {
+  .sv2 .sv2-legacy .hv2-process.sv2-bk-host .hv2-head { text-align: center; }
+  .sv2 .sv2-legacy .hv2-process.sv2-bk-host .hv2-head .hv2-lead { max-width: 90ch; margin-inline: auto; }
+}
 .sv2 .sv2-legacy .hv2-process.sv2-bk-host h2.hv2-h2 { margin: 0 !important; padding: 0; font-size: clamp(30px, min(3.4vw, 7vh), 52px) !important; line-height: 1.08 !important; }
 .sv2.sv2-bk-onscreen .hv2-top { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
 .sv2 .sv2-bk-mark { display: block; height: 0; }
@@ -143,6 +224,8 @@
   .sv2 .sv2-legacy .sv2-book .sv2-bk-page h3 { margin: 14px 0 12px !important; font-size: 22px !important; line-height: 1.15 !important; }
   .sv2 .sv2-legacy .sv2-book .sv2-bk-page h3::after { margin-top: 10px; }
   .sv2 .sv2-legacy .sv2-book .sv2-bk-page p { font-size: 15px !important; line-height: 1.55 !important; }
+  .sv2 .sv2-legacy .sv2-book .sv2-bk-page p.sv2-step-title { margin: 14px 0 12px !important; font-size: 22px !important; line-height: 1.15 !important; }
+  .sv2 .sv2-legacy .sv2-book .sv2-bk-page p.sv2-step-title::after { margin-top: 10px; }
 
   /* held near the top of the screen; only sideways is clipped, so the swinging corner never scrolls the page */
   .sv2 .sv2-legacy .hv2-process.sv2-bk-host { justify-content: flex-start; overflow: visible; overflow-x: clip; padding-top: 1rem !important; }
@@ -151,7 +234,7 @@
   .sv2 .sv2-legacy .hv2-process h2 .hv2-outline { display: block; }
 }
 @media (max-width: 359px) {
-  .sv2 .sv2-legacy .sv2-book .sv2-bk-page p { font-size: 14px !important; line-height: 1.5 !important; }
+  .sv2 .sv2-legacy .sv2-book .sv2-bk-page p:not(.sv2-step-title) { font-size: 14px !important; line-height: 1.5 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sv2 .sv2-book .sv2-bk-spread.is-cur { animation: sv2-bk-fade .2s ease-out; }

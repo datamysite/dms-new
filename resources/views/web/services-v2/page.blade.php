@@ -38,7 +38,7 @@
 	}
 	$sv2Areas = $sv2All->groupBy('area');
 	/* a row with the open-book block (data-sv2-book) brings its own CSS/JS (book-v2.*); other pages do not load them */
-	$sv2Book = $sv2All->contains(fn ($s) => str_contains((string) $s->content, 'data-sv2-book'));
+	$sv2Book = \App\Support\ProcessBook::used($sv2All);
 	$sv2Vars = \Illuminate\Support\Arr::only(get_defined_vars(), ['nav', 'service', 'subservice', 'mainservice', 'subservices', 'blogs', 'publications', 'web_drop', 'noPopup', 'errors']);
 	/* Rendering the DB Blade rows is the slowest server step (~20 ms per row). The rendered HTML is cached per row and per request-scoped
 	   memo; the key changes when the row is edited (updated_at) or its data changes (blogs / sub-services / publications / page).
@@ -589,8 +589,9 @@
 			{{-- this page's own content, rendered exactly as before, restyled + animated --}}
 			@php $sv2Tone++; @endphp
 			<div class="sv2-legacy sv2-tone-{{ $sv2Tone % 2 ? 'light' : 'tint' }}" id="sv2-{{ $sec->section_key ?: 'section-' . $sec->id }}" data-sv2-legacy>
-				{!! $sv2Media(v2_links($sv2StripForms($sv2Render($sec)))) !!}
+				{!! ($sv2Parts = explode(\App\Support\ProcessBook::TAIL, \App\Support\ProcessBook::apply($sv2Media(v2_links($sv2StripForms($sv2Render($sec)))), (string) $sec->section_key, $sv2Page->name), 2))[0] !!}
 			</div>
+			@if(isset($sv2Parts[1]))<div class="sv2-legacy sv2-bk-tailwrap" data-sv2-legacy>{!! $sv2Parts[1] !!}</div>@endif
 		@endif
 	@endforeach
 

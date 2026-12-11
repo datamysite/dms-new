@@ -13,8 +13,8 @@
   var phone = matchMedia('(max-width: 767px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
   var CORNER = 80, EDGE = 44, PEEL_X = 30, PEEL_Y = 22, COMMIT = 0.35;
   /* phone notepad. FOLD_X is positive: the sheet comes out towards the reader. BEND = how far its free edge runs ahead of
-     the bound edge half-way through. FADE..GONE = when it disappears above the pad. TRACK = scroll track in window heights */
-  var FOLD_X = 160, FOLD_Y = 8, FOLD_Z = 16, BEND = 52, STRIPS = 12, FADE = 0.55, GONE = 0.95, TRACK = 3.2;
+     the bound edge half-way through. FADE..GONE = when it disappears above the pad. PER_STEP = scroll track per card, in window heights (4 cards = 320vh) */
+  var FOLD_X = 160, FOLD_Y = 8, FOLD_Z = 16, BEND = 52, STRIPS = 12, FADE = 0.55, GONE = 0.95, PER_STEP = 0.8;
 
   var el = function (tag, cls) { var n = document.createElement(tag); n.className = cls; return n; };
 
@@ -303,14 +303,19 @@
       var free = room - (phone.matches ? 32 : 24), scale = Math.min(1, free / box.offsetHeight);
       if (scale < 0.62) { book.classList.remove('is-ready'); section.classList.remove('sv2-bk-host'); return; }
       stick = top;
-      /* phones: held section + added scroll = TRACK windows */
-      seg = phone.matches ? Math.round((window.innerHeight * TRACK - room) / total) : Math.max(320, Math.round(window.innerHeight * 0.55));
+      /* phones with text after the book: hold only as tall as the content, so the text follows the cards without a blank band */
+      var after = section.parentElement.nextElementSibling, tail = after && after.classList.contains('sv2-bk-tailwrap') ? after : null;
+      var held = phone.matches && tail ? Math.min(room, Math.round(box.offsetHeight * scale) + 40) : room;
+      /* wider screens centre the book in the window: the text moves up into the empty strip under it */
+      if (tail) tail.style.marginTop = phone.matches ? '' : -Math.max(1, Math.round((room - box.offsetHeight * scale) / 2) - 24) + 'px';
+      /* phones: held section + added scroll = PER_STEP windows per card */
+      seg = phone.matches ? Math.round((window.innerHeight * PER_STEP * total - held) / total) : Math.max(320, Math.round(window.innerHeight * 0.55));
       spacer.style.height = seg * total + 'px';
       section.parentNode.insertBefore(marker, section);
       section.parentNode.insertBefore(spacer, section.nextSibling);
       section.style.position = 'sticky';
       section.style.top = top + 'px';
-      section.style.height = room + 'px';
+      section.style.height = held + 'px';
       if (scale < 1) box.style.transform = 'scale(' + scale.toFixed(4) + ')';
       pinned = section;
       paint();

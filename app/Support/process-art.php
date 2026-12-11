@@ -1,0 +1,159 @@
+<?php
+
+/**
+ * The right-hand picture of every step in the open-book process block (see ProcessBook).
+ *
+ * section_key => one picture per step, in step order: [kind, title, labels, note]
+ *   kind   a drawing in ProcessBook::draw()
+ *   title  caption of the drawing
+ *   labels words taken from that step's own title and text (OutdoorProcessBookTest checks this)
+ *   note   optional line (form) or stamp (permit)
+ *
+ * A section that is not listed here keeps its step cards. No digits, prices, results or names of real people.
+ */
+return [
+    'how-we-run-your-outdoor-campaign' => [
+        ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Goal'], 'Costed plan'],
+        ['calendar', 'Availability', ['Held', 'Booked']],
+        ['artwork', 'Artwork', ['Dubai Municipality', 'RTA']],
+        ['proof', 'Report', []],
+    ],
+    'how-we-run-your-billboard-campaign' => [
+        ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Roads'], 'Costed plan'],
+        ['calendar', 'Availability', ['Live', 'Booked']],
+        ['artwork', 'Artwork', ['Dubai Municipality', 'RTA']],
+        ['proof', 'Report', ['Print', 'Install', 'Date stamp']],
+    ],
+    'how-we-run-your-building-wrap-campaign' => [
+        ['list', 'Shortlist', ['Facades', 'Scaffolding', 'Buildings'], 'Photos, sizes and costs'],
+        ['survey', 'Survey', ['Windows', 'Edges', 'Fixing points']],
+        ['artwork', 'Artwork', ['Template', 'Approval', 'Print']],
+        ['install', 'Installation', ['Wrap', 'Dated photos']],
+    ],
+    'how-we-run-your-hoarding-campaign' => [
+        ['list', 'Shortlist', ['Construction', 'Roadside', 'Sites'], 'Photos, sizes and costs'],
+        ['survey', 'Measure', ['Panels', 'Gates', 'Corners']],
+        ['artwork', 'Artwork', ['Panel layout', 'Approval', 'Print']],
+        ['proof', 'Dated photos', ['Fit', 'Replace', 'Clear']],
+    ],
+    'how-we-run-your-wallscape-campaign' => [
+        ['list', 'Shortlist', ['Walls', 'Photos', 'Street']],
+        ['survey', 'Measure', ['Windows', 'Pipes', 'Edges']],
+        ['artwork', 'Artwork', ['Dubai Municipality']],
+        ['install', 'Install', ['Vinyl', 'Mural', 'Dated photos']],
+    ],
+    'bridge-banner-permits-and-lead-times' => [
+        ['calendar', 'Site sheets', ['Choose', 'Dates']],
+        ['permit', 'Permit', ['Artwork', 'Placement'], 'Approval'],
+        ['print', 'Printing', ['Alongside the permit']],
+        ['install', 'Installation', ['Overnight']],
+    ],
+    'how-a-flyer-campaign-runs' => [
+        ['form', 'Where you sell', ['Areas', 'Audience', 'Quantity', 'Dates']],
+        ['print', 'Design and print', ['Artwork', 'Logo', 'Designers']],
+        ['permit', 'Permit', ['Community', 'Building'], 'Access'],
+        ['route', 'Distribution', ['Teams', 'Areas', 'Days']],
+        ['heat', 'GPS report', ['Heat map', 'Photos', 'Quantities']],
+    ],
+    'how-a-lamp-post-campaign-runs' => [
+        ['form', 'Brief', ['Area', 'Dates', 'Budget', 'Reach']],
+        ['route', 'Route plan', ['Poles', 'Faces', 'Price']],
+        ['permit', 'Municipal permit', ['File', 'Track'], 'Permit'],
+        ['install', 'Print and install', ['Banners', 'Overnight']],
+        ['proof', 'Report', ['Weekly checks', 'Removal']],
+    ],
+    'how-a-unipole-campaign-runs' => [
+        ['form', 'Brief', ['Road', 'Dates', 'Budget', 'Audience']],
+        ['list', 'Shortlist', ['Photos', 'Direction', 'Price']],
+        ['permit', 'Approvals', ['Media owner', 'Authorities'], 'Hold'],
+        ['install', 'Print and install', ['Flex', 'Overnight']],
+        ['proof', 'Proof', ['Launch photos', 'Check', 'Removal']],
+    ],
+
+    /* transit and airport */
+    'transit-process' => [
+        ['form', 'Brief', ['Goals', 'Audience', 'Areas', 'Budget']],
+        ['items', 'Media plan', ['Formats', 'Routes', 'Quantities'], 'Price'],
+        ['artwork', 'Creative', ['Designers', 'Format']],
+        ['permit', 'RTA approval', ['Submit', 'Track'], 'Permit'],
+        ['install', 'Installation', ['Wraps', 'Panels', 'Screens']],
+        ['chart', 'Reporting', ['Installation proof', 'Coverage maps', 'Closing report']],
+    ],
+    'airline-process' => [
+        ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Goal'], 'Costed plan'],
+        ['calendar', 'Booking', ['Hold', 'Confirm']],
+        ['artwork', 'Artwork', ['Video', 'Approval']],
+        ['chart', 'Reporting', ['Flights', 'Proof of publication', 'Delivery figures']],
+    ],
+    'airport-process' => [
+        ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Zones'], 'Costed plan'],
+        ['calendar', 'Booking', ['Hold', 'Confirm']],
+        ['artwork', 'Artwork', ['Specs', 'Approval']],
+        ['proof', 'Installation', ['Dated photos', 'Short report']],
+    ],
+    'dxb-process' => [
+        ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Terminal']],
+        ['calendar', 'Availability', ['Live', 'Quote']],
+        ['artwork', 'Artwork', ['Format', 'Approval']],
+        ['proof', 'Go live', ['Production', 'Installation', 'Photos']],
+    ],
+    'shj-process' => [
+        ['form', 'Your goal', ['Reach', 'Budget', 'Dates'], 'Call or message'],
+        ['list', 'Site plan', ['Locations', 'Photos', 'Price']],
+        ['artwork', 'Artwork', ['Design', 'Approval']],
+        ['proof', 'Launch', ['Print', 'Install', 'Photos']],
+    ],
+    'ind-process' => [
+        ['form', 'Brief', ['Audience', 'Budget', 'Cities']],
+        ['items', 'Plan', ['Airports', 'Formats', 'Dates'], 'Rates in dirhams'],
+        ['permit', 'Approve and pay', ['Dubai office'], 'Invoice'],
+        ['install', 'On the ground', ['Printing', 'Installation', 'Approvals']],
+        ['proof', 'Proof', ['Photos', 'Closing report']],
+    ],
+
+    /* celebrity */
+    'how-we-run-your-celebrity-campaign' => [
+        ['form', 'Brief', ['Product', 'Audience', 'Budget', 'Dates'], 'Post, shoot, appear'],
+        ['people', 'Shortlist', ['Names', 'Audience data', 'Brand deals'], 'Indicative fee'],
+        ['permit', 'Contract', ['Fee', 'Usage rights', 'Exclusivity'], 'Contract'],
+        ['shoot', 'Production', ['Permit', 'Shoot', 'Approved']],
+        ['chart', 'Reporting', ['Reach', 'Engagement', 'Report']],
+    ],
+    'how-we-book-a-bollywood-celebrity' => [
+        ['form', 'Brief', ['Product', 'Audience', 'Budget', 'Launch date']],
+        ['people', 'Shortlist', ['Stars', 'Options', 'Audience data'], 'Indicative fees'],
+        ['pitch', 'Offer', ['Manager', 'Agency', 'Mumbai']],
+        ['permit', 'Contract', ['Usage period', 'Territories', 'Exclusivity'], 'In writing'],
+        ['shoot', 'Shoot day', ['Travel', 'Permits', 'Visas']],
+        ['chart', 'Report', ['Social posts', 'Media', 'Results']],
+    ],
+    'how-we-sign-an-athlete' => [
+        ['form', 'Brief', ['Product', 'Audience', 'Budget', 'Dates']],
+        ['people', 'Shortlist', ['Fixtures', 'Training camps', 'Travel'], 'Fees and audience data'],
+        ['pitch', 'Offer', ['Agent', 'Fee', 'Rights']],
+        ['permit', 'Contract', ['Usage', 'Exclusivity', 'Injury terms'], 'Contract'],
+        ['items', 'Logistics', ['Flights', 'Hotel', 'Security'], 'Permits'],
+        ['shoot', 'Event day', ['Reach', 'Coverage', 'Results']],
+    ],
+
+    /* digital, influencer, PR */
+    'da-process' => [
+        ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Goal'], 'Costed plan'],
+        ['screen', 'Booking', ['Platform', 'Targeting', 'Booking']],
+        ['artwork', 'Creative', ['Video', 'Stills', 'Approvals']],
+        ['chart', 'Reporting', ['Impression data', 'Play logs', 'Photos']],
+    ],
+    'datamysite-influencer-marketing-services' => [
+        ['people', 'Shortlist', ['Brief', 'Budget', 'Tier mix'], 'Rates and engagement data'],
+        ['permit', 'Contracts', ['Licences', 'Disclosure wording', 'Briefs'], 'Signed'],
+        ['screen', 'Content', ['Approved', 'Posted', 'Promo codes']],
+        ['chart', 'Report', ['Report', 'Content assets', 'Recommendation']],
+    ],
+    'pr-process' => [
+        ['form', 'Brief', ['Goal', 'Audience', 'Business']],
+        ['items', 'Outlet plan', ['Publications', 'Story', 'Editor']],
+        ['article', 'Draft', ['Release', 'Feature', 'Review']],
+        ['pitch', 'Pitching', ['Pitch', 'Follow up', 'Dates']],
+        ['chart', 'Report', ['Links', 'Screenshots', 'Reach figures']],
+    ],
+];
