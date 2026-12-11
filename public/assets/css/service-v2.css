@@ -1113,11 +1113,7 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2-wrap-media { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
 .sv2 .sv2-legacy .sv2-wrap-media img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; object-fit: cover; }
 .sv2-wrap-media-body { padding: 22px 24px 26px; border-top: 5px solid var(--coral); }
-/* == Digital Advertising hub (database sections, .sv2-da-*) == landscape card photos, buttons on one line; a video in the explain block */
-.sv2-da-solutions .sv2-wrap-media { aspect-ratio: 16 / 10; }
-.sv2-da-solutions .sv2-wrap-media-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
-.sv2-da-solutions .sv2-wrap-media-body .hv2-btn { margin-top: auto; }
-.sv2 .sv2-legacy .sv2-da-solutions .sv2-wrap-media-body p { margin-bottom: 18px !important; }
+/* == Digital Advertising hub (database sections, .sv2-da-*) == a video in the explain block */
 .sv2-explain-media.sv2-da-video { aspect-ratio: 16 / 9; }
 .sv2 .sv2-legacy .sv2-da-video iframe { display: block; width: 100%; height: 100%; margin: 0; border: 0; }
 /* "Related Guides" (static blog cards inside a database section): no legacy heading bar */

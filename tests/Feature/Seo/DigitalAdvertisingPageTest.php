@@ -79,6 +79,7 @@ class DigitalAdvertisingPageTest extends TestCase
             $this->assertSame(1, $link->length, "card link: $title");
             $this->assertStringEndsWith($path, $link->item(0)->getAttribute('href'));
         }
+        $this->assertSame(6, $xpath->query('//main//section[@data-sv2-carousel]//div[contains(@class,"sv2-car-track")]/article[contains(@class,"sv2-format-card")]')->length, 'solutions slider like the outdoor page');
         $this->assertSame(1, $xpath->query('//main//table')->length, 'one table per page');
         $this->assertSame(6, $xpath->query('//main//table/tbody/tr')->length);
         $this->assertStringContainsString('Starting cost (AED, approx.)', $main);
