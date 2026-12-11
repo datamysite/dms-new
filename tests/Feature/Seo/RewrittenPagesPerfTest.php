@@ -38,6 +38,7 @@ class RewrittenPagesPerfTest extends TestCase
         'mall-activations-dubai' => '/experiential-marketing/mall-activations-dubai',
         'ott-advertising' => '/digital-advertising/ott-advertising',
         'dooh-advertising' => '/digital-advertising/dooh-advertising',
+        'elevator-advertising' => '/digital-advertising/elevator-advertising',
         'influencer-marketing' => '/influencer-marketing',
         'cost-per-lead' => '/lead-generation/cost-per-lead',
     ];

@@ -442,7 +442,7 @@
 			<div class="hv2-head hv2-head--split">
 				<div>
 					<span class="hv2-eyebrow" data-reveal="up">Our Clients</span>
-					@if(in_array($sv2Page->slug, ['influencer-marketing', 'cost-per-lead'], true))
+					@if(in_array($sv2Page->slug, ['elevator-advertising', 'influencer-marketing', 'cost-per-lead'], true))
 						<h2 class="hv2-display hv2-h2" data-split>Brands We <span class="hv2-outline">Work With</span></h2>
 					@else
 						<h2 class="hv2-display hv2-h2" data-split>Brands we <span class="hv2-outline">work with</span></h2>
@@ -488,8 +488,12 @@
 							<img {!! v2_img($case['cover'], '(max-width: 640px) 78vw, 480px') !!} alt="{{ $case['alt'] }}" loading="lazy" draggable="false">
 							<span class="hv2-case-panel" data-label="View case study" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
 						</div>
-						{{-- same card heading text as the live page (the name is already in the cover image, so it is visually hidden) --}}
-						<h3 class="sv2-sr"><span>{{ $case['name'] }}</span> x <span>DataMySite Marketing</span> |  Case Study</h3>
+						{{-- Elevator card titles are plain text for the elevator brief; other rebuilt pages keep H3 card headings. --}}
+						@if($sv2Page->slug === 'elevator-advertising')
+							<p class="sv2-sr"><span>{{ $case['name'] }}</span> x <span>DataMySite Marketing</span> |  Case Study</p>
+						@else
+							<h3 class="sv2-sr"><span>{{ $case['name'] }}</span> x <span>DataMySite Marketing</span> |  Case Study</h3>
+						@endif
 					</a>
 				@endforeach
 			</div>
