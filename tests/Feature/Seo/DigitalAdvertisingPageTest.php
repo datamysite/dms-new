@@ -47,8 +47,8 @@ class DigitalAdvertisingPageTest extends TestCase
         }
         $this->assertSame([
             'Digital Advertising Solutions That Reach Dubai Where It Watches, Waits and Drives',
-            'Digital Advertising in the UAE, Explained',
             'Brands We Work With',
+            'Digital Advertising in the UAE, Explained',
             'Your Digital Advertising Agency in Dubai',
             'Our Digital Advertising Solutions',
             'How to Choose the Right Format',
@@ -61,6 +61,7 @@ class DigitalAdvertisingPageTest extends TestCase
             'Digital Advertising Dubai FAQs',
             'Get Your Digital Advertising Plan in 60 Minutes',
         ], $h2);
+        $this->assertStringContainsString('sv2-quiet-mq', $html, 'brands sit right after the hero, so the marquee stays quiet until first use');
 
         foreach (array_merge(['Why Advertising in Dubai Is Moving to Screens', 'What Changes the Price', 'Brief and planning', 'Booking and targeting', 'Creative and approvals', 'Launch and reporting'], array_keys(self::FORMATS)) as $h3) {
             $this->assertSame(1, $xpath->query('//main//h3[normalize-space(.)="' . $h3 . '"]')->length, "H3: $h3");

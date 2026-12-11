@@ -160,6 +160,9 @@
 .sv2 .sv2-legacy .sv2-on-dark h5, .sv2 .sv2-legacy .sv2-on-dark h6, .sv2 .sv2-legacy .sv2-on-dark strong, .sv2 .sv2-legacy .sv2-on-dark b { color: #fff !important; }
 .sv2 .sv2-legacy .sv2-on-dark p, .sv2 .sv2-legacy .sv2-on-dark li, .sv2 .sv2-legacy .sv2-on-dark td, .sv2 .sv2-legacy .sv2-on-dark span:not(.badge) { color: rgba(255, 255, 255, .84) !important; }
 .sv2 .sv2-legacy .sv2-on-dark a:not([class*="btn"]) { color: var(--coral-s); }
+/* the general content-link hover is green and outranks plain ".dark a:hover": on dark sections hovered links must turn white */
+.sv2 .sv2-legacy .sv2-on-dark a:not(.btn):not([class*="btn"]):not(.see-all-btn):hover,
+.sv2 .sv2-legacy .sv2-explain a:not(.btn):not([class*="btn"]):not(.see-all-btn):hover { color: #fff; }
 
 /* == Original tags kept for SEO (same heading levels/text as the live page) ===== */
 /* hero subtitle is the page's own <h2> */

@@ -28,5 +28,5 @@ return [
      * until the page goes "live" (first scroll / touch / click / key, or 8 s; service-v2.js), so it does not run inside the first-load
      * window that PageSpeed measures. The template adds .sv2-quiet-mq to <main>.
      */
-    'quiet_marquee' => ['transit-media', 'airline-advertising', 'airport-advertising', 'dubai-airport', 'sharjah-airport', 'indian-airport', 'seo-services', 'mall-activations-dubai', 'ott-advertising', 'dooh-advertising', 'elevator-advertising', 'influencer-marketing', 'cost-per-lead'],
+    'quiet_marquee' => ['transit-media', 'airline-advertising', 'airport-advertising', 'dubai-airport', 'sharjah-airport', 'indian-airport', 'seo-services', 'mall-activations-dubai', 'ott-advertising', 'dooh-advertising', 'elevator-advertising', 'influencer-marketing', 'cost-per-lead', 'digital-advertising'],
 ];

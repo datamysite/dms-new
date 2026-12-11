@@ -601,7 +601,8 @@ class AssetPipelineTest extends TestCase
         $this->assertStringContainsString('setTimeout(go, 8000)', $js, 'same 8 s fallback as the third-party tags (never earlier)');
         $this->assertStringContainsString('whenLive(function () { eager(w); })', file_get_contents(public_path('assets/js/home-v2.js')), 'logos stay lazy until the page is live');
         $css = file_get_contents(public_path('assets/css/service-v2.css'));
-        $this->assertStringContainsString('.sv2-quiet-mq:not(.sv2-live) .hv2-marquee-track, .sv2-quiet-mq:not(.sv2-live) .hv2-brand-logo { animation-play-state: paused !important; }', $css);
+        $this->assertStringContainsString('.sv2 .sv2-legacy .sv2-on-dark a:not(.btn):not([class*="btn"]):not(.see-all-btn):hover,', file_get_contents(public_path('assets/css/service-v2.css')), 'hovered links on dark sections turn white, not green');
+        $this->assertStringContainsString('.sv2-quiet-mq:not(.sv2-live) .hv2-marquee-track,.sv2-quiet-mq:not(.sv2-live) .hv2-brand-logo { animation-play-state: paused !important; }', $css);
         $this->assertStringContainsString('.sv2-quiet-mq:not(.sv2-live) .hv2-marquee-wrap .hv2-brand { animation: none !important; }', $css, 'no flip-in before live; tiles stay visible');
     }
 

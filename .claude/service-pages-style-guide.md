@@ -80,6 +80,9 @@ URL /transit-media/bus-advertising
     "Get a Quote" button just opens it with `data-sv2-open="sv2-quote-modal"`.
 11. Spokesperson quotes are cited as `Abhishek, DataMySite Marketing` (some airline/airport rows say `Abhishek, DataMySite`).
 12. Do not change backend logic, routes or the DB schema on a content/front-end task.
+13. **The brands (client logo) row comes directly after the hero**, even when a content brief lists another section first. Give it
+    the `sort_order` between the hero and the first content row (hero 20, brands 22) and add the page slug to `config/v2.php`
+    `quiet_marquee`.
 
 ---
 
@@ -92,7 +95,7 @@ shared `hero`, `brands-we-work-with`, `what-our-clients-say` and `blogs`.
 |---|---|---|
 | 10 | `styles` (area `head`) | leave as is |
 | 20 | `hero` (`type=hero`) | 5.1 |
-| 21-22 | `brands-we-work-with` | client marquee 5.2 |
+| 21-22 | `brands-we-work-with` | client marquee 5.2, always directly after the hero (rule 13) |
 | 24 | `<p>-stats` (optional) | stats 5.3 |
 | 24-26 | `<p>-explained` / `<p>-what-is` | explain 5.4, agency 5.5 or points list 5.17 |
 | 26-30 | formats / services / airports | format carousel 5.6, card grid 5.13 |
@@ -183,7 +186,7 @@ The hero photo is `public/assets/img/service-new/<slug>.jpg` plus a `-w960.webp`
   @include('web.home-v2.clients-marquee')
 </section>
 ```
-If it sits right after the hero, add the page slug to `config/v2.php` `quiet_marquee` (section 8).
+It sits right after the hero (rule 13), so add the page slug to `config/v2.php` `quiet_marquee` (section 8).
 The split head with an eyebrow and a side lead is in `1 / brands-we-work-with`.
 
 ### 5.3 Stat boxes (4) — ref `1 / our-successful-projects`
