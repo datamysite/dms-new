@@ -50,6 +50,9 @@
 /* the row wrappers are white behind their content: green here, so no pale strip shows around the book or the text after it */
 .sv2 .sv2-legacy:has([data-sv2-book]), .sv2 .sv2-legacy.sv2-bk-tailwrap { background: #0b3d2e; }
 .sv2 .sv2-legacy.sv2-bk-tailwrap { margin-top: -1px; }
+/* a row can hold another section above the process: it keeps the row's own light tone, or its dark text sits on that green */
+.sv2 .sv2-legacy:has([data-sv2-book]) > section:not(.hv2-process) { background: #fff !important; }
+.sv2 .sv2-legacy.sv2-tone-tint:has([data-sv2-book]) > section:not(.hv2-process) { background: linear-gradient(rgba(11, 61, 46, .035), rgba(11, 61, 46, .035)), #fff !important; }
 
 /* right page: one illustration per step */
 .sv2 .sv2-book .sv2-ill { width: 100%; max-width: 380px; padding: 20px; border-radius: 16px; background: #fff; border: 1px solid rgba(20, 66, 52, .16); box-shadow: 0 20px 34px -24px rgba(14, 51, 40, .55); color: var(--bk-ink); font: 700 13px/1.3 var(--font-body); }

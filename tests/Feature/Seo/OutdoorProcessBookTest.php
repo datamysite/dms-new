@@ -74,6 +74,15 @@ class OutdoorProcessBookTest extends TestCase
         $this->assertSame(1, $x->query($book . '/following-sibling::div[1][contains(@class,"sv2-bk-tailwrap")]//p[contains(@class,"sv2-process-foot")]')->length);
     }
 
+    public function test_sections_sharing_a_row_with_the_book_stay_light(): void
+    {
+        $x = $this->xpath($this->html('/influencer-marketing'));
+        $this->assertSame(1, $x->query('//div[@id="sv2-datamysite-influencer-marketing-services"]/section[not(contains(@class,"hv2-process"))]//h2')->length);
+
+        $css = file_get_contents(public_path('assets/css/book-v2.css'));
+        $this->assertStringContainsString('.sv2 .sv2-legacy:has([data-sv2-book]) > section:not(.hv2-process) { background: #fff !important; }', $css, 'dark text was on the green row background');
+    }
+
     public function test_the_switch_off_leaves_the_step_cards(): void
     {
         config(['v2.process_book' => false]);
