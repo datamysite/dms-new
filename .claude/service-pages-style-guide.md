@@ -310,8 +310,9 @@ For a 2-column table, drop `sv2-compare sv2-cel` and `sv2-compare-table`. Prices
 - `sv2-process--wide-foot` + `<p class="sv2-process-foot">` gives a full-width footnote.
 - Long step titles use `<h3 class="sv2-step-title">`.
 - `.hv2-process-fx` is hidden automatically on clean groups.
-- The hub (`1 / how-we-run-your-outdoor-campaign`) uses a different block since 2026-12-11: a scroll-driven open book
-  (`.sv2-book[data-sv2-book]`, `book-v2.css/js`). Do not copy it to other pages unless the owner asks.
+- Since 2026-12-11 the 21 process sections listed in `app/Support/process-art.php` can show as a scroll-driven open book
+  (`V2_PROCESS_BOOK`, `book-v2.css/js`). Keep storing step cards as above: the book is built at render time. A new
+  process section gets the book only when its `section_key` is added to `process-art.php` (one drawing per step).
 
 ### 5.10 Case-study slider — ref `30 / airline-case-studies` (copy the whole row unchanged, change the heading/lead)
 It is a `hv2-section hv2-dark hv2-cases sv2-pr-results` section that loops `v2_case_studies()`; the page's case studies are picked
