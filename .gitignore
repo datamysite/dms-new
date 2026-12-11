@@ -36,3 +36,5 @@ yarn-error.log
 /staging
 # local-only preview route of the old home page (/old-home)
 /routes/local-old-home.php
+
+/public/test-home/index.html
