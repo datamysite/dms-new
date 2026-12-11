@@ -80,4 +80,19 @@ class OutdoorProcessBookTest extends TestCase
         $this->assertStringContainsString('.sv2.sv2-bk-onscreen .hv2-top { opacity: 0 !important;', $css, 'the back-to-top button must not cover the book');
         $this->assertDoesNotMatchRegularExpression('/filter:\s*drop-shadow/', $css, 'a drop-shadow filter dropped desktop turns to 20-30 fps');
     }
+
+    public function test_phones_get_the_top_bound_notepad(): void
+    {
+        $js = file_get_contents(public_path('assets/js/book-v2.js'));
+        $this->assertStringContainsString('FOLD_X = 160, FOLD_Y = 8, FOLD_Z = 16', $js, 'owner: the sheet lifts out towards the reader, not away');
+        $this->assertStringContainsString('TRACK = 3.2', $js, 'owner spec: 320vh scroll track');
+        $this->assertStringContainsString('!pinned || phone.matches || e.button !== 0', $js, 'phones are scroll only');
+
+        $css = file_get_contents(public_path('assets/css/book-v2.css'));
+        foreach (['width: min(86vw, 300px)', 'height: 360px', 'perspective: 1100px', 'overflow-x: clip', 'padding-top: 1rem'] as $rule) {
+            $this->assertStringContainsString($rule, $css);
+        }
+        $this->assertStringContainsString('STRIPS = 12', $js, 'owner: the paper bends in 3D like a book page');
+        $this->assertDoesNotMatchRegularExpression('/overflow(-x)?:\s*hidden[^}]*}\s*\.sv2[^{]*sv2-bk-host/', $css, 'hidden would break sticky');
+    }
 }

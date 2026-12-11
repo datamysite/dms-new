@@ -1,8 +1,9 @@
 /* Open-book page turns for a database section: .sv2-book[data-sv2-book] > .sv2-bk-stage > article.sv2-bk-spread (text page + art page).
    Scrolling turns the pages: once the whole process section fills the window it is held there (position: sticky), and the
    scroll position then sets how far the sheet has turned. Native scrolling only, nothing is intercepted. Corners can also be dragged.
-   Desktop turns one half of the spread over the spine; phones (< 768 px) turn the whole single page, spine on the left.
-   All four corners use one routine: the maths runs in "sheet space" (spine at x = 0, page towards +x, corner (W, 0) or (W, H));
+   Desktop turns one half of the spread over the spine. Phones (< 768 px) are a notepad bound at the top: scrolling folds the
+   top sheet up towards the reader and over the binding; the sheet is cut into strips so the paper bends (no dragging).
+   All four desktop corners use one routine: the maths runs in "sheet space" (spine at x = 0, page towards +x, corner (W, 0) or (W, H));
    a left-hand sheet is the same picture mirrored. No layout reads at start-up; frames are requested only while a page moves. */
 (function () {
   'use strict';
@@ -11,6 +12,9 @@
 
   var phone = matchMedia('(max-width: 767px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
   var CORNER = 80, EDGE = 44, PEEL_X = 30, PEEL_Y = 22, COMMIT = 0.35;
+  /* phone notepad. FOLD_X is positive: the sheet comes out towards the reader. BEND = how far its free edge runs ahead of
+     the bound edge half-way through. FADE..GONE = when it disappears above the pad. TRACK = scroll track in window heights */
+  var FOLD_X = 160, FOLD_Y = 8, FOLD_Z = 16, BEND = 52, STRIPS = 12, FADE = 0.55, GONE = 0.95, TRACK = 3.2;
 
   var el = function (tag, cls) { var n = document.createElement(tag); n.className = cls; return n; };
 
@@ -63,17 +67,15 @@
 
     /* ---- one turning sheet ---- */
     var make = function (to, v) {
-      var single = phone.matches, forward = to > idx, back = single && !forward;   /* phones: going back un-turns the previous page */
-      var sheetSpread = spreads[back ? to : idx], underSpread = spreads[back ? idx : to];
-      var right = single || forward;
+      var right = to > idx, sheetSpread = spreads[idx], underSpread = spreads[to];
       spreads.forEach(function (s) { s.classList.remove('is-cur'); });
       sheetSpread.classList.add('is-under', 'is-sheet');
       underSpread.classList.add('is-under');
-      var sheet = single ? sheetSpread : sheetSpread.children[right ? 1 : 0];
+      var sheet = sheetSpread.children[right ? 1 : 0];
       var W = sheet.offsetWidth, H = sheet.offsetHeight;
-      var ox = sheetSpread.offsetLeft + (single ? 0 : sheet.offsetLeft), oy = sheetSpread.offsetTop + (single ? 0 : sheet.offsetTop);
+      var ox = sheetSpread.offsetLeft + sheet.offsetLeft, oy = sheetSpread.offsetTop + sheet.offsetTop;
       var box = 'left:' + ox + 'px;top:' + oy + 'px;width:' + W + 'px;height:' + H + 'px';
-      var t = { from: idx, to: to, v: v, single: single, back: back, right: right, sheet: sheet, W: W, H: H, cy: v === 'top' ? 0 : H, goal: false, peek: false, raf: 0 };
+      var t = { from: idx, to: to, v: v, right: right, sheet: sheet, W: W, H: H, cy: v === 'top' ? 0 : H, goal: false, peek: false, raf: 0 };
       t.cast = el('div', 'sv2-bk-cast');
       t.wrap = el('div', 'sv2-bk-turn');
       t.flap = el('div', 'sv2-bk-flap');
@@ -83,12 +85,7 @@
       t.wrap.style.cssText = box;
       t.cast.setAttribute('aria-hidden', 'true');
       t.wrap.setAttribute('aria-hidden', 'true');
-      if (!single) t.flap.appendChild(spreads[to].children[right ? 0 : 1].cloneNode(true));   /* the back of the sheet is the next page */
-      else {      /* one page per step: its own print shows faintly through the back (a blank back read as a white slab) */
-        var verso = sheetSpread.cloneNode(true);
-        verso.className = 'sv2-bk-spread sv2-bk-verso';
-        t.flap.appendChild(verso);
-      }
+      t.flap.appendChild(spreads[to].children[right ? 0 : 1].cloneNode(true));   /* the back of the sheet is the next page */
       t.cast.appendChild(t.castShade);
       t.flap.appendChild(t.flapShade);
       /* soft shadow = two faint offset copies of the flap outline: a drop-shadow filter dropped desktop turns to 20-30 fps */
@@ -99,8 +96,8 @@
       stage.appendChild(t.wrap);
       t.flat = { x: W, y: t.cy };
       t.over = { x: -W, y: t.cy };
-      t.commit = back ? t.flat : t.over;
-      t.cancel = back ? t.over : t.flat;
+      t.commit = t.over;
+      t.cancel = t.flat;
       t.p = { x: t.cancel.x, y: t.cancel.y };
       turn = t;
       draw();
@@ -143,9 +140,9 @@
       if (!t) return;
       turn = null;
       cancelAnimationFrame(t.raf);
-      t.sheet.style.clipPath = '';
+      if (t.sheet) t.sheet.style.clipPath = '';
       stage.removeChild(t.cast);
-      stage.removeChild(t.wrap);
+      t.wrap.parentNode.removeChild(t.wrap);
       if (t.goal) idx = t.to;
       paint();
       mark(idx);
@@ -187,15 +184,67 @@
       mark(i);
     };
 
+    /* ---- phones: one sheet of the pad, cut into strips. Each strip is placed in 3D where the one above it ends; they are
+       siblings (not a preserve-3d chain, which Chrome painted wrongly), and the free edge, always nearest, paints last ---- */
+    var makePad = function (i) {
+      var card = spreads[i], H = stage.offsetHeight, h = H / STRIPS;
+      var t = { from: i, to: i + 1, peek: false, raf: 0, H: H, h: h, strips: [], tones: [] };
+      card.classList.remove('is-cur');
+      spreads[i + 1].classList.add('is-under');
+      t.wrap = el('div', 'sv2-bk-turn sv2-bk-pad');
+      t.cast = el('div', 'sv2-bk-cast sv2-bk-padcast');
+      t.castShade = t.cast.appendChild(el('i', 'sv2-bk-shade'));
+      t.wrap.setAttribute('aria-hidden', 'true');
+      t.cast.setAttribute('aria-hidden', 'true');
+      for (var n = 0; n < STRIPS; n++) {
+        var strip = el('div', 'sv2-bk-strip'), copy = card.cloneNode(true);
+        strip.style.height = h + 0.7 + 'px';
+        copy.className = 'sv2-bk-spread sv2-bk-copy';
+        copy.style.cssText = 'top:' + (-n * h) + 'px;height:' + H + 'px';
+        strip.appendChild(copy);
+        t.tones.push(strip.appendChild(el('i', 'sv2-bk-tone')));
+        t.strips.push(t.wrap.appendChild(strip));
+      }
+      /* the sheet sits beside the stage, not inside it, so it can pass either under or over the twine */
+      t.wrap.style.cssText = 'left:' + stage.offsetLeft + 'px;top:' + stage.offsetTop + 'px;width:' + stage.offsetWidth + 'px;height:' + H + 'px';
+      stage.appendChild(t.cast);
+      stage.parentNode.appendChild(t.wrap);
+      turn = t;
+    };
+
+    var bendPad = function (k) {
+      var t = turn, arc = Math.sin(Math.PI * k), bend = BEND * arc, angle = FOLD_X * k - bend * 0.45;
+      var step = bend / (STRIPS - 1), y = 0, z = 0;
+      var twist = 'rotateY(' + (FOLD_Y * k).toFixed(2) + 'deg) rotateZ(' + (FOLD_Z * k).toFixed(2) + 'deg) ';
+      t.strips.forEach(function (s, n) {
+        var a = angle + step * n, rad = a * Math.PI / 180;
+        s.style.transform = twist + 'translate3d(0,' + y.toFixed(2) + 'px,' + z.toFixed(2) + 'px) rotateX(' + a.toFixed(2) + 'deg)';
+        s.classList.toggle('is-back', a > 90);
+        /* light falls from the front: a strip darkens as it turns edge-on, which draws the curve of the paper */
+        t.tones[n].style.opacity = (Math.abs(Math.sin(rad)) * (a > 90 ? 0.14 : 0.24)).toFixed(3);
+        y += t.h * Math.cos(rad);
+        z += t.h * Math.sin(rad);
+      });
+      t.wrap.style.opacity = k > FADE ? Math.max(0, (GONE - k) / (GONE - FADE)).toFixed(3) : '';
+      /* flat-ish: the twine loops run over the sheet; once it stands up, the sheet is in front of them */
+      t.wrap.style.zIndex = FOLD_X * k > 78 ? 7 : 4;
+      /* its shadow on the sheet underneath follows the free edge up the page */
+      var cover = Math.max(0, Math.cos((angle + bend) * Math.PI / 180));
+      t.castShade.style.transform = 'translateY(' + (cover * t.H).toFixed(1) + 'px)';
+      t.castShade.style.opacity = Math.min(1, arc * 1.4, cover * 3).toFixed(3);
+    };
     var render = function (pos) {
       if (still.matches) pos = Math.round(pos);
       var i = Math.max(0, Math.min(total - 2, Math.floor(pos))), k = pos - i;
-      if (k < 0.004) { if (turn || idx !== i) rest(i); return; }
-      if (k > 0.996) { if (turn || idx !== i + 1) rest(i + 1); return; }
-      if (!turn || turn.peek || turn.from !== i || turn.to !== i + 1) { rest(i); make(i + 1, 'bottom'); }
-      turn.p.x = turn.cancel.x + (turn.commit.x - turn.cancel.x) * k;
-      turn.p.y = turn.cy - Math.sin(Math.PI * k) * turn.H * 0.13;
-      draw();
+      if (k < 0.004) { rest(i); return; }
+      if (k > 0.996) { rest(i + 1); return; }
+      if (!turn || turn.peek || turn.from !== i || turn.to !== i + 1) { rest(i); if (phone.matches) makePad(i); else make(i + 1, 'bottom'); }
+      if (phone.matches) bendPad(k);
+      else {
+        turn.p.x = turn.cancel.x + (turn.commit.x - turn.cancel.x) * k;
+        turn.p.y = turn.cy - Math.sin(Math.PI * k) * turn.H * 0.13;
+        draw();
+      }
       mark(k > 0.5 ? i + 1 : i);
     };
 
@@ -242,6 +291,7 @@
     var layout = function () {
       stop();
       finish();
+      paint();
       drag = null;
       if (pinned) { pinned = null; section.style.position = section.style.top = section.style.height = ''; box.style.transform = ''; }
       if (marker.parentNode) marker.parentNode.removeChild(marker);
@@ -249,11 +299,12 @@
       section.classList.add('sv2-bk-host');
       book.classList.add('is-ready');
       var top = header ? header.offsetHeight : 0, room = window.innerHeight - top;
-      /* a little air above and below */
-      var free = room - (phone.matches ? 48 : 24), scale = Math.min(1, free / box.offsetHeight);
+      /* a little air above and below (phones: the section sits 1rem under the header) */
+      var free = room - (phone.matches ? 32 : 24), scale = Math.min(1, free / box.offsetHeight);
       if (scale < 0.62) { book.classList.remove('is-ready'); section.classList.remove('sv2-bk-host'); return; }
       stick = top;
-      seg = Math.max(320, Math.round(window.innerHeight * 0.55));
+      /* phones: held section + added scroll = TRACK windows */
+      seg = phone.matches ? Math.round((window.innerHeight * TRACK - room) / total) : Math.max(320, Math.round(window.innerHeight * 0.55));
       spacer.style.height = seg * total + 'px';
       section.parentNode.insertBefore(marker, section);
       section.parentNode.insertBefore(spacer, section.nextSibling);
@@ -287,7 +338,7 @@
     var valid = function (to) { return to >= 0 && to < total; };
 
     stage.addEventListener('pointerdown', function (e) {
-      if (!pinned || e.button !== 0 || drag || frame) return;      /* a scroll turn in progress finishes on its own */
+      if (!pinned || phone.matches || e.button !== 0 || drag || frame) return;      /* a scroll turn in progress finishes on its own */
       if (turn && !turn.peek) finish();
       var h = hit(e), mouse = e.pointerType === 'mouse';
       if (mouse && (!h.zone || !valid(h.to))) return;      /* elsewhere the text stays selectable */
@@ -304,11 +355,11 @@
 
     stage.addEventListener('pointermove', function (e) {
       if (!drag) {
-        if (!pinned || e.pointerType !== 'mouse' || frame) return;
+        if (!pinned || phone.matches || e.pointerType !== 'mouse' || frame) return;
         var h = hit(e), can = h.zone && valid(h.to);
         stage.classList.toggle('is-grab', can);
         if (turn && !turn.peek) return;
-        var lift = can && h.corner && !still.matches && !(phone.matches && h.side < 0);
+        var lift = can && h.corner && !still.matches;
         if (!lift) { unpeek(); return; }
         if (turn && turn.to === h.to && turn.v === h.v && !turn.leaving) return;
         finish();
@@ -337,9 +388,8 @@
         stage.classList.add('is-dragging');
       }
       if (!turn) return;
-      /* on phones one finger width equals the whole turn */
       dx *= drag.unit; dy *= drag.unit;
-      turn.p.x = drag.base.x + dx * (turn.right ? 1 : -1) * (turn.single ? 2 : 1);
+      turn.p.x = drag.base.x + dx * (turn.right ? 1 : -1);
       turn.p.y = drag.base.y + dy;
       draw();
     });
