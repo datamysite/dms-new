@@ -1988,3 +1988,9 @@ The local `schema` section is active in `head` and contains all three JSON-LD bl
 ## Cost Per Lead (live on all three, 2026-12-10)
 
 The local `schema` section is active in `head`. Service: **Cost Per Lead Services in Dubai**, `serviceType` **Pay per lead lead generation**, area served **Dubai** and **United Arab Emirates**, AED `AggregateOffer` with `lowPrice` 30. FAQPage: the six visible questions and answers. BreadcrumbList: Home > Lead Generation > Cost Per Lead. The old `scripts` FAQPage row is inactive. `CostPerLeadPageTest` (production host) checks the values, FAQ text and that each type appears once.
+
+---
+
+## Digital Advertising hub (local, 2026-12-11)
+
+Row `da-service-schema` (`after_main`, `script`), an `@graph`: one Service **Digital Advertising in Dubai** (`serviceType` **Digital advertising**, areaServed Dubai + United Arab Emirates, provider DataMySite Marketing, `AggregateOffer` AED `lowPrice` 800) and one Service per format (OTT, DOOH, unipoles, elevator, hotel, petrol station) with its sub page URL. FAQPage (9) and BreadcrumbList come from the template.

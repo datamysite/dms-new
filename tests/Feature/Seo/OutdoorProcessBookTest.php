@@ -1,0 +1,83 @@
+<?php
+
+namespace Tests\Feature\Seo;
+
+use Tests\Support\CrawlsPages;
+use Tests\TestCase;
+
+/**
+ * /outdoor-advertising "How We Run Your Outdoor Campaign": the open-book page-flip block (DB row
+ * how-we-run-your-outdoor-campaign + assets/{css,js}/book-v2.*). Pins the copy, which must not change.
+ */
+class OutdoorProcessBookTest extends TestCase
+{
+    use CrawlsPages;
+
+    private const STEPS = [
+        '01' => ['Brief and planning', 'You tell us your audience, budget, dates and goal. We shortlist the sites that fit and send a costed plan, usually within 60 minutes.'],
+        '02' => ['Availability and booking', 'We confirm live availability with the media owners, hold your preferred sites and lock the booking once you approve.'],
+        '03' => ['Artwork and permits', "Our team adapts your artwork to each site's size and specs, then submits it to Dubai Municipality and the RTA for approval. You do not have to deal with either."],
+        '04' => ['Installation and reporting', 'We print, install and photograph every site with a date stamp. When the campaign ends, you get a short report showing what ran and where.'],
+    ];
+
+    public function test_the_section_copy_is_unchanged_and_bound_to_the_book_spreads(): void
+    {
+        $x = $this->xpath($this->html('/outdoor-advertising'));
+        $section = '//*[@id="sv2-how-we-run-your-outdoor-campaign"]';
+        $this->assertSame('Process', trim($x->query($section . '//span[contains(@class,"hv2-eyebrow")]')->item(0)->textContent));
+        $this->assertSame('How We Run Your Outdoor Campaign', trim($x->query($section . '//h2')->item(0)->textContent));
+
+        $pages = $x->query($section . '//div[@data-sv2-book]//article[contains(@class,"sv2-bk-spread")]/div[contains(@class,"sv2-bk-text")]');
+        $this->assertSame(count(self::STEPS), $pages->length);
+        foreach (array_keys(self::STEPS) as $i => $no) {
+            $page = $pages->item($i);
+            $this->assertSame((string) $no, $page->getAttribute('data-no'));
+            $this->assertSame($no . ' / 04', $page->getAttribute('data-folio'));
+            $this->assertSame(self::STEPS[$no][0], trim($x->query('./h3', $page)->item(0)->textContent));
+            $this->assertSame(self::STEPS[$no][1], trim($x->query('./p', $page)->item(0)->textContent));
+        }
+    }
+
+    public function test_illustrations_are_hidden_from_readers_and_invent_no_figures(): void
+    {
+        $x = $this->xpath($this->html('/outdoor-advertising'));
+        $art = $x->query('//div[@data-sv2-book]//div[contains(@class,"sv2-bk-art")]');
+        $this->assertSame(count(self::STEPS), $art->length);
+        foreach ($art as $page) {
+            $this->assertSame('true', $page->getAttribute('aria-hidden'), 'decoration, not page copy');
+            $this->assertDoesNotMatchRegularExpression('/\d/', $page->textContent, 'no made-up prices, permit numbers or results');
+        }
+    }
+
+    public function test_book_assets_load_only_where_the_block_is_used(): void
+    {
+        $hub = $this->html('/outdoor-advertising');
+        $this->assertStringContainsString('assets/css/book-v2', $hub);
+        $this->assertStringContainsString('assets/js/book-v2', $hub);
+        $this->assertStringNotContainsString('book-v2', $this->html('/outdoor-advertising/billboards-advertising'));
+
+        $manifest = json_decode(file_get_contents(public_path('assets/min-manifest.json')), true);
+        foreach (['assets/css/book-v2.css', 'assets/js/book-v2.js'] as $asset) {
+            $this->assertSame(md5(str_replace("\r", '', file_get_contents(public_path($asset)))), $manifest[$asset] ?? null, "$asset: run tools/build-assets.ps1");
+        }
+    }
+
+    public function test_engine_rules_that_must_not_regress(): void
+    {
+        $js = file_get_contents(public_path('assets/js/book-v2.js'));
+        $this->assertStringContainsString('limit(0, cy, W);', $js, 'top and bottom corners share one spine clamp');
+        $this->assertStringContainsString('limit(0, H - cy, Math.sqrt(W * W + H * H));', $js);
+        $this->assertStringContainsString('COMMIT = 0.35', $js, 'a release past 35% of the book completes the turn');
+        $this->assertStringContainsString('CORNER = 80', $js, 'corners lift within 80 px');
+        $this->assertDoesNotMatchRegularExpression("/addEventListener\\('(wheel|touchmove)'/", $js, 'page scrolling is never taken over');
+
+        $this->assertStringContainsString("section.style.position = 'sticky'", $js, 'owner: the whole process section is held, then the pages turn');
+        $this->assertStringContainsString("window.addEventListener('scroll', onScroll, { passive: true })", $js);
+        $this->assertDoesNotMatchRegularExpression("/createElement\\('button'|el\\('button'/", $js, 'owner: no slider buttons');
+
+        $css = file_get_contents(public_path('assets/css/book-v2.css'));
+        $this->assertStringContainsString('touch-action: pan-y', $css);
+        $this->assertStringContainsString('.sv2.sv2-bk-onscreen .hv2-top { opacity: 0 !important;', $css, 'the back-to-top button must not cover the book');
+        $this->assertDoesNotMatchRegularExpression('/filter:\s*drop-shadow/', $css, 'a drop-shadow filter dropped desktop turns to 20-30 fps');
+    }
+}

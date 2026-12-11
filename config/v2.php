@@ -14,7 +14,7 @@ return [
      * Service pages (by slug) that use the bootstrap-icons SUBSET and non-blocking custom.css/responsive.css (see @section v2icons / v2cssasync in master).
      * Only add a page after checking its icons against assets/vendor/bootstrap-icons/bi-v2.css: tests/Feature/Seo/AssetPipelineTest does it for every page listed here.
      */
-    'fast_pages' => ['outdoor-advertising', 'billboards-advertising', 'building-wraps', 'hoarding', 'wallscapes', 'bridge-banners', 'flyers-distribution', 'human-billboards', 'lamp-post', 'unipoles', 'celebrity-marketing', 'bollywood-celebrities', 'sport-personalities', 'public-relations-pr-coverage', 'transit-media', 'airline-advertising', 'airport-advertising', 'dubai-airport', 'sharjah-airport', 'indian-airport', 'seo-services', 'mall-activations-dubai', 'ott-advertising', 'dooh-advertising', 'elevator-advertising', 'influencer-marketing', 'cost-per-lead'],
+    'fast_pages' => ['outdoor-advertising', 'billboards-advertising', 'building-wraps', 'hoarding', 'wallscapes', 'bridge-banners', 'flyers-distribution', 'human-billboards', 'lamp-post', 'unipoles', 'celebrity-marketing', 'bollywood-celebrities', 'sport-personalities', 'public-relations-pr-coverage', 'transit-media', 'airline-advertising', 'airport-advertising', 'dubai-airport', 'sharjah-airport', 'indian-airport', 'seo-services', 'mall-activations-dubai', 'ott-advertising', 'dooh-advertising', 'elevator-advertising', 'influencer-marketing', 'cost-per-lead', 'digital-advertising'],
 
     /*
      * Rebuilt service pages without 3D / space-filling pieces, by MAIN service slug (covers the page and every page under it):

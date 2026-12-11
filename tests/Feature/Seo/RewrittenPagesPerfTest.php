@@ -41,6 +41,7 @@ class RewrittenPagesPerfTest extends TestCase
         'elevator-advertising' => '/digital-advertising/elevator-advertising',
         'influencer-marketing' => '/influencer-marketing',
         'cost-per-lead' => '/lead-generation/cost-per-lead',
+        'digital-advertising' => '/digital-advertising',
     ];
 
     public function test_every_rewritten_page_is_covered(): void

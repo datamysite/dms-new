@@ -37,6 +37,8 @@
 		$sv2All = $sv2All->reject(fn ($s) => $s->section_key === 'case-studies' || str_contains((string) $s->content, 'v2_case_studies('))->values();
 	}
 	$sv2Areas = $sv2All->groupBy('area');
+	/* a row with the open-book block (data-sv2-book) brings its own CSS/JS (book-v2.*); other pages do not load them */
+	$sv2Book = $sv2All->contains(fn ($s) => str_contains((string) $s->content, 'data-sv2-book'));
 	$sv2Vars = \Illuminate\Support\Arr::only(get_defined_vars(), ['nav', 'service', 'subservice', 'mainservice', 'subservices', 'blogs', 'publications', 'web_drop', 'noPopup', 'errors']);
 	/* Rendering the DB Blade rows is the slowest server step (~20 ms per row). The rendered HTML is cached per row and per request-scoped
 	   memo; the key changes when the row is edited (updated_at) or its data changes (blogs / sub-services / publications / page).
@@ -308,6 +310,7 @@
 	{!! preg_replace("~(/assets/css/service\.css)([\"'])~", "$1?v=" . @filemtime(public_path("assets/css/service.css")) . "$2", $sv2Area("head")) !!}
 	<link href="{{ v2_asset('assets/css/home-v2.css') }}" rel="stylesheet">
 	<link href="{{ v2_asset('assets/css/service-v2.css') }}" rel="stylesheet">
+	@if($sv2Book)<link href="{{ v2_asset('assets/css/book-v2.css') }}" rel="stylesheet">@endif
 @endsection
 
 @section('content')
@@ -442,7 +445,7 @@
 			<div class="hv2-head hv2-head--split">
 				<div>
 					<span class="hv2-eyebrow" data-reveal="up">Our Clients</span>
-					@if(in_array($sv2Page->slug, ['elevator-advertising', 'influencer-marketing', 'cost-per-lead'], true))
+					@if(in_array($sv2Page->slug, ['elevator-advertising', 'influencer-marketing', 'cost-per-lead', 'digital-advertising'], true))
 						<h2 class="hv2-display hv2-h2" data-split>Brands We <span class="hv2-outline">Work With</span></h2>
 					@else
 						<h2 class="hv2-display hv2-h2" data-split>Brands we <span class="hv2-outline">work with</span></h2>
@@ -601,4 +604,5 @@
 	{{-- service-v2.js must run before home-v2.js: it tags the legacy content for the reveal engine --}}
 	<script src="{{ v2_asset('assets/js/service-v2.js') }}" defer></script>
 	<script src="{{ v2_asset('assets/js/home-v2.js') }}" defer></script>
+	@if($sv2Book)<script src="{{ v2_asset('assets/js/book-v2.js') }}" defer></script>@endif
 @endsection

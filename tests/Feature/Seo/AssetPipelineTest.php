@@ -564,6 +564,7 @@ class AssetPipelineTest extends TestCase
         $this->assertStringContainsString('for (var n = set.length; n < 8; n += set.length)', $js);
         $this->assertStringContainsString("copy.setAttribute('aria-hidden', 'true')", $js);
         $this->assertStringContainsString('i = i % slidesN;', $js);
+        $this->assertStringContainsString("$$('h3', copy).forEach", $js, 'repeated cards do not repeat the H3 titles');
         $this->assertMatchesRegularExpression("#cs\.classList\.add\('is-swiper'\);\s+csFill\(\);#", $js, 'copies are made only when Swiper is used');
     }
 

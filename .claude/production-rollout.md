@@ -52,7 +52,8 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 25 | [`/digital-advertising/ott-advertising`](https://datamysite.com/digital-advertising/ott-advertising) | 12 / `ott-advertising` | Done (2026-12-10; exact metadata/H1/headings/copy, platform cards, cost section, eight FAQs and schema; UX follow-up adds a four-card initial service grid with native See More/See Less, four impact cards and compact cost spacing; follow-up `4625024` gives the cost section standard width and full-width copy). Local order now follows the Billboards reference: Brands after hero, OTT sections before Case Studies, then Reviews, FAQ, final CTA and Guides; content/meta unchanged. | Staging code `0c8a136` + `4625024` pushed; three UX rows updated by `section_key`, cache cleared, desktop/mobile layouts and disclosure states verified. Cost container and copy widths now match the rest of the page. Staging retains the prior OTT row order; no staging write was requested for this local layout pass. | **Content/meta live (2026-12-10; main `96b61a0`):** seven existing content rows synced, including the requested Blogs heading/order and exact hero encoding; platform and cost rows created; meta synced; Service row created inactive to prevent duplicate JSON-LD. Production cache purged. Live title/H1, sections, eight-question FAQPage, breadcrumbs and CSS verified. **Open:** the production-only Service snippet still says “OTT Advertising” / “Over-The-Top (OTT) Streaming Media Advertising”, provider “DataMySite”, and has no AED 15,000 offer. Update/remove that snippet in the authenticated admin panel, activate `service-schema`, purge and verify the requested Service JSON-LD. |
 | 26 | [`/influencer-marketing`](https://datamysite.com/influencer-marketing) | 5 / `influencer-marketing` | Done (2026-12-10; title, headings, copy, links, six FAQs, schema, three pinned guide cards, rolled-out section order, `fast_pages` + `clean_groups` + `quiet_marquee`) | Rows and meta synced 2026-12-10 and match local. **Open:** the 2027 rate guide post is missing (404), so two guide cards show | **Live (2026-12-10):** main `f96a64f`; 13 rows and the meta title synced, cache purged, title, H1, headings, one table and three guide cards checked. **Open:** snippet "Rating Schema - Influencer Marketing" still adds a second Service block; clear it in the admin panel |
 | 27 | [`/lead-generation/cost-per-lead`](https://datamysite.com/lead-generation/cost-per-lead) | 35 / `cost-per-lead` | Done (2026-12-10; title, headings, copy, industry table, channel cards, links, six FAQs, schema, three pinned guide cards, hub blocks) | **Done (2026-12-10):** code `6483df0` deployed; 11 rows updated and the `schema` row created by `section_key`, meta synced, cache cleared; all rows match local; title, H1, breadcrumb, one table, one Service / FAQPage / BreadcrumbList and three guide cards checked | **Live (2026-12-10):** main `f96a64f`; production rows matched the old staging rows before the write; 11 rows updated and the `schema` row created by `section_key`, meta synced, cache purged. Title, H1, breadcrumb, one table, four-column grids, one Service / FAQPage / BreadcrumbList and three guide cards checked |
-| 28 | [`/digital-advertising/elevator-advertising`](https://datamysite.com/digital-advertising/elevator-advertising) | 15 / `elevator-advertising` | **Done (2026-12-11):** exact metadata/H1/headings/copy, hero quote line, clients immediately after hero, redesigned four-service and six-spec card grids with the service image separate, continuous page background with tighter section spacing, restored dark review panel, seven-FAQ row, internal links, image alt text, pinned elevator guides, V2/quiet marquee config and combined Service/OfferCatalog/FAQPage/BreadcrumbList schema; legacy snippet cleared and case-study card titles converted to plain text; focused PHPUnit test passes | Pending: code and database rows/meta/snippet to sync to staging | Not live yet; production sync and cache purge pending user go-ahead |
+| 28 | [`/digital-advertising/elevator-advertising`](https://datamysite.com/digital-advertising/elevator-advertising) | 15 / `elevator-advertising` | **Done (2026-12-11):** exact metadata/H1/headings/copy, hero quote line, clients immediately after hero, redesigned four-service and six-spec card grids with the service image separate, continuous page background with tighter section spacing, restored dark review panel, seven-FAQ row, internal links, image alt text, pinned elevator guides, V2/quiet marquee config and combined Service/OfferCatalog/FAQPage/BreadcrumbList schema; legacy snippet cleared and case-study card titles converted to plain text; focused PHPUnit test passes | **Synced (2026-12-11):** code pushed by user; 11 existing rows updated and schema row created (14 total), meta synced, cache cleared; all section rows/meta match local and staging page returned HTTP 200. **Open:** staging `services.name` is still “Elevator Advertising”; changing it requires SQL, and no staging SQL access is configured here. | Not live yet; production sync and cache purge pending user go-ahead |
+| 29 | [`/digital-advertising`](https://datamysite.com/digital-advertising) | 2 / `digital-advertising` | **Done (2026-12-11):** owner brief applied (meta, headings, copy, six format cards, price table, process, 9 FAQs, schema). Not committed. | Not done (waiting for review) | Not done |
 
 **Influencer Marketing (owner brief prepared 2026-12-08):** on local, staging and production since 2026-12-10; push steps 1, 2 and 5 below are done, 3 (staging post) and 4 (production snippet) are open. Rows use the /outdoor-advertising blocks (price table, `sv2-explain` with the video, `sv2-agency` with `service-new/micro-influencer` photo, points list, four-step `sv2-process`, planner CTA; hero `sv2-hero-title-first`); wording unchanged. Order (by `sort_order`): hero, `clients` 30, rates/tiers 40, why-us 50, `case-studies` 60, campaign services + process 70, UAE rules 80, strategy call 90, reviews 100, FAQ 110, quote CTA 120, `blogs` 130. Table caption now says 2027 (not in the brief). Guide cards are pinned by slug in `ServiceController::influencerMarketing()`. `clean_groups` also removes the 3D pieces on the Nano / Micro / Macro pages.
 
@@ -200,6 +201,8 @@ mpp\htdocs\datamysite-release-backup\2026-12-04-prod-pr-ux\` (that PC only). Pag
 **Roll back a page:** restore from the backup or the row revisions (`GET /api/v1/service-sections/{id}/revisions`, then restore), hide the newly created rows, re-activate the hidden ones, restore meta and snippets, purge.
 
 ## 1. Outdoor Advertising (hub): `/outdoor-advertising`
+
+**Pending (2026-12-11, local only; not on staging or production): open-book process block.** Push the code first (`public/assets/css/book-v2*`, `public/assets/js/book-v2*`, `public/assets/min-manifest.json`, `resources/views/web/services-v2/page.blade.php`), then update the one row `how-we-run-your-outdoor-campaign` from the local database (copy unchanged, new markup with `data-sv2-book`), purge the cache and check on a phone and a desktop: the section holds on screen, scrolling turns the pages both ways, four steps read in order. The row without the code shows an unstyled list, so never publish it first. Roll back: restore the row revision.
 
 Service 1 (`outdoor-advertising`). URL and canonical unchanged. Newest production row edit on 2026-11-27: `2026-11-25T10:31:41+00:00`.
 
@@ -1013,6 +1016,43 @@ Service id 21 (same id on local and staging; row ids 366-375 identical on both).
 
 **Open items:** none for these page changes.
 
+## 29. Digital Advertising hub: `/digital-advertising` (2026-12-11, local only)
+
+Service id 2, slug `digital-advertising` (`services.name` unchanged). URL and canonical unchanged.
+
+**Meta** (`meta_tags`): title `Digital Advertising Dubai & UAE: OTT, DOOH & Screen Ads`; description `Digital advertising in Dubai and the UAE: OTT, DOOH, unipole, elevator, hotel and petrol station screens. Approx rates and a costed plan in 60 minutes.`; keywords empty.
+
+**Rows** (match by `section_key`):
+
+| area | sort | key | type | On production |
+|---|---|---|---|---|
+| main | 20 | `hero` | hero | Update |
+| main | 24 | `da-explained` | content | Create |
+| main | 26 | `clients` | include | Update (sort only) |
+| main | 28 | `da-agency` | content | Create |
+| main | 30 | `da-solutions` | content | Create |
+| main | 32 | `da-choose` | content | Create |
+| main | 34 | `da-locations` | content | Create |
+| main | 36 | `da-campaigns` | content | Create |
+| main | 38 | `da-prices` | content | Create |
+| main | 40 | `da-process` | content | Create |
+| main | 42 | `blogs` | blogs | Update |
+| main | 44 | `what-our-clients-say` | content | Update |
+| main | 46 | `faq` | faq | Update |
+| main | 48 | `digital-advertising-quote-cta` | content | Update |
+| after_main | 60 | `da-service-schema` | script | Create |
+
+**Hide** (`is_active=0`): `digital-advertising-guides`, `about-digital-advertising`, `case-studies`, `our-digital-advertising-services-where-visibility-meets-conv`, `dubai-digital-advertising-what-each-format-does`, `why-choose-our-digital-advertising-services-in-dubai`, `scripts` (printed the old Service JSON-LD through `local-schema`).
+
+**Other data:** in blog `how-digital-advertising-drives-local-business-success-in-dubai-uae` the sentence "Digital ads in the UAE market continue to expand..." now reads "The market for [digital advertising in the UAE](/digital-advertising) continues to expand..."; the em dash in the `short_description` of the three guide posts (926, 910, 909 locally; match by slug) became a colon. No admin snippet exists for this URL.
+
+**Code and files (deploy before the rows):** `config/v2.php` `fast_pages`; `services-v2/page.blade.php` (title-case "Brands We Work With"); `home-v2.js` + `.min` + `min-manifest.json` (repeated case-study cards no longer repeat H3s); six `public/assets/img/service-new/*-w720.webp`; tests `DigitalAdvertisingPageTest`.
+
+**Open items**
+- "How to Choose" says a unipole costs AED 0.30 per impression; at AED 150,000 a month and 500,000 daily impressions it is about AED 0.01. Kept as written on the owner's choice.
+- This page says digital unipoles from AED 60,000; `/outdoor-advertising` says 70,000.
+- The brief's "[Add Google reviews.]" needs real review text. The shared reviews are shown, the digital campaign one first.
+- Guide cards are the latest three posts of category 2 (not pinned), so they change when a new post is published.
 ## Release 7: Shared reviews, final CTAs, SEO, Khaleej Times, and Transit Media (2026-12-08)
 
 - **Code:** fast-forward merged `origin/staging` into `main` at `76e9729`, then pushed `origin/main`. The updated service CSS and the SEO page assets are served on production.

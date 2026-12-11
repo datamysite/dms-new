@@ -559,6 +559,10 @@
           var copy = card.cloneNode(true);
           copy.setAttribute('aria-hidden', 'true');
           copy.setAttribute('tabindex', '-1');
+          /* the repeated cards must not repeat the headings: their screen-reader title becomes plain text */
+          $$('h3', copy).forEach(function (h) {
+            var p = document.createElement('p'); p.className = h.className; p.innerHTML = h.innerHTML; h.parentNode.replaceChild(p, h);
+          });
           $$('.hv2-media img', copy).forEach(function (img) {
             /* same placeholder handling as IMAGE PLACEHOLDERS (which ran before these copies existed) */
             var done = function () { img.parentNode.classList.add('is-loaded'); };

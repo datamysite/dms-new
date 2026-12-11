@@ -280,7 +280,7 @@ A standalone quote: `<section class="sv2-wrap-types sv2-cel"><div class="contain
 ```
 For a 2-column table, drop `sv2-compare sv2-cel` and `sv2-compare-table`. Prices are "approx." averages; say what changes the price.
 
-### 5.9 Process steps — ref `1 / how-we-run-your-outdoor-campaign` (4), `71 / ind-process` (5), `23 / how-we-sign-an-athlete` (6, 3 x 2), `7 / transit-process` (6 in one row)
+### 5.9 Process steps — ref `71 / ind-process` (5), `23 / how-we-sign-an-athlete` (6, 3 x 2), `7 / transit-process` (6 in one row)
 ```html
 <section class="hv2-section hv2-green hv2-process sv2-process" id="hv2-process">
   <div class="hv2-process-fx" aria-hidden="true"><span class="r1"></span><span class="r2"></span><span class="r3"></span></div>
@@ -307,6 +307,8 @@ For a 2-column table, drop `sv2-compare sv2-cel` and `sv2-compare-table`. Prices
 - `sv2-process--wide-foot` + `<p class="sv2-process-foot">` gives a full-width footnote.
 - Long step titles use `<h3 class="sv2-step-title">`.
 - `.hv2-process-fx` is hidden automatically on clean groups.
+- The hub (`1 / how-we-run-your-outdoor-campaign`) uses a different block since 2026-12-11: a scroll-driven open book
+  (`.sv2-book[data-sv2-book]`, `book-v2.css/js`). Do not copy it to other pages unless the owner asks.
 
 ### 5.10 Case-study slider — ref `30 / airline-case-studies` (copy the whole row unchanged, change the heading/lead)
 It is a `hv2-section hv2-dark hv2-cases sv2-pr-results` section that loops `v2_case_studies()`; the page's case studies are picked
