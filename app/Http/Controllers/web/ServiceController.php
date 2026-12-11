@@ -236,7 +236,15 @@ class ServiceController extends Controller
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'digital-advertising')->first();
             $data['subservice'] = Services::where('slug', 'elevator-advertising')->first();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '2')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', [
+                'elevator-advertising-cost-in-dubai-2026-rates-and-roi-guide',
+                'how-datamysite-turns-elevators-into-high-roi-ad-spaces-in-dubai',
+                'elevator-advertising-jbr-hotels-engage-tourists',
+            ])->with('author')->get()->sortBy(fn ($b) => array_search($b->slug, [
+                'elevator-advertising-cost-in-dubai-2026-rates-and-roi-guide',
+                'how-datamysite-turns-elevators-into-high-roi-ad-spaces-in-dubai',
+                'elevator-advertising-jbr-hotels-engage-tourists',
+            ]))->values();
 
             return view('web.services-new.master-service')->with($data);
         }
