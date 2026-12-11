@@ -1020,6 +1020,8 @@ Service id 21 (same id on local and staging; row ids 366-375 identical on both).
 
 **Staging 2026-12-11:** 9 rows created, 6 updated, 7 hidden; meta updated; blog 17 link and the card descriptions of posts 926, 910, 909 changed. Checked: 14 H2s in order, 9 FAQs, one FAQPage, one BreadcrumbList, 7 Service nodes, no em dash in the body, 121 image and link URLs with no failures. Production not touched.
 
+**Slider follow-up 2026-12-11 (local and staging):** `da-solutions` now uses the outdoor page's card slider (`sv2-formats` + `data-sv2-carousel`); row updated on both, staging cache cleared. The unused `.sv2-da-solutions` grid styles were removed from `service-v2.css` (commit `b951b24`).
+
 Service id 2, slug `digital-advertising` (`services.name` unchanged). URL and canonical unchanged.
 
 **Meta** (`meta_tags`): title `Digital Advertising Dubai & UAE: OTT, DOOH & Screen Ads`; description `Digital advertising in Dubai and the UAE: OTT, DOOH, unipole, elevator, hotel and petrol station screens. Approx rates and a costed plan in 60 minutes.`; keywords empty.
