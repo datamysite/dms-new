@@ -83,6 +83,23 @@ class OutdoorProcessBookTest extends TestCase
         $this->assertStringContainsString('.sv2 .sv2-legacy:has([data-sv2-book]) > section:not(.hv2-process) { background: #fff !important; }', $css, 'dark text was on the green row background');
     }
 
+    public function test_the_home_page_gets_the_book_with_its_own_copy(): void
+    {
+        $x = $this->xpath($this->html('/'));
+        $section = '//div[contains(@class,"sv2-legacy")]/section[@id="hv2-process"]';
+        $pages = $x->query($section . '//div[@data-sv2-book]//div[contains(@class,"sv2-bk-text")]');
+        $this->assertSame(4, $pages->length);
+        $this->assertSame('Brief and budget', trim($x->query('./h3', $pages->item(0))->item(0)->textContent));
+        $this->assertSame('Live reporting', trim($x->query('./h3', $pages->item(3))->item(0)->textContent));
+        $this->assertStringContainsString('assets/js/book-v2', $this->html('/'));
+
+        config(['v2.process_book' => false]);
+        $off = $this->html('/');
+        $this->assertStringContainsString('hv2-step hv2-step--4', $off);
+        $this->assertStringNotContainsString('book-v2', $off);
+        $this->assertStringNotContainsString('sv2-legacy', $off);
+    }
+
     public function test_the_switch_off_leaves_the_step_cards(): void
     {
         config(['v2.process_book' => false]);

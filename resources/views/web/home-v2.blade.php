@@ -31,6 +31,9 @@
 
 @section('addStyle')
 	<link href="{{ v2_asset('assets/css/home-v2.css') }}" rel="stylesheet">
+	{{-- scroll flow: card deck, sideways Services and Case studies --}}
+	<link href="{{ v2_asset('assets/css/home-motion-v2.css') }}" rel="stylesheet">
+	@if(config('v2.process_book'))<link href="{{ v2_asset('assets/css/book-v2.css') }}" rel="stylesheet">@endif
 @endsection
 
 @php
@@ -454,27 +457,16 @@
 	{{-- ===================================================================
 	     08 · PROCESS — animated timeline (travelling pulse, ripple badges, per-step icon motion)
 	==================================================================== --}}
-	<section class="hv2-section hv2-green hv2-process" id="hv2-process">
-		<div class="hv2-process-fx" aria-hidden="true"><span class="r1"></span><span class="r2"></span><span class="r3"></span></div>
-		<div class="hv2-container">
-			<div class="hv2-head">
-				<span class="hv2-eyebrow" data-reveal="up">Process</span>
-				<h2 class="hv2-display hv2-h2" data-split>How a campaign <span class="hv2-outline">comes together</span></h2>
-			</div>
-			<div class="hv2-steps" data-steps>
-				@for($l = 0; $l < count($hv2Steps) - 1; $l++)<span class="hv2-step-link" style="--i: {{ $l }}" aria-hidden="true"><i></i></span>@endfor
-				@foreach($hv2Steps as $k => $step)
-					<div class="hv2-step hv2-step--{{ $k + 1 }}" data-reveal="up" data-delay="{{ $k + 1 }}">
-						<span class="hv2-step-no hv2-display" aria-hidden="true">0{{ $k + 1 }}</span>
-						<div class="hv2-step-badge"><span>{{ $k + 1 }}</span><i class="bi {{ $step[2] }}"></i></div>
-						<h3>{{ $step[0] }}</h3>
-						<p>{{ $step[1] }}</p>
-						<span class="hv2-step-bar" aria-hidden="true"></span>
-					</div>
-				@endforeach
-			</div>
-		</div>
-	</section>
+	@php
+		/* open-book version (V2_PROCESS_BOOK): the wrapper is what holds the section while the pages turn */
+		$hv2Process = view('web.home-v2.process', ['hv2Steps' => $hv2Steps])->render();
+		$hv2Book = \App\Support\ProcessBook::apply($hv2Process, 'home-process', 'DataMySite');
+	@endphp
+	@if($hv2Book !== $hv2Process)
+		<div class="sv2"><div class="sv2-legacy">{!! $hv2Book !!}</div></div>
+	@else
+		{!! $hv2Process !!}
+	@endif
 
 	{{-- ===================================================================
 	     09 · TESTIMONIALS — looping auto-slide with controls. Interval = data-autoplay (ms).
@@ -748,5 +740,8 @@
 @endsection
 
 @section('addScript')
+	{{-- first: deferred scripts run in order, and home-v2.js must already see data-hscroll --}}
+	<script src="{{ v2_asset('assets/js/home-motion-v2.js') }}" defer></script>
 	<script src="{{ v2_asset('assets/js/home-v2.js') }}" defer></script>
+	@if(config('v2.process_book'))<script src="{{ v2_asset('assets/js/book-v2.js') }}" defer></script>@endif
 @endsection

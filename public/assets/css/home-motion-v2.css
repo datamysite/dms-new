@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HOME MOTION (/home-motion only), on top of home-v2.css; driven by home-motion-v2.js.
+   HOME MOTION (home page only), on top of home-v2.css; driven by home-motion-v2.js.
    Every rule hangs off .hmx-deck / .hmx-wide, which only that script sets, so without it (or with
    "reduce motion") this is the normal home page.
    ========================================================================== */
@@ -7,7 +7,7 @@
 /* == CARD DECK ============================================================= */
 /* overflow: clip, not hidden: a hidden section would be its own scroll container and break the pinning inside it */
 .hv2.hmx-deck > section { position: sticky; overflow: clip; }
-.hv2.hmx-deck > .hv2-bands { position: relative; }
+.hv2.hmx-deck > .hv2-bands, .hv2.hmx-deck > .sv2 { position: relative; }
 .hv2.hmx-deck > section:not(.hv2-hero) { border-radius: 36px 36px 0 0; box-shadow: 0 -30px 60px -24px rgba(0, 0, 0, .45); }
 /* real heights from the start: the pin positions are computed from them */
 .hv2.hmx-deck > .hv2-cv { content-visibility: visible; }

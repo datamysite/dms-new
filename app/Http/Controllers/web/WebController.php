@@ -35,11 +35,6 @@ class WebController extends Controller
         return view('web.home-v2')->with($data);
     }
 
-    // /home-motion: the home page with scroll effects (same data as the home page)
-    public function indexMotion(){
-        return view('web.home-motion-v2', $this->indexNew()->getData());
-    }
-
     // FAQ / Privacy / Terms V2 previews (same data as faq(), privacyPolicy(), termsCondition())
     public function faqNew(){
         $data['nav'] = 'faq';

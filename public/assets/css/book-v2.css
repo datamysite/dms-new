@@ -1,5 +1,5 @@
 /* Open-book process block, stored in a database section: .sv2-book[data-sv2-book] (driven by book-v2.js).
-   Loaded by web/services-v2/page.blade.php only on pages whose rows carry data-sv2-book.
+   Loaded by web/services-v2/page.blade.php on pages with a book, and by the home page (its wrapper carries .sv2 .sv2-legacy).
    Without JavaScript the spreads stack and every step stays readable.
    Art uses div / em / i only: the legacy dark-section rules repaint p, span, li and b white. */
 
@@ -35,7 +35,7 @@
 /* left page: step label, heading, coral rule, copy (the legacy rules are overridden with higher specificity) */
 .sv2 .sv2-legacy .sv2-book .sv2-bk-text::before { content: "Step " attr(data-no); order: -1; margin-bottom: 14px; font: 800 12px/1 var(--font-body); letter-spacing: .24em; text-transform: uppercase; color: var(--bk-coral-ink); }
 .sv2 .sv2-legacy .sv2-book .sv2-bk-badge { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 22px; border-radius: 16px; background: var(--bk-coral); color: #fff; font-size: 24px; order: -2; }
-.sv2 .sv2-legacy .sv2-book .sv2-bk-page h3 { margin: 0 0 18px !important; padding: 0; font-size: clamp(26px, 2.7vw, 38px) !important; line-height: 1.08 !important; color: var(--bk-ink) !important; }
+.sv2 .sv2-legacy .sv2-book .sv2-bk-page h3 { margin: 0 0 18px !important; padding: 0; font-weight: 800; font-size: clamp(26px, 2.7vw, 38px) !important; line-height: 1.08 !important; color: var(--bk-ink) !important; }
 .sv2 .sv2-legacy .sv2-book .sv2-bk-page h3::before { display: none; }
 .sv2 .sv2-legacy .sv2-book .sv2-bk-page h3::after { content: ""; display: block; width: 52px; height: 3px; margin-top: 18px; border-radius: 3px; background: var(--bk-coral); }
 .sv2 .sv2-legacy .sv2-book .sv2-bk-page p { margin: 0 !important; max-width: 46ch; font-size: 17px !important; line-height: 1.75 !important; color: var(--bk-ink) !important; }
@@ -175,7 +175,7 @@
   .sv2 .sv2-legacy .hv2-process.sv2-bk-host .hv2-head .hv2-lead { max-width: 90ch; margin-inline: auto; }
 }
 .sv2 .sv2-legacy .hv2-process.sv2-bk-host h2.hv2-h2 { margin: 0 !important; padding: 0; font-size: clamp(30px, min(3.4vw, 7vh), 52px) !important; line-height: 1.08 !important; }
-.sv2.sv2-bk-onscreen .hv2-top { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
+#hv2.sv2-bk-onscreen .hv2-top, .sv2.sv2-bk-onscreen .hv2-top { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
 .sv2 .sv2-bk-mark { display: block; height: 0; }
 
 /* the turning sheet: flap = back of the page, cast = its shadow on the page underneath */

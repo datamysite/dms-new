@@ -4,40 +4,27 @@ namespace Tests\Feature\Seo;
 
 use Tests\TestCase;
 
-/** /home-motion: preview of the home page with scroll effects. The live home must stay unchanged and the preview unindexed. */
+/** The home page scroll flow (home-motion-v2.*): card deck and sideways Services / Case studies. */
 class HomeMotionPageTest extends TestCase
 {
-    public function test_preview_page_loads_the_motion_css_on_top_of_the_home_page(): void
+    public function test_home_loads_the_motion_script_before_the_home_script(): void
     {
-        $html = $this->get('/home-motion')->assertOk()->getContent();
-
-        $this->assertStringContainsString('home-v2.', $html);
-        $this->assertStringContainsString('home-motion-v2.', $html);
-        $this->assertStringContainsString('id="hv2-hero"', $html);
-    }
-
-    public function test_live_home_does_not_load_the_motion_css(): void
-    {
-        $this->assertStringNotContainsString('home-motion-v2', $this->get('/')->assertOk()->getContent());
-    }
-
-    public function test_preview_page_is_noindex_on_the_live_host_and_the_home_is_not(): void
-    {
-        $robots = '<meta name="robots" content="noindex, nofollow">';
-
-        $this->assertSame(1, substr_count($this->get('https://datamysite.com/home-motion')->getContent(), $robots));
-        $this->assertStringNotContainsString($robots, $this->get('https://datamysite.com/')->getContent());
-    }
-
-    public function test_motion_script_runs_before_the_home_script(): void
-    {
-        $html = $this->get('/home-motion')->getContent();
+        $html = $this->get('/')->assertOk()->getContent();
         $motion = strpos($html, 'assets/js/home-motion-v2.');
-        $home = strpos($html, 'assets/js/home-v2.');
 
+        $this->assertStringContainsString('assets/css/home-motion-v2.', $html);
         $this->assertNotFalse($motion);
-        $this->assertGreaterThan($motion, $home, 'home-v2.js must see data-hscroll, so the motion script comes first');
-        $this->assertStringNotContainsString('home-motion-v2', $this->get('/')->getContent());
+        $this->assertGreaterThan($motion, strpos($html, 'assets/js/home-v2.'), 'home-v2.js must see data-hscroll, so the motion script comes first');
+    }
+
+    public function test_home_is_indexable_on_the_live_host(): void
+    {
+        $this->assertStringNotContainsString('content="noindex', $this->get('https://datamysite.com/')->getContent());
+    }
+
+    public function test_service_pages_do_not_load_the_home_scroll_flow(): void
+    {
+        $this->assertStringNotContainsString('home-motion-v2', $this->get('/seo-services')->assertOk()->getContent());
     }
 
     public function test_home_script_leaves_sideways_sections_alone_and_reduced_motion_is_respected(): void

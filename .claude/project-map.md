@@ -17,8 +17,7 @@ Read this before exploring. Stack, performance rules, asset build and staging li
 ### `routes/web.php` (namespace `App\Http\Controllers\web` unless noted)
 | URL | Handler → view |
 |---|---|
-| `/` | `WebController@indexNew` → `web.home-v2` |
-| `/home-motion` | `WebController@indexMotion` → `web.home-motion-v2` (extends `home-v2`; `js/home-motion-v2.js` + `css/home-motion-v2.css`: card-deck sections, Services (spin-in + coverflow) and Case studies (fan) move sideways; `home-v2.js` skips its carousel/card stack on `[data-hscroll]`; noindex preview; test `HomeMotionPageTest`) |
+| `/` | `WebController@indexNew` → `web.home-v2` (scroll flow: `js/home-motion-v2.js` + `css/home-motion-v2.css`, loaded before `home-v2.js`: card-deck sections; on large screens Services (spin-in + coverflow) and Case studies (fan) move sideways and `home-v2.js` skips its carousel/card stack on `[data-hscroll]`; off with reduce motion; test `HomeMotionPageTest`) |
 | `/services` | `WebController@servicesNew` → `web.services-landing-v2` |
 | `/faq`, `/about-us`, `/contact-us`, `/privacy-policy`, `/terms-conditions`, `/client-case-studies` | `WebController@{faq,about,contact,privacy,terms,caseStudies}New` → `web.<page>-v2` |
 | `/blogs`, `/blogs/{slug}` (category), `/tag/{slug}` | `BlogController@indexNew/categoryNew/tagsNew` → `web.blogs-v2` |
@@ -239,3 +238,4 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 - Earlier in the same stretch: blogs listing/detail redesign (sticky consultation form), chatbot hidden by default (`CHATBOT_ENABLED`), global-marketing images hidden on phones, hub-guides pseudo-element hidden on mobile, bullets fix in legacy sections.
 - Tests: `AssetPipelineTest` pins every one of these (modal, carousels, map, FAQ ids, shared helpers); `EnquiryValidationTest` covers `/enquiry/planner`; `LinksTest` exempts `/outdoor-advertising` from the "See All Blogs" rule.
 - **Purge AFTER the deploy**: staging/production cache the rendered HTML (LiteSpeed). A purge sent before the new code is live re-caches the OLD page (PageSpeed then reports the old numbers). Order: push → wait until the new file is served (check a `?v=` URL) → `POST /api/v1/admin/cache/purge` (or connector `purge_cache`) → run `MSYS_NO_PATHCONV=1 php artisan seo:pagespeed --base=staging --path=/x --fresh` (Git Bash needs MSYS_NO_PATHCONV) 2-3 times, ~60 s apart.
+- 2026-12-14 · the home page process section is `web/home-v2/process.blade.php`; with `V2_PROCESS_BOOK` on it shows as the book inside a `.sv2 > .sv2-legacy` wrapper, which `home-motion-v2.js` layers in the card deck without pinning it.

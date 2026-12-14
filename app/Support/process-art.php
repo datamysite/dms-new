@@ -12,6 +12,14 @@
  * A section that is not listed here keeps its step cards. No digits, prices, results or names of real people.
  */
 return [
+    /* the home page (resources/views/web/home-v2/process.blade.php; not a database row) */
+    'home-process' => [
+        ['form', 'Brief', ['Reach', 'Budget', 'Call', 'WhatsApp']],
+        ['items', 'Media plan', ['Formats', 'Sites', 'Channels', 'Dates'], 'Cost in AED'],
+        ['permit', 'Approvals', ['Creative', 'RTA', 'Municipality'], 'Permit'],
+        ['chart', 'Reporting', ['Proof of display', 'Leads', 'Clicks', 'Spend']],
+    ],
+
     'how-we-run-your-outdoor-campaign' => [
         ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Goal'], 'Costed plan'],
         ['calendar', 'Availability', ['Held', 'Booked']],

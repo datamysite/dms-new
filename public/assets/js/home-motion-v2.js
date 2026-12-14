@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HOME MOTION (/home-motion only): a different scroll flow on top of the home page.
+   HOME MOTION: the scroll flow of the home page.
    1. CARD DECK: every section scrolls through its own content, then stays put while the next one slides over it.
    2. SIDEWAYS (large screens): Services and Case studies hold the screen while scrolling moves their cards sideways,
       each with its own motion (Services: spin-in, then a 3D coverflow; Case studies: a fan with the middle card in focus).
@@ -53,7 +53,7 @@
   }
 
   /* == DECK UNITS ========================================================== */
-  var units = list(':scope > section, :scope > .hv2-bands', main).map(function (el, i) {
+  var units = list(':scope > section, :scope > .hv2-bands, :scope > .sv2', main)   /* .sv2: the open-book wrapper, a layer that never pins */.map(function (el, i) {
     el.style.zIndex = i + 1;
     var shade = null;
     if (el.tagName === 'SECTION') {
@@ -91,7 +91,7 @@
       y += parseFloat(window.getComputedStyle(u.el).marginTop) || 0;
       u.top = y;                 /* where the section would be without sticking */
       y += u.h;
-      if (u.el.classList.contains('hv2-bands')) return;
+      if (u.el.tagName !== 'SECTION') return;
       u.stick = Math.min(headerH, vh - u.h);   /* tall: pins when its end is reached; short: pins under the header */
       if (u.el.id === 'hv2-hero') u.stick = Math.min(0, vh - u.h);
       u.el.style.top = u.stick + 'px';
