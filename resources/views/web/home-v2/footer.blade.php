@@ -61,7 +61,7 @@
 			<ul>
 				{{-- only these services are listed in the footer (slug => label), in this order --}}
 				@php
-					$hsFootServices = ['website-development' => 'Website', 'event-marketing' => 'Events', 'sponsorships' => 'Sponsorships', 'creative-and-cgi-advertising' => 'Creatives', 'experiential-marketing' => 'Experiential', 'global-marketing' => 'Global'];
+					$hsFootServices = ['website-development' => 'Website', 'event-marketing' => 'Events', 'sponsorships' => 'Sponsorships', 'creative-and-cgi-advertising' => 'Creatives', 'experiential-marketing' => 'Experiential', 'global-marketing' => 'Global', 'whatsapp-marketing' => 'WhatsApp'];
 					$hsBySlug = $header_services->keyBy('slug');
 				@endphp
 				@foreach($hsFootServices as $slug => $label)
@@ -130,7 +130,7 @@
 		<header class="hs-rv-head">
 			<div>
 				<span class="hs-rv-kicker">Google Reviews</span>
-				<h2 id="hs-rv-title">What our customers say</h2>
+				<p class="hs-rv-title" id="hs-rv-title">What our customers say</p>
 			</div>
 			<div class="hs-rv-score">
 				<span class="hs-g" aria-hidden="true"><b class="b">G</b><b class="r">o</b><b class="y">o</b><b class="b">g</b><b class="g">l</b><b class="r">e</b></span>

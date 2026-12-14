@@ -43,6 +43,10 @@ class RewrittenPagesPerfTest extends TestCase
         'cost-per-lead' => '/lead-generation/cost-per-lead',
         'digital-advertising' => '/digital-advertising',
         'seo-audit' => '/seo-services/seo-audit',
+        'whatsapp-marketing' => '/whatsapp-marketing',
+        'whatsapp-business-api' => '/whatsapp-marketing/whatsapp-business-api',
+        'creative-and-cgi-advertising' => '/creative-and-cgi-advertising',
+        'whatsapp-chatbot' => '/whatsapp-marketing/whatsapp-chatbot',
     ];
 
     public function test_every_rewritten_page_is_covered(): void

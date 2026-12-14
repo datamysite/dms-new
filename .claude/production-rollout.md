@@ -52,9 +52,13 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 25 | [`/digital-advertising/ott-advertising`](https://datamysite.com/digital-advertising/ott-advertising) | 12 / `ott-advertising` | Done (2026-12-10; exact metadata/H1/headings/copy, platform cards, cost section, eight FAQs and schema; UX follow-up adds a four-card initial service grid with native See More/See Less, four impact cards and compact cost spacing; follow-up `4625024` gives the cost section standard width and full-width copy). Local order now follows the Billboards reference: Brands after hero, OTT sections before Case Studies, then Reviews, FAQ, final CTA and Guides; content/meta unchanged. | Staging code `0c8a136` + `4625024` pushed; three UX rows updated by `section_key`, cache cleared, desktop/mobile layouts and disclosure states verified. Cost container and copy widths now match the rest of the page. Staging retains the prior OTT row order; no staging write was requested for this local layout pass. | **Content/meta live (2026-12-10; main `96b61a0`):** seven existing content rows synced, including the requested Blogs heading/order and exact hero encoding; platform and cost rows created; meta synced; Service row created inactive to prevent duplicate JSON-LD. Production cache purged. Live title/H1, sections, eight-question FAQPage, breadcrumbs and CSS verified. **Open:** the production-only Service snippet still says “OTT Advertising” / “Over-The-Top (OTT) Streaming Media Advertising”, provider “DataMySite”, and has no AED 15,000 offer. Update/remove that snippet in the authenticated admin panel, activate `service-schema`, purge and verify the requested Service JSON-LD. **2026-12-14 (brief re-checked):** content, meta and FAQ already match live; the Service snippet is still the only schema gap, and the H2 "Brands We Work With" code (`544b6de`) is on staging only, not on `main`. After the snippet is removed in admin, activate section 1845 and purge. **2026-12-14 LOCAL ONLY (DOOH layout; not on staging or production):** by `section_key` update `hero` (`sv2-hero-title-first`, kicker, quote line), `make-every-view-count-with-us` (`sv2-dooh-why` block), `ott-advertising-platforms` (card grid `sv2-wrap-grid--5`); activate `brands-we-work-with` at sort 21 and hide `clients`. No CSS change; copy unchanged apart from the hero quote line. **Redesign 2026-12-14 (LOCAL ONLY, supersedes the card grid above):** deploy `service-v2.css`/`.min.css`/manifest first, then update by `section_key`: `ott-advertising-platforms` (`sv2-ott-lineup`), `beyond-basic-advertising-what-we-do-to-grow-your-brand` (`sv2-ott-scope`, See More removed), `the-impact-of-ott-advertisement` (`sv2-ott-results`), `ott-advertising-costs-uae` (`sv2-ott-rate`), `why-choose-datamysite-for-ott-advertising` (class `sv2-ott-why`). The old `.sv2-ott-includes*`/`-impact*`/`-cost` CSS can be deleted once staging and live rows are updated. **Staging DB 2026-12-14:** all OTT layout rows and sort order above synced from local by `section_key` (the "LOCAL ONLY" notes now apply to production only); staging needs the redesign CSS push before the four new sections are styled. **Production DB 2026-12-14: DONE.** CSS deployed; OTT layout rows and sort order synced from local by section_key (brands-we-work-with created as id 1857, clients hidden); this replaces the earlier "production only / LOCAL ONLY" notes. Page purged and checked live. Still pending: remove the old OTT snippet in admin, then activate service-schema section 1845 and purge. |
 | 26 | [`/influencer-marketing`](https://datamysite.com/influencer-marketing) | 5 / `influencer-marketing` | Done (2026-12-10; title, headings, copy, links, six FAQs, schema, three pinned guide cards, rolled-out section order, `fast_pages` + `clean_groups` + `quiet_marquee`) | Rows and meta synced 2026-12-10 and match local. **Open:** the 2027 rate guide post is missing (404), so two guide cards show | **Live (2026-12-10):** main `f96a64f`; 13 rows and the meta title synced, cache purged, title, H1, headings, one table and three guide cards checked. **Open:** snippet "Rating Schema - Influencer Marketing" still adds a second Service block; clear it in the admin panel |
 | 27 | [`/lead-generation/cost-per-lead`](https://datamysite.com/lead-generation/cost-per-lead) | 35 / `cost-per-lead` | Done (2026-12-10; title, headings, copy, industry table, channel cards, links, six FAQs, schema, three pinned guide cards, hub blocks) | **Done (2026-12-10):** code `6483df0` deployed; 11 rows updated and the `schema` row created by `section_key`, meta synced, cache cleared; all rows match local; title, H1, breadcrumb, one table, one Service / FAQPage / BreadcrumbList and three guide cards checked | **Live (2026-12-10):** main `f96a64f`; production rows matched the old staging rows before the write; 11 rows updated and the `schema` row created by `section_key`, meta synced, cache purged. Title, H1, breadcrumb, one table, four-column grids, one Service / FAQPage / BreadcrumbList and three guide cards checked |
-| 28 | [`/digital-advertising/elevator-advertising`](https://datamysite.com/digital-advertising/elevator-advertising) | 15 / `elevator-advertising` | **Done (2026-12-11):** exact metadata/H1/headings/copy, hero quote line, clients immediately after hero, redesigned four-service and six-spec card grids with the service image separate, continuous page background with tighter section spacing, restored dark review panel, seven-FAQ row, internal links, image alt text, pinned elevator guides, V2/quiet marquee config and combined Service/OfferCatalog/FAQPage/BreadcrumbList schema; legacy snippet cleared and case-study card titles converted to plain text; focused PHPUnit test passes | **Synced (2026-12-11):** code pushed by user; 11 existing rows updated and schema row created (14 total), meta synced, cache cleared; all section rows/meta match local and staging page returned HTTP 200. **Open:** staging `services.name` is still “Elevator Advertising”; changing it requires SQL, and no staging SQL access is configured here. | Not live yet; production sync and cache purge pending user go-ahead |
+| 28 | [`/digital-advertising/elevator-advertising`](https://datamysite.com/digital-advertising/elevator-advertising) | 15 / `elevator-advertising` | **Done (2026-12-11):** exact metadata/H1/headings/copy, hero quote line, clients immediately after hero, redesigned four-service and six-spec card grids with the service image separate, continuous page background with tighter section spacing, restored dark review panel, seven-FAQ row, internal links, image alt text, pinned elevator guides, V2/quiet marquee config and combined Service/OfferCatalog/FAQPage/BreadcrumbList schema; legacy snippet cleared and case-study card titles converted to plain text; focused PHPUnit test passes | **Synced (2026-12-11):** code pushed by user; 11 existing rows updated and schema row created (14 total), meta synced, cache cleared; all section rows/meta match local and staging page returned HTTP 200. **Open:** staging `services.name` is still “Elevator Advertising”; changing it requires SQL, and no staging SQL access is configured here. | **Live** (seen 2026-12-14: new content). **Open:** the old admin snippet still publishes "Elevator Advertising" and a 4-question FAQPage (page shows 7); see "SEO QA fixes (2026-12-14)" |
 | 29 | [`/digital-advertising`](https://datamysite.com/digital-advertising) | 2 / `digital-advertising` | **Done (2026-12-11):** owner brief applied (meta, headings, copy, six format cards, price table, process, 9 FAQs, schema). Committed in `4360a18`. | **Done (2026-12-11):** code `4360a18`; rows, meta and blog text copied by `section_key` / slug; cache cleared; page checked | **Done (2026-12-11):** code `ca2b14f`; rows, meta and blog text copied; cache purged; page checked. Brands row under the hero + link hover fix done too (`1acdaf7`) |
-| 30 | [`/seo-services/seo-audit`](https://datamysite.com/seo-services/seo-audit) | 119 / `seo-audit` | **Done (2026-12-14):** SEO team brief of 9 December + hub design; tests in `SeoAuditPageTest` | Not yet | Not yet |
+| 30 | [`/seo-services/seo-audit`](https://datamysite.com/seo-services/seo-audit) | 119 / `seo-audit` | **Done (2026-12-14):** SEO team brief of 9 December + hub design; tests in `SeoAuditPageTest` | **Done** (2026-12-14, verified) | **Done** (2026-12-14, verified) |
+| 31 | [`/whatsapp-marketing`](https://datamysite.com/whatsapp-marketing) | new service / `whatsapp-marketing` | **Done (2026-12-14):** content brief, new page; tests in `WhatsappMarketingPageTest` | Not yet (needs the SQL first) | Not yet. **Held:** unconfirmed figures (section 31) |
+| 32 | [`/creative-and-cgi-advertising`](https://datamysite.com/creative-and-cgi-advertising) | 10 / `creative-and-cgi-advertising` | **Done (2026-12-14):** CGI brief (meta, headings, copy, 8 FAQs, links, schema), V2 rows; `CgiAdvertisingPageTest` | Not yet (needs commit + push first) | Not yet (confirm figures first, section 32) |
+| 33 | [`/whatsapp-marketing/whatsapp-business-api`](https://datamysite.com/whatsapp-marketing/whatsapp-business-api) | new sub-service / `whatsapp-business-api` | **Done (2026-12-14):** content brief, new page; `WhatsappBusinessApiPageTest` | Not yet (needs both SQL files) | Not yet (hub first) |
+| 34 | [`/whatsapp-marketing/whatsapp-chatbot`](https://datamysite.com/whatsapp-marketing/whatsapp-chatbot) | new sub-service / `whatsapp-chatbot` | **Done (2026-12-14):** content brief, new page; `WhatsappChatbotPageTest` | Not yet (needs both SQL files) | Not yet. **Held:** unconfirmed case study figures (section 34) |
 
 **Influencer Marketing (owner brief prepared 2026-12-08):** on local, staging and production since 2026-12-10; push steps 1, 2 and 5 below are done, 3 (staging post) and 4 (production snippet) are open. Rows use the /outdoor-advertising blocks (price table, `sv2-explain` with the video, `sv2-agency` with `service-new/micro-influencer` photo, points list, four-step `sv2-process`, planner CTA; hero `sv2-hero-title-first`); wording unchanged. Order (by `sort_order`): hero, `clients` 30, rates/tiers 40, why-us 50, `case-studies` 60, campaign services + process 70, UAE rules 80, strategy call 90, reviews 100, FAQ 110, quote CTA 120, `blogs` 130. Table caption now says 2027 (not in the brief). Guide cards are pinned by slug in `ServiceController::influencerMarketing()`. `clean_groups` also removes the 3D pieces on the Nano / Micro / Macro pages.
 
@@ -113,11 +117,11 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 - The sitewide Organization block is missing on the hub (staging and live) and on live Flyers. Likely cause: a snippet with a nested `"@type":"Organization"` (provider) makes the template skip it (`v2_snippet_has`).
 
 **Still pending on production (state on 2026-12-01)**
-- [ ] Hub schema, updated by the owner (checked 2026-12-01): live and staging now publish a 10-question FAQPage, replacing the 5 old questions. 9 match the page; **the cost answer does not.** Schema: AED 15,000-150,000, lamp post route 30,000, highway unipole 100,000. Page: lamp post route 10,000, secondary unipole 12,000, premium Sheikh Zayed Road unipole 80,000. No database row holds this schema (probably admin snippet #12; not readable through the API). Its OfferCatalog text was not reviewed.
-- [ ] Snippet #63: delete (Billboards publishes the 4 old questions; the page shows 10).
+- [x] Hub schema cost answer: the old figures are gone from live (checked 2026-12-14). Earlier note (2026-12-01): live and staging now publish a 10-question FAQPage, replacing the 5 old questions. 9 match the page; **the cost answer does not.** Schema: AED 15,000-150,000, lamp post route 30,000, highway unipole 100,000. Page: lamp post route 10,000, secondary unipole 12,000, premium Sheikh Zayed Road unipole 80,000. No database row holds this schema (probably admin snippet #12; not readable through the API). Its OfferCatalog text was not reviewed.
+- [x] Snippet #63: done (live shows one FAQPage with 10 questions, checked 2026-12-14).
 - [ ] Snippet #24: rename the service to "Billboard Advertising Dubai" (still "Billboard Advertising Company in Dubai").
 - [ ] Snippet #25: delete (Flyers has two Service blocks).
-- [ ] `services.name` of id 16 is still "Billboards Advertising" (should be "Billboard Advertising").
+- [x] `services.name` of id 16 is "Billboard Advertising" on production (checked 2026-12-14).
 - [ ] Copy the 11 blog WebP files listed in sections 7 and 8 to `public/storage/blogs/` (all 404; cards use the originals).
 - [ ] Production `.env`: the API returns full error traces with server paths, so set `APP_DEBUG=false` and clear the cache.
 - [ ] Hub has two Service blocks even without the FAQ script: snippet #12 and the `scripts` row (`local-schema`, same as before the release). Decide which to keep.
@@ -152,8 +156,8 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 - [ ] Run the production brand SQL; then `/clear-cache`.
 - [ ] Staging brand SQL (`brand-rename-staging.sql.gz`).
 - [ ] Snippet #25: delete (Flyers still has two Service blocks). Snippet #24: still "Billboard Advertising Company in Dubai". Run the brand SQL first: it also updates `snippet_code`.
-- [ ] Hub schema: cost answer still says lamp post AED 30,000 and highway unipole AED 100,000; two Service blocks.
-- [ ] `services.name` of id 16 is still "Billboards Advertising" on production.
+- [ ] Hub schema: two Service blocks (the old cost figures are gone, checked 2026-12-14).
+- [x] `services.name` of id 16 is "Billboard Advertising" on production (checked 2026-12-14).
 - [ ] Blog WebP files of sections 7, 8 and 12 (sampled: still 404).
 - [ ] Production `.env`: `APP_DEBUG` still true (the API returned a full error trace with server paths). Set false and clear the cache.
 - Done since release 1: Billboards FAQ schema now has the 10 page questions (snippet #63 item).
@@ -183,6 +187,15 @@ mpp\htdocs\datamysite-release-backup\2026-12-04-prod-pr-ux\` (that PC only). Pag
 - Meta: only Dubai Airport upserted (staging values). Replaced on production: "Dubai Airport Advertising: DXB Screens, Lightboxes & Lounges" / "Advertise at Dubai International Airport (DXB) on arrival and departure screens, baggage hall lightboxes and lounge media. Reach travellers at every terminal." The other pages keep their production meta (Indian Airport already had a better one live: "Indian Airport Advertising from Dubai: Pan-India Media", 157-character description; local/staging still have the old weak one).
 - `purge_cache` for the six paths. Checked: rows staging = production by content hash on all six slugs (0 differences); live HTML: H1, H2 order, one FAQPage with the right count / Service / BreadcrumbList on the five sub pages, one quote modal, one table on Indian Airport, related links 200; `inspect_pages`: 200, no placeholders, no links to redirects.
 - **Still open:** `/transit-media` admin snippet "Rating Schema - Transit Media" (3-question FAQPage) still hides the page's 15-question FAQPage (see Release 5). Admin snippets of the five sub pages: none adds FAQPage/Service (one of each in the live HTML).
+
+## Status check (2026-12-14, evening; staging and live pages read, `main` = `staging` = `57843f9`)
+
+- **Not on staging or live:** CGI rebuild (both still show the old page); `/whatsapp-marketing`, `/whatsapp-marketing/whatsapp-business-api`, `/whatsapp-marketing/whatsapp-chatbot` (404); Khaleej "Brands We Work With" capitals. All uncommitted on the dev PC.
+- **Live admin panel:** old Service/FAQ snippets on OTT, DOOH and Elevator; snippet #24 (Billboards name); snippet #25 (two Service blocks on Flyers); two Service blocks on the outdoor hub.
+- **Old WhatsApp post** `/whatsapp-marketing-dubai-direct-messaging-that-works` still answers 200 (redirect it once the hub is live).
+- **Blog WebP files:** 6 sampled on live, all 404.
+- **Done since earlier notes:** snippet #63, `services.name` of id 16, outdoor hub cost figures, Influencer single Service block, OTT brands heading, Elevator content live.
+- **Not re-checked:** production `APP_DEBUG`, brand rename SQL, case-study tables on staging, staging `services.name` of Elevator.
 
 ## Release order
 
@@ -1121,8 +1134,134 @@ Service 119 (`seo-audit`, parent 38). URL, canonical, title and H1 unchanged. Ro
 
 **Deploy first:** `ServiceController::seoAudit()` (three pinned guides), `config/v2.php` (`fast_pages`, `quiet_marquee`), `public/assets/img/seo-audit/`. Also `public/assets/css/service-v2.css`, `service-v2.min.css` and the `service-v2.css` entry of `public/assets/min-manifest.json` (the `.sv2-au-*` card layouts the new rows use): without them the sections show unstyled. No JS change.
 
-**Also:** blog `ai-seo-dubai-business-rankings-2026` (id 798) prints the old `/seo-services/free-seo-audit` address as link text (href already correct): change the text to `/seo-services/seo-audit`. Fixed on local only. No other copy of the old address in staging or production blogs or service rows (checked 2026-12-14).
+**Also:** blog `ai-seo-dubai-business-rankings-2026` (id 798) prints the old `/seo-services/free-seo-audit` address as link text (href already correct): change the text to `/seo-services/seo-audit`. Fixed on local, staging and production. No other copy of the old address in staging or production blogs or service rows (checked 2026-12-14).
+
+**Rolled out 2026-12-14:** code in `57843f9` (staging and main); rows, meta and blog 798 applied to staging and production by `section_key`, then `POST /api/v1/admin/cache/purge` (needs `DMS_ADMIN_API_TOKEN`; without it the old meta stays cached for up to an hour).
+**Measured on live (3 runs):** mobile 97-98, LCP 1.8-2.1 s, TBT 0-40 ms, CLS 0-0.012, SI 3.3-3.6 s; desktop 99-100; accessibility, best practices and SEO 100.
 
 **Prices (owner rule):** every price in the copy reads "approx. AED …" (hero, price table, FAQ and its schema, small-business block). JSON-LD offer prices stay plain numbers.
 
 **Open (SEO team):** the hero says "Full audit in 3 to 5 working days"; the price table and "How long does an audit take?" still say 5 and 10 working days (20 for 5,000+ pages).
+
+## 31. WhatsApp Marketing (new page): `/whatsapp-marketing`
+
+Built 2026-12-14 from the content brief. Local only so far. UX redesigned the same day (owner: modern, no two sections alike): each section has its own layout under `.sv2-wa-*` in `service-v2.css` (glass stat tiles on a dark banner, data rows, services card slider, three per view, campaign chat window driven by radio buttons, plan vs plan, the shared book-flip process, checklist + "won't do" panel, hairline grid, big figures; final CTA is the shared band). The current rows are the ones in the **local database**; copy them from there by `section_key`.
+
+**Do not push to production until the owner confirms or replaces these** (on the page exactly as the brief wrote them):
+- Counters (`wa-stats`, brief says "all placeholder"): 150+ campaigns, 2M+ messages, 60+ brands, 60 minutes.
+- DataMySite Marketing fees (`wa-cost`, brief says "DMS to confirm"): platform AED 400 a month, setup AED 2,500, management AED 4,000 a month.
+- Campaign results (`wa-results`): 1,200 enquiries in 6 weeks; 38% reply rate; no-shows down 30%.
+
+**Order on each server:**
+1. Deploy the code: `routes/web.php`, `ServiceController::whatsappMarketing()`, `config/v2.php` (`fast_pages`, `clean_groups`, `quiet_marquee`), `app/Support/process-art.php` (the `wa-process` book drawings; needs `V2_PROCESS_BOOK=true`, already set on both servers), footer link, `service-v2.css` (+ `.min`, manifest), `public/assets/img/whatsapp-marketing/`, `public/assets/img/service-new/whatsapp-marketing*`.
+2. Run `database/sql/whatsapp_marketing_service.sql` (the `services` row; no API can create it). Without it the URL answers 404.
+3. Create the rows by `section_key` (20, listed below) and the meta for `https://datamysite.com/whatsapp-marketing` (title "WhatsApp Marketing Agency in Dubai | Campaigns and API Setup", description from the brief).
+4. Add the hub link to blogs 895, 573, 579 (one paragraph after the first one; local done).
+5. Production only, once the page is live: 301 `/whatsapp-marketing-dubai-direct-messaging-that-works` -> `/whatsapp-marketing`, unpublish that post (so listings do not link to a redirect), rebuild the sitemap, purge the cache. Snippet #45 (FAQ of the old post) then does nothing and can be removed.
+
+| sort | section_key | type | On staging / production |
+|---|---|---|---|
+| 10 (head) | `styles` | style | create |
+| 20 | `hero` | hero | create |
+| 22 | `brands-we-work-with` | content | create |
+| 24-46 | `wa-stats`, `wa-what-we-do`, `wa-why-uae`, `wa-services`, `wa-campaigns`, `wa-app-or-api`, `wa-process`, `wa-rules`, `wa-cost`, `wa-industries`, `wa-results`, `wa-why-dms` (even numbers) | content | create |
+| 50 | `wa-faqs` (10 questions) | faq | create |
+| 51 | `what-our-clients-say` (copy of the shared reviews row) | content | create |
+| 52 | `wa-guides` | content | create |
+| 54 | `wa-quote-cta` (shared final CTA band, last on the page) | content | create |
+| 60 (after_main) | `wa-service-schema` | script | create |
+
+**Changed from the brief (owner rules):** no hero buttons (quote line instead); app vs API as two cards (one table per page); client logo row after the hero; "DMS" written as "DataMySite Marketing"; blog cards are a static row (images in `public/assets/img/whatsapp-marketing/`).
+
+**Open:**
+- `/whatsapp-marketing/whatsapp-business-api` is built locally (section 33). `/whatsapp-marketing/whatsapp-chatbot` is built locally (section 34): push it with the hub, or this link answers 404.
+- Blog 895, linked as the "full pricing guide", says about AED 0.14 per marketing message and AED 199-1,400 platform fees; the page says AED 0.21 and AED 400.
+- Meta rates and UAE statistics are as supplied in the brief, not independently checked.
+- Hero photo is a stand-in (social media marketing photo); card pictures are drawn mockups.
+
+## 32. CGI Advertising: `/creative-and-cgi-advertising` (2026-12-14, LOCAL ONLY)
+
+**Order on each server:** deploy the files first, then apply rows and meta by `section_key`, then clear/purge the cache.
+
+**Files:** `config/v2.php` (`fast_pages`, `clean_groups`, `quiet_marquee`; `clean_groups` also cleans `/creative`), `ServiceController::cgiAdvertising()` (four pinned guides), `web/services-v2/page.blade.php` (breadcrumb "CGI Advertising in Dubai", watermark "CGI Advertising", guide-card pictures from `assets/img/guides/`), `home-v2/footer.blade.php` + `home-v2-shell.css` (reviews popup title is a `<p>`, all pages), `service-v2.css` (`.sv2-cgi-*`), `app/Support/process-art.php` (`cgi-process` flip-book drawings; needs `V2_PROCESS_BOOK=true`, without it the step cards show), both `.min.css` + `min-manifest.json`, `public/assets/img/guides/` (4), `public/assets/img/video/OG0RXZzPrqA.jpg/.webp`.
+
+| sort | section_key | type | On staging / production |
+|---|---|---|---|
+| 20 | `hero` | hero | update (no video, no old form) |
+| 22 | `brands-we-work-with` | content | create |
+| 24-38 | `cgi-explained`, `cgi-studio`, `cgi-formats`, `cgi-channels`, `cgi-case-studies`, `cgi-costs`, `cgi-process` (36), `cgi-mid-cta` (37), `cgi-compare` | content | create |
+| 40 | `blogs` | blogs | update (title, order) |
+| 42 | `what-our-clients-say` | content | update (Omar, Faisal first; em dashes shown as commas) |
+| 44 | `faq` (8 questions) | faq | update |
+| 46 | `creative-and-cgi-advertising-quote-cta` | content | update |
+| 60 (after_main) | `schema` (Service only; FAQPage and BreadcrumbList come from the template) | script | update |
+
+**Hide (`is_active=0`):** `why-choose-creative-and-cgi-advertising-dubai`, `clients`, `case-studies`, `benefits-of-creative-and-cgi-advertising-dubai`, `how-datamysite-leads-in-creative-and-cgi-advertising-dubai`, `cgi-costs-and-fooh`, `scripts` (old second Service schema).
+
+**Meta** (`https://datamysite.com/creative-and-cgi-advertising`): title "CGI Advertising Dubai: CGI and FOOH Ads, Costs and Examples"; description "CGI ads and FOOH campaigns in Dubai from approx. AED 25,000. 3D product visuals, CGI animation and launch films, with clear costs, timelines and examples."; keywords empty (check the API really clears them).
+
+**Before production:**
+- Confirm with the brief's author: "20+ CGI and FOOH projects"; the starting prices AED 40,000 / 50,000 / 60,000; the costs byline still says rates were checked on 10 November 2026, before these three prices existed.
+- FAQ "Do we own the CGI ad and the 3D models?": the answer covers usage rights only.
+- No review mentions CGI work; replace when one exists.
+- Check the live page for an admin snippet adding a second Service / FAQPage block.
+
+## 33. WhatsApp Business API (new page): `/whatsapp-marketing/whatsapp-business-api` (2026-12-14, LOCAL ONLY)
+
+Child of the hub (section 31): push the hub first, or the breadcrumb and fee links 404. Rows are in the **local database**; copy them by `section_key`. Uses the hub's `.sv2-wa-*` blocks plus new ones at the end of `service-v2.css`.
+
+**Order on each server:**
+1. Deploy the code: `routes/web.php`, `ServiceController::whatsappBusinessApi()`, `config/v2.php` (`fast_pages`, `quiet_marquee`), `app/Support/process-art.php` (`api-process`), `service-v2.css` (+ `.min`, manifest), `public/assets/img/service-new/whatsapp-business-api*` (the section image is the hub's `whatsapp-marketing/api-setup-*`).
+2. Run `database/sql/whatsapp_marketing_service.sql`, then `database/sql/whatsapp_business_api_service.sql`.
+3. Create the rows and the meta for `https://datamysite.com/whatsapp-marketing/whatsapp-business-api` (title "WhatsApp Business API Provider in Dubai | Pricing and Setup", description from the brief).
+4. Clear/purge the cache and rebuild the sitemap.
+
+| sort | section_key | type | On staging / production |
+|---|---|---|---|
+| 10 (head), 20, 22 | `styles`, `hero`, `brands-we-work-with` | style, hero, content | create |
+| 24-40 | `api-facts`, `api-what-is`, `api-app-or-api`, `api-services`, `api-messaging`, `api-pricing`, `api-need`, `api-process`, `api-number` (even numbers) | content | create |
+| 44 | `api-results` | content | create **inactive** |
+| 46 | `api-why-dms` (holds the quote modal) | content | create |
+| 50, 51, 52, 54 | `api-faqs` (12), `what-our-clients-say`, `api-guides`, `api-quote-cta` | faq, content | create |
+| 60 (after_main) | `api-service-schema` | script | create |
+
+**Changed from the brief:** fees follow the hub (platform approx. AED 400, setup approx. AED 2,500; the brief said 500 / 2,000), so the clinic total is approx. AED 1,100 to 1,200; one table (Meta rates); no hero buttons; logo row after the hero; "DataMySite Marketing" for "DMS"; every price "approx."; final CTA band last; reviews slider added.
+
+**Open:**
+- `api-results` is off: the brief's figures are placeholders. Switch it on only when marketing confirms them.
+- `/whatsapp-marketing/whatsapp-chatbot` is linked: built locally (section 34), answers 404 on a server until pushed there.
+- "Keep Reading" has one card; add the two API blogs to `api-guides` when published.
+- Hero photo is a stand-in (copy of the hub's). Meta rates are as supplied, not independently checked.
+
+## 34. WhatsApp Chatbot (new page): `/whatsapp-marketing/whatsapp-chatbot` (2026-12-14, LOCAL ONLY)
+
+Child of the hub (section 31): push the hub and API pages first (styles, the shared `.sv2-wa-*` blocks, links). Rows are in the **local database**; copy them by `section_key`.
+
+**Order on each server:**
+1. Deploy the code: `routes/web.php`, `ServiceController::whatsappChatbot()`, `config/v2.php` (`fast_pages`, `quiet_marquee`), `app/Support/process-art.php` (`bot-process`), `service-v2.css` (+ `.min`, manifest; `.sv2-wa-bot*`), `public/assets/img/whatsapp-marketing/` (`bot-*`, `guide-seo-*`), `public/assets/img/service-new/whatsapp-chatbot*`. Do not commit `public/assets/img/_tmpbot/` (PNG sources of the mockups).
+2. Run `database/sql/whatsapp_marketing_service.sql`, then `database/sql/whatsapp_chatbot_service.sql`.
+3. Create the rows and the meta for `https://datamysite.com/whatsapp-marketing/whatsapp-chatbot` (title "WhatsApp Chatbot Dubai | AI Chatbot and Automation Services", description from the brief).
+4. Clear/purge the cache and rebuild the sitemap.
+
+| sort | section_key | type | On staging / production |
+|---|---|---|---|
+| 10 (head), 20, 22 | `styles`, `hero`, `brands-we-work-with` | style, hero, content | create |
+| 24-46 | `bot-stats`, `bot-what-is`, `bot-types`, `bot-automation`, `bot-industries`, `bot-handover`, `bot-languages`, `bot-connections`, `bot-process`, `bot-cost`, `bot-why` (holds the quote modal), `bot-results` (even numbers) | content | create |
+| 50, 51, 52, 54 | `bot-faqs` (12), `what-our-clients-say`, `bot-guides`, `bot-quote-cta` | faq, content | create |
+| 60 (after_main) | `bot-service-schema` | script | create |
+
+**Changed from the brief:** no hero buttons (quote line instead); logo row after the hero and reviews after the FAQ; final CTA band last (the brief puts it before the FAQ); flip book for the five steps; "DataMySite Marketing" for "DMS"; prices "approx." (the property budgets in the sample chat stay as written).
+
+**Open:**
+- **Held from production:** the three case study cards (`bot-results`) show the brief's placeholder figures on the page (owner: show as written). Confirm them, or set `bot-results` inactive.
+- Quote card has no photo; hero backdrop is a stand-in (copy of the hub's); industry pictures are drawn mockups.
+- The "pricing blog" card (`whatsapp-marketing-in-dubai-2026-costs-and-setup-guide`) quotes different figures from the hub page (section 31).
+- "Technical SEO Checklist" is taken to be `technical-seo-audit-checklist-dubai`.
+
+## SEO QA fixes (2026-12-14): local, staging, production
+
+- **Khaleej Times (22):** rows `hero`, `what-we-offer`, `benefits-of-hiring-a-khaleej-times-pr-agency-dubai`, `why-the-khaleej-times`, `khaleej-time-quote-cta` edited; new row `service-schema` ("Khaleej Times PR Coverage", `after_main`, sort 120); meta keywords emptied. Live: one Service, one FAQPage, no keywords tag. Meta title and description were already updated on staging and production. **Open:** heading "Brands We Work With": `khaleej-time` added to the slug list in `services-v2/page.blade.php` (local, 2026-12-14; not pushed).
+- **Elevator (28):** quotes around "view frequency" removed in `faq` and in the inactive row `elevator-advertising-schema`.
+- **Influencer (26):** post 422 `banner_alt` now says 2027 (local and production; staging has no such post). Live shows one Service block, so the snippet item above is done.
+- **Open, admin panel only (production):** remove the Service / FAQPage snippet for OTT, DOOH and Elevator, then set `is_active=true` on `service-schema` (OTT 1845, DOOH 1835) and `elevator-advertising-schema` (1856) and purge.
+- Old rows saved in `d:\xampp\htdocs\datamysite-release-backup\2026-12-14-qa\` (that PC only).

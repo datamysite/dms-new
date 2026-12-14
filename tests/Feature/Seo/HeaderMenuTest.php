@@ -15,7 +15,7 @@ class HeaderMenuTest extends TestCase
     use CrawlsPages;
 
     private const BAR = ['digital-marketing', 'outdoor-advertising', 'digital-advertising', 'influencer-marketing', 'seo-services', 'transit-media', 'celebrity-marketing', 'public-relations-pr-coverage', 'lead-generation', 'radio-advertising'];
-    private const FOOT = ['website-development', 'event-marketing', 'sponsorships', 'creative-and-cgi-advertising', 'experiential-marketing', 'global-marketing'];
+    private const FOOT = ['website-development', 'event-marketing', 'sponsorships', 'creative-and-cgi-advertising', 'experiential-marketing', 'global-marketing', 'whatsapp-marketing'];
 
     private function bar(string $html): string
     {

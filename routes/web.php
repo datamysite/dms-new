@@ -108,6 +108,10 @@ Route::namespace('App\Http\Controllers\web')->group(function(){
         });
 
 
+        Route::get('/whatsapp-marketing', 'ServiceController@whatsappMarketing');
+        Route::get('/whatsapp-marketing/whatsapp-business-api', 'ServiceController@whatsappBusinessApi');
+        Route::get('/whatsapp-marketing/whatsapp-chatbot', 'ServiceController@whatsappChatbot');
+
         Route::prefix('/digital-marketing')->group(function(){
 
             Route::get('/', 'ServiceController@digitalMarketing');

@@ -119,7 +119,7 @@
 	if (!empty($mainservice)) $sv2Crumbs[] = [$mainservice->name, $sv2CrumbUrl([$mainservice->slug])];
 	if (!empty($subservice)) $sv2Crumbs[] = [$service->name, $sv2CrumbUrl([optional($mainservice ?? null)->slug, $service->slug])];
 	/* the last crumb can read differently from the service name (menus and the form keep the stored name) */
-	$sv2Crumbs[] = [['cost-per-lead' => 'Cost Per Lead'][$sv2Page->slug] ?? $sv2Page->name, null];
+	$sv2Crumbs[] = [['cost-per-lead' => 'Cost Per Lead', 'creative-and-cgi-advertising' => 'CGI Advertising in Dubai'][$sv2Page->slug] ?? $sv2Page->name, null];
 	$sv2CrumbSchema = !$sv2All->contains(fn ($x) => stripos((string) $x->content, 'BreadcrumbList') !== false);
 	/* structured data this template adds itself — skipped when the page's own (database) sections already carry it */
 	/* ... and by the database snippets (table snippet_code) that production shows for this URL ($headSnippet / $bodySnippet) */
@@ -315,7 +315,7 @@
 
 @section('content')
 @if($sv2ServiceSchema)@include('partials.service-schema', ['page' => $sv2Page])@endif
-<main class="main hv2 sv2{{ $sv2Clean ? ' sv2-clean' : '' }}{{ $sv2QuietMq ? ' sv2-quiet-mq' : '' }}" id="hv2" data-sv2-group="{{ ($mainservice ?? $service)->slug }}" data-sv2-page="{{ $sv2Page->slug }}" data-sv2-name="{{ $sv2Page->name }}">
+<main class="main hv2 sv2{{ $sv2Clean ? ' sv2-clean' : '' }}{{ $sv2QuietMq ? ' sv2-quiet-mq' : '' }}" id="hv2" data-sv2-group="{{ ($mainservice ?? $service)->slug }}" data-sv2-page="{{ $sv2Page->slug }}" data-sv2-name="{{ $sv2Page->slug === 'creative-and-cgi-advertising' ? 'CGI Advertising' : $sv2Page->name }}">
 
 	<div class="hv2-progress" aria-hidden="true"><span></span></div>
 	<div class="hv2-cursor" aria-hidden="true"><span class="hv2-cursor-dot"></span><span class="hv2-cursor-ring"></span></div>
@@ -445,7 +445,7 @@
 			<div class="hv2-head hv2-head--split">
 				<div>
 					<span class="hv2-eyebrow" data-reveal="up">Our Clients</span>
-					@if(in_array($sv2Page->slug, ['elevator-advertising', 'influencer-marketing', 'cost-per-lead', 'digital-advertising', 'ott-advertising'], true))
+					@if(in_array($sv2Page->slug, ['elevator-advertising', 'influencer-marketing', 'cost-per-lead', 'digital-advertising', 'ott-advertising', 'khaleej-time'], true))
 						<h2 class="hv2-display hv2-h2" data-split>Brands We <span class="hv2-outline">Work With</span></h2>
 					@else
 						<h2 class="hv2-display hv2-h2" data-split>Brands we <span class="hv2-outline">work with</span></h2>
@@ -529,7 +529,9 @@
 							<a href="{{ route('blogs.detail', [$val->slug]) }}" class="hv2-blog" data-reveal="up" data-delay="{{ $loop->index + 1 }}" data-distort>
 								<div class="hv2-media hv2-media--blog">
 									{{-- a post without a banner shows the page's own photo instead of a broken image --}}
-									@php $sv2BlogPic = $val->banner ? 'public/storage/blogs/' . $val->banner : 'public/assets/img/service-new/' . $sv2Page->slug . '.webp'; @endphp
+									@php $sv2BlogPic = $val->banner ? 'public/storage/blogs/' . $val->banner : 'public/assets/img/service-new/' . $sv2Page->slug . '.webp';
+									/* an optimised card picture kept in git wins over the upload (uploads differ per server and are full size) */
+									if (is_file(public_path('assets/img/guides/' . $val->slug . '.webp'))) $sv2BlogPic = 'public/assets/img/guides/' . $val->slug . '.webp'; @endphp
 									<img {!! v2_img($sv2BlogPic, '(max-width: 640px) 92vw, 31vw', URL::to($sv2BlogPic)) !!} alt="{{ $val->banner_alt ?: $val->heading }}" loading="lazy">
 								</div>
 								{{-- same tags/text as the live card: h6 title, short description, "by Author - Date" --}}

@@ -20,6 +20,32 @@ return [
         ['chart', 'Reporting', ['Proof of display', 'Leads', 'Clicks', 'Spend']],
     ],
 
+    'wa-process' => [
+        ['form', 'Plan', ['Goal', 'Audience', 'Messages']],
+        ['permit', 'Templates', ['English', 'Arabic'], 'Approval'],
+        ['pitch', 'Launch', ['Replies', 'Chatbot']],
+        ['chart', 'Report', ['Deliveries', 'Replies', 'Enquiries', 'Sales']],
+    ],
+    'api-process' => [
+        ['form', 'Discovery call', ['WhatsApp', 'Reply', 'Systems', 'Documents']],
+        ['permit', 'Verification', ['Meta Business Portfolio'], 'Submitted'],
+        ['items', 'Number and profile', ['Logo', 'Hours', 'Address', 'Website']],
+        ['artwork', 'Templates', ['English', 'Arabic', 'Approval']],
+        ['pitch', 'Go live', ['Team', 'Inbox', 'Message']],
+    ],
+    'bot-process' => [
+        ['form', 'Your chats', ['Conversations', 'Customers', 'Leads']],
+        ['items', 'Flows', ['Path', 'Bot', 'Person', 'Building']],
+        ['artwork', 'Replies', ['English', 'Arabic', 'API']],
+        ['permit', 'Testing', ['Typos', 'Language', 'Questions'], 'Tested'],
+        ['chart', 'After launch', ['Replies', 'Gaps', 'Weeks', 'Chats']],
+    ],
+    'cgi-process' => [
+        ['form', 'Brief', ['Product', 'Goal', 'Concept', 'Storyboard'], 'Costed plan'],
+        ['items', 'Model', ['Product', 'Location', 'Textures', 'Lighting']],
+        ['shoot', 'Animation', ['Animate', 'Sound', 'Render', 'Draft']],
+        ['chart', 'Results', ['Views', 'Reach', 'Engagement', 'Enquiries']],
+    ],
     'how-we-run-your-outdoor-campaign' => [
         ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Goal'], 'Costed plan'],
         ['calendar', 'Availability', ['Held', 'Booked']],

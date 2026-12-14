@@ -320,7 +320,7 @@ a.hs-rating { text-decoration: none; }
 .hs-rv-x:hover { background: var(--hs-coral); color: #fff; transform: rotate(90deg); }
 .hs-rv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; padding-right: 54px; margin-bottom: clamp(20px, 2.4vw, 30px); }
 .hs-rv-kicker { display: block; margin-bottom: 8px; font: 800 12px/1 'Nunito Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--hs-coral); }
-.hs-rv-head h2 { margin: 0; font: 800 clamp(28px, 3.4vw, 44px)/1.02 'League Spartan', system-ui, sans-serif; letter-spacing: -.02em; color: var(--hs-head); }
+.hs-rv-head .hs-rv-title { margin: 0; font: 800 clamp(28px, 3.4vw, 44px)/1.02 'League Spartan', system-ui, sans-serif; letter-spacing: -.02em; color: var(--hs-head); }
 .hs-rv-score { display: inline-flex; align-items: center; gap: 14px; padding: 10px 18px; border-radius: 16px; background: rgba(11, 61, 46, .05); box-shadow: 0 0 0 1px rgba(11, 61, 46, .1) inset; }
 .hs-rv-score .hs-g { font-size: 19px; }
 .hs-rv-score > strong { font: 800 40px/1 'League Spartan', sans-serif; color: var(--hs-green); }

@@ -386,6 +386,37 @@ class ServiceController extends Controller
 
 //-------------------------------------------------------------------------------------------------------
 
+    /** Hub page built from database rows. The services row comes from database/sql/whatsapp_marketing_service.sql. */
+    public function whatsappMarketing(){
+        $data['nav'] = 'services';
+        $data['service'] = Services::where('slug', 'whatsapp-marketing')->first();
+        abort_if(!$data['service'], 404);
+        $data['subservices'] = Services::where('parent_id', $data['service']->id)->get();
+        $data['blogs'] = collect(); /* the guide cards are a section row with its own images */
+
+        return view('web.services-new.master-service')->with($data);
+    }
+
+    public function whatsappBusinessApi(){
+        $data['nav'] = 'services';
+        $data['service'] = Services::where('slug', 'whatsapp-marketing')->first();
+        $data['subservice'] = Services::where('slug', 'whatsapp-business-api')->first();
+        abort_if(!$data['service'] || !$data['subservice'], 404);
+        $data['blogs'] = collect(); /* the guide card is a section row */
+
+        return view('web.services-new.master-service')->with($data);
+    }
+
+    public function whatsappChatbot(){
+        $data['nav'] = 'services';
+        $data['service'] = Services::where('slug', 'whatsapp-marketing')->first();
+        $data['subservice'] = Services::where('slug', 'whatsapp-chatbot')->first();
+        abort_if(!$data['service'] || !$data['subservice'], 404);
+        $data['blogs'] = collect(); /* the guide cards are a section row */
+
+        return view('web.services-new.master-service')->with($data);
+    }
+
     public function influencerMarketing(){
         $data['nav'] = 'services';
         $data['service'] = Services::where('slug', 'influencer-marketing')->first();
@@ -836,7 +867,10 @@ class ServiceController extends Controller
         $data['nav'] = 'services';
         $data['service'] = Services::where('slug', 'creative-and-cgi-advertising')->first();
         $data['subservices'] = Services::where('parent_id', $data['service']->id)->get();
-        $data['blogs'] = Blogs::where('status', '1')->where('category_id', '16')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+        /* the four CGI guides of the page brief, in its order */
+        $guides = ['why-cgi-ads-are-revolutionizing-advertising-in-dubai', 'cgi-animation-ads-services-bring-your-ideas-to-life-today',
+            'cgi-advertising-power-visual-storytelling-at-its-best', 'cgi-ads-in-dubai-how-datamysite-combines-imagination-innovation-in-ad-campaigns'];
+        $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', $guides)->with('author')->get()->sortBy(fn ($b) => array_search($b->slug, $guides, true))->values();
 
         return view('web.services-new.master-service')->with($data);
     }
