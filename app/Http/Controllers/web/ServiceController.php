@@ -1107,7 +1107,8 @@ class ServiceController extends Controller
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'seo-services')->first();
             $data['subservice'] = Services::where('slug', 'seo-audit')->first();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '34')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            $guides = ['technical-seo-audit-checklist-dubai', 'why-website-not-ranking-dubai', 'ai-seo-dubai-business-rankings-2026'];
+            $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', $guides)->with('author')->get()->sortBy(fn ($b) => array_search($b->slug, $guides, true))->values();
             $data['web_drop'] = '1';
             
             return view('web.services-new.master-service')->with($data);

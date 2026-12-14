@@ -171,7 +171,8 @@ class AssetPipelineTest extends TestCase
     {
         // custom.css forces `.post-container li { padding-inline-start: 0 !important }`; without a matching !important the coral bullet overlaps the text
         $css = file_get_contents(public_path('assets/css/service-v2.css'));
-        $this->assertStringContainsString('.sv2 .sv2-legacy ul:not(.nav) > li { position: relative; padding-left: 26px !important; padding-inline-start: 26px !important;', $css);
+        // the card lists of the SEO audit page (.sv2-au-*) draw their own padding, so only they are left out, at the same specificity (:where)
+        $this->assertStringContainsString('.sv2 .sv2-legacy ul:not(.nav):where(:not([class*="sv2-au-"])) > li { position: relative; padding-left: 26px !important; padding-inline-start: 26px !important;', $css);
     }
 
     public function test_blog_detail_title_is_full_width_and_article_gap_matches_the_form_gap(): void
