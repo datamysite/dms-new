@@ -66,6 +66,8 @@ Route::get('/broker-growth-mailer', function(){
 Route::namespace('App\Http\Controllers\web')->group(function(){
     // The redesigned home (web.home-v2) is now the live home. The previous controller action WebController@index (view web.index-beta) is kept in the controller.
     Route::get('/', 'WebController@indexNew')->name('home');
+    // Preview of the home page with scroll effects (noindex); "/" is unchanged.
+    Route::get('/home-motion', 'WebController@indexMotion')->name('home.motion');
     Route::get('/home-new', function () { return redirect(url('/'), 301); })->name('home.new');
 
     // The redesigned pages are served on the ORIGINAL URLs. The old preview URLs (/v2/..., /<page>-new, /blogs-new/...) redirect (301) to them.

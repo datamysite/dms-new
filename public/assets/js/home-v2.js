@@ -541,8 +541,8 @@
   /* == CASE STUDIES — looping auto-slide carousel (Swiper) =================== */
   /* No pinning / scroll-jacking. Interval comes from data-autoplay (ms) on .hv2-cs-viewport. */
   var cs = document.getElementById('hv2-cases');
-  if (cs) {
-    var vp = cs.querySelector('.hv2-cs-viewport'), slidesN = $$('.hv2-case', cs).length;
+  if (cs && !cs.hasAttribute('data-hscroll')) {   /* data-hscroll: /home-motion moves the cards sideways itself (home-motion-v2.js) */
+    var vp =cs.querySelector('.hv2-cs-viewport'), slidesN = $$('.hv2-case', cs).length;
     var prevBtn = cs.querySelector('.hv2-cs-prev'), nextBtn = cs.querySelector('.hv2-cs-next'), togBtn = cs.querySelector('.hv2-cs-toggle');
     var curEl = cs.querySelector('.hv2-cs-cur'), barEl = cs.querySelector('.hv2-cs-progress i');
     var AUTO = parseInt(vp.getAttribute('data-autoplay'), 10) || 1500;
@@ -655,7 +655,7 @@
   /* == SERVICES STACK — earlier cards shrink + dim as the next one slides over ==
         Computed from each card's LIVE position (the cards are position:sticky). "Show all" only changes which
         cards are visible, then buildStack() re-measures. */
-  var stackCards = $$('.hv2-stack-card'), stackVis = [], stackTops = [];
+  var stackCards = $$('.hv2-stack-card:not([data-hscroll] .hv2-stack-card)'), stackVis = [], stackTops = [];
   var measureStack = function () {
     stackVis = stackCards.filter(function (c) { return c.offsetParent !== null; });
     stackTops = stackVis.map(function (c) { return parseFloat(window.getComputedStyle(c).top) || 120; });

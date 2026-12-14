@@ -843,6 +843,76 @@
   .sv2-ott-includes-more > summary { width: 100%; justify-content: center; }
 }
 
+/* == OTT Advertising: line-up, scope, results, rate (database sections, .sv2-ott-*) == */
+.sv2[data-sv2-page="ott-advertising"] .sv2-amb-mark { display: none; }
+.sv2 .sv2-legacy .sv2-ott-lineup, .sv2 .sv2-legacy .sv2-ott-results { background: var(--green, #0b3d2e); color: #fff; }
+.sv2 .sv2-legacy .sv2-ott-lineup h2, .sv2 .sv2-legacy .sv2-ott-results h2 { margin: 0 !important; color: #fff !important; }
+.sv2 .sv2-legacy .sv2-ott-lineup h3, .sv2 .sv2-legacy .sv2-ott-results h3, .sv2 .sv2-legacy .sv2-ott-scope h3 { margin: 0 !important; padding: 0 !important; line-height: 1.18 !important; }
+.sv2 .sv2-legacy .sv2-ott-lineup h3::before, .sv2 .sv2-legacy .sv2-ott-results h3::before, .sv2 .sv2-legacy .sv2-ott-scope h3::before { display: none; }
+
+/* platforms: numbered line-up */
+.sv2-ott-lineup-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px clamp(28px, 5vw, 72px); align-items: end; margin-bottom: clamp(28px, 4vw, 52px); }
+.sv2 .sv2-legacy .sv2-ott-lineup p { margin: 0 !important; color: rgba(255, 255, 255, .84) !important; }
+.sv2 .sv2-legacy .sv2-ott-lineup ol { list-style: none; margin: 0 !important; padding: 0 !important; border-top: 1px solid rgba(255, 255, 255, .18); counter-reset: ott; }
+.sv2 .sv2-legacy .sv2-ott-lineup li { position: relative; isolation: isolate; display: grid; grid-template-columns: 64px minmax(0, 4fr) minmax(0, 6fr) 52px; align-items: center; gap: 8px clamp(14px, 2.4vw, 36px); margin: 0 !important; padding: clamp(22px, 2.4vw, 32px) clamp(8px, 1.6vw, 22px) !important; border-bottom: 1px solid rgba(255, 255, 255, .18); counter-increment: ott; }
+.sv2 .sv2-legacy .sv2-ott-lineup li::before { content: counter(ott, decimal-leading-zero); position: static; width: auto; height: auto; background: none; font: 800 19px/1 var(--font-heading); color: #f29c90; }
+.sv2 .sv2-legacy .sv2-ott-lineup li::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, .06); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.sv2 .sv2-legacy .sv2-ott-lineup h3 { color: #fff !important; font-size: clamp(22px, 2.2vw, 32px) !important; }
+.sv2 .sv2-legacy .sv2-ott-lineup h3 a { color: inherit !important; text-decoration: none !important; }
+/* neither the legacy position nor a reveal transform may shrink the link's overlay to the heading */
+.sv2 .sv2-legacy .sv2-ott-lineup h3 { position: static !important; transform: none !important; }
+.sv2-ott-lineup h3 a::after { content: ""; position: absolute; inset: 0; }   /* the whole row opens the platform page */
+.sv2-ott-lineup h3 a:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+.sv2-ott-go { grid-column: 4; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .5); font-size: 19px; transition: transform .3s var(--ease); }
+.sv2 .sv2-legacy .sv2-ott-lineup .sv2-ott-go i { color: #fff; }
+
+/* what the service includes: sticky heading, seven points */
+.sv2 .sv2-legacy .sv2-ott-scope { background: #f4f6f5; }
+.sv2-ott-scope-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4.5vw, 72px); align-items: start; }
+.sv2-ott-scope-head { position: sticky; top: calc(var(--header-h, 90px) + 32px); }
+.sv2 .sv2-legacy .sv2-ott-scope h2 { margin: 0 !important; }
+.sv2 .sv2-legacy .sv2-ott-scope ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0 !important; padding: 0 !important; }
+.sv2 .sv2-legacy .sv2-ott-scope li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; align-content: start; margin: 0 !important; padding: 24px 22px !important; border-radius: 20px; background: #fff; border: 1px solid rgba(11, 61, 46, .1); transition: transform .3s var(--ease); }
+.sv2 .sv2-legacy .sv2-ott-scope li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.sv2-ott-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--green, #0b3d2e); font-size: 21px; }
+.sv2 .sv2-legacy .sv2-ott-ico i { color: #fff; }
+.sv2 .sv2-legacy .sv2-ott-scope h3 { margin-bottom: 8px !important; font-size: clamp(18px, 1.45vw, 21px) !important; }
+.sv2 .sv2-legacy .sv2-ott-scope p { margin: 0 !important; font-size: 15.5px !important; line-height: 1.65 !important; color: #52625d !important; }
+
+/* impact: four numbered statements */
+.sv2 .sv2-legacy .sv2-ott-results ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 5vw, 80px); list-style: none; margin: clamp(28px, 4vw, 52px) 0 0 !important; padding: 0 !important; counter-reset: ottr; }
+.sv2 .sv2-legacy .sv2-ott-results li { margin: 0 !important; padding: clamp(28px, 3vw, 40px) 0 !important; border-top: 1px solid rgba(255, 255, 255, .2); counter-increment: ottr; }
+.sv2 .sv2-legacy .sv2-ott-results li::before { content: counter(ottr, decimal-leading-zero); display: block; position: static; width: auto; height: auto; margin-bottom: 16px; background: none; font: 900 clamp(52px, 5vw, 76px)/1 var(--font-heading); color: transparent; -webkit-text-stroke: 1.5px #f29c90; }
+.sv2 .sv2-legacy .sv2-ott-results h3 { margin-bottom: 12px !important; color: #fff !important; font-size: clamp(21px, 1.8vw, 26px) !important; }
+.sv2 .sv2-legacy .sv2-ott-results p { margin: 0 !important; max-width: 58ch; font-size: 16px !important; line-height: 1.7 !important; color: rgba(255, 255, 255, .84) !important; }
+
+/* cost panel, then a tint on "Why choose" so the two light rows read apart */
+.sv2 .sv2-legacy .sv2-ott-rate { background: #fff; }
+.sv2-ott-rate-panel { padding: clamp(28px, 4vw, 52px); border-radius: 26px; border: 1px solid rgba(11, 61, 46, .12); border-left: 6px solid var(--coral); background: #fff; box-shadow: 0 30px 60px -40px rgba(11, 61, 46, .45); }
+.sv2 .sv2-legacy .sv2-ott-rate h2 { margin: 0 0 16px !important; }
+.sv2 .sv2-legacy .sv2-ott-rate p { margin: 0 !important; max-width: 90ch; font-size: clamp(17px, 1.35vw, 19px) !important; line-height: 1.75 !important; }
+.sv2 .sv2-legacy .sv2-ott-rate p a { color: #b8302a !important; font-weight: 700; text-decoration: underline; }
+.sv2 .sv2-legacy .sv2-ott-why { background: #f4f6f5 !important; }
+
+@media (hover: hover) {
+  .sv2 .sv2-legacy .sv2-ott-lineup li:hover::after, .sv2 .sv2-legacy .sv2-ott-lineup li:focus-within::after { opacity: 1; }
+  .sv2-ott-lineup li:hover .sv2-ott-go { transform: translate(3px, -3px); }
+  .sv2 .sv2-legacy .sv2-ott-scope li:hover { transform: translateY(-4px); }
+}
+@media (max-width: 991px) {
+  .sv2-ott-lineup-head, .sv2-ott-scope-grid { grid-template-columns: minmax(0, 1fr); }
+  .sv2-ott-scope-head { position: static; }
+  .sv2 .sv2-legacy .sv2-ott-lineup li { grid-template-columns: 40px minmax(0, 1fr) 44px; }
+  .sv2 .sv2-legacy .sv2-ott-lineup li > p { grid-column: 2 / -1; grid-row: 2; }
+  .sv2-ott-go { grid-column: 3; grid-row: 1; width: 44px; height: 44px; }
+}
+@media (max-width: 767px) {
+  .sv2 .sv2-legacy .sv2-ott-scope ol, .sv2 .sv2-legacy .sv2-ott-results ol { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv2-ott-go, .sv2 .sv2-legacy .sv2-ott-scope li, .sv2 .sv2-legacy .sv2-ott-lineup li::after { transition: none; }
+}
+
 /* "Prime Outdoor Advertising Locations in Dubai" (database section): illustrated SVG map + markers, the chosen location's card on the right */
 .sv2-loc-head { max-width: 780px; margin-bottom: clamp(24px, 3vw, 40px); }
 .sv2 .sv2-legacy .sv2-loc-head h2 { margin: 0 0 var(--space-3) !important; }

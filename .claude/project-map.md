@@ -18,6 +18,7 @@ Read this before exploring. Stack, performance rules, asset build and staging li
 | URL | Handler → view |
 |---|---|
 | `/` | `WebController@indexNew` → `web.home-v2` |
+| `/home-motion` | `WebController@indexMotion` → `web.home-motion-v2` (extends `home-v2`; `js/home-motion-v2.js` + `css/home-motion-v2.css`: card-deck sections, Services (spin-in + coverflow) and Case studies (fan) move sideways; `home-v2.js` skips its carousel/card stack on `[data-hscroll]`; noindex preview; test `HomeMotionPageTest`) |
 | `/services` | `WebController@servicesNew` → `web.services-landing-v2` |
 | `/faq`, `/about-us`, `/contact-us`, `/privacy-policy`, `/terms-conditions`, `/client-case-studies` | `WebController@{faq,about,contact,privacy,terms,caseStudies}New` → `web.<page>-v2` |
 | `/blogs`, `/blogs/{slug}` (category), `/tag/{slug}` | `BlogController@indexNew/categoryNew/tagsNew` → `web.blogs-v2` |
