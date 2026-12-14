@@ -445,7 +445,7 @@
 			<div class="hv2-head hv2-head--split">
 				<div>
 					<span class="hv2-eyebrow" data-reveal="up">Our Clients</span>
-					@if(in_array($sv2Page->slug, ['elevator-advertising', 'influencer-marketing', 'cost-per-lead', 'digital-advertising'], true))
+					@if(in_array($sv2Page->slug, ['elevator-advertising', 'influencer-marketing', 'cost-per-lead', 'digital-advertising', 'ott-advertising'], true))
 						<h2 class="hv2-display hv2-h2" data-split>Brands We <span class="hv2-outline">Work With</span></h2>
 					@else
 						<h2 class="hv2-display hv2-h2" data-split>Brands we <span class="hv2-outline">work with</span></h2>

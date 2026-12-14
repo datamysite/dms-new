@@ -57,6 +57,7 @@ class ThreeServicePagesUpdateTest extends TestCase
                     'Run OTT Ads in Dubai Where Your Viewers Stream',
                     'Make Every View Count',
                     'OTT Ads Platforms in Dubai We Advertise On',
+                    'Brands We Work With',
                     'What Our OTT Advertising Service Includes',
                     'The Impact of OTT Advertising',
                     'OTT Advertising Cost in the UAE',
