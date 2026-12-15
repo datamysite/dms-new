@@ -89,6 +89,7 @@ Route::namespace('App\Http\Controllers\web')->group(function(){
 
     //Services
         Route::prefix('outdoor-advertising')->group(function(){
+            Route::get('/outdoor-abu-dhabi', function () { return redirect(url('/outdoor-advertising/abu-dhabi'), 301); }); // services slug of the Abu Dhabi page; old menu links land on the real URL
             Route::get('/', 'ServiceController@outdoorAdvertising');
             Route::prefix('billboards-advertising')->group(function(){
                 

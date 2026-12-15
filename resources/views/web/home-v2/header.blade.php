@@ -64,7 +64,7 @@
 								<a href="{{ v2_url('/'.$val->slug) }}" class="hs-svc-head"><strong>{{ $val->name }}</strong><span>View all <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></a>
 								<ul>
 									@foreach($hsSubs as $sub)
-										<li><a href="{{ v2_url('/'.$val->slug.'/'.$sub->slug) }}"><i class="bi bi-chevron-right" aria-hidden="true"></i>{{ $sub->name }}</a></li>
+										<li><a href="{{ v2_url('/'.$val->slug.'/'.$sub->path_slug) }}"><i class="bi bi-chevron-right" aria-hidden="true"></i>{{ $sub->name }}</a></li>
 									@endforeach
 								</ul>
 							</div>
@@ -94,7 +94,7 @@
 								<ul>
 									<li><a href="{{ v2_url('/'.$val->slug) }}"><strong>All {{ $val->name }}</strong></a></li>
 									@foreach($val->subServices as $sub)
-										<li><a href="{{ v2_url('/'.$val->slug.'/'.$sub->slug) }}">{{ $sub->name }}</a></li>
+										<li><a href="{{ v2_url('/'.$val->slug.'/'.$sub->path_slug) }}">{{ $sub->name }}</a></li>
 									@endforeach
 								</ul>
 							</details>

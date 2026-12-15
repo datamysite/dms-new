@@ -44,7 +44,7 @@ class HeaderMenuTest extends TestCase
             $svc = Services::where('slug', $slug)->where('parent_id', 0)->with('subServices')->firstOrFail();
             $this->assertMatchesRegularExpression('#href="[^"]*/' . preg_quote($slug, '#') . '" class="hs-svc-link"#', $bar, "$slug main link");
             foreach ($svc->subServices as $sub) {
-                $this->assertMatchesRegularExpression('#href="[^"]*/' . preg_quote($slug . '/' . $sub->slug, '#') . '"#', $bar, "$slug/{$sub->slug} in its dropdown");
+                $this->assertMatchesRegularExpression('#href="[^"]*/' . preg_quote($slug . '/' . $sub->path_slug, '#') . '"#', $bar, "$slug/{$sub->path_slug} in its dropdown");
             }
             if (count($svc->subServices)) {
                 $this->assertMatchesRegularExpression('#<a href="[^"]*/' . preg_quote($slug, '#') . '" class="hs-svc-head"#', $bar, "$slug dropdown links to its main page");

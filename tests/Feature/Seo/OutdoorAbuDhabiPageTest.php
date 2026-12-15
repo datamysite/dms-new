@@ -88,4 +88,13 @@ class OutdoorAbuDhabiPageTest extends TestCase
             $this->assertSame($title, trim($x->query('.//div[contains(@class,"sv2-bk-text")]/h3', $spreads->item($i))->item(0)->textContent));
         }
     }
+
+    public function test_the_menu_links_to_the_real_url_and_the_slug_url_redirects(): void
+    {
+        $html = $this->html(self::PATH, self::PRODUCTION);
+        $this->assertStringContainsString('href="/outdoor-advertising/abu-dhabi"', $html, 'header menu link');
+        $this->assertStringNotContainsString('/outdoor-advertising/outdoor-abu-dhabi', $html, 'the services slug must never be a link');
+        $this->get('/outdoor-advertising/outdoor-abu-dhabi')->assertStatus(301)->assertRedirect(url('/outdoor-advertising/abu-dhabi'));
+        $this->assertSame('abu-dhabi', \App\Models\Services::where('slug', 'outdoor-abu-dhabi')->firstOrFail()->path_slug);
+    }
 }

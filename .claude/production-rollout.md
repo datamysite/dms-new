@@ -1320,7 +1320,11 @@ Service 39 (`local-seo`, parent 38). Rows applied by `section_key` (generator: s
 
 **Open:** the page links to `/creative-and-cgi-advertising` twice (explained section and costs), as the brief wrote it; reviews are the parent's (none mention CGI); "four to eight weeks" and "approx. AED 25,000" come from the brief.
 
-## 36. Outdoor advertising in Abu Dhabi (new page): `/outdoor-advertising/abu-dhabi` (2026-12-15, local only)
+## 36. Outdoor advertising in Abu Dhabi (new page): `/outdoor-advertising/abu-dhabi` (2026-12-15, live 2026-12-15)
+
+**Status 2026-12-15:** code on staging and `main` (`250c715`); the owner ran `outdoor_abu_dhabi_service.sql` on both databases; all 19 rows (`ad-campaigns` inactive), the meta and the hub sentence (row 1349 "Planning beyond Dubai? See ...") were pushed to staging and production with the API (`ad-apply.php <base> apply`, by `section_key`); staging `/clear-cache`, production `purge_cache` (paths + routes). Both pages checked: HTTP 200, one H1, title, one Service + FAQPage + BreadcrumbList, flip book present, no eyebrows, hub link present, production not noindex. Sitemap not rebuilt, header menu not checked. Asked of the owner and still unanswered: the process day markers.
+
+**Menu and links fix (2026-12-15, code, not yet deployed):** the header menu and sitemap built the link from the services slug, so the live menu pointed at `/outdoor-advertising/outdoor-abu-dhabi` (404 on production). `Services::path_slug` (map `PATH_SLUGS`) now gives `abu-dhabi`; used in `home-v2/header.blade.php` (2 places) and `GenerateSitemap`; `routes/web.php` 301s `/outdoor-advertising/outdoor-abu-dhabi` to the real URL for the legacy templates. Tests: `OutdoorAbuDhabiPageTest`, `HeaderMenuTest`. After deploy: purge cache, rebuild the sitemap. Any new sub service whose slug differs from its URL segment must be added to `Services::PATH_SLUGS`.
 
 Child of the outdoor hub. **Slug trap:** `services.slug` is `outdoor-abu-dhabi` because `abu-dhabi` already belongs to `/seo-services/abu-dhabi` (service 118); the URL comes from the route.
 

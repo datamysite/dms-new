@@ -13,6 +13,15 @@ class Services extends Model
         return $this->hasMany(Services::class, 'parent_id', 'id')->orderBy('navOrder');
     }
 
+    /** Slugs whose public URL segment differs (the services slug must stay unique, the URL comes from the route). */
+    public const PATH_SLUGS = ['outdoor-abu-dhabi' => 'abu-dhabi'];
+
+    /** URL segment of this service under its parent: use it, not ->slug, when building a link or sitemap entry. */
+    public function getPathSlugAttribute(): string
+    {
+        return self::PATH_SLUGS[$this->slug] ?? (string) $this->slug;
+    }
+
     public function parent(){
         return $this->belongsTo(Services::class, 'parent_id', 'id');
     }
