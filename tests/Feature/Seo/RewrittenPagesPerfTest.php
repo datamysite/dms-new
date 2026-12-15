@@ -43,6 +43,7 @@ class RewrittenPagesPerfTest extends TestCase
         'cost-per-lead' => '/lead-generation/cost-per-lead',
         'digital-advertising' => '/digital-advertising',
         'seo-audit' => '/seo-services/seo-audit',
+        'local-seo' => '/seo-services/local-seo',
         'whatsapp-marketing' => '/whatsapp-marketing',
         'whatsapp-business-api' => '/whatsapp-marketing/whatsapp-business-api',
         'creative-and-cgi-advertising' => '/creative-and-cgi-advertising',
