@@ -52,6 +52,12 @@ return [
         ['route', 'Setting', ['Location', 'Look', 'Brand']],
         ['shoot', 'Storyboard', ['Storyboard', 'Shot', 'Idea']],
     ],
+    'ad-process' => [
+        ['form', 'Brief', ['Goal', 'Areas', 'Budget', 'Reply']],
+        ['items', 'Site options', ['Sites', 'Photos', 'Traffic', 'Price']],
+        ['permit', 'Approvals', ['Approvals', 'Print', 'Material'], 'Approved'],
+        ['proof', 'Report', ['Install', 'Photos', 'Report']],
+    ],
     'how-we-run-your-outdoor-campaign' => [
         ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Goal'], 'Costed plan'],
         ['calendar', 'Availability', ['Held', 'Booked']],

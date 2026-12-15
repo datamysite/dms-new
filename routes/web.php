@@ -105,6 +105,7 @@ Route::namespace('App\Http\Controllers\web')->group(function(){
             Route::get('/unipoles', 'ServiceController@outdoorAdvertisingUnipoles');
             Route::get('/lamp-post', 'ServiceController@outdoorAdvertisingLampPost');
             Route::get('/bridge-banners', 'ServiceController@outdoorAdvertisingBridgeBanners');
+            Route::get('/abu-dhabi', 'ServiceController@outdoorAdvertisingAbuDhabi');
         });
 
 

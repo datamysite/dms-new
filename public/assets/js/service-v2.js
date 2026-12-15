@@ -589,6 +589,7 @@
     var markers = {};
     var show = function (id) {
       cards.forEach(function (c) { c.hidden = c.getAttribute('data-loc') !== id; });
+      box.querySelectorAll("[data-loc-pick]").forEach(function (t) { var on = t.getAttribute("data-loc-pick") === id; t.classList.toggle("is-on", on); t.setAttribute("aria-pressed", on ? "true" : "false"); });
       Object.keys(markers).forEach(function (k) {
         var el = markers[k].getElement && markers[k].getElement();
         if (el) el.classList.toggle('is-on', k === id);
@@ -597,6 +598,12 @@
     };
     var first = cards[0].getAttribute('data-loc');
     show(first);
+    box.querySelectorAll("[data-loc-pick]").forEach(function (t) {
+      t.addEventListener("click", function () {
+        var id = t.getAttribute("data-loc-pick"); show(id);
+        var m = markers[id]; if (m && box.__map) box.__map.panTo(m.getLatLng());
+      });
+    });
 
     var asset = function (tag, url, done) {
       var el = document.createElement(tag);
@@ -611,6 +618,7 @@
         center: c, zoom: parseInt(mapEl.getAttribute('data-zoom'), 10) || 11,
         scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, worldCopyJump: false
       });
+      box.__map = map;
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
       }).addTo(map);
@@ -803,5 +811,19 @@
     var first = f[0], last = f[f.length - 1];
     if (e.shiftKey && (document.activeElement === first || !current.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+})();
+
+/* == Liquid glass stat cards: small pointer tilt on mouse devices (CSS variables only) == */
+(function () {
+  'use strict';
+  if (!window.matchMedia || !matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+  Array.prototype.slice.call(document.querySelectorAll('.sv2-s3-card')).forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var b = c.getBoundingClientRect();
+      c.style.setProperty('--ry', (((e.clientX - b.left) / b.width - .5) * 14).toFixed(1) + 'deg');
+      c.style.setProperty('--rx', ((.5 - (e.clientY - b.top) / b.height) * 12).toFixed(1) + 'deg');
+    });
+    c.addEventListener('pointerleave', function () { c.style.removeProperty('--ry'); c.style.removeProperty('--rx'); });
   });
 })();

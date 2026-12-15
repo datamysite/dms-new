@@ -60,8 +60,9 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 33 | [`/whatsapp-marketing/whatsapp-business-api`](https://datamysite.com/whatsapp-marketing/whatsapp-business-api) | new sub-service / `whatsapp-business-api` | **Done (2026-12-14):** content brief, new page; `WhatsappBusinessApiPageTest` | **Done (2026-12-14):** SQL run by the owner; rows and meta copied from local, cache cleared, page checked | **Live (2026-12-14):** rows and meta, cache purged, page checked; figures from the brief still unconfirmed (section 33) |
 | 34 | [`/whatsapp-marketing/whatsapp-chatbot`](https://datamysite.com/whatsapp-marketing/whatsapp-chatbot) | new sub-service / `whatsapp-chatbot` | **Done (2026-12-14):** content brief, new page; `WhatsappChatbotPageTest` | **Done (2026-12-14):** SQL run by the owner; rows and meta copied from local, cache cleared, page checked | **Live (2026-12-14):** rows and meta, cache purged, page checked; figures from the brief still unconfirmed (section 34) |
 | 35 | [`/seo-services/local-seo`](https://datamysite.com/seo-services/local-seo) | 39 / `local-seo` | **Done (2026-12-15):** SEO team brief (meta, headings, copy, 10 FAQs, schema, links); tests in `LocalSeoPageTest` | **Synced 2026-12-15** | **Live 2026-12-15** (rows + meta synced, cache purged; redirect steps open, see section 35) |
+| 36 | [`/outdoor-advertising/abu-dhabi`](https://datamysite.com/outdoor-advertising/abu-dhabi) | new child of the hub / `outdoor-abu-dhabi` (local id 130) | **Done (2026-12-15):** SEO team brief, 17 rows (`ad-*`), meta, Service schema; `OutdoorAbuDhabiPageTest` | Not yet | Not yet |
 
-| 36 | [`/creative-and-cgi-advertising/creative`](https://datamysite.com/creative-and-cgi-advertising/creative) | 36 / `creative` | **Done (2026-12-15):** Tech Team brief (meta, H1, headings, copy, 6 FAQs, links, schema), V2 rows; `CgiCreativePageTest` | Not yet | Not yet |
+| 36 | [`/creative-and-cgi-advertising/creative`](https://datamysite.com/creative-and-cgi-advertising/creative) | 36 / `creative` | **Done (2026-12-15):** Tech Team brief (meta, H1, headings, copy, 6 FAQs, links, schema), V2 rows; `CgiCreativePageTest` | **Done (2026-12-15):** rows and meta synced by `section_key`, cache cleared, page checked | **Live (2026-12-15):** rows and meta synced, cache purged, page checked |
 
 **Influencer Marketing (owner brief prepared 2026-12-08):** on local, staging and production since 2026-12-10; push steps 1, 2 and 5 below are done, 3 (staging post) and 4 (production snippet) are open. Rows use the /outdoor-advertising blocks (price table, `sv2-explain` with the video, `sv2-agency` with `service-new/micro-influencer` photo, points list, four-step `sv2-process`, planner CTA; hero `sv2-hero-title-first`); wording unchanged. Order (by `sort_order`): hero, `clients` 30, rates/tiers 40, why-us 50, `case-studies` 60, campaign services + process 70, UAE rules 80, strategy call 90, reviews 100, FAQ 110, quote CTA 120, `blogs` 130. Table caption now says 2027 (not in the brief). Guide cards are pinned by slug in `ServiceController::influencerMarketing()`. `clean_groups` also removes the 3D pieces on the Nano / Micro / Macro pages.
 
@@ -1295,7 +1296,9 @@ Service 39 (`local-seo`, parent 38). Rows applied by `section_key` (generator: s
 - **Open:** (production snippet check done 2026-12-15: only one Service and one FAQPage block rendered.) "76%" statistic has no source link yet. Case studies: only SKIN111 is an SEO case, the other three cards are unchanged (no other SEO case study exists). FAQ price answer says "approx. AED" (owner rule) where the brief wrote "AED".
 - **After the page is live (production only):** 301 `/local-seo-services-dubai-that-help-small-businesses-grow` -> `/seo-services/local-seo`, repoint internal links to it, unpublish that blog (blog listing, tags), rebuild sitemap, check a single 301.
 
-## 36. Creative CGI Advertising: `/creative-and-cgi-advertising/creative` (2026-12-15, local only)
+## 36. Creative CGI Advertising: `/creative-and-cgi-advertising/creative` (2026-12-15, live 2026-12-15)
+
+**Status 2026-12-15:** code on staging and `main`; rows + meta pushed to staging and production with the API (all 15 rows, 5 hidden, meta); staging `/clear-cache`, production `purge_cache`. Both pages checked: H1, title, one Service + FAQPage + BreadcrumbList, book present, no eyebrows. `services.name` already showed the new name on both (SQL was not run from here).
 
 **Order on each server:** deploy the files first, then rows and meta by `section_key`, then `services.name` SQL, then clear/purge the cache. Generator (scratchpad): `build_creative.php [apply]`; row ids differ per database.
 
@@ -1316,3 +1319,31 @@ Service 39 (`local-seo`, parent 38). Rows applied by `section_key` (generator: s
 **Meta** (`https://datamysite.com/creative-and-cgi-advertising/creative`): title "Creative CGI Ads UAE: CGI Concepts and Content for Brands"; description from the brief; keywords emptied (check the API clears them).
 
 **Open:** the page links to `/creative-and-cgi-advertising` twice (explained section and costs), as the brief wrote it; reviews are the parent's (none mention CGI); "four to eight weeks" and "approx. AED 25,000" come from the brief.
+
+## 36. Outdoor advertising in Abu Dhabi (new page): `/outdoor-advertising/abu-dhabi` (2026-12-15, local only)
+
+Child of the outdoor hub. **Slug trap:** `services.slug` is `outdoor-abu-dhabi` because `abu-dhabi` already belongs to `/seo-services/abu-dhabi` (service 118); the URL comes from the route.
+
+**Order on each server:**
+1. Deploy the code: `routes/web.php`, `ServiceController::outdoorAdvertisingAbuDhabi()`, `config/v2.php` (`fast_pages`, `quiet_marquee`), tests.
+2. Run `database/sql/outdoor_abu_dhabi_service.sql` (no API can create a services row).
+3. Create the rows (below) and the meta for `https://datamysite.com/outdoor-advertising/abu-dhabi` (title "Outdoor Advertising Abu Dhabi: Sites, Rates & Permits", description from the brief, no keywords) by `section_key`; generator: scratchpad `ad-rows.php`.
+4. Edit the hub row `prime-outdoor-advertising-locations-in-dubai`: one sentence linking to the new page (local done, not yet on staging/production).
+5. `/clear-cache` or `purge_cache`, rebuild the sitemap, check the menu.
+
+| sort | section_key | type | On staging / production |
+|---|---|---|---|
+| 10 (head), 20, 22 | `styles`, `hero`, `brands-we-work-with` | style, hero, content | create |
+| 24-46 | `ad-stats`, `ad-explained`, `ad-why-dms`, `ad-formats`, `ad-locations` (map + 8 text cards), `ad-goals` (cards), `ad-know-how`, `ad-campaigns` (**inactive**), `ad-prices` (the one table), `ad-process`, `ad-permits`, `ad-planning-team` (holds the quote modal) | content | create |
+| 50, 51, 54 | `ad-faqs` (9), `what-our-clients-say`, `ad-quote-cta` | faq, content | create |
+| 60 (after_main) | `ad-service-schema` | script | create |
+
+**Changed from the brief:** no hero buttons (quote line); the goal table became cards (one table per page); the final form is the standard quote band + modal (the planner endpoint has no Areas or Start month field); "DMS" written "DataMySite Marketing"; Sharjah and Ajman links left out until live (FAQ says coming soon); process day markers (Day 1, Day 1 to 2, Days 3 to 12, Day 14) are my reading of "7 to 10 working days" and "two weeks", confirm.
+
+**Later change (2026-12-15):** no label lines (eyebrows) above headings on this page; `ad-process` is the flip book (`app/Support/process-art.php`, 4 drawings).
+
+**Layout pass (2026-12-15, owner rule "no white space, modern UX"):** rows `ad-explained` (split + dark facts panel), `ad-why-dms` (bento), `ad-formats` (home "Our Services" sticky stacking cards, `hv2-stack-card`), `ad-locations` (area tabs + dark detail card, map fills the height), `ad-goals` (4+3 bento with chips), `ad-know-how` (numbered tiles), `ad-permits` (route cards + "approx. 7 to 10 working days" band) were rebuilt. Needs the new `sv2-ad-*` blocks at the end of `service-v2.css` and the `[data-loc-pick]` tabs in `service-v2.js` (plus rebuilt `.min` files and `min-manifest.json`) on the server before the rows. Row generator: scratchpad `ad-rows2.php` (local only). The `AssetPipelineTest` hover-zoom "no filter:" failure was already there before this pass.
+
+**Stats band (2026-12-15):** `ad-stats` is now a liquid-glass 3D band (`.sv2-ad-stats3d`: borderless glass cards that float with a ground shadow and a pointer tilt, glossy coin icons; the floating globes were removed; gradients and transforms only, no backdrop-filter). Same asset dependencies as the layout pass (CSS + `service-v2.js` tilt).
+
+**Open:** Abu Dhabi campaigns (`ad-campaigns` off until two exist), planner photo and name, Abu Dhabi location photos (cards are text), hero photo is the hub stand-in, Abu Dhabi testimonials (shared reviews slider), the brief's designed map image (Leaflet map used), header menu / sitemap check after the SQL runs.

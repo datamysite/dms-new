@@ -23,6 +23,7 @@ class RewrittenPagesPerfTest extends TestCase
         'flyers-distribution' => '/outdoor-advertising/flyers-distribution',
         'human-billboards' => '/outdoor-advertising/human-billboards',
         'lamp-post' => '/outdoor-advertising/lamp-post',
+        'outdoor-abu-dhabi' => '/outdoor-advertising/abu-dhabi',
         'unipoles' => '/outdoor-advertising/unipoles',
         'celebrity-marketing' => '/celebrity-marketing',
         'bollywood-celebrities' => '/celebrity-marketing/bollywood-celebrities',

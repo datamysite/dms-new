@@ -407,6 +407,17 @@ class ServiceController extends Controller
         return view('web.services-new.master-service')->with($data);
     }
 
+    /* /outdoor-advertising/abu-dhabi: the services row has slug "outdoor-abu-dhabi" because "abu-dhabi" is the SEO page */
+    public function outdoorAdvertisingAbuDhabi(){
+        $data['nav'] = 'services';
+        $data['service'] = Services::where('slug', 'outdoor-advertising')->first();
+        $data['subservice'] = Services::where('slug', 'outdoor-abu-dhabi')->first();
+        abort_if(!$data['service'] || !$data['subservice'], 404);
+        $data['blogs'] = collect();
+
+        return view('web.services-new.master-service')->with($data);
+    }
+
     public function whatsappChatbot(){
         $data['nav'] = 'services';
         $data['service'] = Services::where('slug', 'whatsapp-marketing')->first();
