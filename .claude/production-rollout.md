@@ -55,10 +55,10 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 28 | [`/digital-advertising/elevator-advertising`](https://datamysite.com/digital-advertising/elevator-advertising) | 15 / `elevator-advertising` | **Done (2026-12-11):** exact metadata/H1/headings/copy, hero quote line, clients immediately after hero, redesigned four-service and six-spec card grids with the service image separate, continuous page background with tighter section spacing, restored dark review panel, seven-FAQ row, internal links, image alt text, pinned elevator guides, V2/quiet marquee config and combined Service/OfferCatalog/FAQPage/BreadcrumbList schema; legacy snippet cleared and case-study card titles converted to plain text; focused PHPUnit test passes | **Synced (2026-12-11):** code pushed by user; 11 existing rows updated and schema row created (14 total), meta synced, cache cleared; all section rows/meta match local and staging page returned HTTP 200. **Open:** staging `services.name` is still “Elevator Advertising”; changing it requires SQL, and no staging SQL access is configured here. | **Live** (seen 2026-12-14: new content). **Open:** the old admin snippet still publishes "Elevator Advertising" and a 4-question FAQPage (page shows 7); see "SEO QA fixes (2026-12-14)" |
 | 29 | [`/digital-advertising`](https://datamysite.com/digital-advertising) | 2 / `digital-advertising` | **Done (2026-12-11):** owner brief applied (meta, headings, copy, six format cards, price table, process, 9 FAQs, schema). Committed in `4360a18`. | **Done (2026-12-11):** code `4360a18`; rows, meta and blog text copied by `section_key` / slug; cache cleared; page checked | **Done (2026-12-11):** code `ca2b14f`; rows, meta and blog text copied; cache purged; page checked. Brands row under the hero + link hover fix done too (`1acdaf7`) |
 | 30 | [`/seo-services/seo-audit`](https://datamysite.com/seo-services/seo-audit) | 119 / `seo-audit` | **Done (2026-12-14):** SEO team brief of 9 December + hub design; tests in `SeoAuditPageTest` | **Done** (2026-12-14, verified) | **Done** (2026-12-14, verified) |
-| 31 | [`/whatsapp-marketing`](https://datamysite.com/whatsapp-marketing) | new service / `whatsapp-marketing` | **Done (2026-12-14):** content brief, new page; tests in `WhatsappMarketingPageTest` | Code `bb4a8fa` deployed (2026-12-14); SQL, rows and meta pending | Not yet. **Held:** unconfirmed figures (section 31) |
-| 32 | [`/creative-and-cgi-advertising`](https://datamysite.com/creative-and-cgi-advertising) | 10 / `creative-and-cgi-advertising` | **Done (2026-12-14):** CGI brief (meta, headings, copy, 8 FAQs, links, schema), V2 rows; `CgiAdvertisingPageTest` | **Done (2026-12-14):** code `bb4a8fa`; rows and meta synced by `section_key`, cache purged, page checked | Not yet (confirm figures first, section 32) |
-| 33 | [`/whatsapp-marketing/whatsapp-business-api`](https://datamysite.com/whatsapp-marketing/whatsapp-business-api) | new sub-service / `whatsapp-business-api` | **Done (2026-12-14):** content brief, new page; `WhatsappBusinessApiPageTest` | Code `bb4a8fa` deployed (2026-12-14); SQL, rows and meta pending | Not yet (hub first) |
-| 34 | [`/whatsapp-marketing/whatsapp-chatbot`](https://datamysite.com/whatsapp-marketing/whatsapp-chatbot) | new sub-service / `whatsapp-chatbot` | **Done (2026-12-14):** content brief, new page; `WhatsappChatbotPageTest` | Code `bb4a8fa` deployed (2026-12-14); SQL, rows and meta pending | Not yet. **Held:** unconfirmed case study figures (section 34) |
+| 31 | [`/whatsapp-marketing`](https://datamysite.com/whatsapp-marketing) | new service / `whatsapp-marketing` | **Done (2026-12-14):** content brief, new page; tests in `WhatsappMarketingPageTest` | **Done (2026-12-14):** SQL run by the owner; rows and meta copied from local, cache cleared, page checked | **Live (2026-12-14):** rows and meta, cache purged, page checked; figures from the brief still unconfirmed (section 31) |
+| 32 | [`/creative-and-cgi-advertising`](https://datamysite.com/creative-and-cgi-advertising) | 10 / `creative-and-cgi-advertising` | **Done (2026-12-14):** CGI brief (meta, headings, copy, 8 FAQs, links, schema), V2 rows; `CgiAdvertisingPageTest` | **Done (2026-12-14):** code `bb4a8fa`; rows and meta synced by `section_key`, cache purged, page checked | **Live (2026-12-14):** rows and meta, cache purged, page checked; starting prices and project count not formally confirmed (section 32) |
+| 33 | [`/whatsapp-marketing/whatsapp-business-api`](https://datamysite.com/whatsapp-marketing/whatsapp-business-api) | new sub-service / `whatsapp-business-api` | **Done (2026-12-14):** content brief, new page; `WhatsappBusinessApiPageTest` | **Done (2026-12-14):** SQL run by the owner; rows and meta copied from local, cache cleared, page checked | **Live (2026-12-14):** rows and meta, cache purged, page checked; figures from the brief still unconfirmed (section 33) |
+| 34 | [`/whatsapp-marketing/whatsapp-chatbot`](https://datamysite.com/whatsapp-marketing/whatsapp-chatbot) | new sub-service / `whatsapp-chatbot` | **Done (2026-12-14):** content brief, new page; `WhatsappChatbotPageTest` | **Done (2026-12-14):** SQL run by the owner; rows and meta copied from local, cache cleared, page checked | **Live (2026-12-14):** rows and meta, cache purged, page checked; figures from the brief still unconfirmed (section 34) |
 
 **Influencer Marketing (owner brief prepared 2026-12-08):** on local, staging and production since 2026-12-10; push steps 1, 2 and 5 below are done, 3 (staging post) and 4 (production snippet) are open. Rows use the /outdoor-advertising blocks (price table, `sv2-explain` with the video, `sv2-agency` with `service-new/micro-influencer` photo, points list, four-step `sv2-process`, planner CTA; hero `sv2-hero-title-first`); wording unchanged. Order (by `sort_order`): hero, `clients` 30, rates/tiers 40, why-us 50, `case-studies` 60, campaign services + process 70, UAE rules 80, strategy call 90, reviews 100, FAQ 110, quote CTA 120, `blogs` 130. Table caption now says 2027 (not in the brief). Guide cards are pinned by slug in `ServiceController::influencerMarketing()`. `clean_groups` also removes the 3D pieces on the Nano / Micro / Macro pages.
 
@@ -190,12 +190,21 @@ mpp\htdocs\datamysite-release-backup\2026-12-04-prod-pr-ux\` (that PC only). Pag
 
 ## Status check (2026-12-14, evening; staging and live pages read, `main` = `staging` = `57843f9`)
 
-- **On staging since this check (`bb4a8fa`):** CGI rebuild (rows and meta too) and the Khaleej "Brands We Work With" capitals. **Not on live:** both of those. **WhatsApp pages:** code on staging, still 404 until the three SQL files are run there.
+- **Since this check:** `main` = `860e4ee` deployed. CGI and the three WhatsApp pages are **live (2026-12-14)**; see "Rollout 2026-12-14 (evening)" below.
 - **Live admin panel:** old Service/FAQ snippets on OTT, DOOH and Elevator; snippet #24 (Billboards name); snippet #25 (two Service blocks on Flyers); two Service blocks on the outdoor hub.
-- **Old WhatsApp post** `/whatsapp-marketing-dubai-direct-messaging-that-works` still answers 200 (redirect it once the hub is live).
+- **Old WhatsApp post** (blog 594): unpublished and 301 to `/whatsapp-marketing` (redirect 127), sitemap rebuilt, 2026-12-14. Snippet #45 (its FAQ) can be removed in the admin panel.
 - **Blog WebP files:** 6 sampled on live, all 404.
 - **Done since earlier notes:** snippet #63, `services.name` of id 16, outdoor hub cost figures, Influencer single Service block, OTT brands heading, Elevator content live.
 - **Not re-checked:** production `APP_DEBUG`, brand rename SQL, case-study tables on staging, staging `services.name` of Elevator.
+
+## Rollout 2026-12-14 (evening): CGI and the three WhatsApp pages
+
+- Three `services` rows: SQL run by the owner on staging and production.
+- WhatsApp rows (59) and three meta tags copied from **local** to staging and production by `section_key`; `api-results` stays inactive. CGI rows and meta copied from staging to production (10 created, 13 updated, nothing deleted). Recheck: 0 differences.
+- Hub link paragraph added to blogs 895, 573 and 579 on staging and production.
+- Checked on live: each of the four pages 200, one H1, one Service, one BreadcrumbList, one FAQPage matching the visible questions (10 / 12 / 12 / 8), no broken images. No test enquiry sent; PageSpeed not run.
+- Live now shows the brief figures that were held: `wa-stats`, `wa-cost`, `wa-results`, `bot-results` (owner approved the plan that listed them). To take one down, set the row `is_active=false` and purge.
+- Backups of the rows before the writes: `d:\xampp\htdocs\datamysite-release-backup\2026-12-14-new-pages\` (that PC only).
 
 ## Release order
 
@@ -1179,7 +1188,7 @@ Built 2026-12-14 from the content brief. Local only so far. UX redesigned the sa
 - Meta rates and UAE statistics are as supplied in the brief, not independently checked.
 - Hero photo is a stand-in (social media marketing photo); card pictures are drawn mockups.
 
-## 32. CGI Advertising: `/creative-and-cgi-advertising` (2026-12-14, LOCAL ONLY)
+## 32. CGI Advertising: `/creative-and-cgi-advertising` (2026-12-14, live 2026-12-14)
 
 **Order on each server:** deploy the files first, then apply rows and meta by `section_key`, then clear/purge the cache.
 
@@ -1206,7 +1215,7 @@ Built 2026-12-14 from the content brief. Local only so far. UX redesigned the sa
 - No review mentions CGI work; replace when one exists.
 - Check the live page for an admin snippet adding a second Service / FAQPage block.
 
-## 33. WhatsApp Business API (new page): `/whatsapp-marketing/whatsapp-business-api` (2026-12-14, LOCAL ONLY)
+## 33. WhatsApp Business API (new page): `/whatsapp-marketing/whatsapp-business-api` (2026-12-14, live 2026-12-14)
 
 Child of the hub (section 31): push the hub first, or the breadcrumb and fee links 404. Rows are in the **local database**; copy them by `section_key`. Uses the hub's `.sv2-wa-*` blocks plus new ones at the end of `service-v2.css`.
 
@@ -1233,7 +1242,7 @@ Child of the hub (section 31): push the hub first, or the breadcrumb and fee lin
 - "Keep Reading" has one card; add the two API blogs to `api-guides` when published.
 - Hero photo is a stand-in (copy of the hub's). Meta rates are as supplied, not independently checked.
 
-## 34. WhatsApp Chatbot (new page): `/whatsapp-marketing/whatsapp-chatbot` (2026-12-14, LOCAL ONLY)
+## 34. WhatsApp Chatbot (new page): `/whatsapp-marketing/whatsapp-chatbot` (2026-12-14, live 2026-12-14)
 
 Child of the hub (section 31): push the hub and API pages first (styles, the shared `.sv2-wa-*` blocks, links). Rows are in the **local database**; copy them by `section_key`.
 
