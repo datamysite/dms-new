@@ -48,6 +48,7 @@ class RewrittenPagesPerfTest extends TestCase
         'whatsapp-business-api' => '/whatsapp-marketing/whatsapp-business-api',
         'creative-and-cgi-advertising' => '/creative-and-cgi-advertising',
         'whatsapp-chatbot' => '/whatsapp-marketing/whatsapp-chatbot',
+        'creative' => '/creative-and-cgi-advertising/creative',
     ];
 
     public function test_every_rewritten_page_is_covered(): void

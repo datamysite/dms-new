@@ -878,7 +878,10 @@ class ServiceController extends Controller
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'creative-and-cgi-advertising')->first();
             $data['subservice'] = Services::where('slug', 'creative')->first();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '16')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            /* the three CGI guides of the Creative page brief, in its order */
+            $guides = ['cgi-advertising-power-visual-storytelling-at-its-best', 'cgi-ads-in-dubai-how-datamysite-combines-imagination-innovation-in-ad-campaigns',
+                'why-cgi-ads-are-revolutionizing-advertising-in-dubai'];
+            $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', $guides)->with('author')->get()->sortBy(fn ($b) => array_search($b->slug, $guides, true))->values();
 
             return view('web.services-new.master-service')->with($data);
         }

@@ -46,6 +46,12 @@ return [
         ['shoot', 'Animation', ['Animate', 'Sound', 'Render', 'Draft']],
         ['chart', 'Results', ['Views', 'Reach', 'Engagement', 'Enquiries']],
     ],
+    'cgi-creative-process' => [
+        ['form', 'Brand', ['Product', 'Audience', 'Message']],
+        ['items', 'Twist', ['Product', 'City', 'Scale']],
+        ['route', 'Setting', ['Location', 'Look', 'Brand']],
+        ['shoot', 'Storyboard', ['Storyboard', 'Shot', 'Idea']],
+    ],
     'how-we-run-your-outdoor-campaign' => [
         ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Goal'], 'Costed plan'],
         ['calendar', 'Availability', ['Held', 'Booked']],

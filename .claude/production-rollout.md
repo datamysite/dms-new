@@ -59,7 +59,9 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 32 | [`/creative-and-cgi-advertising`](https://datamysite.com/creative-and-cgi-advertising) | 10 / `creative-and-cgi-advertising` | **Done (2026-12-14):** CGI brief (meta, headings, copy, 8 FAQs, links, schema), V2 rows; `CgiAdvertisingPageTest` | **Done (2026-12-14):** code `bb4a8fa`; rows and meta synced by `section_key`, cache purged, page checked | **Live (2026-12-14):** rows and meta, cache purged, page checked; starting prices and project count not formally confirmed (section 32) |
 | 33 | [`/whatsapp-marketing/whatsapp-business-api`](https://datamysite.com/whatsapp-marketing/whatsapp-business-api) | new sub-service / `whatsapp-business-api` | **Done (2026-12-14):** content brief, new page; `WhatsappBusinessApiPageTest` | **Done (2026-12-14):** SQL run by the owner; rows and meta copied from local, cache cleared, page checked | **Live (2026-12-14):** rows and meta, cache purged, page checked; figures from the brief still unconfirmed (section 33) |
 | 34 | [`/whatsapp-marketing/whatsapp-chatbot`](https://datamysite.com/whatsapp-marketing/whatsapp-chatbot) | new sub-service / `whatsapp-chatbot` | **Done (2026-12-14):** content brief, new page; `WhatsappChatbotPageTest` | **Done (2026-12-14):** SQL run by the owner; rows and meta copied from local, cache cleared, page checked | **Live (2026-12-14):** rows and meta, cache purged, page checked; figures from the brief still unconfirmed (section 34) |
-| 35 | [`/seo-services/local-seo`](https://datamysite.com/seo-services/local-seo) | 39 / `local-seo` | **Done (2026-12-15):** SEO team brief (meta, headings, copy, 10 FAQs, schema, links); tests in `LocalSeoPageTest` | Not yet | Not yet (see section 35) |
+| 35 | [`/seo-services/local-seo`](https://datamysite.com/seo-services/local-seo) | 39 / `local-seo` | **Done (2026-12-15):** SEO team brief (meta, headings, copy, 10 FAQs, schema, links); tests in `LocalSeoPageTest` | **Synced 2026-12-15** | **Live 2026-12-15** (rows + meta synced, cache purged; redirect steps open, see section 35) |
+
+| 36 | [`/creative-and-cgi-advertising/creative`](https://datamysite.com/creative-and-cgi-advertising/creative) | 36 / `creative` | **Done (2026-12-15):** Tech Team brief (meta, H1, headings, copy, 6 FAQs, links, schema), V2 rows; `CgiCreativePageTest` | Not yet | Not yet |
 
 **Influencer Marketing (owner brief prepared 2026-12-08):** on local, staging and production since 2026-12-10; push steps 1, 2 and 5 below are done, 3 (staging post) and 4 (production snippet) are open. Rows use the /outdoor-advertising blocks (price table, `sv2-explain` with the video, `sv2-agency` with `service-new/micro-influencer` photo, points list, four-step `sv2-process`, planner CTA; hero `sv2-hero-title-first`); wording unchanged. Order (by `sort_order`): hero, `clients` 30, rates/tiers 40, why-us 50, `case-studies` 60, campaign services + process 70, UAE rules 80, strategy call 90, reviews 100, FAQ 110, quote CTA 120, `blogs` 130. Table caption now says 2027 (not in the brief). Guide cards are pinned by slug in `ServiceController::influencerMarketing()`. `clean_groups` also removes the 3D pieces on the Nano / Micro / Macro pages.
 
@@ -1280,7 +1282,9 @@ Child of the hub (section 31): push the hub and API pages first (styles, the sha
 - **Open, admin panel only (production):** remove the Service / FAQPage snippet for OTT, DOOH and Elevator, then set `is_active=true` on `service-schema` (OTT 1845, DOOH 1835) and `elevator-advertising-schema` (1856) and purge.
 - Old rows saved in `d:\xampp\htdocs\datamysite-release-backup\2026-12-14-qa\` (that PC only).
 
-## 35. Local SEO: `/seo-services/local-seo` (2026-12-15, local only)
+## 35. Local SEO: `/seo-services/local-seo` (2026-12-15: local, staging and production synced)
+
+**Status 2026-12-15:** code was on staging and `main` first (CSS with `.sv2-ls-rc`, `.sv2-ls-acc` verified live); then the same `apply.php` run on staging (`/clear-cache`) and production (`purge_cache` for the page). Checked on both: title/description, no keywords tag, one H1, 17 H2, one Service + one FAQPage + one BreadcrumbList block (so no duplicate production snippet), 10 Questions, lowPrice 2000. The final design (tabs for services, glass cards, expanding how-we-run panels, image result cards without result text) is what both databases hold.
 
 Service 39 (`local-seo`, parent 38). Rows applied by `section_key` (generator: scratchpad `local-seo/rows.php` + `apply.php <base> <env>`; row ids differ per database). H1 is written in the `hero` row, so `services.name` stays "Local SEO" (breadcrumb unchanged): no SQL.
 - **Updated:** `hero`, `blogs` (H2 "Local SEO Guides", three pinned cards, "See All Blogs" -> /blogs), `faq` (10 Q, H2 "Local SEO Dubai FAQs"), `who-needs-local-seo-services`, `what-our-clients-say` (Nadia Al Farsi first), `local-seo-quote-cta` (H2 "Get Your Local SEO Plan", new text).
@@ -1288,5 +1292,27 @@ Service 39 (`local-seo`, parent 38). Rows applied by `section_key` (generator: s
 - **Hidden:** `why-local-seo-matters-for-your-business-in-dubai`, `clients`, `case-studies`, `our-local-seo-services-in-dubai-include`, `why-choose-datamysite-as-your-local-seo-agency-in-dubai`, `don-t-settle-for-an-average-website-let-s-build-something-po`.
 - **Meta:** title "Local SEO Services in Dubai: Agency, Packages & Prices", new description, keywords emptied (`meta-tags/upsert`).
 - **Deploy first (code):** `ServiceController::localSEO()` (three pinned guides), `config/v2.php` (`fast_pages`, `quiet_marquee`), `service-v2.css` + `.min.css` + `min-manifest.json` (`.sv2-ls-*`), `tests/Feature/Seo/LocalSeoPageTest.php`, `RewrittenPagesPerfTest`.
-- **Open:** production admin snippet for this URL may add a second Service/FAQPage block: check and clear. "76%" statistic has no source link yet. Case studies: only SKIN111 is an SEO case, the other three cards are unchanged (no other SEO case study exists). FAQ price answer says "approx. AED" (owner rule) where the brief wrote "AED".
+- **Open:** (production snippet check done 2026-12-15: only one Service and one FAQPage block rendered.) "76%" statistic has no source link yet. Case studies: only SKIN111 is an SEO case, the other three cards are unchanged (no other SEO case study exists). FAQ price answer says "approx. AED" (owner rule) where the brief wrote "AED".
 - **After the page is live (production only):** 301 `/local-seo-services-dubai-that-help-small-businesses-grow` -> `/seo-services/local-seo`, repoint internal links to it, unpublish that blog (blog listing, tags), rebuild sitemap, check a single 301.
+
+## 36. Creative CGI Advertising: `/creative-and-cgi-advertising/creative` (2026-12-15, local only)
+
+**Order on each server:** deploy the files first, then rows and meta by `section_key`, then `services.name` SQL, then clear/purge the cache. Generator (scratchpad): `build_creative.php [apply]`; row ids differ per database.
+
+**Files:** `ServiceController::cgiAdvertisingCreative()` (three pinned guides), `config/v2.php` (`fast_pages`, `quiet_marquee` get `creative`), `app/Support/process-art.php` (`cgi-creative-process`: the process is the open book; needs `V2_PROCESS_BOOK=true`), `service-v2.css` (+ `.min`, manifest; `.sv2-cgi-cr-*`), tests `CgiCreativePageTest`, `RewrittenPagesPerfTest`. Icons are limited to the `bi-v2.css` subset.
+
+**SQL:** `UPDATE services SET name='Creative CGI Advertising in the UAE' WHERE id=36;` (H1, breadcrumb, form value, schema name; id may differ).
+
+| sort | section_key | type | On staging / production |
+|---|---|---|---|
+| 20 | `hero` | hero | update (H2 "CGI Ads UAE Audiences Remember", no H4) |
+| 22-38 | `brands-we-work-with`, `cgi-creative-explained`, `cgi-creative-process`, `cgi-creative-styles`, `cgi-creative-emirates`, `cgi-creative-industries`, `cgi-case-studies`, `cgi-creative-mid-cta` (floating panel), `cgi-creative-costs` | content | create |
+| 40 | `blogs` | blogs | update (H2 "CGI Ideas and Guides") |
+| 42 / 44 / 46 | `what-our-clients-say` (88 -> 42), `faq` (6 Q), `creative-quote-cta` | content / faq | update |
+| 60 (after_main) | `schema` (Service only) | script | create |
+
+**Hide (`is_active=0`):** `why-choose-cgi-for-your-brand`, `clients`, `case-studies`, `the-impact-of-cgi-in-dubai-uae`, `how-datamysite-delivers-creative-advertising-uae`.
+
+**Meta** (`https://datamysite.com/creative-and-cgi-advertising/creative`): title "Creative CGI Ads UAE: CGI Concepts and Content for Brands"; description from the brief; keywords emptied (check the API clears them).
+
+**Open:** the page links to `/creative-and-cgi-advertising` twice (explained section and costs), as the brief wrote it; reviews are the parent's (none mention CGI); "four to eight weeks" and "approx. AED 25,000" come from the brief.
