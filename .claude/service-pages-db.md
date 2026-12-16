@@ -51,6 +51,7 @@ A page's rows depend on code: never put rows on a database whose site runs older
 ## 6. State per page (update when it changes; the production push list is `production-rollout.md`, update both)
 | Page | Local | Staging | Production |
 |---|---|---|---|
+| `/public-relations-pr-coverage/gulf-news` (19) | rebuilt 2026-12-16: `gn-*` rows, old rows hidden, `gn-proof` off | not yet | not yet; see `production-rollout.md` section 40 |
 | `/outdoor-advertising` (service 1) | redesigned rows 1344–1356 | same | **Live 2026-12-01** (rows and meta same as staging); open items: `production-rollout.md` "Release 1" |
 | `/outdoor-advertising/billboards-advertising` (16) | new rows 1357–1368, hero 13, old rows hidden, name "Billboard Advertising", new meta description; snippet #63 deleted, #24 name updated | same rows/meta (2026-11-26); name "Billboard Advertising" (breadcrumb checked on staging 2026-11-26) | **Live 2026-12-01** (rows and meta same as staging); open items: `production-rollout.md` "Release 1" |
 | `.../billboards-advertising/building-wraps` (48) | new rows (13 new keys + hero 25 rewritten), rows 26–35 hidden (35 = old FAQPage), new meta title/description | same rows/meta (2026-11-26) | **Live 2026-12-01** (rows and meta same as staging); open items: `production-rollout.md` "Release 1" |

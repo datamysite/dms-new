@@ -214,6 +214,13 @@ return [
         ['screen', 'Content', ['Approved', 'Posted', 'Promo codes']],
         ['chart', 'Report', ['Report', 'Content assets', 'Recommendation']],
     ],
+    'gn-process' => [
+        ['form', 'Brief', ['News', 'Audience', 'Dates']],
+        ['items', 'Angle', ['Press release', 'Feature', 'Expert comment', 'Sponsored content']],
+        ['article', 'Writing', ['Release', 'Article', 'Approve']],
+        ['pitch', 'Pitching', ['Editor', 'Sponsored slot', 'Follow up']],
+        ['chart', 'Report', ['Live link', 'Screenshots', 'Print clippings']],
+    ],
     'pr-process' => [
         ['form', 'Brief', ['Goal', 'Audience', 'Business']],
         ['items', 'Outlet plan', ['Publications', 'Story', 'Editor']],

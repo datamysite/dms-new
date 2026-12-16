@@ -31,6 +31,7 @@ class RewrittenPagesPerfTest extends TestCase
         'bollywood-celebrities' => '/celebrity-marketing/bollywood-celebrities',
         'sport-personalities' => '/celebrity-marketing/sport-personalities',
         'public-relations-pr-coverage' => '/public-relations-pr-coverage',
+        'gulf-news' => '/public-relations-pr-coverage/gulf-news',
         'transit-media' => '/transit-media',
         'airline-advertising' => '/transit-media/airline-advertising',
         'airport-advertising' => '/transit-media/airport-advertising',

@@ -63,6 +63,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 36 | [`/outdoor-advertising/abu-dhabi`](https://datamysite.com/outdoor-advertising/abu-dhabi) | new child of the hub / `outdoor-abu-dhabi` (local id 130) | **Done (2026-12-15):** SEO team brief, 17 rows (`ad-*`), meta, Service schema; `OutdoorAbuDhabiPageTest` | Not yet | Not yet |
 | 37 | [`/outdoor-advertising/sharjah`](https://datamysite.com/outdoor-advertising/sharjah) | new child of the hub / `outdoor-sharjah` (local id 131) | **Done (2026-12-16):** SEO team brief, 19 rows, meta, Service schema; `OutdoorSharjahPageTest` | Live 2026-12-16 | Live 2026-12-16 |
 | 38 | [`/outdoor-advertising/ajman`](https://datamysite.com/outdoor-advertising/ajman) | new child of the hub / `outdoor-ajman` (local id 132) | **Done locally (2026-12-16):** SEO team brief, rows `aj-*`, meta, Service schema; `OutdoorAjmanPageTest` | Done (2026-12-16) | **Live 2026-12-16** |
+| 40 | [`/public-relations-pr-coverage/gulf-news`](https://datamysite.com/public-relations-pr-coverage/gulf-news) | 19 / `gulf-news` | **Done (2026-12-16):** page brief, `gn-*` rows, meta, 2 blog retitles + 1 anchor; `GulfNewsPageTest` | Not yet | Not yet |
 
 | 36 | [`/creative-and-cgi-advertising/creative`](https://datamysite.com/creative-and-cgi-advertising/creative) | 36 / `creative` | **Done (2026-12-15):** Tech Team brief (meta, H1, headings, copy, 6 FAQs, links, schema), V2 rows; `CgiCreativePageTest` | **Done (2026-12-15):** rows and meta synced by `section_key`, cache cleared, page checked | **Live (2026-12-15):** rows and meta synced, cache purged, page checked |
 
@@ -1455,3 +1456,33 @@ Final page copy from the owner. Service 13 (`dooh-advertising`); URL and meta ti
 - Screen photos are stand-ins (mall is a MINI brand stand, petrol is a Marathon station outside the UAE). DMS to supply campaign photos.
 - No DOOH review to feature yet.
 - Schema on production: the Service block comes from the admin snippet "Rating Schema - DOOH Advertising" (its text is current), so `service-schema` stays inactive there. To move to the row, remove the snippet first, then set it active. Staging uses the row.
+
+## 40. Gulf News PR Coverage rebuild: `/public-relations-pr-coverage/gulf-news` (2026-12-16)
+
+Service 19 (`gulf-news`, `services.name` unchanged). URL and canonical unchanged. Rows are matched by `section_key`.
+
+**Meta** (`meta_tags`): title `Gulf News PR Coverage & Press Release in Dubai | DataMySite`; description `Gulf News PR coverage, press releases and advertising for UAE brands. We write the story, pitch the editors and get you featured in Gulf News.`; keywords unchanged.
+
+| Area | Sort | section_key | Type | On staging / production |
+|---|---|---|---|---|
+| main | 20 | `hero` | hero | Update |
+| main | 22 | `brands-we-work-with` | content | Create |
+| main | 24-38 | `gn-why`, `gn-routes`, `gn-press-release`, `gn-services`, `gn-advertising`, `gn-process`, `gn-proof` (**inactive**), `gn-team` | content | Create |
+| main | 40 | `what-our-clients-say` | content | Update (Mohammed Tariq first, heading "What Our Clients Say") |
+| main | 42 | `gn-faqs` (8 questions) | faq | Create |
+| main | 44 | `gulf-news-quote-cta` | content | Update heading |
+| main | 46 | `blogs` | blogs | `sort_order` only |
+| after_main | 60 | `gn-service-schema` | script | Create |
+
+**Hide** (`is_active=false`): `why-gulf-news-pr-coverage-dubai`, `available-publications`, `clients`, `case-studies`, `what-we-offer-gulf-news-pr-coverage-dubai`, `benefits-of-gulf-news-pr-coverage-dubai`, `why-choose-datamysite-for-gulf-news-pr-coverage`, `faq`.
+
+**Code it depends on:** `.sv2-gn-*` in `service-v2.css`, `process-art.php` key `gn-process`, `config/v2.php` `fast_pages` + `quiet_marquee` += gulf-news. Deploy the files before the rows.
+
+**Blogs:** post `how-to-get-your-brand-featured-in-gulf-news-a-uae-guide`: link sentence now anchors "Gulf News PR coverage". `pr-coverage-dubai-gulf-news-khaleej-times`: heading + meta title "Gulf News or Khaleej Times: Which Paper Fits Your Story?". `get-featured-gulf-news-forbes-middle-east-pr`: heading "Forbes Middle East Feature Cost: 2026 Guide".
+
+**Open:**
+- `gn-proof` is off until the DMS team supplies 2-3 placed stories (screenshot, client, headline, live link); the card markup is commented in the row.
+- Four old posts suggested for 301 to this page, not done (DMS team to confirm): `get-featured-in-gulf-news-effective-pr-campaigns-today`, `uae-market-reach-guaranteed-gulf-news-pr-coverage-for-brand`, `trusted-media-coverage-gulf-news-publishing-deals-await`, `reach-uae-readers-effectively-gulf-news-pr-campaigns-now`.
+- Confirm before production: since 1978; 2 million+ readers a month; reply within 60 minutes; first piece in 2-4 weeks; "we rewrite most releases our clients send us". Abhishek's quote published as written (user's decision).
+- Meta title and description say "DataMySite" (as the brief), not "DataMySite Marketing".
+- Before production: `inspect_page` for admin snippets; there must be one Service and one FAQPage.
