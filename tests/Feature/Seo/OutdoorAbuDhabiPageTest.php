@@ -95,6 +95,6 @@ class OutdoorAbuDhabiPageTest extends TestCase
         $this->assertStringContainsString('href="/outdoor-advertising/abu-dhabi"', $html, 'header menu link');
         $this->assertStringNotContainsString('/outdoor-advertising/outdoor-abu-dhabi', $html, 'the services slug must never be a link');
         $this->get('/outdoor-advertising/outdoor-abu-dhabi')->assertStatus(301)->assertRedirect(url('/outdoor-advertising/abu-dhabi'));
-        $this->assertSame('abu-dhabi', \App\Models\Services::where('slug', 'outdoor-abu-dhabi')->firstOrFail()->path_slug);
+        $this->assertSame('outdoor-abu-dhabi', \App\Models\Services::outdoorCity('abu-dhabi', \App\Models\Services::where('slug', 'outdoor-advertising')->value('id'))->page_key);
     }
 }

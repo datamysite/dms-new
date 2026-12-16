@@ -13,13 +13,30 @@ class Services extends Model
         return $this->hasMany(Services::class, 'parent_id', 'id')->orderBy('navOrder');
     }
 
-    /** Slugs whose public URL segment differs (the services slug must stay unique, the URL comes from the route). */
+    /** City pages under /outdoor-advertising. Their slug is the city; "abu-dhabi" is also an SEO page, so always look up by parent. */
+    public const OUTDOOR_CITIES = ['abu-dhabi', 'sharjah', 'ajman'];
+
+    /** Old slugs ("outdoor-<city>", still on databases not renamed yet) -> public URL segment. */
     public const PATH_SLUGS = ['outdoor-abu-dhabi' => 'abu-dhabi', 'outdoor-sharjah' => 'sharjah', 'outdoor-ajman' => 'ajman'];
 
     /** URL segment of this service under its parent: use it, not ->slug, when building a link or sitemap entry. */
     public function getPathSlugAttribute(): string
     {
         return self::PATH_SLUGS[$this->slug] ?? (string) $this->slug;
+    }
+
+    /** The city page row under the hub, by its slug or the old "outdoor-<city>" one. */
+    public static function outdoorCity(string $city, int $hubId): ?self
+    {
+        return static::where('parent_id', $hubId)->whereIn('slug', [$city, 'outdoor-' . $city])->first();
+    }
+
+    /** Unique key for config/v2.php page lists: the city pages are "outdoor-<city>" there, all others are their slug. */
+    public function getPageKeyAttribute(): string
+    {
+        $city = in_array($this->slug, self::OUTDOOR_CITIES, true) && optional($this->parent)->slug === 'outdoor-advertising';
+
+        return $city ? 'outdoor-' . $this->slug : (string) $this->slug;
     }
 
     public function parent(){

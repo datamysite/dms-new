@@ -28,7 +28,7 @@
 	$sv2Page = $subservice ?? $service;
 	$sv2Clean = in_array(($mainservice ?? $service)->slug, (array) config('v2.clean_groups', []), true);
 	/* config v2.quiet_marquee: the logo marquee stays still and lazy until the page goes live (service-v2.js .sv2-live) */
-	$sv2QuietMq = in_array($sv2Page->slug, (array) config('v2.quiet_marquee', []), true);
+	$sv2QuietMq = in_array($sv2Page->page_key, (array) config('v2.quiet_marquee', []), true);
 	$sv2All = \App\Models\ServiceSection::where('service_id', $sv2Page->id)->where('is_active', 1)->orderBy('sort_order')->get();
 	/* this page's case studies: v2_case_studies() returns them here and inside the database rows (CaseStudySelector) */
 	request()->attributes->set('v2_case_service', $sv2Page->id);
@@ -283,7 +283,7 @@
 @section('v2keep', '1')
 {{-- pages listed in config/v2.php (fast_pages) also use the icon subset (no 128 KB icon font) and load custom/responsive CSS without blocking the first paint;
      a test checks that every icon on those pages is in the subset --}}
-@if(in_array($sv2Page->slug, (array) config('v2.fast_pages', []), true))
+@if(in_array($sv2Page->page_key, (array) config('v2.fast_pages', []), true))
 @section('v2icons', '1')
 @section('v2cssasync', '1')
 @endif

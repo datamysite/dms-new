@@ -100,6 +100,6 @@ class OutdoorSharjahPageTest extends TestCase
         $this->assertStringContainsString('href="/outdoor-advertising/sharjah"', $html, 'header menu link');
         $this->assertStringNotContainsString('/outdoor-advertising/outdoor-sharjah', $html, 'the services slug must never be a link');
         $this->get('/outdoor-advertising/outdoor-sharjah')->assertStatus(301)->assertRedirect(url('/outdoor-advertising/sharjah'));
-        $this->assertSame('sharjah', \App\Models\Services::where('slug', 'outdoor-sharjah')->firstOrFail()->path_slug);
+        $this->assertSame('outdoor-sharjah', \App\Models\Services::outdoorCity('sharjah', \App\Models\Services::where('slug', 'outdoor-advertising')->value('id'))->page_key);
     }
 }

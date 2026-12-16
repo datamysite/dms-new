@@ -407,33 +407,33 @@ class ServiceController extends Controller
         return view('web.services-new.master-service')->with($data);
     }
 
-    /* /outdoor-advertising/abu-dhabi: the services row has slug "outdoor-abu-dhabi" because "abu-dhabi" is the SEO page */
+    /* /outdoor-advertising/abu-dhabi: looked up under the hub, because the SEO page is also "abu-dhabi" */
     public function outdoorAdvertisingAbuDhabi(){
         $data['nav'] = 'services';
         $data['service'] = Services::where('slug', 'outdoor-advertising')->first();
-        $data['subservice'] = Services::where('slug', 'outdoor-abu-dhabi')->first();
+        $data['subservice'] = $data['service'] ? Services::outdoorCity('abu-dhabi', $data['service']->id) : null;
         abort_if(!$data['service'] || !$data['subservice'], 404);
         $data['blogs'] = collect();
 
         return view('web.services-new.master-service')->with($data);
     }
 
-    /* /outdoor-advertising/sharjah: the services row has slug "outdoor-sharjah" (URL segment comes from the route, see Services::PATH_SLUGS) */
+    /* /outdoor-advertising/sharjah: see Services::outdoorCity() */
     public function outdoorAdvertisingSharjah(){
         $data['nav'] = 'services';
         $data['service'] = Services::where('slug', 'outdoor-advertising')->first();
-        $data['subservice'] = Services::where('slug', 'outdoor-sharjah')->first();
+        $data['subservice'] = $data['service'] ? Services::outdoorCity('sharjah', $data['service']->id) : null;
         abort_if(!$data['service'] || !$data['subservice'], 404);
         $data['blogs'] = collect();
 
         return view('web.services-new.master-service')->with($data);
     }
 
-    /* /outdoor-advertising/ajman: services row "outdoor-ajman" (URL segment from the route, see Services::PATH_SLUGS) */
+    /* /outdoor-advertising/ajman: see Services::outdoorCity() */
     public function outdoorAdvertisingAjman(){
         $data['nav'] = 'services';
         $data['service'] = Services::where('slug', 'outdoor-advertising')->first();
-        $data['subservice'] = Services::where('slug', 'outdoor-ajman')->first();
+        $data['subservice'] = $data['service'] ? Services::outdoorCity('ajman', $data['service']->id) : null;
         abort_if(!$data['service'] || !$data['subservice'], 404);
         $data['blogs'] = collect();
 
@@ -1167,7 +1167,7 @@ class ServiceController extends Controller
         public function abuDhabi(){
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'seo-services')->first();
-            $data['subservice'] = Services::where('slug', 'abu-dhabi')->first();
+            $data['subservice'] = Services::where('parent_id', $data['service']->id)->where('slug', 'abu-dhabi')->first();
             $data['blogs'] = Blogs::where('status', '1')->where('category_id', '34')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
             $data['web_drop'] = '1';
             
