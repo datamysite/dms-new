@@ -25,16 +25,17 @@ class GulfNewsPageTest extends TestCase
         $x = $this->xpath($this->html(self::PATH));
         $this->assertSame(['Gulf News PR Coverage in Dubai'], $this->cells($x, '//h1'));
         foreach (['Brands We Work With', 'Why UAE Brands Want Gulf News PR Coverage', 'How to Get Featured in Gulf News', 'Gulf News Press Release Writing and Distribution',
-                  'Our Gulf News PR Services', 'Gulf News Advertising in the UAE', 'How We Get You Into Gulf News', 'Speak With Our PR Team', 'What Our Clients Say',
+                  'Our Gulf News PR Services', 'Gulf News Advertising in the UAE', 'How We Get You Into Gulf News', 'Gulf News Stories We Have Placed', 'Speak With Our PR Team', 'What Our Clients Say',
                   'Gulf News PR FAQs', "Let's Plan Your Gulf News Story"] as $h2) {
             $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="' . $h2 . '"]')->length, "H2: $h2");
         }
         $order = [];
         foreach ($x->query('//main/div[@data-sv2-legacy] | //main/section[contains(@class,"sv2-faq") or @id="hv2-blogs"]') as $n) $order[] = $n->getAttribute('id');
         $this->assertSame(['sv2-brands-we-work-with', 'sv2-gn-why', 'sv2-gn-routes', 'sv2-gn-press-release', 'sv2-gn-services', 'sv2-gn-advertising',
-            'sv2-gn-process', 'sv2-gn-team', 'sv2-what-our-clients-say', 'sv2-faq', 'sv2-gulf-news-quote-cta', 'hv2-blogs'], $order);
-        /* the proof section stays off until there are real stories: no placeholder heading on the page */
-        $this->assertSame(0, $x->query('//main//h2[contains(.,"Stories We Have Placed")]')->length);
+            'sv2-gn-process', 'sv2-gn-proof', 'sv2-gn-team', 'sv2-what-our-clients-say', 'sv2-faq', 'sv2-gulf-news-quote-cta', 'hv2-blogs'], $order);
+        /* placed stories: both are Gulf News partner content and say so */
+        $this->assertSame(['SKIN111 · Partner content', 'SKIN111 · Partner content'], $this->cells($x, '//main//div[@id="sv2-gn-proof"]//span[contains(@class,"sv2-gn-tag")]'));
+        $this->assertSame(2, $x->query('//main//div[@id="sv2-gn-proof"]//a[starts-with(@href,"https://gulfnews.com/") and @target="_blank"]')->length);
     }
 
     public function test_routes_services_steps_and_quote(): void

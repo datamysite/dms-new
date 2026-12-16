@@ -3599,12 +3599,18 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2-gn-ads-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
 .sv2 .sv2-legacy .sv2-gn .sv2-gn-ads-foot p { flex: 1 1 360px; margin: 0 !important; }
 
-/* placed stories (section stays off until real examples are added) */
-.sv2-gn-proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-.sv2-gn-story { display: grid; gap: 10px; align-content: start; padding: 16px; border-radius: 22px; background: #fff; border: 1px solid rgba(11, 61, 46, .12); }
+/* placed stories: screenshot beside the headline, two to a row */
+.sv2-gn-proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
+.sv2-gn-story { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 18px; align-items: center; padding: 16px; border-radius: 22px; background: #fff; border: 1px solid rgba(11, 61, 46, .12); box-shadow: 0 28px 52px -40px rgba(11, 61, 46, .7); }
 .sv2 .sv2-legacy .sv2-gn-story figure { margin: 0; }
-.sv2 .sv2-legacy .sv2-gn-story img { width: 100%; height: auto; margin: 0; border-radius: 12px; }
+.sv2 .sv2-legacy .sv2-gn-story img { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; border: 1px solid rgba(11, 61, 46, .14); }
+.sv2-gn-story-body { display: grid; gap: 10px; justify-items: start; }
+.sv2 .sv2-legacy .sv2-gn .sv2-gn-story-body p { margin: 0 !important; font-size: 14.5px !important; }
+.sv2 .sv2-legacy .sv2-gn .sv2-gn-story-body p.sv2-gn-date { font-size: 12.5px !important; font-weight: 700; color: #52625d !important; }
+.sv2 .sv2-legacy .sv2-gn a { font-weight: 800; }
 .sv2-gn-story .sv2-gn-tag { font-size: 11px; }
+@media (max-width: 1199px) { .sv2-gn-proof-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 575px) { .sv2-gn-story { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 991px) {
   .sv2-gn-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
