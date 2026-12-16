@@ -14,7 +14,7 @@ class Services extends Model
     }
 
     /** Slugs whose public URL segment differs (the services slug must stay unique, the URL comes from the route). */
-    public const PATH_SLUGS = ['outdoor-abu-dhabi' => 'abu-dhabi', 'outdoor-sharjah' => 'sharjah'];
+    public const PATH_SLUGS = ['outdoor-abu-dhabi' => 'abu-dhabi', 'outdoor-sharjah' => 'sharjah', 'outdoor-ajman' => 'ajman'];
 
     /** URL segment of this service under its parent: use it, not ->slug, when building a link or sitemap entry. */
     public function getPathSlugAttribute(): string

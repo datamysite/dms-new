@@ -109,6 +109,8 @@ Route::namespace('App\Http\Controllers\web')->group(function(){
             Route::get('/abu-dhabi', 'ServiceController@outdoorAdvertisingAbuDhabi');
             Route::get('/sharjah', 'ServiceController@outdoorAdvertisingSharjah');
             Route::get('/outdoor-sharjah', function () { return redirect(url('/outdoor-advertising/sharjah'), 301); }); // services slug of the Sharjah page
+            Route::get('/ajman', 'ServiceController@outdoorAdvertisingAjman');
+            Route::get('/outdoor-ajman', function () { return redirect(url('/outdoor-advertising/ajman'), 301); }); // services slug of the Ajman page
         });
 
 

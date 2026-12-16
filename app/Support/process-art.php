@@ -64,6 +64,12 @@ return [
         ['permit', 'Approvals', ['Approvals', 'Print', 'Quality'], 'Approved'],
         ['proof', 'Report', ['Proof', 'Photos', 'Report']],
     ],
+    'aj-process' => [
+        ['form', 'Brief', ['Goal', 'Reply']],
+        ['items', 'Site options', ['Sites', 'Photos', 'Quote']],
+        ['permit', 'Approvals', ['Permits', 'Print', 'Material'], 'Approved'],
+        ['proof', 'Report', ['Photos', 'Check', 'Report']],
+    ],
     'how-we-run-your-outdoor-campaign' => [
         ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Goal'], 'Costed plan'],
         ['calendar', 'Availability', ['Held', 'Booked']],

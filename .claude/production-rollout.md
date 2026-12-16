@@ -61,7 +61,8 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 34 | [`/whatsapp-marketing/whatsapp-chatbot`](https://datamysite.com/whatsapp-marketing/whatsapp-chatbot) | new sub-service / `whatsapp-chatbot` | **Done (2026-12-14):** content brief, new page; `WhatsappChatbotPageTest` | **Done (2026-12-14):** SQL run by the owner; rows and meta copied from local, cache cleared, page checked | **Live (2026-12-14):** rows and meta, cache purged, page checked; figures from the brief still unconfirmed (section 34) |
 | 35 | [`/seo-services/local-seo`](https://datamysite.com/seo-services/local-seo) | 39 / `local-seo` | **Done (2026-12-15):** SEO team brief (meta, headings, copy, 10 FAQs, schema, links); tests in `LocalSeoPageTest` | **Synced 2026-12-15** | **Live 2026-12-15** (rows + meta synced, cache purged; redirect steps open, see section 35) |
 | 36 | [`/outdoor-advertising/abu-dhabi`](https://datamysite.com/outdoor-advertising/abu-dhabi) | new child of the hub / `outdoor-abu-dhabi` (local id 130) | **Done (2026-12-15):** SEO team brief, 17 rows (`ad-*`), meta, Service schema; `OutdoorAbuDhabiPageTest` | Not yet | Not yet |
-| 37 | [`/outdoor-advertising/sharjah`](https://datamysite.com/outdoor-advertising/sharjah) | new child of the hub / `outdoor-sharjah` (local id 131) | **Done locally (2026-12-16):** SEO team brief, rows `sh-*`, meta, Service schema; `OutdoorSharjahPageTest` | Not yet | Not yet |
+| 37 | [`/outdoor-advertising/sharjah`](https://datamysite.com/outdoor-advertising/sharjah) | new child of the hub / `outdoor-sharjah` (local id 131) | **Done (2026-12-16):** SEO team brief, 19 rows, meta, Service schema; `OutdoorSharjahPageTest` | Live 2026-12-16 | Live 2026-12-16 |
+| 38 | [`/outdoor-advertising/ajman`](https://datamysite.com/outdoor-advertising/ajman) | new child of the hub / `outdoor-ajman` (local id 132) | **Done locally (2026-12-16):** SEO team brief, rows `aj-*`, meta, Service schema; `OutdoorAjmanPageTest` | Not yet | Not yet |
 
 | 36 | [`/creative-and-cgi-advertising/creative`](https://datamysite.com/creative-and-cgi-advertising/creative) | 36 / `creative` | **Done (2026-12-15):** Tech Team brief (meta, H1, headings, copy, 6 FAQs, links, schema), V2 rows; `CgiCreativePageTest` | **Done (2026-12-15):** rows and meta synced by `section_key`, cache cleared, page checked | **Live (2026-12-15):** rows and meta synced, cache purged, page checked |
 
@@ -1353,15 +1354,15 @@ Child of the outdoor hub. **Slug trap:** `services.slug` is `outdoor-abu-dhabi` 
 
 **Open:** Abu Dhabi campaigns (`ad-campaigns` off until two exist), planner photo and name, Abu Dhabi location photos (cards are text), hero photo is the hub stand-in, Abu Dhabi testimonials (shared reviews slider), the brief's designed map image (Leaflet map used), header menu / sitemap check after the SQL runs.
 
-## 37. Outdoor advertising in Sharjah (new page): `/outdoor-advertising/sharjah` (2026-12-16, local only)
+## 37. Outdoor advertising in Sharjah (new page): `/outdoor-advertising/sharjah` (2026-12-16, live 2026-12-16)
 
-**Status 2026-12-16:** built locally from the SEO brief (code and rows not committed, staging and production untouched). Child of the outdoor hub. **Slug trap:** `services.slug` is `outdoor-sharjah` (other Sharjah pages exist); the URL comes from the route and `Services::PATH_SLUGS` (`outdoor-sharjah` => `sharjah`), which the header menu and sitemap use; `/outdoor-advertising/outdoor-sharjah` 301s to the real URL.
+**Status 2026-12-16:** live on staging and production. Code `d045506` on `staging` and `main`; owner ran `outdoor_sharjah_service.sql` on both databases; all 19 rows (`sh-campaigns` inactive), the meta, the hub sentence (row 1349) and the Abu Dhabi FAQ link were pushed with scratchpad `sh-apply.php <base> apply` (by `section_key`); staging `/clear-cache`, production `purge_cache` (3 paths + routes). Checked on both: HTTP 200, title, goal picker, 8 map areas, one FAQPage and Service, links from the hub and Abu Dhabi. **Sitemap not rebuilt**, header menu not checked by eye.
 
 **Order on each server:**
 1. Deploy the code: `routes/web.php`, `ServiceController::outdoorAdvertisingSharjah()`, `Services::PATH_SLUGS`, `config/v2.php` (`fast_pages`, `quiet_marquee`), `service-v2.css/js` + rebuilt `.min` + `min-manifest.json`, `app/Support/process-art.php` (`sh-process`), tests.
 2. Run `database/sql/outdoor_sharjah_service.sql` (no API can create a services row).
 3. Create the rows by `section_key` and the meta (title "Outdoor Advertising Sharjah: Sites, Rates & Commute Routes", description from the brief). Generator (local, scratchpad): `sh-rows.php`; push with the same approach as `ad-apply.php` (service slug `outdoor-sharjah`).
-4. Links in: hub row `prime-outdoor-advertising-locations-in-dubai` ("... or in Sharjah") and Abu Dhabi row `ad-faqs` (Sharjah link instead of "coming soon"): both done locally, still to patch on staging and production.
+4. Links in: hub row `prime-outdoor-advertising-locations-in-dubai` ("... or in Sharjah") and Abu Dhabi row `ad-faqs` (Sharjah link instead of "coming soon"): done on local, staging and production (2026-12-16).
 5. `/clear-cache` or `purge_cache`, rebuild the sitemap, check the menu.
 
 | sort | section_key | layout |
@@ -1384,4 +1385,37 @@ Child of the outdoor hub. **Slug trap:** `services.slug` is `outdoor-abu-dhabi` 
 
 **Changed from the brief:** no hero buttons (quote line, owner rule); "DMS" written "DataMySite Marketing"; goal table became a pick-a-goal panel (one table per page); the planner photo block is left out until the DMS team supplies photo, name and role; Ajman is plain text ("coming soon"), no link; the 8 area cards are the Abu Dhabi map-and-tabs layout (no photos, Leaflet map instead of the designed map image).
 
-**Open:** Sharjah campaigns (`sh-campaigns` off), planner block, the designed map, Sharjah testimonials (shared reviews slider), marker positions are approximate, blog 301s (`/outdoor-advertising-sharjah-best-locations` after the page is live and indexed, blog team confirms first; `/outdoor-advertising-sharjah-ajman` waits for the Ajman page), Ajman link once live, hub/Abu Dhabi link rows on staging and production, sitemap rebuild.
+**Open:** Sharjah campaigns (`sh-campaigns` off), planner block, the designed map, Sharjah testimonials (shared reviews slider), marker positions are approximate, blog 301s (`/outdoor-advertising-sharjah-best-locations` after the page is live and indexed, blog team confirms first; `/outdoor-advertising-sharjah-ajman` waits for the Ajman page), Ajman link once live, sitemap rebuild.
+
+## 38. Outdoor advertising in Ajman (new page): `/outdoor-advertising/ajman` (2026-12-16, local only)
+
+**Status 2026-12-16:** built from the SEO brief, local only. Staging and production need the code, then the `services` row (SQL), then the rows. Child of the outdoor hub; `services.slug` `outdoor-ajman`, URL via the route and `Services::PATH_SLUGS`; `/outdoor-advertising/outdoor-ajman` 301s.
+
+**Order on each server:**
+1. Deploy the code: `routes/web.php`, `ServiceController::outdoorAdvertisingAjman()`, `Services::PATH_SLUGS`, `config/v2.php` (`fast_pages`, `quiet_marquee`), `service-v2.css` + `.min` + `min-manifest.json`, `app/Support/process-art.php` (`aj-process`), tests.
+2. Run `database/sql/outdoor_ajman_service.sql`.
+3. Create the rows by `section_key` and the meta (title "Outdoor Advertising Ajman: Sites, Rates & Local Planning"). Generator (local, scratchpad): `aj-rows.php`.
+4. Links in (done locally, to patch on staging and production): hub row `prime-outdoor-advertising-locations-in-dubai` (old `/outdoor-advertising-in-ajman` blog link now points to the new page), `ad-faqs` and `sh-faqs` ("coming soon" replaced), `ad-quote-cta` and `sh-quote-cta` (related links line `p.sv2-cta-related`).
+5. `/clear-cache` or `purge_cache`, rebuild the sitemap, check the menu.
+
+| sort | section_key | layout |
+|---|---|---|
+| 10, 20, 22 | `styles`, `hero`, `brands-we-work-with` | shared |
+| 24 | `aj-stats` | shared 3D stat band |
+| 26 | `aj-explained` | copy + route card, two "ways" cards |
+| 28 | `aj-why-dms` | dashboard bento with UI mock-ups |
+| 30 | `aj-formats` | hub photo carousel + DOOH link |
+| 32 | `aj-locations` | Leaflet map + area tabs (8) |
+| 34 | `aj-goals` | goal tiles + one result strip |
+| 36 | `aj-know-how` | spine timeline |
+| 38 | `aj-campaigns` | **inactive** until 2 Ajman campaigns exist |
+| 40 | `aj-prices` | the one table in a raised sheet |
+| 42 | `aj-process` | flip book |
+| 44 | `aj-permits` | 4 sign-off cards + days track |
+| 46 | `aj-planning-team` | quote on stacked sheets + modal |
+| 50, 51, 54 | `aj-faqs` (8), `what-our-clients-say`, `aj-quote-cta` | faq, shared, CTA |
+| 60 | `aj-service-schema` | Service JSON-LD (after_main) |
+
+**Changed from the brief:** no hero buttons (quote line); goal table became a goal picker (one table per page); final form is the standard quote modal (no Company / Areas / Start month fields; the message placeholder asks for them); own "why" layout; Leaflet map instead of the designed map; planner block left out; "DMS" written "DataMySite Marketing".
+
+**Open:** Ajman campaigns, planner photo/name/role, map artwork, Ajman testimonials, marker positions are approximate, blog 301s `/outdoor-advertising-in-ajman` and `/outdoor-advertising-sharjah-ajman` only after the page is live and indexed, sitemap rebuild.
