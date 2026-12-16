@@ -221,6 +221,13 @@ return [
         ['pitch', 'Pitching', ['Editor', 'Sponsored slot', 'Follow up']],
         ['chart', 'Report', ['Live link', 'Screenshots', 'Print clippings']],
     ],
+    'an-process' => [
+        ['form', 'Discovery', ['Business', 'Goals', 'Audience']],
+        ['items', 'Angle and route', ['News', 'Interview', 'Comment', 'Sponsored']],
+        ['article', 'Content', ['Release', 'Pitch', 'Approve']],
+        ['pitch', 'Placement', ['Editor', 'Follow up', 'Interview']],
+        ['chart', 'After it runs', ['Live link', 'Screenshots', 'Print pages']],
+    ],
     'forbes-process' => [
         ['form', 'Brief', ['News', 'Audience', 'Route']],
         ['article', 'Draft', ['Angle', 'Write', 'Approve']],

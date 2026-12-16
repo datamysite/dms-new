@@ -26,8 +26,8 @@
 @php
 	/* ---------- page + sections (same query as the live master-service) ---------- */
 	$sv2Page = $subservice ?? $service;
-	/* Khaleej Times brief: the word-by-word heading animation makes text readers see "LatestPRInsights"; this page reveals whole headings */
-	$sv2Split = $sv2Page->slug === 'khaleej-time' ? 'data-reveal=up' : 'data-split';
+	/* Khaleej Times and Arabian News briefs: the word-by-word heading animation makes text readers see "LatestPRInsights"; this page reveals whole headings */
+	$sv2Split = in_array($sv2Page->slug, ['khaleej-time', 'arabian-news'], true) ? 'data-reveal=up' : 'data-split';
 	$sv2Clean = in_array(($mainservice ?? $service)->slug, (array) config('v2.clean_groups', []), true);
 	/* config v2.quiet_marquee: the logo marquee stays still and lazy until the page goes live (service-v2.js .sv2-live) */
 	$sv2QuietMq = in_array($sv2Page->page_key, (array) config('v2.quiet_marquee', []), true);

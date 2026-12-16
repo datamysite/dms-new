@@ -34,6 +34,7 @@ class RewrittenPagesPerfTest extends TestCase
         'public-relations-pr-coverage' => '/public-relations-pr-coverage',
         'gulf-news' => '/public-relations-pr-coverage/gulf-news',
         'khaleej-time' => '/public-relations-pr-coverage/khaleej-time',
+        'arabian-news' => '/public-relations-pr-coverage/arabian-news',
         'transit-media' => '/transit-media',
         'airline-advertising' => '/transit-media/airline-advertising',
         'airport-advertising' => '/transit-media/airport-advertising',

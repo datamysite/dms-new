@@ -32,8 +32,7 @@ class ForbesPrPageTest extends TestCase
         $order = [];
         foreach ($x->query('//main/div[@data-sv2-legacy] | //main/section[contains(@class,"sv2-faq") or @id="hv2-blogs"]') as $n) $order[] = $n->getAttribute('id');
         $this->assertSame(['sv2-brands-we-work-with', 'sv2-forbes-why', 'sv2-forbes-routes', 'sv2-forbes-services', 'sv2-forbes-cost', 'sv2-forbes-process',
-            'sv2-forbes-proof', 'sv2-forbes-benefits', 'sv2-forbes-team', 'sv2-what-our-clients-say', 'sv2-faq', 'sv2-forbes-quote-cta', 'hv2-blogs',
-            'sv2-forbes-related-reading'], $order);
+            'sv2-forbes-proof', 'sv2-forbes-benefits', 'sv2-forbes-team', 'sv2-what-our-clients-say', 'sv2-faq', 'sv2-forbes-quote-cta', 'hv2-blogs'], $order);
     }
 
     public function test_routes_services_proof_and_review(): void
@@ -79,11 +78,11 @@ class ForbesPrPageTest extends TestCase
         foreach (['Forbes PR', 'Forbes press release', 'Forbes PR coverage'] as $phrase) $this->assertStringContainsString($phrase, $html);
         $x = $this->xpath($html);
         $hrefs = array_map(fn ($n) => (string) parse_url($n->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//main//a[@href]')));
-        foreach (['/public-relations-pr-coverage', '/public-relations-pr-coverage/gulf-news', '/public-relations-pr-coverage/khaleej-time', '/public-relations-pr-coverage/arabian-news',
-                  '/how-much-does-a-pr-agency-cost-in-dubai-in-2026-full-guide', '/get-featured-gulf-news-forbes-middle-east-pr'] as $path) {
+        foreach (['/public-relations-pr-coverage/gulf-news', '/public-relations-pr-coverage/khaleej-time',
+                  '/get-featured-gulf-news-forbes-middle-east-pr'] as $path) {
             $this->assertNotEmpty(array_filter($hrefs, fn ($h) => str_ends_with($h, $path)), "internal link: $path");
         }
-        foreach (['Forbes UAE', 'Forbes Dubai', 'What We Offer', 'How to Secure PR Coverage', 'Why Forbes?', 'Available Publications'] as $old) {
+        foreach (['Forbes UAE', 'Forbes Dubai', 'What We Offer', 'How to Secure PR Coverage', 'Why Forbes?', 'Available Publications', 'Related Reading'] as $old) {
             $this->assertStringNotContainsString($old, $html, "old copy: $old");
         }
         $this->assertSame(0, $x->query('//div[contains(@class,"sv2h-deco")]')->length, 'no 3D pieces (owner)');
