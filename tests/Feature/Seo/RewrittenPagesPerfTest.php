@@ -32,6 +32,7 @@ class RewrittenPagesPerfTest extends TestCase
         'sport-personalities' => '/celebrity-marketing/sport-personalities',
         'public-relations-pr-coverage' => '/public-relations-pr-coverage',
         'gulf-news' => '/public-relations-pr-coverage/gulf-news',
+        'khaleej-time' => '/public-relations-pr-coverage/khaleej-time',
         'transit-media' => '/transit-media',
         'airline-advertising' => '/transit-media/airline-advertising',
         'airport-advertising' => '/transit-media/airport-advertising',

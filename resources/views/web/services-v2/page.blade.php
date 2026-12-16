@@ -26,6 +26,8 @@
 @php
 	/* ---------- page + sections (same query as the live master-service) ---------- */
 	$sv2Page = $subservice ?? $service;
+	/* Khaleej Times brief: the word-by-word heading animation makes text readers see "LatestPRInsights"; this page reveals whole headings */
+	$sv2Split = $sv2Page->slug === 'khaleej-time' ? 'data-reveal=up' : 'data-split';
 	$sv2Clean = in_array(($mainservice ?? $service)->slug, (array) config('v2.clean_groups', []), true);
 	/* config v2.quiet_marquee: the logo marquee stays still and lazy until the page goes live (service-v2.js .sv2-live) */
 	$sv2QuietMq = in_array($sv2Page->page_key, (array) config('v2.quiet_marquee', []), true);
@@ -518,7 +520,7 @@
 					<div class="hv2-head hv2-head--split">
 						<div>
 							{{-- heading + sub-heading text exactly as on the live page --}}
-							<h2 class="hv2-display hv2-h2" data-split>{{ $sv2B['title'] ?: 'Blogs' }}</h2>
+							<h2 class="hv2-display hv2-h2" {{ $sv2Split }}>{{ $sv2B['title'] ?: 'Blogs' }}</h2>
 							@if($sv2B['sub'])<p class="hv2-lead sv2-blogs-sub" data-reveal="up" data-delay="1">{{ $sv2B['sub'] }}</p>@endif
 						</div>
 						<a href="{{ $sv2B['href'] }}" class="hv2-btn hv2-btn--dark" data-magnetic data-reveal="up" data-delay="2"><span>{{ $sv2B['label'] }} <i class="bi bi-arrow-right"></i></span></a>
@@ -555,7 +557,7 @@
 				<div class="hv2-container sv2-faq-grid">
 					<div class="sv2-faq-side">
 						{{-- same heading tag + text as the live FAQ block --}}
-						<h2 class="hv2-display hv2-h2 sv2-faq-title" data-split>{{ $sv2FaqH ?: 'FAQs' }}</h2>
+						<h2 class="hv2-display hv2-h2 sv2-faq-title" {{ $sv2Split }}>{{ $sv2FaqH ?: 'FAQs' }}</h2>
 						{{-- the hero form is the target; pages without a hero form send the visitor to the contact page instead of a dead anchor --}}
 						@if($sv2Hero['form'])
 						<a href="#hv2-form" class="hv2-btn hv2-btn--primary hv2-btn--3d" data-scrollto="#hv2-form" data-magnetic data-reveal="up" data-delay="2"><span>Ask our team <i class="bi bi-arrow-right"></i></span></a>

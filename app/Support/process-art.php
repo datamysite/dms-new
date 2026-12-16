@@ -221,6 +221,13 @@ return [
         ['pitch', 'Pitching', ['Editor', 'Sponsored slot', 'Follow up']],
         ['chart', 'Report', ['Live link', 'Screenshots', 'Print clippings']],
     ],
+    'kt-process' => [
+        ['form', 'Call', ['News', 'Audience', 'Dates']],
+        ['items', 'Recommendation', ['Press release', 'Feature', 'Expert comment', 'Advertising']],
+        ['article', 'Draft', ['Write', 'Review', 'Sign off']],
+        ['pitch', 'Pitching', ['Editor', 'Follow up', 'Decision']],
+        ['chart', 'Report', ['Live link', 'Screenshots', 'Print clippings']],
+    ],
     'pr-process' => [
         ['form', 'Brief', ['Goal', 'Audience', 'Business']],
         ['items', 'Outlet plan', ['Publications', 'Story', 'Editor']],
