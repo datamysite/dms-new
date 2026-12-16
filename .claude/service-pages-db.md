@@ -92,4 +92,4 @@ Follow-up repair (local only, 2026-12-08): normalized card grids without changin
 
 2026-12-14 SEO QA fixes (Khaleej, Elevator, Influencer alt text) applied to local, staging and production; details and open items: `production-rollout.md` "SEO QA fixes (2026-12-14)".
 
-**2026-12-16 · new child page /outdoor-advertising/ajman (local only):** route + `ServiceController@outdoorAdvertisingAjman`, `services` row slug `outdoor-ajman` (`Services::PATH_SLUGS`) from `database/sql/outdoor_ajman_service.sql`, DB rows `aj-*`, CSS `.sv2-aj-*` at the end of `service-v2.css`, `process-art.php` key `aj-process`, test `OutdoorAjmanPageTest`. Details: `production-rollout.md` section 38.
+**2026-12-16 · new child page /outdoor-advertising/ajman (live 2026-12-16):** route + `ServiceController@outdoorAdvertisingAjman`, `services` row slug `outdoor-ajman` (`Services::PATH_SLUGS`) from `database/sql/outdoor_ajman_service.sql`, DB rows `aj-*`, CSS `.sv2-aj-*` at the end of `service-v2.css`, `process-art.php` key `aj-process`, test `OutdoorAjmanPageTest`. Details: `production-rollout.md` section 38.
