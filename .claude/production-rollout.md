@@ -67,7 +67,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 38 | [`/outdoor-advertising/ajman`](https://datamysite.com/outdoor-advertising/ajman) | new child of the hub / `outdoor-ajman` (local id 132) | **Done locally (2026-12-16):** SEO team brief, rows `aj-*`, meta, Service schema; `OutdoorAjmanPageTest` | Done (2026-12-16) | **Live 2026-12-16** |
 | 40 | [`/public-relations-pr-coverage/gulf-news`](https://datamysite.com/public-relations-pr-coverage/gulf-news) | 19 / `gulf-news` | **Done (2026-12-16):** page brief, `gn-*` rows, meta, 2 blog retitles + 1 anchor; `GulfNewsPageTest` | Done (2026-12-16): rows, meta and blog edits synced, cache cleared, page checked | **Live 2026-12-16** (rows, proof cards, meta, 3 blog edits; cache purged, page checked) |
 | 42 | [`/public-relations-pr-coverage/forbes`](https://datamysite.com/public-relations-pr-coverage/forbes) | 20 / `forbes` | **Done (2026-12-16):** page brief, `forbes-*` rows, meta, 2 Karma Group proof cards; `ForbesPrPageTest` | Live (2026-12-16) | Live (2026-12-16) |
-| 43 | [`/public-relations-pr-coverage/arabian-news`](https://datamysite.com/public-relations-pr-coverage/arabian-news) | 22 / `arabian-news` | **Rebuilt from the content brief 2026-12-16 (local)**; `an-*` rows, meta, `ArabianNewsPageTest` | Not done | Not done |
+| 43 | [`/public-relations-pr-coverage/arabian-news`](https://datamysite.com/public-relations-pr-coverage/arabian-news) | 22 / `arabian-news` | **Rebuilt from the content brief 2026-12-16**; `an-*` rows, meta, `ArabianNewsPageTest` | Done 2026-12-16 (rows, meta; page checked) | **Live 2026-12-16** (rows, meta; cache purged; page checked) |
 
 | 36 | [`/creative-and-cgi-advertising/creative`](https://datamysite.com/creative-and-cgi-advertising/creative) | 36 / `creative` | **Done (2026-12-15):** Tech Team brief (meta, H1, headings, copy, 6 FAQs, links, schema), V2 rows; `CgiCreativePageTest` | **Done (2026-12-15):** rows and meta synced by `section_key`, cache cleared, page checked | **Live (2026-12-15):** rows and meta synced, cache purged, page checked |
 
@@ -1557,7 +1557,9 @@ Service 20. URL, canonical and `services.name` unchanged. Rows are matched by `s
 - The blog `get-featured-gulf-news-forbes-middle-east-pr` meta mentions paid routes from AED 15,000; this page gives no price.
 - Check staging and production admin snippets for an old FAQPage or Service on this URL.
 
-## 43. Arabian News PR Coverage rebuild: `/public-relations-pr-coverage/arabian-news` (2026-12-16: local only)
+## 43. Arabian News PR Coverage rebuild: `/public-relations-pr-coverage/arabian-news` (2026-12-16: local, staging, production)
+
+**Released 2026-12-16** (code `dfe7c7a` on `staging` and `main`): rows and meta copied by `section_key` to staging and production through `/api/v1`; both matched the old local rows first. Backups: `d:\xampp\htdocs\datamysite-release-backup\2026-12-16-staging-arabian\` and `...-production-arabian\` (that PC only). Both pages checked: one H1, one FAQPage (8), one Service.
 
 Service 22. URL, canonical and `services.name` unchanged (the page ranks first for its main keyword). Rows are matched by `section_key`.
 
@@ -1581,7 +1583,7 @@ Service 22. URL, canonical and `services.name` unchanged (the page ranks first f
 
 **Open:**
 - `an-proof` is hidden until the DMS team sends 2-3 Arabian Business article links (screenshot, client, headline, date, link).
-- Not verified (arabianbusiness.com and itp.com refuse automated reading): 25+ years, 10M+ monthly reach, 1M+ site visitors, AB Leaders, the awards. Confirm before production, with "reply within 60 minutes" and Abhishek's quote.
+- Not verified (arabianbusiness.com and itp.com refuse automated reading): 25+ years, 10M+ monthly reach, 1M+ site visitors, AB Leaders, the awards. Now live: still to confirm, with "reply within 60 minutes" and Abhishek's quote.
 - Four 2025 posts suggested for 301 to this page, not done (DMS team to confirm): `connect-with-the-region-arabian-news-pr-coverage-available`, `get-featured-in-arabian-news-effective-pr-campaigns-now`, `reach-arab-world-effectively-arabian-news-pr-campaigns`, `regional-media-coverage-arabian-news-publishing-deals`. The later guide post is not written.
-- Before production: check the live admin snippets for an old FAQPage or Service on this URL.
+- Live admin snippets checked: no old FAQPage or Service on this URL.
 - Meta title says "DataMySite" (as the brief), not "DataMySite Marketing".

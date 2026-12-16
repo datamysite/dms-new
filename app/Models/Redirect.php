@@ -6,6 +6,8 @@ namespace App\Models;
 use App\Support\Redirects\RedirectMap;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Log;
 
 class Redirect extends Model
 {
@@ -25,8 +27,42 @@ class Redirect extends Model
     protected static function booted(): void
     {
         // Any change clears the cached map, so the site picks it up on the next request.
-        static::saved(fn () => RedirectMap::forget());
-        static::deleted(fn () => RedirectMap::forget());
+        static::saved(function (Redirect $redirect) {
+            RedirectMap::forget();
+            if ($redirect->wasRecentlyCreated || $redirect->wasChanged('is_active')) {
+                static::queueSitemapRebuild();
+            }
+        });
+        static::deleted(function () {
+            RedirectMap::forget();
+            static::queueSitemapRebuild();
+        });
+    }
+
+    /**
+     * Rebuild sitemap.xml after the response, so redirected URLs drop out of it
+     * (and come back when the redirect is switched off or deleted).
+     * One rebuild per request, however many redirects changed.
+     */
+    protected static function queueSitemapRebuild(): void
+    {
+        if (! config('dms_admin.sitemap.auto_on_publish') || app()->bound('sitemap.rebuild_queued')) {
+            return;
+        }
+        app()->instance('sitemap.rebuild_queued', true);
+
+        app()->terminating(function () {
+            if (! app()->bound('sitemap.rebuild_queued')) {
+                return;
+            }
+            app()->forgetInstance('sitemap.rebuild_queued');
+
+            try {
+                Artisan::call('app:generate-sitemap');
+            } catch (\Throwable $e) {
+                Log::warning('Sitemap rebuild after a redirect change failed: '.$e->getMessage());
+            }
+        });
     }
 
     public function scopeActive(Builder $query): Builder

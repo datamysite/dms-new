@@ -10,6 +10,8 @@ use App\Models\Services;
 use App\Models\Categories;
 use App\Models\Blogs;
 use App\Models\BlogTags;
+use App\Support\Redirects\RedirectMap;
+use Illuminate\Support\Facades\Schema;
 
 class GenerateSitemap extends Command
 {
@@ -33,6 +35,15 @@ class GenerateSitemap extends Command
     public function handle()
     {
         
+        // A URL with an active redirect is not a page any more: leave it out.
+            $redirected = [];
+            if (Schema::hasTable('redirects')) {
+                foreach (array_keys(RedirectMap::plain()) as $from) {
+                    $redirected[rtrim($from, '/')] = true;
+                }
+            }
+            $skip = fn (string $path) => isset($redirected[rtrim($path, '/')]);
+
         //Base URLs
 
             $sitmap = Sitemap::create();
@@ -47,14 +58,20 @@ class GenerateSitemap extends Command
             $sitmap->add(Url::create("/terms-conditions")->setPriority(0.80)->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)->setLastModificationDate(Carbon::now()));
 
         //Services
-            Services::where('parent_id', '0')->get()->each(function (Services $service) use ($sitmap) {
-                $sitmap->add(Url::create("/".$service->slug)->setPriority(0.80)->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)->setLastModificationDate(Carbon::now()));
+            $addService = function (string $path) use ($sitmap, $skip) {
+                if (! $skip($path)) {
+                    $sitmap->add(Url::create($path)->setPriority(0.80)->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)->setLastModificationDate(Carbon::now()));
+                }
+            };
 
-                foreach ($service->subServices as $key => $val) {  
-                    $sitmap->add(Url::create("/".$service->slug."/".$val->slug)->setPriority(0.80)->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)->setLastModificationDate(Carbon::now()));
+            Services::where('parent_id', '0')->get()->each(function (Services $service) use ($addService) {
+                $addService("/".$service->slug);
 
-                    foreach ($val->subServices as $key => $val2) {  
-                        $sitmap->add(Url::create("/".$service->slug."/".$val->slug."/".$val2->slug)->setPriority(0.80)->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)->setLastModificationDate(Carbon::now()));
+                foreach ($service->subServices as $key => $val) {
+                    $addService("/".$service->slug."/".$val->slug);
+
+                    foreach ($val->subServices as $key => $val2) {
+                        $addService("/".$service->slug."/".$val->slug."/".$val2->slug);
                     }
                 }
             });
@@ -67,7 +84,10 @@ class GenerateSitemap extends Command
             });
 
         //Blogs
-            Blogs::where('status', '1')->get()->each(function (Blogs $blog) use ($sitmap) {
+            Blogs::where('status', '1')->get()->each(function (Blogs $blog) use ($sitmap, $skip) {
+                if ($skip("/".$blog->slug)) {
+                    return;
+                }
                 $sitmap->add(Url::create("/".$blog->slug)->setPriority(0.64)->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)->setLastModificationDate($blog->created_at));
             });
 
@@ -78,6 +98,6 @@ class GenerateSitemap extends Command
                 }
             });*/
 
-            $sitmap->writeToFile(base_path('/sitemap.xml'));
+            $sitmap->writeToFile(config('dms_admin.sitemap.path', base_path('sitemap.xml')));
     }
 }
