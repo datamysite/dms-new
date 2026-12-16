@@ -1467,7 +1467,7 @@ Service 19 (`gulf-news`, `services.name` unchanged). URL and canonical unchanged
 |---|---|---|---|---|
 | main | 20 | `hero` | hero | Update |
 | main | 22 | `brands-we-work-with` | content | Create |
-| main | 24-38 | `gn-why`, `gn-routes`, `gn-press-release`, `gn-services`, `gn-advertising`, `gn-process`, `gn-proof` (**inactive**), `gn-team` | content | Create |
+| main | 24-38 | `gn-why`, `gn-routes`, `gn-press-release`, `gn-services`, `gn-advertising`, `gn-process`, `gn-proof`, `gn-team` | content | Create |
 | main | 40 | `what-our-clients-say` | content | Update (Mohammed Tariq first, heading "What Our Clients Say") |
 | main | 42 | `gn-faqs` (8 questions) | faq | Create |
 | main | 44 | `gulf-news-quote-cta` | content | Update heading |
@@ -1481,7 +1481,7 @@ Service 19 (`gulf-news`, `services.name` unchanged). URL and canonical unchanged
 **Blogs:** post `how-to-get-your-brand-featured-in-gulf-news-a-uae-guide`: link sentence now anchors "Gulf News PR coverage". `pr-coverage-dubai-gulf-news-khaleej-times`: heading + meta title "Gulf News or Khaleej Times: Which Paper Fits Your Story?". `get-featured-gulf-news-forbes-middle-east-pr`: heading "Forbes Middle East Feature Cost: 2026 Guide".
 
 **Open:**
-- `gn-proof` is off until the DMS team supplies 2-3 placed stories (screenshot, client, headline, live link); the card markup is commented in the row.
+- `gn-proof` is on (2026-12-16): two SKIN111 stories, both Gulf News Friday partner content and labelled so; images `public/assets/img/gulf-news/` (deploy them before the row). An editorial example would strengthen the section.
 - Four old posts suggested for 301 to this page, not done (DMS team to confirm): `get-featured-in-gulf-news-effective-pr-campaigns-today`, `uae-market-reach-guaranteed-gulf-news-pr-coverage-for-brand`, `trusted-media-coverage-gulf-news-publishing-deals-await`, `reach-uae-readers-effectively-gulf-news-pr-campaigns-now`.
 - Confirm before production: since 1978; 2 million+ readers a month; reply within 60 minutes; first piece in 2-4 weeks; "we rewrite most releases our clients send us". Abhishek's quote published as written (user's decision).
 - Meta title and description say "DataMySite" (as the brief), not "DataMySite Marketing".
