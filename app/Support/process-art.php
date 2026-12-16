@@ -64,6 +64,13 @@ return [
         ['permit', 'Approvals', ['Approvals', 'Print', 'Quality'], 'Approved'],
         ['proof', 'Report', ['Proof', 'Photos', 'Report']],
     ],
+    'dooh-process' => [
+        ['form', 'Brief', ['Audience', 'Budget', 'Dates']],
+        ['items', 'Screen plan', ['Locations', 'Plays', 'Quote']],
+        ['artwork', 'Creative', ['Files', 'Screen', 'Approved']],
+        ['pitch', 'Go live', ['Brief', 'Artwork', 'Screen']],
+        ['chart', 'Report', ['Proof of play', 'Impressions', 'Photos']],
+    ],
     'aj-process' => [
         ['form', 'Brief', ['Goal', 'Reply']],
         ['items', 'Site options', ['Sites', 'Photos', 'Quote']],

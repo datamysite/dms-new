@@ -1425,3 +1425,33 @@ Child of the outdoor hub. **Slug trap:** `services.slug` is `outdoor-abu-dhabi` 
 **Changed from the brief:** no hero buttons (quote line); goal table became a goal picker (one table per page); final form is the standard quote modal (no Company / Areas / Start month fields; the message placeholder asks for them); own "why" layout; Leaflet map instead of the designed map; planner block left out; "DMS" written "DataMySite Marketing".
 
 **Open:** Ajman campaigns, planner photo/name/role, map artwork, Ajman testimonials, marker positions are approximate, blog 301s `/outdoor-advertising-in-ajman` and `/outdoor-advertising-sharjah-ajman` only after the page is live and indexed, sitemap rebuild.
+
+## 39. DOOH Advertising rebuild: `/digital-advertising/dooh-advertising` (2026-12-16, LOCAL ONLY)
+
+Final page copy from the owner. Service 13 (`dooh-advertising`); URL and meta title unchanged. Local DB rows and files are done; staging and production are **not** updated and nothing is committed yet. This replaces the DOOH state in the "Mall Activations, OTT, and DOOH" section above.
+
+**Deploy first:** `public/assets/css/service-v2.css` + `.min` + `public/assets/min-manifest.json` (`.sv2-dh-*`, the old `.sv2-dooh-*` block is gone), `app/Support/process-art.php` (`dooh-process`), `public/assets/img/dooh/`, `public/assets/img/video/bfcE9AMwrrM.jpg/.webp`, `tests/`. No config change.
+
+| sort | section_key | type | On staging / production |
+|---|---|---|---|
+| 20 | `hero` | hero | update |
+| 21 | `brands-we-work-with` | content | keep |
+| 24-42 | `dooh-what-is`, `dooh-screens`, `dooh-locations`, `dooh-rates`, `dooh-services`, `dooh-programmatic`, `dooh-process`, `dooh-specs`, `dooh-choose`, `dooh-why` (even numbers) | content | create |
+| 44, 46 | `case-studies`, `what-our-clients-say` | include, content | re-order |
+| 50 | `faq` (9 questions) | faq | update |
+| 52 | `blogs` | blogs | re-order (before the CTA) |
+| 54 | `dooh-advertising-quote-cta` (holds the quote modal) | content | update copy |
+| 60 (after_main) | `service-schema` | script | keep |
+
+**Hide (`is_active=0`):** `why-choose-digital-out-of-home-ads-uae`, `dooh-screen-network`, `our-digital-out-of-home-ads-services`, `why-dooh-works`, `how-to-choose-a-dooh-advertising-company`, `dooh-advertising-costs-dubai`.
+
+**Meta** (`https://datamysite.com/digital-advertising/dooh-advertising`): title unchanged; description "DOOH advertising in Dubai and across the UAE from approx. AED 10,000 a month. Book mall, roadside, metro, airport and petrol station screens with one team."
+
+**Changed from the brief (owner rules):** no hero buttons (quote line); one table (rates), the static-billboard comparison and the specs are panels; prices "approx."; "DataMySite Marketing".
+
+**Open:**
+- Intro and FAQ cap prices at approx. AED 350,000; the airport row goes to 500,000 (the rates blog has the same two figures).
+- "From approx. AED 10,000 a month" sits above the petrol (800) and hotel (8,000) starting prices.
+- Screen photos are stand-ins (mall is a MINI brand stand, petrol is a Marathon station outside the UAE). DMS to supply campaign photos.
+- No DOOH review to feature yet.
+- Production: remove snippet "Rating Schema - DOOH Advertising" in the admin panel first, or the page carries two Service blocks (`service-schema` was inactive on production for this reason: set it active).
