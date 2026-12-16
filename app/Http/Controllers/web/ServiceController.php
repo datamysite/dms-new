@@ -22,6 +22,13 @@ class ServiceController extends Controller
         return view($view)->with($data);
     }
     
+    /** hand-picked published posts, in the order given (a slug missing on this server leaves one card fewer) */
+    protected function blogsBySlug(array $slugs)
+    {
+        return Blogs::where('status', '1')->whereIn('slug', $slugs)->with('author')->get()
+            ->sortBy(fn ($b) => array_search($b->slug, $slugs))->values();
+    }
+
     public function outdoorAdvertising(){
         $data['nav'] = 'services';
         $data['service'] = Services::where('slug', 'outdoor-advertising')->first();
@@ -322,7 +329,11 @@ class ServiceController extends Controller
             $data['service'] = Services::where('slug', 'public-relations-pr-coverage')->first();
             $data['subservice'] = Services::where('slug', 'gulf-news')->first();
             $data['publications'] = Publications::all();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '6')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            $data['blogs'] = $this->blogsBySlug([
+                'how-to-get-your-brand-featured-in-gulf-news-a-uae-guide',
+                'pr-coverage-dubai-gulf-news-khaleej-times',
+                'uae-market-reach-guaranteed-gulf-news-pr-coverage-for-brand',
+            ]);
 
             return view('web.services-new.master-service')->with($data);
         }
@@ -331,7 +342,11 @@ class ServiceController extends Controller
             $data['service'] = Services::where('slug', 'public-relations-pr-coverage')->first();
             $data['subservice'] = Services::where('slug', 'forbes')->first();
             $data['publications'] = Publications::all();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '6')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            $data['blogs'] = $this->blogsBySlug([
+                'how-to-get-your-business-featured-in-forbes-middle-east-2026',
+                'get-featured-gulf-news-forbes-middle-east-pr',
+                'get-featured-in-forbes-now-effective-pr-campaigns-for-you',
+            ]);
 
 
             return view('web.services-new.master-service')->with($data);
@@ -341,7 +356,11 @@ class ServiceController extends Controller
             $data['service'] = Services::where('slug', 'public-relations-pr-coverage')->first();
             $data['subservice'] = Services::where('slug', 'khaleej-time')->first();
             $data['publications'] = Publications::all();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '6')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            $data['blogs'] = $this->blogsBySlug([
+                'how-to-get-your-business-featured-in-khaleej-times-in-2026',
+                'pr-coverage-dubai-gulf-news-khaleej-times',
+                'get-published-in-khaleej-times-pr-campaigns-available-now',
+            ]);
 
             return view('web.services-new.master-service')->with($data);
         }

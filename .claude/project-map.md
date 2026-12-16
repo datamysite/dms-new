@@ -109,6 +109,8 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 ## Structural changes log (newest first; read this when setting up a new session or machine)
 **2026-12-16 · /digital-advertising/elevator-advertising: final content applied (live 2026-12-16):** rows `el-*`, CSS `.sv2-el-*` in `service-v2.css` (replaces the `.sv2-elevator-services` block), area picker reuses `[data-sv2-reveal]`, `process-art.php` key `el-process`, drawn stand-in pictures inline in the rows. Details: `production-rollout.md` section 41.
 
+**2026-12-16 · /public-relations-pr-coverage/forbes rebuilt from the page brief (local):** rows `forbes-*`, CSS `.sv2-fb-*` at the end of `service-v2.css` (base type from `.sv2-gn`, proof cards reuse `.sv2-gn-story`), `process-art.php` key `forbes-process`, images `public/assets/img/forbes/`, test `ForbesPrPageTest`. Details: `production-rollout.md` section 42.
+
 **2026-12-16 · /public-relations-pr-coverage/khaleej-time rebuilt from the page brief (live 2026-12-16):** rows `kt-*`, CSS `.sv2-kt-*` at the end of `service-v2.css` (proof cards reuse `.sv2-gn-story`), `process-art.php` key `kt-process`, images `public/assets/img/khaleej-time/`, test `KhaleejTimesPageTest`. Details: `production-rollout.md` "22b".
 
 **2026-12-16 · /public-relations-pr-coverage/gulf-news rebuilt from the page brief (local):** rows `gn-*`, CSS `.sv2-gn-*` at the end of `service-v2.css` (route picker reuses `[data-sv2-reveal]`), `process-art.php` key `gn-process`, test `GulfNewsPageTest`. Details: `production-rollout.md` section 40.

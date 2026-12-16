@@ -221,6 +221,12 @@ return [
         ['pitch', 'Pitching', ['Editor', 'Sponsored slot', 'Follow up']],
         ['chart', 'Report', ['Live link', 'Screenshots', 'Print clippings']],
     ],
+    'forbes-process' => [
+        ['form', 'Brief', ['News', 'Audience', 'Route']],
+        ['article', 'Draft', ['Angle', 'Write', 'Approve']],
+        ['pitch', 'Pitch or book', ['Newsroom', 'Sponsored slot', 'Date']],
+        ['chart', 'Live', ['Live link', 'Screenshots', 'Reach']],
+    ],
     'kt-process' => [
         ['form', 'Call', ['News', 'Audience', 'Dates']],
         ['items', 'Recommendation', ['Press release', 'Feature', 'Expert comment', 'Advertising']],

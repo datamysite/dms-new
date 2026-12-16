@@ -87,4 +87,15 @@ class KhaleejTimesPageTest extends TestCase
         $this->assertSame(1, substr_count($html, 'Plan My Khaleej Times Release → · <a href="https://api.whatsapp.com/'));
         $this->assertSame(0, $x->query('//div[contains(@class,"sv2h-deco")]')->length, 'no 3D pieces (owner)');
     }
+
+    public function test_blogs_section_lists_this_newspapers_posts(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $titles = $this->cells($x, '//main/section[@id="hv2-blogs"]//a[contains(@class,"hv2-blog")]//h3');
+        $this->assertCount(3, $titles);
+        foreach ($titles as $title) {
+            $this->assertStringContainsString('Khaleej Times', $title);
+        }
+    }
+
 }

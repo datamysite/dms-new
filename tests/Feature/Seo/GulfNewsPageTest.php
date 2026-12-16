@@ -95,4 +95,15 @@ class GulfNewsPageTest extends TestCase
         preg_match_all('/\.(bi-[a-z0-9-]+)/', file_get_contents(public_path('assets/vendor/bootstrap-icons/bi-v2.css')), $mm);
         $this->assertSame([], array_values(array_diff(array_unique($m[0]), array_unique($mm[1]), ['bi-v2', 'bi-subset', 'bi-v2-icons'])), 'every icon must be in bi-v2.css');
     }
+
+    public function test_blogs_section_lists_this_newspapers_posts(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $titles = $this->cells($x, '//main/section[@id="hv2-blogs"]//a[contains(@class,"hv2-blog")]//h3');
+        $this->assertCount(3, $titles);
+        foreach ($titles as $title) {
+            $this->assertStringContainsString('Gulf News', $title);
+        }
+    }
+
 }

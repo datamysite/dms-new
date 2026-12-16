@@ -6,6 +6,8 @@
 
 How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md). Change history: [`project-map.md`](project-map.md).
 
+> **ON HOLD (owner, 2026-12-16): do not push the Blogs-section change for `/public-relations-pr-coverage/gulf-news` and `/public-relations-pr-coverage/khaleej-time` to production until the owner says so (awaiting approval).** It is code in `ServiceController` (`prCoverageGulfNews()`, `prCoverageKhaleejTime()`), so a production deploy of that file (or merging `staging` into `main`) would carry it: keep those two methods on their old category query (`category_id` 6, latest 3) in what goes to production.
+
 ## Site-wide brand rename: "DataMySite" / "DMS" -> "DataMySite Marketing" (2026-12-04, owner's request)
 
 | Part | Local | Staging | Production |
@@ -64,6 +66,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 37 | [`/outdoor-advertising/sharjah`](https://datamysite.com/outdoor-advertising/sharjah) | new child of the hub / `outdoor-sharjah` (local id 131) | **Done (2026-12-16):** SEO team brief, 19 rows, meta, Service schema; `OutdoorSharjahPageTest` | Live 2026-12-16 | Live 2026-12-16 |
 | 38 | [`/outdoor-advertising/ajman`](https://datamysite.com/outdoor-advertising/ajman) | new child of the hub / `outdoor-ajman` (local id 132) | **Done locally (2026-12-16):** SEO team brief, rows `aj-*`, meta, Service schema; `OutdoorAjmanPageTest` | Done (2026-12-16) | **Live 2026-12-16** |
 | 40 | [`/public-relations-pr-coverage/gulf-news`](https://datamysite.com/public-relations-pr-coverage/gulf-news) | 19 / `gulf-news` | **Done (2026-12-16):** page brief, `gn-*` rows, meta, 2 blog retitles + 1 anchor; `GulfNewsPageTest` | Done (2026-12-16): rows, meta and blog edits synced, cache cleared, page checked | **Live 2026-12-16** (rows, proof cards, meta, 3 blog edits; cache purged, page checked) |
+| 42 | [`/public-relations-pr-coverage/forbes`](https://datamysite.com/public-relations-pr-coverage/forbes) | 20 / `forbes` | **Done (2026-12-16):** page brief, `forbes-*` rows, meta, 2 Karma Group proof cards; `ForbesPrPageTest` | Not yet | Not yet |
 
 | 36 | [`/creative-and-cgi-advertising/creative`](https://datamysite.com/creative-and-cgi-advertising/creative) | 36 / `creative` | **Done (2026-12-15):** Tech Team brief (meta, H1, headings, copy, 6 FAQs, links, schema), V2 rows; `CgiCreativePageTest` | **Done (2026-12-15):** rows and meta synced by `section_key`, cache cleared, page checked | **Live (2026-12-15):** rows and meta synced, cache purged, page checked |
 
@@ -1526,3 +1529,29 @@ Service 15. URL, H1 and `services.name` unchanged. Rows are matched by `section_
 - Older elevator prices (AED 5,000) remain elsewhere: DMS team to decide.
 - Brand name (owner, 2026-12-16): "DMS" replaced by "DataMySite Marketing" in rows `el-why`, `faq` and `elevator-advertising-schema` (local). Local post 422 had "DataMySite (DMS)" in its text; the same fix is needed on staging and production if the post has it there.
 - **Released 2026-12-16** (code `bb84a76` on `staging` and `main`): rows and meta copied by `section_key` to staging and production; staging cache cleared, production purged. Staging checked: 11 FAQs, one Service, one OfferCatalog, one FAQPage with 11 questions, schema row active. Production checked: new content, but the schema is still the snippet's (FAQPage with 7 old questions, including "How many buildings"), so `elevator-advertising-schema` stays inactive there. Live post 422 "DataMySite (DMS)" fixed; the post is not on staging. Backups: `d:\xampp\htdocs\datamysite-release-backup\2026-12-16-staging-elevator\` and `...-production-elevator\` (that PC only).
+
+## 42. Forbes PR Coverage rebuild: `/public-relations-pr-coverage/forbes` (2026-12-16: local only)
+
+Service 20. URL, canonical and `services.name` unchanged. Rows are matched by `section_key`.
+
+**Meta** (`meta_tags`): title `Forbes PR Coverage & Press Releases in Dubai | Forbes ME`; description `Get your brand into Forbes Middle East. Forbes PR coverage, press releases and sponsored features, planned and placed by our Dubai PR team.`; keywords emptied.
+
+| Area | Sort | section_key | On staging / production |
+|---|---|---|---|
+| main | 20 | `hero` | Update |
+| main | 22-50 | `brands-we-work-with`, `forbes-why`, `forbes-routes`, `forbes-services`, `forbes-cost`, `forbes-process`, `forbes-proof`, `forbes-benefits`, `forbes-team` | Create |
+| main | 54 | `what-our-clients-say` | Update (score + the one Forbes review) |
+| main | 58, 66 | `forbes-faqs` (8 questions), `forbes-related-reading` | Create |
+| main | 62, 64 | `forbes-quote-cta`, `blogs` | Update (heading and modal wording; sort only) |
+| after_main | 70 | `forbes-service-schema` | Create |
+
+**Hide** (`is_active=false`): `why-forbes`, `available-publications`, `clients`, `case-studies`, `what-we-offer-with-our-forbes-pr-agency-dubai-services`, `benefits-of-forbes-coverage`, `how-to-secure-pr-coverage-with-forbes`, `faq`.
+
+**Code and files it depends on (deploy first):** `ServiceController::blogsBySlug()` picks the three Blogs cards by slug on the Forbes, Gulf News and Khaleej Times pages (`prCoverageGulfNews()` / `prCoverageKhaleejTime()` list theirs there; check those posts are published too). Forbes: (`how-to-get-your-business-featured-in-forbes-middle-east-2026`, `get-featured-gulf-news-forbes-middle-east-pr`, `get-featured-in-forbes-now-effective-pr-campaigns-for-you`; all must be published on the target server, a missing one leaves fewer cards); `.sv2-fb-*` in `service-v2.css` (+ min + manifest; uses `.sv2-gn-*` too), `process-art.php` key `forbes-process`, `config/v2.php` `fast_pages` + `quiet_marquee` += forbes, `public/assets/img/forbes/`, `public/assets/img/video/WR2HoD0FpyM.webp`. Test `ForbesPrPageTest`.
+
+**Open:**
+- The proof cards use each article's main photo, not a screenshot (the article body did not render in the headless browser). Replace with screenshots if wanted.
+- Whether the two Karma articles were sponsored or editorial is not confirmed, so the tag is "Karma Group" only.
+- Before production: Abhishek approves the quote; the team confirms "2 to 4 weeks" and "guaranteed for sponsored features".
+- The blog `get-featured-gulf-news-forbes-middle-east-pr` meta mentions paid routes from AED 15,000; this page gives no price.
+- Check staging and production admin snippets for an old FAQPage or Service on this URL.
