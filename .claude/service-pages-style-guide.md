@@ -574,6 +574,7 @@ Tests (PHPUnit, `D:\xampp\php\php.exe vendor/bin/phpunit` or `D:\xampp\php\php.e
 
 ## 10. Rebuild recipe (one page)
 
+0. **New page: ask the owner about the slug first** (URL segment and `services.slug`), even if the brief gives a URL.
 1. **Read the current page**: `GET /api/v1/services/{id}/sections` (or tinker) and the live URL. Note the H1, the meta, the
    existing FAQs and the blogs row. Keep useful SEO text.
 2. **Plan the rows** with the skeleton (section 3) and pick blocks from section 5. Respect the owner rules (section 2): one table,
