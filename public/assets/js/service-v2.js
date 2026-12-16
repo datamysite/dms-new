@@ -646,6 +646,7 @@
         markers[id] = m;
       });
       var loading = mapEl.querySelector('.sv2-loc-loading'); if (loading) loading.remove();
+      if (mapEl.hasAttribute('data-fit')) { var pts = Object.keys(markers).map(function (k) { return markers[k].getLatLng(); }); if (pts.length > 1) map.fitBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 11 }); }
       show(first);
       mapEl.setAttribute('data-ready', '1');
     };

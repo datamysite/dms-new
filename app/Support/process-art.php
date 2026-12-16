@@ -58,6 +58,12 @@ return [
         ['permit', 'Approvals', ['Approvals', 'Print', 'Material'], 'Approved'],
         ['proof', 'Report', ['Install', 'Photos', 'Report']],
     ],
+    'sh-process' => [
+        ['form', 'Brief', ['Goal', 'Areas', 'Budget']],
+        ['items', 'Site options', ['Sites', 'Photos', 'Direction', 'Quote']],
+        ['permit', 'Approvals', ['Approvals', 'Print', 'Quality'], 'Approved'],
+        ['proof', 'Report', ['Proof', 'Photos', 'Report']],
+    ],
     'how-we-run-your-outdoor-campaign' => [
         ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Goal'], 'Costed plan'],
         ['calendar', 'Availability', ['Held', 'Booked']],

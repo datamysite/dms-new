@@ -219,7 +219,8 @@ class AssetPipelineTest extends TestCase
         foreach (app('router')->getRoutes()->getRoutes() as $route) {
             $uri = $route->uri();
             /* bridge-panels is left out: it answers 500 on live too (no service row), a separate problem */
-            if ($uri !== 'outdoor-advertising/billboards-advertising/bridge-panels' && in_array('GET', $route->methods(), true) && !str_contains($uri, '{') && ($uri === 'outdoor-advertising' || str_starts_with($uri, 'outdoor-advertising/'))) {
+            /* the services-slug URLs (outdoor-abu-dhabi, outdoor-sharjah) are 301s to the real page */
+            if (!in_array($uri, ['outdoor-advertising/outdoor-abu-dhabi', 'outdoor-advertising/outdoor-sharjah'], true) && $uri !== 'outdoor-advertising/billboards-advertising/bridge-panels' && in_array('GET', $route->methods(), true) && !str_contains($uri, '{') && ($uri === 'outdoor-advertising' || str_starts_with($uri, 'outdoor-advertising/'))) {
                 $paths[] = '/' . $uri;
             }
         }

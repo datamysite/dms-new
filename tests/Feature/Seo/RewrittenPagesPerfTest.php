@@ -24,6 +24,7 @@ class RewrittenPagesPerfTest extends TestCase
         'human-billboards' => '/outdoor-advertising/human-billboards',
         'lamp-post' => '/outdoor-advertising/lamp-post',
         'outdoor-abu-dhabi' => '/outdoor-advertising/abu-dhabi',
+        'outdoor-sharjah' => '/outdoor-advertising/sharjah',
         'unipoles' => '/outdoor-advertising/unipoles',
         'celebrity-marketing' => '/celebrity-marketing',
         'bollywood-celebrities' => '/celebrity-marketing/bollywood-celebrities',
