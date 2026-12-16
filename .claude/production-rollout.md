@@ -1300,6 +1300,8 @@ Service 39 (`local-seo`, parent 38). Rows applied by `section_key` (generator: s
 
 ## 36. Creative CGI Advertising: `/creative-and-cgi-advertising/creative` (2026-12-15, live 2026-12-15)
 
+**Slug change (2026-12-16, code NOT yet deployed):** the owner renamed the production `services.slug` to the bare city (`abu-dhabi` / `sharjah` / `ajman`), so the live page is 404 until the code with `Services::outdoorCity()` is deployed, then purge the cache. Local renamed too; staging still has `outdoor-<city>` (the code accepts both). Where this section says slug `outdoor-<city>`, that is the old name. MCP/API: address these pages by service id (130/131/132 on local), because the slug `abu-dhabi` also matches the SEO page.
+
 **Status 2026-12-15:** code on staging and `main`; rows + meta pushed to staging and production with the API (all 15 rows, 5 hidden, meta); staging `/clear-cache`, production `purge_cache`. Both pages checked: H1, title, one Service + FAQPage + BreadcrumbList, book present, no eyebrows. `services.name` already showed the new name on both (SQL was not run from here).
 
 **Order on each server:** deploy the files first, then rows and meta by `section_key`, then `services.name` SQL, then clear/purge the cache. Generator (scratchpad): `build_creative.php [apply]`; row ids differ per database.
@@ -1356,6 +1358,8 @@ Child of the outdoor hub. **Slug trap:** `services.slug` is `outdoor-abu-dhabi` 
 
 ## 37. Outdoor advertising in Sharjah (new page): `/outdoor-advertising/sharjah` (2026-12-16, live 2026-12-16)
 
+**Slug change (2026-12-16, code NOT yet deployed):** the owner renamed the production `services.slug` to the bare city (`abu-dhabi` / `sharjah` / `ajman`), so the live page is 404 until the code with `Services::outdoorCity()` is deployed, then purge the cache. Local renamed too; staging still has `outdoor-<city>` (the code accepts both). Where this section says slug `outdoor-<city>`, that is the old name. MCP/API: address these pages by service id (130/131/132 on local), because the slug `abu-dhabi` also matches the SEO page.
+
 **Status 2026-12-16:** live on staging and production. Code `d045506` on `staging` and `main`; owner ran `outdoor_sharjah_service.sql` on both databases; all 19 rows (`sh-campaigns` inactive), the meta, the hub sentence (row 1349) and the Abu Dhabi FAQ link were pushed with scratchpad `sh-apply.php <base> apply` (by `section_key`); staging `/clear-cache`, production `purge_cache` (3 paths + routes). Checked on both: HTTP 200, title, goal picker, 8 map areas, one FAQPage and Service, links from the hub and Abu Dhabi. **Sitemap not rebuilt**, header menu not checked by eye.
 
 **Order on each server:**
@@ -1388,6 +1392,8 @@ Child of the outdoor hub. **Slug trap:** `services.slug` is `outdoor-abu-dhabi` 
 **Open:** Sharjah campaigns (`sh-campaigns` off), planner block, the designed map, Sharjah testimonials (shared reviews slider), marker positions are approximate, blog 301s (`/outdoor-advertising-sharjah-best-locations` after the page is live and indexed, blog team confirms first; `/outdoor-advertising-sharjah-ajman` waits for the Ajman page), Ajman link once live, sitemap rebuild.
 
 ## 38. Outdoor advertising in Ajman (new page): `/outdoor-advertising/ajman` (2026-12-16, live 2026-12-16)
+
+**Slug change (2026-12-16, code NOT yet deployed):** the owner renamed the production `services.slug` to the bare city (`abu-dhabi` / `sharjah` / `ajman`), so the live page is 404 until the code with `Services::outdoorCity()` is deployed, then purge the cache. Local renamed too; staging still has `outdoor-<city>` (the code accepts both). Where this section says slug `outdoor-<city>`, that is the old name. MCP/API: address these pages by service id (130/131/132 on local), because the slug `abu-dhabi` also matches the SEO page.
 
 **Status 2026-12-16:** live. Code deployed and the SQL run on both databases by the owner; all rows (`aj-campaigns` inactive), meta and the five link edits pushed to staging and production by `section_key` (`aj-apply.php <base> apply`, no failures); `/clear-cache` on both, LiteSpeed purge on production. Both checked: HTTP 200, one H1, one table, one Service + FAQPage, flip book, menu link, links in from the hub, Abu Dhabi and Sharjah; staging noindex, production indexable. **Sitemap not rebuilt** (the page is not in `sitemap.xml` yet). The steps below are kept for reference. Child of the outdoor hub; `services.slug` `outdoor-ajman`, URL via the route and `Services::PATH_SLUGS`; `/outdoor-advertising/outdoor-ajman` 301s.
 
