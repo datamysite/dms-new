@@ -1426,9 +1426,9 @@ Child of the outdoor hub. **Slug trap:** `services.slug` is `outdoor-abu-dhabi` 
 
 **Open:** Ajman campaigns, planner photo/name/role, map artwork, Ajman testimonials, marker positions are approximate, blog 301s `/outdoor-advertising-in-ajman` and `/outdoor-advertising-sharjah-ajman` only after the page is live and indexed, sitemap rebuild.
 
-## 39. DOOH Advertising rebuild: `/digital-advertising/dooh-advertising` (2026-12-16, LOCAL ONLY)
+## 39. DOOH Advertising rebuild: `/digital-advertising/dooh-advertising` (2026-12-16, live 2026-12-16)
 
-Final page copy from the owner. Service 13 (`dooh-advertising`); URL and meta title unchanged. Local DB rows and files are done; staging and production are **not** updated and nothing is committed yet. This replaces the DOOH state in the "Mall Activations, OTT, and DOOH" section above.
+Final page copy from the owner. Service 13 (`dooh-advertising`); URL and meta title unchanged. Code `d7f2200` on `staging` and `main`; rows and meta applied to staging and production by `section_key` through the API, caches cleared, both pages checked (one H1, one table, 7 screen tabs, 9 FAQs, one Service + FAQPage + BreadcrumbList). Pre-change copies of both databases: `d:\xampp\htdocs\datamysite-release-backup26-12-16-dooh\` (that PC only). This replaces the DOOH state in the "Mall Activations, OTT, and DOOH" section above.
 
 **Deploy first:** `public/assets/css/service-v2.css` + `.min` + `public/assets/min-manifest.json` (`.sv2-dh-*`, the old `.sv2-dooh-*` block is gone), `app/Support/process-art.php` (`dooh-process`), `public/assets/img/dooh/`, `public/assets/img/video/bfcE9AMwrrM.jpg/.webp`, `tests/`. No config change.
 
@@ -1454,4 +1454,4 @@ Final page copy from the owner. Service 13 (`dooh-advertising`); URL and meta ti
 - "From approx. AED 10,000 a month" sits above the petrol (800) and hotel (8,000) starting prices.
 - Screen photos are stand-ins (mall is a MINI brand stand, petrol is a Marathon station outside the UAE). DMS to supply campaign photos.
 - No DOOH review to feature yet.
-- Production: remove snippet "Rating Schema - DOOH Advertising" in the admin panel first, or the page carries two Service blocks (`service-schema` was inactive on production for this reason: set it active).
+- Schema on production: the Service block comes from the admin snippet "Rating Schema - DOOH Advertising" (its text is current), so `service-schema` stays inactive there. To move to the row, remove the snippet first, then set it active. Staging uses the row.
