@@ -36,7 +36,6 @@
 	$bcvPieces = [
 		't' => '<div class="bcv-tagpc"><span class="bcv-tag"><i></i></span><span class="bcv-tag t2"><i></i></span></div>',
 		'm' => '<div class="bcv-tagpc"><span class="bcv-tag"><i></i></span><span class="bcv-tag t2"><i></i></span></div>',
-		'b' => '<div class="bcv-book"><span class="bcv-page p1"></span><span class="bcv-page p2"></span><span class="bcv-cover"><b>DMS</b></span></div>',
 	];
 	$bcvStage = function ($mod, $depth) use ($bcvPieces) {
 		return '<div class="bcv-stage bcv-stage--' . $mod . '" data-bcv-depth="' . $depth . '"><div class="bcv-pc">' . ($bcvPieces[$mod] ?? reset($bcvPieces)) . '</div></div>';
@@ -89,7 +88,7 @@
 	{{-- CATEGORY INDEX — search, A–Z / most published toggle, letter rail --}}
 	<section class="hv2-section hv2-tint bcv-index" id="bcv-index">
 		<div class="bcv-deco" aria-hidden="true">
-			{!! $bcvStage('t', '0.10') !!}{!! $bcvStage('m', '-0.08') !!}{!! $bcvStage('b', '0.06') !!}
+			{!! $bcvStage('t', '0.10') !!}{!! $bcvStage('m', '-0.08') !!}
 			<span class="bcv-dots" data-bcv-depth="-0.06"></span><span class="bcv-dots bcv-dots--r" data-bcv-depth="0.05"></span>
 			<span class="bcv-plus p1" data-bcv-depth="0.18">+</span><span class="bcv-plus p2" data-bcv-depth="-0.14">+</span><span class="bcv-plus p3" data-bcv-depth="0.12">+</span>
 			<span class="bcv-tri t1" data-bcv-depth="-0.2"></span><span class="bcv-tri t2" data-bcv-depth="0.16"></span>

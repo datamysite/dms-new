@@ -11,108 +11,76 @@ class ElevatorAdvertisingPageTest extends TestCase
 
     private const PATH = '/digital-advertising/elevator-advertising';
 
-    public function test_elevator_advertising_brief_renders_with_matching_schema(): void
+    public function test_the_final_copy_renders_with_matching_meta_and_schema(): void
     {
+        config(['v2.process_book' => false]);
         $html = $this->html(self::PATH, self::PRODUCTION);
-        $xpath = $this->xpath($html);
+        $x = $this->xpath($html);
         $text = fn ($node) => trim(preg_replace('/\s+/u', ' ', str_replace("\u{00A0}", '', $node->textContent)));
+        $all = fn (string $q) => array_map($text, iterator_to_array($x->query($q)));
 
-        $title = 'Elevator Advertising Dubai: Rates & Building Networks';
-        $description = 'Elevator advertising in Dubai from approx AED 5,000 a month: digital elevator screens and posters in Downtown, Marina, JLT, DIFC and Business Bay.';
+        $title = 'Elevator Advertising Dubai: Lift Screen Rates & Networks';
+        $description = 'Elevator and lift advertising in Dubai from about AED 800 a month. Lift screens, posters and lobby media in Marina, JLT, DIFC and Business Bay.';
+        $this->assertSame($title, $text($x->query('//title')->item(0)));
+        foreach (['name="description"' => $description, 'property="og:title"' => $title, 'property="og:description"' => $description,
+            'name="twitter:title"' => $title, 'name="twitter:description"' => $description] as $attr => $expected) {
+            [$a, $v] = explode('=', $attr);
+            $this->assertSame($expected, $x->query("//meta[@$a=$v]")->item(0)->getAttribute('content'), $attr);
+        }
 
-        $this->assertSame($title, $text($xpath->query('//title')->item(0)));
-        $this->assertSame($description, $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content'));
-        $this->assertSame($title, $xpath->query('//meta[@property="og:title"]')->item(0)->getAttribute('content'));
-        $this->assertSame($description, $xpath->query('//meta[@property="og:description"]')->item(0)->getAttribute('content'));
-        $this->assertSame(0, $xpath->query('//meta[@name="keywords"]')->length);
-        $this->assertSame(1, $xpath->query('//h1')->length);
-        $this->assertSame('Elevator Advertising in Dubai', $text($xpath->query('//h1')->item(0)));
-        $this->assertSame('Elevator Advertising in Dubai', $text($xpath->query('//main//*[@aria-current="page"]')->item(0)));
-        $this->assertStringContainsString('Get a Quote in 60 Minutes', $html);
-        $this->assertLessThan(
-            strpos($html, 'id="sv2-how-elevator-advertising-works-in-dubai"'),
-            strpos($html, 'id="hv2-clients"'),
-            'clients section follows immediately after the hero'
-        );
-
+        $this->assertSame(['Elevator Advertising in Dubai'], $all('//h1'));
         foreach ([
-            'Elevator Ads That Reach a Captive Audience',
-            'How Advertising in Elevators Works',
-            'Elevator Advertising Rates in Dubai',
-            'Brands We Work With',
-            'Our Elevator Advertising Services',
-            'Elevator Screen Advertising Specs and Formats',
-            'Benefits of Elevator Advertising in Dubai',
-            'Elevator Advertising Packages We Offer',
-            'Elevator Advertising by Building Type',
-            'Who Benefits Most from Elevator Advertising in Dubai?',
-            'Elevator Advertising Guides',
-            'Elevator Advertising FAQs',
+            'What Is Elevator Advertising?', 'Elevator Ad Formats We Book in Dubai', 'Static vs Digital Elevator Ads', 'Elevator Advertising Cost in Dubai',
+            'Elevator Advertising Locations in Dubai', 'Elevator Advertising by Building Type', 'Elevator Advertising Packages in Dubai',
+            'Elevator Screen Advertising Specs', 'How We Run Your Elevator Campaign', 'Why Choose DataMySite Marketing as Your Elevator Advertising Company in Dubai',
+            'Elevator Advertising Guides', 'Elevator Advertising FAQs', 'Let\'s Plan Your Elevator Advertising Campaign',
         ] as $heading) {
-            $this->assertSame(1, $xpath->query('//main//h2[normalize-space(.)="' . $heading . '"]')->length, "H2: $heading");
+            $this->assertContains($heading, $all('//main//h2'), "H2: $heading");
         }
-
         foreach ([
-            'Digital Elevator Advertising',
-            'Static Poster Frames',
-            'Lift Lobby & Waiting Area Displays',
-            'Floor Graphics & Door Wraps',
-            'Residential Tower Advertising',
-            'Commercial Office Building Advertising',
-            'Hotel Elevator Advertising',
-            'Mall Elevator Advertising',
+            'Inside the Lift vs the Lift Lobby', 'Digital Elevator Screens', 'Static Poster Frames', 'Lift Lobby Screens', 'Elevator Door Branding',
+            'Floor Graphics and Cabin Wraps', 'Rates by Format', 'What Changes the Price', 'Residential Towers', 'Commercial Office Buildings', 'Hotels', 'Shopping Malls',
         ] as $heading) {
-            $this->assertSame(1, $xpath->query('//main//h3[normalize-space(.)="' . $heading . '"]')->length, "H3: $heading");
+            $this->assertContains($heading, $all('//main//h3'), "H3: $heading");
         }
 
-        $this->assertSame(1, $xpath->query('//main//table')->length, 'one table per page');
-        $this->assertSame(6, $xpath->query('//main//table/tbody/tr')->length);
-        $this->assertSame(4, $xpath->query('//main//*[contains(@class,"sv2-elevator-service-card")]')->length);
-        $this->assertSame(6, $xpath->query('//main//div[contains(@class,"sv2-elevator-spec-card")]')->length);
-        $this->assertSame(1, $xpath->query('//main//figure[contains(@class,"sv2-elevator-services-media")]/img[@alt="Digital advertising screen inside a Dubai elevator"]')->length);
-        $this->assertSame(0, $xpath->query('//main//article[contains(@class,"sv2-elevator-service-card")]//img')->length, 'service photo remains separate from the cards');
-        $this->assertStringContainsString('AED 25,000 to 40,000', $html);
-        $this->assertStringContainsString('From approx AED 5,000 a month', $html);
-        $this->assertStringContainsString('tel:+971525287259', $html);
-        $this->assertStringNotContainsString('tel:971525287259', $html);
-        $this->assertStringNotContainsString('2026 rate card', $html);
+        /* the logo row follows the hero */
+        $this->assertLessThan(strpos($html, 'id="sv2-el-what"'), strpos($html, 'id="hv2-clients"'));
+
+        $this->assertSame(1, $x->query('//main//table')->length, 'one table per page');
+        $this->assertSame(6, $x->query('//main//table/tbody/tr')->length);
+        $this->assertSame(5, $x->query('//main//article[contains(@class,"sv2-el-format")]//svg[@role="img" and @aria-label]')->length);
+        $this->assertSame(5, $x->query('//main//*[@data-sv2-reveal]//button[@aria-controls]')->length);
+        $this->assertSame(6, $x->query('//main//ul[contains(@class,"sv2-el-packs")]/li')->length);
+        $this->assertSame(7, $x->query('//main//div[contains(@class,"sv2-elevator-spec-card")]')->length);
+        $this->assertSame(5, $x->query('//main//div[contains(@class,"hv2-steps")]//h3')->length);
 
         foreach ([
-            'digital-advertising/elevator-advertising/residential-lift' => 'See our residential lift advertising options.',
-            'digital-advertising/elevator-advertising/commercial-lift' => 'See our commercial lift advertising options.',
-            'digital-advertising/hotel-digital-screens-advertising' => 'Pair it with hotel digital screens.',
-            'elevator-advertising-cost-in-dubai-2026-rates-and-roi-guide' => 'elevator advertising cost guide',
-        ] as $path => $anchor) {
-            $this->assertSame(1, $xpath->query('//main//a[substring(@href, string-length(@href) - ' . (strlen($path) - 1) . ') = "' . $path . '" and normalize-space(.)="' . $anchor . '"]')->length, "link: $anchor");
+            'digital-advertising/elevator-advertising/residential-lift', 'digital-advertising/elevator-advertising/commercial-lift',
+            'digital-advertising/hotel-digital-screens-advertising', 'digital-advertising/dooh-advertising',
+            'outdoor-advertising/billboards-advertising', 'experiential-marketing/mall-activations-dubai',
+            'elevator-advertising-cost-in-dubai-2026-rates-and-roi-guide', 'elevator-advertising-jbr-hotels-engage-tourists',
+            'elevator-screen-advertising-in-dmcc-modern-solutions-for-smart-branding',
+        ] as $path) {
+            $this->assertGreaterThan(0, $x->query('//main//div[contains(@class,"sv2-legacy")]//a[substring(@href, string-length(@href) - ' . (strlen($path) - 1) . ') = "' . $path . '"]')->length, "link: $path");
         }
 
-        $this->assertSame(1, $xpath->query('//main//img[@alt="Digital advertising screen inside a Dubai elevator"]')->length);
-        $this->assertSame(1, $xpath->query('//main//img[@alt="Elevator poster frame in a Dubai building"]')->length);
-        $this->assertSame(1, $xpath->query('//main//img[@alt="DataMySite Marketing elevator advertising team"]')->length);
-        $this->assertSame(0, $xpath->query('//main//a[contains(@class,"hv2-case")]//h3')->length, 'carousel titles are not headings');
+        foreach (['How Advertising in Elevators Works', 'Benefits of Elevator Advertising', 'Who Benefits Most', 'Residential Network Package',
+            'Full City Coverage', '500+ buildings', 'AED 5,000 a month for residential', 'How many buildings does DataMySite'] as $gone) {
+            $this->assertStringNotContainsString($gone, $html, "removed: $gone");
+        }
 
-        $cards = $xpath->query('//section[contains(@class,"hv2-blogs")]//a[contains(@class,"hv2-blog")]');
+        /* owner rule: visitors read "DataMySite Marketing", never the short "DMS" (.claude/rules/brand-name.md) */
+        $this->assertDoesNotMatchRegularExpression('/\bDMS\b/', $text($x->query('//main')->item(0)));
+
+        $cards = $x->query('//section[contains(@class,"hv2-blogs")]//a[contains(@class,"hv2-blog")]');
         $this->assertSame(3, $cards->length);
-        foreach ([
-            'elevator-advertising-cost-in-dubai-2026-rates-and-roi-guide',
-            'how-datamysite-turns-elevators-into-high-roi-ad-spaces-in-dubai',
-            'elevator-advertising-jbr-hotels-engage-tourists',
-        ] as $i => $slug) {
-            $this->assertStringEndsWith('/' . $slug, $cards->item($i)->getAttribute('href'));
-        }
 
-        $questions = [];
-        foreach ($xpath->query('//section[contains(@class,"sv2-faq")]//span[contains(@class,"hv2-faq-text")]') as $question) {
-            $questions[] = $text($question);
-        }
-        $answers = [];
-        foreach ($xpath->query('//section[contains(@class,"sv2-faq")]//div[contains(@class,"hv2-faq-a")]/div') as $answer) {
-            $answers[] = $text($answer);
-        }
-        $this->assertCount(7, $questions);
+        $questions = $all('//section[contains(@class,"sv2-faq")]//span[contains(@class,"hv2-faq-text")]');
+        $answers = $all('//section[contains(@class,"sv2-faq")]//div[contains(@class,"hv2-faq-a")]/div');
+        $this->assertCount(11, $questions);
         $this->assertSame('How much does elevator advertising cost in Dubai?', $questions[0]);
-        $this->assertSame('What formats are available for inside elevator advertising?', $questions[6]);
-        $this->assertStringContainsString('Residents and office workers typically see your ad 4 to 6 times a day', $answers[5]);
+        $this->assertSame('Which Dubai buildings can DataMySite Marketing book elevator advertising in?', $questions[10]);
 
         $jsonLd = collect($this->jsonLd($html));
         foreach (['Service', 'OfferCatalog', 'FAQPage', 'BreadcrumbList'] as $type) {
@@ -121,26 +89,15 @@ class ElevatorAdvertisingPageTest extends TestCase
         $faq = $jsonLd->firstWhere('@type', 'FAQPage');
         $this->assertSame($questions, array_column($faq['mainEntity'], 'name'));
         $this->assertSame($answers, array_column(array_column($faq['mainEntity'], 'acceptedAnswer'), 'text'));
-
-        $review = $xpath->query('//main//section[contains(concat(" ", normalize-space(@class), " "), " sv2-testi ")]');
-        $this->assertSame(1, $review->length);
-        $this->assertStringContainsString('hv2-dark', $review->item(0)->getAttribute('class'));
-        $this->assertSame(1, $xpath->query('//main//section[contains(@class,"sv2-testi")]//div[contains(@class,"hv2-q-stage")]')->length);
+        $this->assertSame(800, $jsonLd->firstWhere('@type', 'Service')['offers']['priceSpecification']['minPrice']);
     }
 
-    public function test_elevator_cards_and_background_spacing_styles_are_present(): void
+    public function test_the_page_styles_are_present(): void
     {
         $css = file_get_contents(public_path('assets/css/service-v2.css'));
-        foreach ([
-            '.sv2-elevator-services-grid',
-            '.sv2-elevator-services-media',
-            '.sv2-elevator-spec-grid',
-            'background: linear-gradient(180deg, #f8faf9 0%, #f3f7f5 48%, #f8faf9 100%);',
-            'padding-block: clamp(36px, 4.5vw, 64px) !important;',
-            '.sv2-legacy > section.hv2-section:not(.hv2-dark)',
-            '.sv2[data-sv2-page="elevator-advertising"] .sv2-legacy .sv2-testi',
-        ] as $rule) {
-            $this->assertStringContainsString($rule, $css, "elevator UX rule: $rule");
+        foreach (['.sv2-el-format-grid', '.sv2-el-vs', '.sv2-el-picker', '.sv2-el-types', '.sv2-el-packs', '.sv2-elevator-spec-grid',
+            '.sv2[data-sv2-page="elevator-advertising"] .sv2-legacy .sv2-testi'] as $rule) {
+            $this->assertStringContainsString($rule, $css, "elevator rule: $rule");
         }
     }
 }

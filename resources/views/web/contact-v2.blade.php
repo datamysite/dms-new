@@ -40,7 +40,6 @@
 	$ctvBubbles = function ($cls, $depth) { return '<div class="ctv-bubbles ' . $cls . '" data-ctv-depth="' . $depth . '"><span class="ctv-bubble b1"><i></i><i></i><i></i></span><span class="ctv-bubble b2"><i></i><i></i></span></div>'; };
 	$ctvSignal = function ($cls, $depth) { return '<div class="ctv-signal ' . $cls . '" data-ctv-depth="' . $depth . '"><span class="ctv-wave w1"></span><span class="ctv-wave w2"></span><span class="ctv-wave w3"></span><span class="ctv-phone"><i class="bi bi-telephone-fill"></i></span></div>'; };
 	$ctvPin = function ($cls, $depth) { return '<div class="ctv-pin ' . $cls . '" data-ctv-depth="' . $depth . '"><span class="ctv-pin-head"></span><span class="ctv-ripple"></span><span class="ctv-ripple r2"></span></div>'; };
-	$ctvBook = function ($cls, $depth) { return '<div class="ctv-book ' . $cls . '" data-ctv-depth="' . $depth . '"><span class="ctv-page p1"></span><span class="ctv-page p2"></span><span class="ctv-cover"><b>DMS</b></span></div>'; };
 	$ctvAt = function ($cls, $depth) { return '<div class="ctv-at ' . $cls . '" data-ctv-depth="' . $depth . '"><b>@</b></div>'; };
 	$ctvMotifs = '<span class="ctv-dots" data-ctv-depth="-0.06"></span><span class="ctv-plus p1" data-ctv-depth="0.18">+</span><span class="ctv-plus p2" data-ctv-depth="-0.14">+</span><span class="ctv-glow g1" data-ctv-depth="0.08"></span><span class="ctv-glow g2" data-ctv-depth="-0.1"></span>';
 @endphp
@@ -154,7 +153,6 @@
 	<section class="hv2-section hv2-green ctv-sec ctv-profile" id="call-to-action">
 		<span class="ctv-profile-bg" aria-hidden="true" style="background-image: url('{{ $hv2Img }}/background/call-to.webp')"></span>
 		<div class="ctv-deco ctv-deco--dark" aria-hidden="true">
-			{!! $ctvBook('ctv-book--l', '0.1') !!}{!! $ctvBook('ctv-book--r', '-0.08') !!}
 			<span class="ctv-glow g1" data-ctv-depth="0.08"></span><span class="ctv-glow g2" data-ctv-depth="-0.1"></span>
 			<span class="ctv-plus p1" data-ctv-depth="0.18">+</span><span class="ctv-plus p2" data-ctv-depth="-0.14">+</span>
 		</div>

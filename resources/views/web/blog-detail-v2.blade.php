@@ -32,7 +32,6 @@
 @php
 	$bdvBanner = empty($data->banner) ? URL::to('/public/og-logo.jpeg') : URL::to('public/storage/blogs/' . $data->banner);
 	$bdvPieces = [
-		'r' => '<div class="bdv-book"><span class="bdv-page p1"></span><span class="bdv-page p2"></span><span class="bdv-bkc"><b>DMS</b></span></div>',
 		'l' => '<div class="bdv-bubbles"><span class="bdv-bubble b1"><i></i><i></i><i></i></span><span class="bdv-bubble b2"><i></i><i></i></span></div>',
 		'a' => '<div class="bdv-bubbles"><span class="bdv-bubble b1"><i></i><i></i><i></i></span><span class="bdv-bubble b2"><i></i><i></i></span></div>',
 		'b' => '<div class="bdv-sheets"><span class="bdv-sheet s1"></span><span class="bdv-sheet s2"></span><span class="bdv-sheet s3"><em>PDF</em></span></div>',
@@ -331,7 +330,6 @@
         <!-- FAQs Schema -->
 
     @endif
-    
 @endsection
 
 @section('addScript')

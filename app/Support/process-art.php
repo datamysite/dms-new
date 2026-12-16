@@ -235,4 +235,11 @@ return [
         ['pitch', 'Pitching', ['Pitch', 'Follow up', 'Dates']],
         ['chart', 'Report', ['Links', 'Screenshots', 'Reach figures']],
     ],
+    'el-process' => [
+        ['form', 'Brief', ['Areas', 'Dates', 'Budget']],
+        ['items', 'Building plan', ['Buildings', 'Formats', 'Positions', 'Rates']],
+        ['artwork', 'Artwork', ['Screen', 'Frame', 'Content rules']],
+        ['permit', 'Installation', ['Slots', 'Posters', 'Door graphics'], 'Sign off'],
+        ['chart', 'Report', ['Photos', 'Play reports', 'Promo code']],
+    ],
 ];

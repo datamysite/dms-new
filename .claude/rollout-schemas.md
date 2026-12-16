@@ -1994,3 +1994,7 @@ The local `schema` section is active in `head`. Service: **Cost Per Lead Service
 ## Digital Advertising hub (local, 2026-12-11)
 
 Row `da-service-schema` (`after_main`, `script`), an `@graph`: one Service **Digital Advertising in Dubai** (`serviceType` **Digital advertising**, areaServed Dubai + United Arab Emirates, provider DataMySite Marketing, `AggregateOffer` AED `lowPrice` 800) and one Service per format (OTT, DOOH, unipoles, elevator, hotel, petrol station) with its sub page URL. FAQPage (9) and BreadcrumbList come from the template.
+
+## Elevator Advertising (`/digital-advertising/elevator-advertising`, 2026-12-16)
+
+Row `elevator-advertising-schema` (`after_main`, `script`), an `@graph`: Service (offer approx. AED 800 to 60,000; Dubai, Abu Dhabi, Sharjah), OfferCatalog (five priced formats; lobby screens are quoted per building), FAQPage (the 11 questions of row `faq`, same text), BreadcrumbList.

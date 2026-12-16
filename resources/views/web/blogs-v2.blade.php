@@ -40,10 +40,8 @@
 	$blvMin = function ($val) { return max(1, (int) ceil(str_word_count(strip_tags($val->description ?? '')) / 200)); };
 	$blvInitial = function ($val) { return strtoupper(substr($val->author->name ?? '', 0, 1)); };
 	$blvPieces = [
-		'r' => '<div class="blv-book"><span class="blv-page p1"></span><span class="blv-page p2"></span><span class="blv-cover"><b>DMS</b></span></div>',
 		'l' => '<div class="blv-sheets"><span class="blv-sheet s1"></span><span class="blv-sheet s2"></span><span class="blv-sheet s3"><em>PDF</em></span></div>',
 		'a' => '<div class="blv-bubbles"><span class="blv-bubble b1"><i></i><i></i><i></i></span><span class="blv-bubble b2"><i></i><i></i></span></div>',
-		'b' => '<div class="blv-book"><span class="blv-page p1"></span><span class="blv-page p2"></span><span class="blv-cover"><b>DMS</b></span></div>',
 	];
 	$blvStage = function ($mod, $depth) use ($blvPieces) {
 		return '<div class="blv-stage blv-stage--' . $mod . '" data-blv-depth="' . $depth . '"><div class="blv-pc">' . ($blvPieces[$mod] ?? reset($blvPieces)) . '</div></div>';
@@ -98,7 +96,6 @@
 	@if($blvFirst)
 	<section class="hv2-section hv2-tint blv-latest" id="blv-latest">
 		<div class="blv-deco" aria-hidden="true">
-			{!! $blvStage('r', '0.10') !!}
 			<span class="blv-dots" data-blv-depth="-0.06"></span>
 			<span class="blv-plus p1" data-blv-depth="0.18">+</span><span class="blv-plus p2" data-blv-depth="-0.14">+</span><span class="blv-plus p3" data-blv-depth="0.12">+</span>
 			<span class="blv-tri t1" data-blv-depth="-0.2"></span><span class="blv-tri t2" data-blv-depth="0.16"></span>
@@ -204,7 +201,6 @@
 	<section class="hv2-section hv2-dark blv-explore" id="blv-explore">
 		<div class="blv-deco blv-deco--dark" aria-hidden="true">
 			{!! $blvStage('a', '0.08') !!}
-			{!! $blvStage('b', '-0.1') !!}
 			<span class="blv-dots blv-dots--l"></span><span class="blv-dots blv-dots--r"></span>
 			<span class="blv-glow g1" data-blv-depth="0.08"></span><span class="blv-glow g2" data-blv-depth="-0.1"></span>
 			<span class="blv-plus p1" data-blv-depth="0.18">+</span><span class="blv-plus p2" data-blv-depth="-0.14">+</span>

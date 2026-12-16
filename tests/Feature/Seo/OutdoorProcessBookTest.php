@@ -22,7 +22,7 @@ class OutdoorProcessBookTest extends TestCase
         'transit-media/airport-advertising/sharjah-airport', 'transit-media/airport-advertising/indian-airport',
         'celebrity-marketing', 'celebrity-marketing/bollywood-celebrities', 'celebrity-marketing/sport-personalities',
         'digital-advertising', 'influencer-marketing', 'public-relations-pr-coverage', 'whatsapp-marketing',
-        'creative-and-cgi-advertising', 'whatsapp-marketing/whatsapp-chatbot',
+        'creative-and-cgi-advertising', 'whatsapp-marketing/whatsapp-chatbot', 'digital-advertising/elevator-advertising',
     ];
 
     protected function setUp(): void
