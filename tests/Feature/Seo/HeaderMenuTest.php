@@ -91,6 +91,8 @@ class HeaderMenuTest extends TestCase
         $js = file_get_contents(public_path('assets/js/home-v2-shell.js'));
         $svcJs = substr($js, strpos($js, 'service bar dropdowns'), 2600);
         $this->assertDoesNotMatchRegularExpression('#getBoundingClientRect|offsetHeight|offsetWidth|scrollY|innerHeight#', $svcJs, 'no layout reads');
+        $this->assertStringContainsString('e.preventDefault();', $svcJs, 'clicking a service name toggles its panel instead of opening the page');
+        $this->assertStringNotContainsString("if (!li.classList.contains('is-open')) { e.preventDefault()", $svcJs);
     }
 
     public function test_whatsapp_button_animation_uses_only_compositor_properties_and_respects_reduced_motion(): void

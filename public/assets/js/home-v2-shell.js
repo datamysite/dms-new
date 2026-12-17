@@ -23,7 +23,7 @@
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  /* service bar dropdowns (desktop): hover-intent open/close, focus opens, Esc closes; touch: first tap opens, second tap follows the link */
+  /* service bar dropdowns (desktop): hover-intent open/close, focus opens, Esc closes; click/tap toggles the panel and never follows the link ("View all" inside the panel does) */
   var svcs = $$('[data-hs-svc]', header);
   if (svcs.length) {
     var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches, open = null, timer = null;
@@ -40,9 +40,16 @@
       if (fine) {
         li.addEventListener('mouseenter', function () { clearTimeout(timer); timer = setTimeout(function () { closeAll(); setOpen(li, true); }, open ? 0 : 80); });
         li.addEventListener('mouseleave', function () { clearTimeout(timer); timer = setTimeout(function () { setOpen(li, false); }, 160); });
-      } else {
-        a.addEventListener('click', function (e) { if (!li.classList.contains('is-open')) { e.preventDefault(); closeAll(); setOpen(li, true); } });
       }
+      /* state before the press: pressing the link focuses it, and focusin would otherwise open it just before the click closes it again */
+      var was = false;
+      a.addEventListener('pointerdown', function () { was = li.classList.contains('is-open'); });
+      a.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;   /* open in a new tab / window still works */
+        e.preventDefault();
+        var on = !(e.detail ? was : li.classList.contains('is-open'));   /* detail 0 = keyboard: no pointerdown */
+        closeAll(); setOpen(li, on);
+      });
       li.addEventListener('focusin', function () { if (open !== li) { closeAll(); setOpen(li, true); } });
     });
     doc.addEventListener('click', function (e) { if (open && !open.contains(e.target)) closeAll(); });
