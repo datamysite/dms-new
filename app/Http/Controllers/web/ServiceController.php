@@ -1099,9 +1099,9 @@ class ServiceController extends Controller
             $data['subservice'] = Services::where('slug', 'mall-activations-dubai')->first();
             $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', [
                 'dubai-mall-activations-experiential-marketing-guide',
-                'hot-air-balloon-advertising-dubai-experiential-marketing',
+                'mall-advertising-and-activation-costs-in-dubai-2026-guide',
                 'entertainment-events-dubai-dynamic-brand-activations',
-            ])->orderByRaw("FIELD(slug, 'dubai-mall-activations-experiential-marketing-guide', 'hot-air-balloon-advertising-dubai-experiential-marketing', 'entertainment-events-dubai-dynamic-brand-activations')")->with('author')->get();
+            ])->orderByRaw("FIELD(slug, 'dubai-mall-activations-experiential-marketing-guide', 'mall-advertising-and-activation-costs-in-dubai-2026-guide', 'entertainment-events-dubai-dynamic-brand-activations')")->with('author')->get();
 
             return view('web.services-new.master-service')->with($data);
         }

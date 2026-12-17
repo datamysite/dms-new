@@ -45,7 +45,7 @@ class ThreeServicePagesUpdateTest extends TestCase
             $this->assertCount(1, $jsonLd->where('@type', 'BreadcrumbList'), "$path breadcrumb schema");
             $serviceSchema = $jsonLd->firstWhere('@type', 'Service');
             $this->assertSame($expected['price'], $serviceSchema['offers']['lowPrice'], "$path starting price");
-            $this->assertCount(8, $jsonLd->firstWhere('@type', 'FAQPage')['mainEntity'], "$path FAQ count");
+            $this->assertCount($path === '/experiential-marketing/mall-activations-dubai' ? 9 : 8, $jsonLd->firstWhere('@type', 'FAQPage')['mainEntity'], "$path FAQ count");
 
             if ($path === '/digital-advertising/ott-advertising') {
                 foreach ([
@@ -145,7 +145,7 @@ class ThreeServicePagesUpdateTest extends TestCase
                 $this->assertSame(1, $xpath->query('//main//details[contains(concat(" ",normalize-space(@class)," ")," sv2-mall-process-more ")]')->length, "$path process uses native disclosure");
                 $this->assertSame(3, $xpath->query('//main//div[contains(@class,"sv2-mall-process-grid")][not(contains(@class,"sv2-mall-process-extra"))]/div[contains(@class,"sv2-wrap-card")]')->length, "$path process shows three cards initially");
                 $this->assertSame(3, $xpath->query('//main//details[contains(@class,"sv2-mall-process-more")]//div[contains(@class,"sv2-mall-process-extra")]/div[contains(@class,"sv2-wrap-card")]')->length, "$path process reveals three extra cards");
-                $this->assertSame(8, $xpath->query('//main//section[contains(@class,"sv2-faq")]//h3')->length, "$path FAQ has eight H3 questions");
+                $this->assertSame(9, $xpath->query('//main//section[contains(@class,"sv2-faq")]//h3')->length, "$path FAQ has nine H3 questions");
                 $this->assertStringContainsString('Mall activation booth in a Dubai mall', $html, "$path has the first adjusted image alt");
                 $this->assertStringContainsString('Shoppers at a brand activation in Dubai', $html, "$path has the second adjusted image alt");
                 $this->assertStringContainsString('DataMySite mall activation team', $html, "$path has the team image alt");
@@ -159,7 +159,7 @@ class ThreeServicePagesUpdateTest extends TestCase
     public function test_mall_and_dooh_blog_cards_use_the_requested_published_posts(): void
     {
         $mall = $this->html('/experiential-marketing/mall-activations-dubai', self::PRODUCTION);
-        foreach (['dubai-mall-activations-experiential-marketing-guide', 'hot-air-balloon-advertising-dubai-experiential-marketing', 'entertainment-events-dubai-dynamic-brand-activations'] as $slug) {
+        foreach (['dubai-mall-activations-experiential-marketing-guide', 'mall-advertising-and-activation-costs-in-dubai-2026-guide', 'entertainment-events-dubai-dynamic-brand-activations'] as $slug) {
             $this->assertStringContainsString('/' . $slug, $mall);
         }
         $dooh = $this->html('/digital-advertising/dooh-advertising', self::PRODUCTION);
