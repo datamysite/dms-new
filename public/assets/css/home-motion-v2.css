@@ -9,6 +9,8 @@
 .hv2.hmx-deck > section { position: sticky; overflow: clip; }
 .hv2.hmx-deck > .hv2-bands, .hv2.hmx-deck > .sv2 { position: relative; }
 .hv2.hmx-deck > section:not(.hv2-hero) { border-radius: 36px 36px 0 0; box-shadow: 0 -30px 60px -24px rgba(0, 0, 0, .45); }
+/* the process book above Testimonials does not slide under it, so round corners would only show the white page */
+.hv2.hmx-deck > #hv2-testimonials { border-radius: 0; }
 /* real heights from the start: the pin positions are computed from them */
 .hv2.hmx-deck > .hv2-cv { content-visibility: visible; }
 /* darkens a section while the next one slides over it */
