@@ -1,7 +1,7 @@
 /* ==========================================================================
    HOME MOTION (home page only), on top of home-v2.css; driven by home-motion-v2.js.
-   Every rule hangs off .hmx-deck / .hmx-wide, which only that script sets, so without it (or with
-   "reduce motion") this is the normal home page.
+   The scroll rules hang off .hmx-deck / .hmx-wide, which only that script sets, so without it (or with
+   "reduce motion") this is the normal home page. The liquid glass counters at the end are plain CSS.
    ========================================================================== */
 
 /* == CARD DECK ============================================================= */
@@ -73,3 +73,57 @@
 @keyframes hmx-head { from { opacity: 0; translate: 0 40px; rotate: x 75deg; } }
 @keyframes hmx-spin { from { opacity: 0; translate: 0 130px; rotate: y 360deg; scale: .5; } }
 @keyframes hmx-deal { from { opacity: 0; translate: 60vw 60px; rotate: 24deg; scale: .7; } }
+
+/* == LIQUID GLASS COUNTERS ("Our Successful Projects") ===================== */
+/* Plain CSS, no script needed. Only transforms move; .hv2-asleep pauses it all off screen. No backdrop-filter (scroll cost):
+   the frost is painted, and the colour blobs behind the cards give the glass something to show. */
+.hv2 #hv2-stats .hv2-stats-grid { position: relative; isolation: isolate; padding-block: 18px 30px; }
+.hv2 #hv2-stats .hv2-stats-grid::before, .hv2 #hv2-stats .hv2-stats-grid::after {
+  content: ""; position: absolute; z-index: -1; width: 36%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  animation: hmx-blob 11s ease-in-out infinite alternate;
+}
+.hv2 #hv2-stats .hv2-stats-grid::before { left: 6%; top: -12%; background: radial-gradient(closest-side, rgba(11, 61, 46, .42), rgba(11, 61, 46, .18) 55%, transparent); }
+.hv2 #hv2-stats .hv2-stats-grid::after { right: 8%; bottom: -14%; background: radial-gradient(closest-side, rgba(224, 74, 67, .42), rgba(224, 74, 67, .16) 55%, transparent); animation-delay: -5s; }
+
+.hv2 #hv2-stats .hv2-stat {
+  --liq: rgba(11, 61, 46, .13); --liq2: rgba(11, 61, 46, .08);
+  overflow: hidden; isolation: isolate; text-align: center; border-radius: 34px; padding-block: clamp(32px, 3.6vw, 52px) clamp(38px, 4vw, 58px);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .34) 48%, rgba(255, 255, 255, .62));
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: inset 0 2px 0 #fff, inset 10px 10px 24px rgba(255, 255, 255, .55), inset -12px -14px 28px rgba(11, 61, 46, .12),
+    0 0 0 1px rgba(11, 61, 46, .08), 0 34px 44px -28px rgba(8, 46, 35, .5);
+}
+.hv2 #hv2-stats .hv2-stat:nth-child(even) { --liq: rgba(224, 74, 67, .15); --liq2: rgba(224, 74, 67, .09); }
+.hv2 #hv2-stats .hv2-stat.is-in { animation: hmx-float 7s ease-in-out infinite; animation-delay: calc(var(--b, 0) * -1.75s); }
+
+/* gloss: a curved highlight across the top of the glass */
+.hv2 #hv2-stats .hv2-stat::before {
+  content: ""; position: absolute; z-index: -1; left: 7%; right: 7%; top: 6px; height: 36%; pointer-events: none;
+  border-radius: 28px 28px 50% 50% / 28px 28px 100% 100%; background: linear-gradient(rgba(255, 255, 255, .9), rgba(255, 255, 255, 0));
+}
+/* liquid: two big rounded squares turning below the label; only their wavy top edge is inside the card */
+.hv2 #hv2-stats .hmx-liq { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.hv2 #hv2-stats .hmx-liq::before, .hv2 #hv2-stats .hmx-liq::after {
+  content: ""; position: absolute; left: -60%; top: 80%; width: 220%; aspect-ratio: 1; border-radius: 43%; background: var(--liq);
+  animation: hmx-wave 9s linear infinite;
+}
+.hv2 #hv2-stats .hmx-liq::after { top: 78%; border-radius: 40%; background: var(--liq2); animation-duration: 13s; animation-direction: reverse; }
+
+.hv2 #hv2-stats .hv2-stat-num { text-shadow: 0 1px 0 #fff, 0 8px 14px rgba(11, 61, 46, .24); }
+
+@keyframes hmx-float {
+  0%, 100% { transform: perspective(900px) translateY(0) rotateX(5deg) rotateY(-7deg); }
+  50% { transform: perspective(900px) translateY(var(--lift, -14px)) rotateX(-4deg) rotateY(7deg); }
+}
+@keyframes hmx-wave { to { transform: rotate(360deg); } }
+@keyframes hmx-blob { to { transform: translate(18%, 10%) scale(1.18); } }
+
+@media (max-width: 767px) {
+  .hv2 #hv2-stats .hv2-stats-grid { gap: 18px 12px; }
+  .hv2 #hv2-stats .hv2-stat { --lift: -7px; border-radius: 24px; padding-block: 26px 42px; }
+  .hv2 #hv2-stats .hv2-stat::before { border-radius: 20px 20px 50% 50% / 20px 20px 100% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv2 #hv2-stats .hv2-stat.is-in, .hv2 #hv2-stats .hmx-liq::before, .hv2 #hv2-stats .hmx-liq::after,
+  .hv2 #hv2-stats .hv2-stats-grid::before, .hv2 #hv2-stats .hv2-stats-grid::after { animation: none; }
+}

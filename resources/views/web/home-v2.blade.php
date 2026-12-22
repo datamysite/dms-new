@@ -304,6 +304,7 @@
 					<div class="hv2-stat hv2-glass hv2-glass--light" style="--b: {{ $k }}" data-reveal="up" data-delay="{{ $k + 1 }}">
 						<div class="hv2-stat-num hv2-display"><span data-count="{{ $stat[0] }}" data-suffix="{{ $stat[1] }}">{{ number_format($stat[0]) }}<sup>{{ $stat[1] }}</sup></span></div>
 						<div class="hv2-stat-label">{{ $stat[2] }}</div>
+						<i class="hmx-liq" aria-hidden="true"></i>
 					</div>
 				@endforeach
 			</div>
