@@ -1649,7 +1649,8 @@ Owner/SEO brief "Landing page: Flyer distribution in Abu Dhabi" (keyword "flyer 
 **Decisions and open items:**
 - Methods "both" strip ends with the brief sentence "We run it the same way as our flyer distribution in Dubai, with the same GPS report." (link on the Dubai words; this is where the Dubai link moved when the hero lost its link).
 - Hero = H1 + the brief intro (updated brief 2026-12-23: no links in the hero, no "same way we run flyer distribution in Dubai" clause) + the standard quote line + form, nothing added.
-- Prices follow the brief (approx. AED 1,500 for 5,000 flyers, approx. AED 300 per 1,000); like Abu Dhabi they differ from the Dubai Flyers page: confirm with the owner before any production push.
+- Prices follow the brief exactly (AED 1,500 for 5,000 flyers, AED 300 per 1,000, written WITHOUT "approx."; owner decision 2026-12-23, an exception to the site "approx." rule for this page). Like Abu Dhabi they differ from the Dubai Flyers page: confirm with the owner before any production push.
+- Breadcrumb keeps "Flyers Distribution" (the parent service name, same as the Flyers and Abu Dhabi pages) although the brief writes "Flyer Distribution": owner decision 2026-12-23. The short UI labels (area tags, pane titles, route stops, cost chips and tiles) are design labels, not in the brief, and stay.
 - Photo is a stand-in (see above).
 - **Links to add on other pages, not done yet:** Flyers service page (H2 Areas We Cover and the Sharjah/Abu Dhabi FAQ), best areas blog (Sharjah H2 intro), cost guide (rates by area table, "Sharjah"), Abu Dhabi page closing CTA (already links here), `/outdoor-advertising/sharjah` (words "flyer distribution in Sharjah").
 - After the production push: rebuild the sitemap and request indexing (IndexNow / Search Console). Nothing pushed to staging or production yet.

@@ -55,7 +55,10 @@ class FlyersSharjahPageTest extends TestCase
         $this->assertNotSame('', $own);
         $this->assertDoesNotMatchRegularExpression('/[–—]/u', $own, 'no dashes in this page\'s own copy');
         $this->assertMatchesRegularExpression('/AED 1,500/', $own);
-        $this->assertDoesNotMatchRegularExpression('/(?<![Aa]pprox\. )AED [0-9]/', $own, 'every price says approx.');
+        // Owner decision 2026-12-23: on this page the prices are exactly as in the brief (no "approx.").
+        $this->assertStringContainsString('Flyer distribution in Sharjah starts from AED 1,500 for 5,000 flyers (AED 300 per 1,000), with the permit and GPS tracking included. Hand to hand is priced per promoter day. The price will depend on the number of flyers and the location.', $own);
+        $this->assertStringContainsString('It starts from AED 1,500 for 5,000 flyers. The price will depend on the number of flyers and the location.', $main);
+        $this->assertStringNotContainsStringIgnoringCase('approx. AED', $own);
         $this->assertSame(self::PRODUCTION . self::PATH, $xpath->query('//link[@rel="canonical"]')->item(0)->getAttribute('href'));
     }
 
