@@ -49,7 +49,7 @@ class FlyersDistributionPageTest extends TestCase
         $ids = array_map(fn ($n) => $n->getAttribute('id'), iterator_to_array($x->query('//main//div[@data-sv2-legacy]')));
         $this->assertSame(['sv2-brands-we-work-with', 'sv2-flyer-distribution-methods', 'sv2-flyer-gps-tracking', 'sv2-flyer-distribution-areas',
             'sv2-flyer-distribution-cost-in-dubai', 'sv2-flyer-permits', 'sv2-how-a-flyer-campaign-runs', 'sv2-flyer-response', 'sv2-why-dms-for-flyers',
-            'sv2-flyer-case-studies', 'sv2-what-our-clients-say', 'sv2-flyer-quote-cta'], $ids);
+            'sv2-flyer-case-studies', 'sv2-what-our-clients-say', 'sv2-flyer-guides', 'sv2-flyer-quote-cta'], $ids);
     }
 
     public function test_area_tickets_and_the_one_rate_table(): void
@@ -57,7 +57,7 @@ class FlyersDistributionPageTest extends TestCase
         $x = $this->xpath($this->html(self::PATH));
         $areas = '//section[contains(@class,"sv2-fl-areas")]';
         $this->assertSame(['Villa communities', 'Apartment areas', 'Business districts', 'High footfall spots'], $this->cells($x, "$areas//article[contains(@class,'sv2-fl-area')]/div/h3"));
-        $this->assertSame(['Sharjah', 'Abu Dhabi', 'Not sure where to start?'], $this->cells($x, "$areas//article[contains(@class,'sv2-fl-emirate')]/h3"));
+        $this->assertSame(['Dubai', 'Sharjah', 'Abu Dhabi'], $this->cells($x, "$areas//div[contains(@class,'sv2-fl-route')]/*/h3"));
         $this->assertSame(1, $x->query('//main//table')->length, 'one table per page: the rate sheet');
         $cost = '//section[contains(@class,"sv2-fl-cost")]';
         $this->assertSame(['Service', 'Price'], $this->cells($x, "$cost//thead//th"));
@@ -95,7 +95,7 @@ class FlyersDistributionPageTest extends TestCase
             'lamp post advertising' => '/outdoor-advertising/lamp-post',
         ];
         foreach ($links as $words => $path) {
-            $a = $xpath->query('//main//a[starts-with(normalize-space(.),"' . $words . '")]');
+            $a = $xpath->query('//main//a[contains(normalize-space(.),"' . $words . '")]'); // the Sharjah / Abu Dhabi stops are whole-card links
             $this->assertGreaterThanOrEqual(1, $a->length, "link: $words");
             $this->assertStringEndsWith($path, $a->item(0)->getAttribute('href'), "link target: $words");
         }
