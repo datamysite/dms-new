@@ -1676,6 +1676,7 @@ Service 17. Owner brief "Service page: Flyer distribution in Dubai" (new H1, pri
 | `flyer-distribution-faqs` | answers 1, 4 and 8 rewritten with links (3 find/replace edits) |
 | `flyer-distribution-schema` | `offers` price 1500 AED added |
 Hub row `outdoor-advertising-formats-in-dubai` (service 1): the flyers card starts with the link "Flyer distribution in Dubai".
+**Later UX rounds, same day (local + staging done; rows by `section_key`):** `flyer-distribution-methods` = interactive format picker (radio tabs, dark stage, one-shot enter animation, no JS); `flyer-distribution-areas` tail = lead-time strip + animated route Dubai > Sharjah > Abu Dhabi (whole-card links) + guide line; **guides are now a slider: NEW content row `flyer-guides` (main, sort 44, loops `$blogs`, carousel shell `sv2-guides`) and the template row `blogs` (69) is HIDDEN** (on production create `flyer-guides`, hide `blogs`; the API refuses `@php` in rows, the row uses inline expressions). Test `FlyersDistributionPageTest` updated (section order has `sv2-flyer-guides`).
 **Meta:** description only: "Flyer distribution company in Dubai from AED 1,500 for 5,000 flyers. Door to door and hand to hand, with permit and GPS tracked delivery in one quote." Title unchanged (local/staging title is "Flyer Distribution in Dubai | ..." while the brief quotes the live title "Flyer company Distribution in Dubai | ..."; keep what production has).
 **Scripts:** `apply.php` / `hub.php` in the session scratchpad (PATCH by key; re-create from this table if lost).
 
