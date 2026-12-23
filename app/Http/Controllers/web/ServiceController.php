@@ -86,7 +86,16 @@ class ServiceController extends Controller
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'outdoor-advertising')->first();
             $data['subservice'] = Services::where('slug', 'flyers-distribution')->first();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '22')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            /* hand-picked guides, in the order of the SEO brief (2026-12-23); a slug missing on a server leaves one card fewer */
+            $data['blogs'] = $this->blogsBySlug([
+                'flyer-distribution-cost-in-dubai-2026-rates-and-response-guide',
+                'best-areas-flyer-distribution-uae',
+                'flyer-distribution-in-dubai-marina-reach-tourists-and-residents',
+                'flyers-distribution-in-jumeirah-reaching-dubais-elite-homes',
+                'flyer-distribution-near-dubai-mall',
+                'leaflet-distribution-for-real-estate-projects-in-dubai',
+                'corporate-flyer-distribution-dmcc-jlt',
+            ]);
 
             return view('web.services-new.master-service')->with($data);
         }
