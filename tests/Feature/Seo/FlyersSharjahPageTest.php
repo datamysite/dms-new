@@ -90,6 +90,7 @@ class FlyersSharjahPageTest extends TestCase
         $this->assertSame(2, $xpath->query($areas . '//button[@data-fad-nav]')->length, 'prev and next');
         $this->assertSame(1, $xpath->query('//main//*[contains(@class,"sv2-fad-count")][@aria-live="polite"]')->length, 'live counter');
         $this->assertSame(1, $xpath->query('//script[contains(@src,"service-areas-v2")]')->length, 'coverflow script loaded once');
+        $this->assertIntroPinned();
         $this->assertSame(1, $xpath->query($areas . '//a[normalize-space(.)="best areas for flyer distribution"]')->length);
         $this->assertSame(2, $xpath->query('//main//section[contains(@class,"sv2-fsh-how")]//div[contains(concat(" ",@class," ")," sv2-fsh-pane ")]')->length, 'two panes: door to door, hand to hand');
         $this->assertSame(1, $xpath->query('//main//section[contains(@class,"sv2-fsh-how")]//p[contains(@class,"sv2-fsh-both")]')->length);
@@ -127,5 +128,18 @@ class FlyersSharjahPageTest extends TestCase
         $this->assertStringContainsString('noindex', $this->html(self::PATH, self::STAGING));
         $this->assertSame('flyers-sharjah', \App\Models\Services::where('slug', 'sharjah')->whereHas('parent', fn ($q) => $q->where('slug', 'flyers-distribution'))->first()->page_key);
         $this->assertSame('outdoor-sharjah', \App\Models\Services::where('slug', 'sharjah')->whereHas('parent', fn ($q) => $q->where('slug', 'outdoor-advertising'))->first()->page_key);
+    }
+
+    /** The areas coverflow spin-in intro (service-areas-v2.js + service-v2.css) must keep its pieces. */
+    private function assertIntroPinned(): void
+    {
+        $js = file_get_contents(public_path('assets/js/service-areas-v2.js'));
+        foreach (['.animate(', "fill: 'backwards'", 'duration: 2400', 'prefers-reduced-motion', 'rotateZ', 'IntersectionObserver'] as $needle) {
+            $this->assertStringContainsString($needle, $js, "intro needs {$needle}");
+        }
+        $css = file_get_contents(public_path('assets/css/service-v2.css'));
+        $this->assertStringContainsString('.sv2-fad-areas.is-intro', $css);
+        $this->assertStringContainsString(':not(.ready) .sv2-fad-board { visibility: hidden; }', $css);
+        $this->assertStringContainsString('.sv2-fad-controls.show', $css);
     }
 }

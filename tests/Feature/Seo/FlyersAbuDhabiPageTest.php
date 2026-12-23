@@ -84,6 +84,7 @@ class FlyersAbuDhabiPageTest extends TestCase
         $this->assertSame(1, $xpath->query('//main//*[contains(@class,"sv2-fad-count")][@aria-live="polite"]')->length, 'live counter');
         $this->assertSame(0, $xpath->query('//main//section[contains(@class,"sv2-fad-areas")]//*[contains(@class,"sv2-fad-toggle") or contains(@class,"sv2-fad-go") or @id="sv2-fad-modal"]')->length, 'no grid toggle, no reach-and-rates button, no modal');
         $this->assertSame(1, $xpath->query('//script[contains(@src,"service-areas-v2")]')->length, 'coverflow script loaded once');
+        $this->assertIntroPinned();
         $this->assertSame(3, $xpath->query('//main//section[contains(@class,"sv2-fad-how")]//article[contains(@class,"sv2-fad-lane")]')->length, 'three lanes: door to door, towers, hand to hand');
         $this->assertSame(3, $xpath->query('//main//section[contains(@class,"sv2-fad-permit")]//*[contains(@class,"sv2-fad-lane-chip")]')->length, 'Dubai, Sharjah and Abu Dhabi chips');
         $this->assertSame(1, $xpath->query('//main//section[contains(@class,"sv2-fad-cost")]//aside[contains(@class,"sv2-fad-panel")]//*[@data-sv2-open="sv2-quote-modal"]')->length, 'the quote button opens the shared modal');
@@ -109,5 +110,18 @@ class FlyersAbuDhabiPageTest extends TestCase
         $this->page('/seo-services/abu-dhabi')->assertOk();
         $this->assertStringContainsString('noindex', $this->html(self::PATH, self::STAGING));
         $this->assertSame('flyers-abu-dhabi', \App\Models\Services::where('slug', 'abu-dhabi')->whereHas('parent', fn ($q) => $q->where('slug', 'flyers-distribution'))->first()->page_key);
+    }
+
+    /** The areas coverflow spin-in intro (service-areas-v2.js + service-v2.css) must keep its pieces. */
+    private function assertIntroPinned(): void
+    {
+        $js = file_get_contents(public_path('assets/js/service-areas-v2.js'));
+        foreach (['.animate(', "fill: 'backwards'", 'duration: 2400', 'prefers-reduced-motion', 'rotateZ', 'IntersectionObserver'] as $needle) {
+            $this->assertStringContainsString($needle, $js, "intro needs {$needle}");
+        }
+        $css = file_get_contents(public_path('assets/css/service-v2.css'));
+        $this->assertStringContainsString('.sv2-fad-areas.is-intro', $css);
+        $this->assertStringContainsString(':not(.ready) .sv2-fad-board { visibility: hidden; }', $css);
+        $this->assertStringContainsString('.sv2-fad-controls.show', $css);
     }
 }
