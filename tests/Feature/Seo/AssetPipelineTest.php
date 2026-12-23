@@ -128,7 +128,7 @@ class AssetPipelineTest extends TestCase
         $this->assertStringNotContainsString('hv2-enquiry-form', $m[0], 'the form lives in the sticky sidebar, not in the hero');
         // sticky consultation sidebar: a 2-column wrapper down to the Explore section, form pulled up into the hero
         $this->assertMatchesRegularExpression('~<aside class="blv-side" id="hv2-form".*?blv-sticky.*?hv2-enquiry-form.*?</aside>~s', $view);
-        $this->assertStringContainsString('.blv-side .blv-sticky { position: sticky; top: 100px; align-self: start; }', $css);
+        $this->assertStringContainsString('.blv-side .blv-sticky { position: sticky; top: calc(var(--header-h, 148px) + 16px); align-self: start; }', $css);
         $this->assertStringNotContainsString('--blv-body', $css, 'the form does not overlap the hero');
         $this->assertStringContainsString('.blv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));', $css, 'two cards per row');
         $this->assertStringContainsString('@media (max-width: 1023px)', $css);
@@ -152,7 +152,7 @@ class AssetPipelineTest extends TestCase
         $this->assertMatchesRegularExpression('~<aside class="bdv-side" id="hv2-form".*?bdv-sticky.*?hv2-enquiry-form.*?</aside>~s', $view);
         $css = file_get_contents(public_path('assets/css/blog-detail-v2.css'));
         $this->assertStringNotContainsString('bdv-photo-drift', $css);
-        $this->assertStringContainsString('.bdv-side .bdv-sticky { position: sticky; top: 100px; align-self: start; }', $css);
+        $this->assertStringContainsString('.bdv-side .bdv-sticky { position: sticky; top: calc(var(--header-h, 148px) + 16px); align-self: start; }', $css);
         $this->assertStringContainsString('.bdv-side .bdv-sticky { position: static; }', $css, 'sticky is off below 1024px');
         $this->assertMatchesRegularExpression('~\.hv2 \.bdv-article-sec \{ overflow: visible; \}~', $css);
         $this->assertDoesNotMatchRegularExpression('~\.bdv-layout-grid\s*\{[^}]*overflow~', $css);
