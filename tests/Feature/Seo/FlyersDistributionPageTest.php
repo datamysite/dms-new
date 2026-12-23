@@ -169,7 +169,7 @@ class FlyersDistributionPageTest extends TestCase
         foreach (['lamp post advertising' => '/outdoor-advertising/lamp-post', 'outdoor advertising' => '/outdoor-advertising',
                   'consumerrights.ae' => 'consumerrights.ae', 'View all case studies' => '/client-case-studies'] as $text => $path) {
             $a = $x->query('//main//a[normalize-space(.)="' . $text . '"]');
-            $this->assertSame(1, $a->length, "link: $text");
+            $this->assertGreaterThanOrEqual(1, $a->length, "link: $text"); // the lamp post / outdoor links sit in the why-us row and in the final CTA
             $this->assertStringEndsWith($path, $a->item(0)->getAttribute('href'), "target: $text");
         }
         $this->assertSame(1, $x->query('//main//button[@data-sv2-open="sv2-quote-modal" and normalize-space(.)="Get a Flyer Quote" and ancestor::section[@id="hv2-cta"]]')->length, 'final CTA button opens the quote form');
