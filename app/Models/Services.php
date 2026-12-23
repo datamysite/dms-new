@@ -34,6 +34,11 @@ class Services extends Model
     /** Unique key for config/v2.php page lists: the city pages are "outdoor-<city>" there, all others are their slug. */
     public function getPageKeyAttribute(): string
     {
+        /* Abu Dhabi flyer page: same slug as the other Abu Dhabi pages, own key in config/v2.php lists */
+        if ($this->slug === 'abu-dhabi' && optional($this->parent)->slug === 'flyers-distribution') {
+            return 'flyers-abu-dhabi';
+        }
+
         $city = in_array($this->slug, self::OUTDOOR_CITIES, true) && optional($this->parent)->slug === 'outdoor-advertising';
 
         return $city ? 'outdoor-' . $this->slug : (string) $this->slug;

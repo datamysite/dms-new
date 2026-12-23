@@ -437,6 +437,18 @@ class ServiceController extends Controller
         return view('web.services-new.master-service')->with($data);
     }
 
+    /* /outdoor-advertising/flyers-distribution/abu-dhabi: services row slug "abu-dhabi" under Flyers Distribution (look it up by parent: the SEO page has the same slug) */
+    public function outdoorAdvertisingFlyersAbuDhabi(){
+        $data['nav'] = 'services';
+        $data['mainservice'] = Services::where('slug', 'outdoor-advertising')->first();
+        $data['service'] = Services::where('slug', 'flyers-distribution')->first();
+        $data['subservice'] = $data['service'] ? Services::where('parent_id', $data['service']->id)->where('slug', 'abu-dhabi')->first() : null;
+        abort_if(!$data['mainservice'] || !$data['service'] || !$data['subservice'], 404);
+        $data['blogs'] = collect();
+
+        return view('web.services-new.master-service')->with($data);
+    }
+
     /* /outdoor-advertising/sharjah: see Services::outdoorCity() */
     public function outdoorAdvertisingSharjah(){
         $data['nav'] = 'services';
