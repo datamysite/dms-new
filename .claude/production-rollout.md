@@ -33,7 +33,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 4 | [`/outdoor-advertising/billboards-advertising/hoarding`](https://datamysite.com/outdoor-advertising/billboards-advertising/hoarding) | 49 / `hoarding` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 5 | [`/outdoor-advertising/billboards-advertising/wallscapes`](https://datamysite.com/outdoor-advertising/billboards-advertising/wallscapes) | 50 / `wallscapes` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 6 | [`/outdoor-advertising/bridge-banners`](https://datamysite.com/outdoor-advertising/bridge-banners) | 126 / `bridge-banners` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
-| 7 | [`/outdoor-advertising/flyers-distribution`](https://datamysite.com/outdoor-advertising/flyers-distribution) | 17 / `flyers-distribution` | Done | Done (blog image files + post 759 alt text still missing); 2026-11-30 blog excerpt done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 7 | [`/outdoor-advertising/flyers-distribution`](https://datamysite.com/outdoor-advertising/flyers-distribution) | 17 / `flyers-distribution` | Done; 2026-12-23 brief + rework (section 47) | Done (blog image files + post 759 alt text still missing); 2026-11-30 blog excerpt done; 2026-12-23 rework done (DMCC post missing there) | **Live (2026-12-01)**; 2026-12-23 rework NOT yet on production, see section 47 |
 | 8 | [`/outdoor-advertising/human-billboards`](https://datamysite.com/outdoor-advertising/human-billboards) | 18 / `human-billboards` | Done | Done (4 blog WebP files still missing) | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 9 | [`/outdoor-advertising/lamp-post`](https://datamysite.com/outdoor-advertising/lamp-post) | 52 / `lamp-post` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done; 2026-11-30 prices done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
@@ -1657,3 +1657,31 @@ Owner/SEO brief "Landing page: Flyer distribution in Abu Dhabi" (keyword "flyer 
 - Pre-existing failing test, not from this page: `AssetPipelineTest` "image hover" scans the end of `service-v2.css` for `filter:` and finds older backdrop-filter lines (`.sv2-ls-glass`, lines ~2558-2842).
 
 **Sync check 2026-12-23 (Abu Dhabi section 45 + Sharjah section 46):** compared every row (title, type, area, sort order, active flag, content) and both metas between local, staging and production through the API: all identical, including the Abu Dhabi areas coverflow rows (`fad-areas` + `fad-areas-js`). The only difference found was production `fad-areas-js` `sort_order` (patched to 60); `styles` differs only by leading spaces the API trims (not a real difference). Production cache purged for both pages, staging cleared; both pages answer 200 on both sites and load `service-areas-v2`.
+
+## 47. Flyer Distribution in Dubai: SEO brief of 2026-12-23 + layout rework (`/outdoor-advertising/flyers-distribution`; local and staging DB done 2026-12-23, production NOT yet)
+Service 17. Owner brief "Service page: Flyer distribution in Dubai" (new H1, price reset, 13 links, 7 guides, FAQ answers, schema price) plus "entire UX needs rework".
+
+**Code (deploy to `main` BEFORE the rows; on staging since commit `0c0d604` + `a9a8ae8`):** `ServiceController::outdoorAdvertisingFlyersDistribution` pins 7 guides through `blogsBySlug()` (cost, best areas, Marina, Jumeirah, Dubai Mall, real estate, DMCC; a slug missing on a server leaves one card fewer); CSS block `.sv2-fl-*` at the end of `service-v2.css` (+ `.min`, `min-manifest.json`; the cost row reuses `.sv2-fad-*`); optimised card pictures in git `public/assets/img/guides/leaflet-distribution-for-real-estate-projects-in-dubai.webp` and `corporate-flyer-distribution-dmcc-jlt.webp`; test `FlyersDistributionPageTest` (the old checks updated for the new layout).
+
+**Rows (match by `section_key`; PATCH content/edit; nothing created or hidden):**
+| key | change |
+|---|---|
+| `hero` | H1 "Flyer Distribution company in Dubai" (find/replace; intro stays link-free) |
+| `flyer-distribution-methods` | bento of 4 formats; brief texts + links (real estate, Jumeirah, Dubai Mall, DMCC, pamphlet vs flyer); H3 "Corporate flyer distribution in DMCC, JLT and Business Bay" |
+| `flyer-gps-tracking` | same text; proof tiles + dark "What We Will Not Do" panel |
+| `flyer-distribution-areas` | table became 4 area tickets with link chips (Dubai Marina, Jumeirah, Downtown), callout, Sharjah / Abu Dhabi cards + best-areas guide link |
+| `flyer-distribution-cost-in-dubai` | brief intro, 5-row Service / Price table (the one table), dark panel, footer + cost guide link; prices written WITHOUT "approx." (brief wording, like Sharjah) |
+| `flyer-response` | coral 0.5% to 2% stat, tips as numbered cards, "what is flyer distribution" link; "On 10,000 flyers ... 50 to 200 enquiries" kept (owner decision) |
+| `why-dms-for-flyers` | two columns, lamp post + outdoor advertising links, "flyer distribution companies compared" line |
+| `flyer-distribution-faqs` | answers 1, 4 and 8 rewritten with links (3 find/replace edits) |
+| `flyer-distribution-schema` | `offers` price 1500 AED added |
+Hub row `outdoor-advertising-formats-in-dubai` (service 1): the flyers card starts with the link "Flyer distribution in Dubai".
+**Meta:** description only: "Flyer distribution company in Dubai from AED 1,500 for 5,000 flyers. Door to door and hand to hand, with permit and GPS tracked delivery in one quote." Title unchanged (local/staging title is "Flyer Distribution in Dubai | ..." while the brief quotes the live title "Flyer company Distribution in Dubai | ..."; keep what production has).
+**Scripts:** `apply.php` / `hub.php` in the session scratchpad (PATCH by key; re-create from this table if lost).
+
+**Open items / before production:**
+- The DMCC post `corporate-flyer-distribution-dmcc-jlt` (production id 979) is NOT in the staging database: its link 404s and the guide grid has 6 cards there. It is already live on production (7 cards). It was copied to the LOCAL database only (banner downloaded to `public/storage/blogs`).
+- Prices differ from Abu Dhabi ("approx.") and the old Dubai numbers (AED 0.24, 10,000 minimum): the brief is the new source for Dubai and Sharjah; Abu Dhabi still says "approx.": confirm one wording.
+- Breadcrumb stays "Flyers Distribution" (brief says "Flyer Distribution"): owner decision 2026-12-23, no SQL.
+- Production push: same PATCHes by key (DMS connector `update_service_section`), hub row edit, meta description, then `purge_cache`; request indexing afterwards. Hand to hand / links on other pages: `/outdoor-advertising` card done; blogs that should link here are in their own tabs.
+- `AssetPipelineTest` "image hover" is a known failure (see section 46), not from this page.
