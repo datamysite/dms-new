@@ -1625,6 +1625,7 @@ Owner/SEO brief "Landing page: Flyer distribution in Abu Dhabi" (keyword "flyer 
 **Meta (url `https://datamysite.com/outdoor-advertising/flyers-distribution/abu-dhabi`):** title "Flyer Distribution Abu Dhabi | Door to Door & Hand to Hand" (58), description "Flyer and leaflet distribution in Abu Dhabi: Khalifa City, Al Reem Island, MBZ City, Yas Island and more. Permit handled, GPS tracked delivery." (143), keyword "flyer distribution abu dhabi".
 
 **Decisions and open items:**
+- Hero = H1, the brief's intro paragraph, the standard quote line and the form: nothing else. A sub-line I had added under the H1 ("Door to door and hand to hand, with the Abu Dhabi permit handled.") is not in the brief and was removed from the local `hero` row on 2026-12-23 (staging and production never had it); `FlyersAbuDhabiPageTest` pins it.
 - Photo is a stand-in (the hand to hand flyer photo from the Flyers page); swap for a real Abu Dhabi run photo.
 - Prices follow the brief ("from AED 1,500 for 5,000 flyers", AED 300 per 1,000) and are written "approx." as the site rule. **They differ from the Dubai Flyers page** (AED 0.24 per flyer, minimum run 10,000, starter 10,000 for AED 2,400): confirm with the owner which is right before the production push.
 - The closing CTA links to `/outdoor-advertising/flyers-distribution/sharjah`, which does not exist yet (404 until built).

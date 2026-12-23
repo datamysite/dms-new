@@ -22,6 +22,11 @@ class FlyersAbuDhabiPageTest extends TestCase
         $this->assertSame('Flyer and leaflet distribution in Abu Dhabi: Khalifa City, Al Reem Island, MBZ City, Yas Island and more. Permit handled, GPS tracked delivery.', $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content'));
         $this->assertSame(1, $xpath->query('//h1')->length);
         $this->assertSame('Flyer Distribution in Abu Dhabi', $text($xpath->query('//h1')->item(0)));
+        // The hero is the brief's intro under the H1 and nothing else (no extra sub-line of our own).
+        $heroParas = $xpath->query('//*[contains(@class,"sv2-hero-body")]/p');
+        $this->assertSame(1, $heroParas->length, 'hero: only the brief intro paragraph under the H1');
+        $this->assertSame(0, $xpath->query('//*[contains(@class,"sv2-hero-sub")]')->length, 'hero: no sub-line');
+        $this->assertSame("Flyer distribution in Abu Dhabi puts your offer in the hands of residents across the capital's villa communities and island towers. We plan the areas, handle the Abu Dhabi permit, and deliver door to door or hand to hand, with a GPS report for every run, the same way we run flyer distribution in Dubai.", $text($heroParas->item(0)));
         foreach (['Areas we cover in Abu Dhabi', 'Door to door and hand to hand flyer distribution in Abu Dhabi', 'Abu Dhabi permit',
                   'Cost of flyer distribution in Abu Dhabi', 'Running Dubai and Abu Dhabi together', 'Flyer distribution in Abu Dhabi: FAQs'] as $h) {
             $this->assertSame(1, $xpath->query('//main//h2[normalize-space(.)="' . $h . '"]')->length, "H2: $h");
