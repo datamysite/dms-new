@@ -3995,3 +3995,73 @@ html.sv2-modal-open { overflow: hidden; }
   .sv2-fad-lane:first-child .sv2-fad-lane-no { top: 6px; }
   .sv2 .sv2-legacy .sv2-fad-how .sv2-fad-lane .sv2-fad-lane-k { padding-right: 46px; line-height: 1.35; }
 }
+
+/* == Abu Dhabi flyers, motion pass (2026-12-23): areas load-in + liquid glass permit card. Plain CSS on the existing rows (no row edits).
+   One-shot entrance + transform-only loops; .hv2-asleep pauses the loops off screen; no blur layers. == */
+/* -- Areas we cover: the six tickets are dealt in one after another (3D tilt-in), icon pops, tag slides, a light sweep passes once -- */
+.sv2-fad-area { overflow: hidden; --fy: -12deg; }
+.sv2-fad-area:nth-child(even) { --fy: 12deg; }
+.sv2-fad-area:nth-child(1) { --k: 0; } .sv2-fad-area:nth-child(2) { --k: 1; } .sv2-fad-area:nth-child(3) { --k: 2; }
+.sv2-fad-area:nth-child(4) { --k: 3; } .sv2-fad-area:nth-child(5) { --k: 4; } .sv2-fad-area:nth-child(6) { --k: 5; }
+.sv2-fad-area.is-in { animation: sv2-fad-deal .9s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--k, 0) * 120ms); }
+.sv2-fad-area.is-in .sv2-fad-ico { animation: sv2-fad-pop .75s cubic-bezier(.34, 1.56, .64, 1) backwards; animation-delay: calc(var(--k, 0) * 120ms + 320ms); }
+.sv2-fad-area.is-in .sv2-fad-tag { animation: sv2-fad-tag .6s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--k, 0) * 120ms + 520ms); }
+.sv2-fad-area.is-in .sv2-fad-area-body p { animation: sv2-fad-text .7s ease backwards; animation-delay: calc(var(--k, 0) * 120ms + 460ms); }
+.sv2-fad-area::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .85) 50%, transparent 65%); transform: translateX(-110%);
+}
+.sv2-fad-area.is-in::after { animation: sv2-fad-sweep 1.1s ease-out forwards; animation-delay: calc(var(--k, 0) * 120ms + 700ms); }
+@keyframes sv2-fad-deal { from { opacity: 0; transform: perspective(800px) translate3d(0, 46px, -70px) rotateX(-26deg) rotateY(var(--fy)) scale(.93); } }
+@keyframes sv2-fad-pop { from { opacity: 0; transform: scale(0) rotate(-120deg); } }
+@keyframes sv2-fad-tag { from { opacity: 0; transform: translateX(16px); } }
+@keyframes sv2-fad-text { from { opacity: 0; transform: translateY(8px); } }
+@keyframes sv2-fad-sweep { 0% { opacity: 1; transform: translateX(-110%); } 100% { opacity: 0; transform: translateX(110%); } }
+
+/* -- Abu Dhabi permit: liquid glass card floating over two colour blobs -- */
+.sv2 .sv2-legacy > section.sv2-fad-permit { position: relative; isolation: isolate; }
+.sv2-fad-permit .container { position: relative; }
+.sv2-fad-permit .container::before, .sv2-fad-permit .container::after {
+  content: ""; position: absolute; z-index: -1; width: min(30vw, 340px); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  animation: sv2-fad-blob 12s ease-in-out infinite alternate;
+}
+.sv2-fad-permit .container::before { left: 22%; top: -18%; background: radial-gradient(closest-side, rgba(11, 61, 46, .5), rgba(11, 61, 46, .2) 58%, transparent); }
+.sv2-fad-permit .container::after { right: 18%; bottom: -22%; background: radial-gradient(closest-side, rgba(224, 74, 67, .55), rgba(224, 74, 67, .2) 58%, transparent); animation-delay: -6s; }
+.sv2-fad-permit-card {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 34px; border: 1px solid rgba(255, 255, 255, .95);
+  background: linear-gradient(rgba(255, 255, 255, .62), rgba(255, 255, 255, 0) 40%), linear-gradient(150deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .18) 50%, rgba(255, 255, 255, .42));
+  box-shadow: inset 0 2px 0 #fff, inset 12px 12px 28px rgba(255, 255, 255, .6), inset -14px -16px 30px rgba(11, 61, 46, .12),
+    0 0 0 1px rgba(11, 61, 46, .08), 0 38px 48px -30px rgba(8, 46, 35, .55);
+}
+.sv2-fad-permit-card.is-in { animation: sv2-fad-float 7.5s ease-in-out infinite; }
+/* the liquid: two big rounded squares turning slowly; only their wavy top edge shows inside the card */
+.sv2-fad-permit-card::before, .sv2-fad-permit-card::after {
+  content: ""; position: absolute; z-index: -1; top: 82%; width: 70%; aspect-ratio: 1; border-radius: 43%; pointer-events: none;
+  animation: sv2-fad-wave 10s linear infinite;
+}
+.sv2-fad-permit-card::before { left: -12%; background: rgba(11, 61, 46, .11); }
+.sv2-fad-permit-card::after { left: 38%; background: rgba(224, 74, 67, .13); border-radius: 40%; animation-duration: 14s; animation-direction: reverse; }
+/* glass sphere icon, glass chips (Abu Dhabi = green liquid pill) */
+.sv2-fad-permit .sv2-fad-ico {
+  border-radius: 50%; background: radial-gradient(circle at 30% 24%, #ffb0a8, #e04a43 52%, #b8302a);
+  box-shadow: inset 0 3px 4px rgba(255, 255, 255, .7), inset 0 -8px 12px rgba(120, 20, 15, .35), 0 18px 26px -12px rgba(224, 74, 67, .85);
+}
+.sv2-fad-permit .sv2-fad-lane-chip { background: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .35)); border: 1px solid rgba(255, 255, 255, .95); box-shadow: inset 0 1px 0 #fff, 0 12px 20px -14px rgba(11, 61, 46, .55), 0 0 0 1px rgba(11, 61, 46, .1); }
+.sv2-fad-permit .sv2-fad-lane-chip.is-on { color: #fff; background: radial-gradient(120% 140% at 25% 0, #1d7a5e, #0b3d2e 62%); border-color: rgba(255, 255, 255, .3); box-shadow: inset 0 2px 3px rgba(255, 255, 255, .45), inset 0 -6px 10px rgba(0, 0, 0, .25), 0 16px 24px -12px rgba(11, 61, 46, .9); }
+.sv2-fad-permit-card.is-in .sv2-fad-lane-chip { animation: sv2-fad-bob 4.6s ease-in-out infinite; }
+.sv2-fad-permit-card.is-in .sv2-fad-lane-chip:nth-child(2) { animation-delay: -1.5s; }
+.sv2-fad-permit-card.is-in .sv2-fad-lane-chip:nth-child(3) { animation-delay: -3s; }
+@keyframes sv2-fad-float {
+  0%, 100% { transform: perspective(1100px) translateY(0) rotateX(2.5deg) rotateY(-2.5deg); }
+  50% { transform: perspective(1100px) translateY(var(--lift, -12px)) rotateX(-2deg) rotateY(2.5deg); }
+}
+@keyframes sv2-fad-wave { to { transform: rotate(360deg); } }
+@keyframes sv2-fad-blob { to { transform: translate(16%, 10%) scale(1.16); } }
+@keyframes sv2-fad-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.hv2-asleep .sv2-fad-permit-card, .hv2-asleep .sv2-fad-permit-card::before, .hv2-asleep .sv2-fad-permit-card::after, .hv2-asleep .sv2-fad-permit-card .sv2-fad-lane-chip,
+.sv2-fad-permit.hv2-asleep .container::before, .sv2-fad-permit.hv2-asleep .container::after { animation-play-state: paused; }
+@media (max-width: 767px) { .sv2-fad-permit-card { --lift: -6px; border-radius: 26px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sv2-fad-area.is-in, .sv2-fad-area.is-in .sv2-fad-ico, .sv2-fad-area.is-in .sv2-fad-tag, .sv2-fad-area.is-in .sv2-fad-area-body p, .sv2-fad-area.is-in::after,
+  .sv2-fad-permit .container::before, .sv2-fad-permit .container::after, .sv2-fad-permit-card.is-in, .sv2-fad-permit-card::before, .sv2-fad-permit-card::after, .sv2-fad-permit-card.is-in .sv2-fad-lane-chip { animation: none; }
+}
