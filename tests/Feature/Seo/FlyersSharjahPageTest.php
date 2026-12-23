@@ -19,14 +19,15 @@ class FlyersSharjahPageTest extends TestCase
         $text = fn ($node) => trim(preg_replace('/\s+/u', ' ', str_replace("\u{00A0}", '', $node->textContent)));
 
         $this->assertSame('Flyer Distribution in Sharjah | Door to Door & Hand to Hand', $text($xpath->query('//title')->item(0)));
-        $this->assertStringStartsWith('Flyer and leaflet distribution in Sharjah: Al Nahda, Al Majaz, Al Taawun, Muwaileh and more.', $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content'));
+        $this->assertSame('Flyer and leaflet distribution in Sharjah: Al Nahda, Al Majaz, Al Taawun, Muwaileh and more. Permit included, GPS tracked, from AED 1,500.', $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content'));
         $this->assertSame(1, $xpath->query('//h1')->length);
         $this->assertSame('Flyer Distribution in Sharjah', $text($xpath->query('//h1')->item(0)));
         // The hero is the brief's intro under the H1 and nothing else (no extra sub-line of our own).
         $heroParas = $xpath->query('//*[contains(@class,"sv2-hero-body")]/p');
         $this->assertSame(1, $heroParas->length, 'hero: only the brief intro paragraph under the H1');
         $this->assertSame(0, $xpath->query('//*[contains(@class,"sv2-hero-sub")]')->length, 'hero: no sub-line');
-        $this->assertSame("Flyer distribution in Sharjah gets your offer to families and commuters in the emirate's busiest residential areas. We deliver door to door to apartments and villas, hand out flyers at busy streets and malls, and handle the Sharjah permit for you. Every run is GPS tracked, the same way we run flyer distribution in Dubai, so you can see which buildings and streets we covered.", $text($heroParas->item(0)));
+        $this->assertSame(0, $xpath->query('//*[contains(@class,"sv2-hero-body")]/p//a')->length, 'hero intro has no links (brief)');
+        $this->assertSame("Flyer distribution in Sharjah gets your offer to families and commuters in the emirate's busiest residential areas. We deliver door to door to apartments and villas, hand out flyers at busy streets and malls, and handle the Sharjah permit for you. Every run is GPS tracked, so you can see which buildings and streets we covered.", $text($heroParas->item(0)));
         foreach (['Areas we cover in Sharjah', 'Door to door and hand to hand flyer distribution in Sharjah', 'Sharjah permit', 'Cost of flyer distribution in Sharjah',
                   'Why brands add Sharjah to their Dubai campaigns', 'Flyer distribution in Sharjah: FAQs'] as $h) {
             $this->assertSame(1, $xpath->query('//main//h2[normalize-space(.)="' . $h . '"]')->length, "H2: $h");
@@ -50,7 +51,7 @@ class FlyersSharjahPageTest extends TestCase
 
         $main = $text($xpath->query('//main')->item(0));
         $this->assertStringNotContainsString('DMS', $main);
-        $own = ''; foreach ($xpath->query('//main//section[contains(@class,"sv2-fsh-") or @id="hv2-cta" or @id="flyer-sharjah-faqs"]') as $s) { $own .= $text($s) . ' '; }
+        $own = ''; foreach ($xpath->query('//main//section[contains(@class,"sv2-fsh-") or contains(@class,"sv2-fad-areas") or @id="hv2-cta" or @id="flyer-sharjah-faqs"]') as $s) { $own .= $text($s) . ' '; }
         $this->assertNotSame('', $own);
         $this->assertDoesNotMatchRegularExpression('/[–—]/u', $own, 'no dashes in this page\'s own copy');
         $this->assertMatchesRegularExpression('/AED 1,500/', $own);
@@ -78,15 +79,19 @@ class FlyersSharjahPageTest extends TestCase
         $xpath = $this->xpath($html);
 
         // Each section has its own layout (owner rule: no identical UX between sections).
-        $this->assertSame(6, $xpath->query('//main//section[contains(@class,"sv2-fsh-areas")]//div[@data-sv2-reveal]/button[contains(@class,"sv2-fsh-tab")]')->length, 'six area tabs in the finder');
-        $this->assertSame(6, $xpath->query('//main//section[contains(@class,"sv2-fsh-areas")]//div[contains(concat(" ",@class," ")," sv2-fsh-panel ")]')->length, 'one result panel per area (listed without JavaScript)');
-        foreach ($xpath->query('//main//section[contains(@class,"sv2-fsh-areas")]//button[@aria-controls]') as $b) {
-            $this->assertSame(1, $xpath->query('//*[@id="' . $b->getAttribute('aria-controls') . '"]')->length, 'every tab points at its panel');
-        }
-        $this->assertSame(1, $xpath->query('//main//section[contains(@class,"sv2-fsh-areas")]//a[normalize-space(.)="best areas for flyer distribution"]')->length);
+        // Areas use the same coverflow UX as the Abu Dhabi page (sv2-fad-* markup + service-areas-v2.js).
+        $areas = '//main//section[contains(@class,"sv2-fad-areas")]';
+        $this->assertSame(6, $xpath->query($areas . '//article[contains(@class,"sv2-fad-area")]')->length, 'six area cards');
+        $this->assertSame(6, $xpath->query($areas . '//button[contains(@class,"sv2-fad-open")]')->length, 'one slide button per area');
+        $this->assertSame(6, $xpath->query($areas . '//*[contains(@class,"sv2-fad-dots")]/button')->length, 'six dots');
+        $this->assertSame(2, $xpath->query($areas . '//button[@data-fad-nav]')->length, 'prev and next');
+        $this->assertSame(1, $xpath->query('//main//*[contains(@class,"sv2-fad-count")][@aria-live="polite"]')->length, 'live counter');
+        $this->assertSame(1, $xpath->query('//script[contains(@src,"service-areas-v2")]')->length, 'coverflow script loaded once');
+        $this->assertSame(1, $xpath->query($areas . '//a[normalize-space(.)="best areas for flyer distribution"]')->length);
         $this->assertSame(2, $xpath->query('//main//section[contains(@class,"sv2-fsh-how")]//div[contains(concat(" ",@class," ")," sv2-fsh-pane ")]')->length, 'two panes: door to door, hand to hand');
         $this->assertSame(1, $xpath->query('//main//section[contains(@class,"sv2-fsh-how")]//p[contains(@class,"sv2-fsh-both")]')->length);
-        $this->assertSame(1, $xpath->query('//main//section[contains(@class,"sv2-fsh-permit")]//div[contains(@class,"sv2-fsh-band")]')->length, 'permit is one slim band');
+        $this->assertStringContainsString('We run it the same way as our flyer distribution in Dubai, with the same GPS report.', $xpath->query('//main//section[contains(@class,"sv2-fsh-how")]//p[contains(@class,"sv2-fsh-both")]')->item(0)->textContent);
+        $this->assertSame(1, $xpath->query('//main//section[contains(@class,"sv2-fsh-permit")]//div[contains(concat(" ",@class," ")," sv2-fsh-band ")]')->length, 'permit is one ticket');
         $this->assertSame(3, $xpath->query('//main//section[contains(@class,"sv2-fsh-cost")]//div[contains(concat(" ",@class," ")," sv2-fsh-metric ")]')->length, 'cost metrics');
         $this->assertSame(1, $xpath->query('//main//section[contains(@class,"sv2-fsh-cost")]//*[@data-sv2-open="sv2-quote-modal"]')->length, 'the quote button opens the shared modal');
         $this->assertSame(3, $xpath->query('//main//section[contains(@class,"sv2-fsh-why")]//span[contains(@class,"sv2-fsh-stop")]')->length, 'one quote, one schedule, one GPS report');

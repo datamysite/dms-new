@@ -77,6 +77,13 @@ class FlyersAbuDhabiPageTest extends TestCase
 
         $this->assertSame(6, $xpath->query('//main//section[contains(@class,"sv2-fad-areas")]//article[contains(@class,"sv2-fad-area")]')->length, 'six areas on the coverage stage');
         $this->assertSame(1, $xpath->query('//main//section[contains(@class,"sv2-fad-areas")]//a[normalize-space(.)="best areas for flyer distribution"]')->length, 'compare link sits in the areas header');
+        // Coverflow slider (service-areas-v2.js): one open button per card, prev/next, six dots, a live counter, no extra buttons or modal.
+        $this->assertSame(6, $xpath->query('//main//section[contains(@class,"sv2-fad-areas")]//button[contains(@class,"sv2-fad-open")]')->length, 'one slide button per area');
+        $this->assertSame(6, $xpath->query('//main//section[contains(@class,"sv2-fad-areas")]//*[contains(@class,"sv2-fad-dots")]/button')->length, 'six dots');
+        $this->assertSame(2, $xpath->query('//main//section[contains(@class,"sv2-fad-areas")]//button[@data-fad-nav]')->length, 'prev and next');
+        $this->assertSame(1, $xpath->query('//main//*[contains(@class,"sv2-fad-count")][@aria-live="polite"]')->length, 'live counter');
+        $this->assertSame(0, $xpath->query('//main//section[contains(@class,"sv2-fad-areas")]//*[contains(@class,"sv2-fad-toggle") or contains(@class,"sv2-fad-go") or @id="sv2-fad-modal"]')->length, 'no grid toggle, no reach-and-rates button, no modal');
+        $this->assertSame(1, $xpath->query('//script[contains(@src,"service-areas-v2")]')->length, 'coverflow script loaded once');
         $this->assertSame(3, $xpath->query('//main//section[contains(@class,"sv2-fad-how")]//article[contains(@class,"sv2-fad-lane")]')->length, 'three lanes: door to door, towers, hand to hand');
         $this->assertSame(3, $xpath->query('//main//section[contains(@class,"sv2-fad-permit")]//*[contains(@class,"sv2-fad-lane-chip")]')->length, 'Dubai, Sharjah and Abu Dhabi chips');
         $this->assertSame(1, $xpath->query('//main//section[contains(@class,"sv2-fad-cost")]//aside[contains(@class,"sv2-fad-panel")]//*[@data-sv2-open="sv2-quote-modal"]')->length, 'the quote button opens the shared modal');
