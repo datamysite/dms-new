@@ -39,6 +39,11 @@ class Services extends Model
             return 'flyers-abu-dhabi';
         }
 
+        /* Sharjah flyer page: same slug as the other Sharjah pages, own key in config/v2.php lists */
+        if ($this->slug === 'sharjah' && optional($this->parent)->slug === 'flyers-distribution') {
+            return 'flyers-sharjah';
+        }
+
         $city = in_array($this->slug, self::OUTDOOR_CITIES, true) && optional($this->parent)->slug === 'outdoor-advertising';
 
         return $city ? 'outdoor-' . $this->slug : (string) $this->slug;

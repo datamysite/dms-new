@@ -23,6 +23,7 @@ class RewrittenPagesPerfTest extends TestCase
         'bridge-banners' => '/outdoor-advertising/bridge-banners',
         'flyers-distribution' => '/outdoor-advertising/flyers-distribution',
         'flyers-abu-dhabi' => '/outdoor-advertising/flyers-distribution/abu-dhabi',
+        'flyers-sharjah' => '/outdoor-advertising/flyers-distribution/sharjah',
         'human-billboards' => '/outdoor-advertising/human-billboards',
         'lamp-post' => '/outdoor-advertising/lamp-post',
         'outdoor-abu-dhabi' => '/outdoor-advertising/abu-dhabi',
