@@ -448,6 +448,8 @@ a.hv2-brand { cursor: pointer; }
 .hv2-tile-arrow { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .92); color: var(--green); transition: all .45s var(--ease); }
 .hv2-tile--feature .hv2-tile-arrow { position: absolute; top: var(--space-5); right: var(--space-5); z-index: 3; }
 .hv2-tile:hover .hv2-tile-arrow { background: var(--coral); color: #fff; transform: rotate(45deg); }
+/* intro (home-best-v2.js): tiles are invisible until the script starts the Abu Dhabi style spin-in; the animation itself is in the script */
+.hv2-best.is-spin:not(.is-in) > .hv2-tile { opacity: 0; }
 .hv2-best-cta { margin-top: var(--space-5); display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; padding: var(--space-5) var(--space-6); }
 .hv2-best-cta h3 { font-size: clamp(22px, 2vw, 30px); font-weight: 800; }
 .hv2-best-cta p { color: var(--muted); margin-top: 2px; }

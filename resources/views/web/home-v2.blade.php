@@ -327,7 +327,7 @@
 					['influencer-marketing', '2.png', 'Social', 'Influencer Marketing', 'Access 4,500+ influencers across the GCC to boost your brand and drive targeted engagement.', 'hv2-tile--wide'],
 					['public-relations-pr-coverage', '3.png', 'Media', 'PR Coverage', "Elevate your brand's presence with TOP PR Media houses internationally that secure high-impact media placements and amplify your message.", 'hv2-tile--wide'],
 				] as $k => $f)
-					<a href="{{ URL::to('/'.$f[0]) }}" class="hv2-tile hv2-tile--feature {{ $f[5] }}" data-reveal="{{ $k === 0 ? 'fly-left' : 'fly-right' }}" data-delay="{{ [0, 2, 4][$k] }}" data-distort>
+					<a href="{{ URL::to('/'.$f[0]) }}" class="hv2-tile hv2-tile--feature {{ $f[5] }}" data-distort>
 						<div class="hv2-media"><img {!! v2_img('public/assets/img/service/' . $f[1], '(max-width: 991px) 92vw, 46vw') !!} alt="{{ $f[3] }} dubai uae" loading="lazy"></div>
 						<div class="hv2-tile-body">
 							<span class="hv2-tag">{{ $f[2] }}</span>
@@ -744,5 +744,6 @@
 	{{-- first: deferred scripts run in order, and home-v2.js must already see data-hscroll --}}
 	<script src="{{ v2_asset('assets/js/home-motion-v2.js') }}" defer></script>
 	<script src="{{ v2_asset('assets/js/home-v2.js') }}" defer></script>
+	<script src="{{ v2_asset('assets/js/home-best-v2.js') }}" defer></script>
 	@if(config('v2.process_book'))<script src="{{ v2_asset('assets/js/book-v2.js') }}" defer></script>@endif
 @endsection
