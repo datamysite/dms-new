@@ -278,6 +278,6 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 
 **2026-12-23 · areas coverflow (Abu Dhabi flyers):** `public/assets/js/service-areas-v2.js` (+ `.min`) drives `section.sv2-fad-areas[data-fad-cf]` (DB row `fad-areas`, script row `fad-areas-js`); CSS in the `.sv2-fad-*` block at the end of `service-v2.css`.
 
-**2026-12-24 · home "Best Solutions" coverflow:** `public/assets/js/home-best-v2.js` (+ `.min`, loaded after `home-v2.js`) turns `[data-best-cf]` (3 tiles in `home-v2.blade.php`) into the Abu Dhabi areas spin-in + 3D coverflow, without the scroll pin (home sections are a sticky deck); CSS `.hv2-best-cf.is-cf` in `home-v2.css`; the grid stays without JS.
+**2026-12-24 · home "Best Solutions" spin-in:** `public/assets/js/home-best-v2.js` (+ `.min`) plays the Abu Dhabi areas intro (cluster spin, hold, travel to the normal grid places) on `.hv2-best`; layout unchanged. **Hero typing (home only):** `public/assets/js/home-type-v2.js` types the H1 letter by letter after the loader curtain (`.hv2-ch` + caret CSS at the end of `home-v2.css`).
 
 > **Form responses:** a successful `/enquiry*` submit swaps the form for an in-place thank-you panel (`.hv2-sent*` in `home-v2.css`; built in `home-v2.js` for `#hv2-enquiry-form`, `showSentPanel()` in `enquiry.js` for the popups/aside forms). Errors show inline (`.hv2-form-err`). No toast, no page reload. Pinned by `AssetPipelineTest`.

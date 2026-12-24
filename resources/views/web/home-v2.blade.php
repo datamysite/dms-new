@@ -745,5 +745,6 @@
 	<script src="{{ v2_asset('assets/js/home-motion-v2.js') }}" defer></script>
 	<script src="{{ v2_asset('assets/js/home-v2.js') }}" defer></script>
 	<script src="{{ v2_asset('assets/js/home-best-v2.js') }}" defer></script>
+	<script src="{{ v2_asset('assets/js/home-type-v2.js') }}" defer></script>
 	@if(config('v2.process_book'))<script src="{{ v2_asset('assets/js/book-v2.js') }}" defer></script>@endif
 @endsection

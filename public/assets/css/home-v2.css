@@ -1385,3 +1385,10 @@ html.hv2-loading.hv2-js .hv2 .hv2-hero--fast [data-split]:not(.is-in) .hv2-w > s
 
 /* == Sections far from the screen do not animate (class set by home-v2.js) ============================================== */
 .hv2-asleep, .hv2-asleep::before, .hv2-asleep::after, .hv2-asleep *, .hv2-asleep *::before, .hv2-asleep *::after { animation-play-state: paused !important; }
+
+/* == Hero typing (home-type-v2.js): letters are hidden with visibility (the heading keeps its size), the last typed one carries a blinking caret that takes no space == */
+.hv2-hero-title.is-typing .hv2-ch:not(.on) { visibility: hidden; }
+.hv2-hero-title .hv2-ch.is-cur { position: relative; }
+.hv2-hero-title .hv2-ch.is-cur::after { content: ""; position: absolute; left: 100%; top: .08em; bottom: .02em; width: .055em; margin-left: .03em; background: var(--coral); animation: hv2-caret .7s steps(1) infinite; }
+@keyframes hv2-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hv2-hero-title .hv2-ch.is-cur::after { animation: none; } }
