@@ -6,6 +6,30 @@ var Toast = Swal.mixin({
   timer: 5000
 });
 
+/* Success response for every form handled here: the form is replaced, in place, by a thank-you panel (no reload).
+   "Send another enquiry" brings the form back. Styles: .hv2-sent* in home-v2.css (.hv2-sent--light on the white popups). */
+function showSentPanel(form, data) {
+    var f = form instanceof jQuery ? form[0] : form;
+    var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var nameEl = f.elements && f.elements.name, first = nameEl && nameEl.value ? nameEl.value.trim().split(/\s+/)[0] : '';
+    var msg = (data && data.message) || 'We have received your enquiry and our team will contact you shortly.';
+    var panel = document.createElement('div');
+    panel.className = 'hv2-sent hv2-sent--light'; panel.tabIndex = -1; panel.setAttribute('aria-live', 'polite');
+    panel.innerHTML =
+        '<span class="hv2-sent-ico" aria-hidden="true">&#10003;</span>' +
+        '<div class="hv2-sent-title">Thank you' + (first ? ', ' + esc(first) : '') + '!</div>' +
+        '<p class="hv2-sent-msg">' + esc(msg) + '</p>' +
+        '<p class="hv2-sent-note">Our team replies within 60 minutes. Please check your inbox (and spam folder).</p>' +
+        '<button type="button" class="hv2-sent-again">Send another enquiry</button>';
+    f.reset();
+    f.style.display = 'none';
+    f.parentNode.insertBefore(panel, f.nextSibling);
+    panel.querySelector('.hv2-sent-again').addEventListener('click', function () {
+        panel.remove(); f.style.display = '';
+    });
+    panel.focus({ preventScroll: true });
+}
+
 //Sell With DCM
 $(document).on("submit", "#enquiry-form", function (event) {
 
@@ -41,19 +65,12 @@ $(document).on("submit", "#enquiry-form", function (event) {
         })
         .done(function (data) {
             if (data.success == "success") {
-                Toast.fire({
-                    icon: "success",
-                    title: data.message,
-                });
-
                 window.dataLayer = window.dataLayer || [];
                 window.dataLayer.push({
                   event: "formSubmitEvent",       // Name of your custom event
                 });
 
-                setTimeout(function () {
-                    location.reload();
-                }, 2500);
+                showSentPanel(form, data);
             } else {
                 Toast.fire({
                     icon: "warning",
@@ -108,19 +125,12 @@ $(document).on("submit", "#enquiry-form-exit", function (event) {
         })
         .done(function (data) {
             if (data.success == "success") {
-                Toast.fire({
-                    icon: "success",
-                    title: data.message,
-                });
-
                 window.dataLayer = window.dataLayer || [];
                 window.dataLayer.push({
                   event: "formSubmitEvent",       // Name of your custom event
                 });
 
-                setTimeout(function () {
-                    location.reload();
-                }, 2500);
+                showSentPanel(form, data);
             } else {
                 Toast.fire({
                     icon: "warning",
@@ -175,19 +185,12 @@ $(document).on("submit", "#enquiry-help-form", function (event) {
         })
         .done(function (data) {
             if (data.success == "success") {
-                Toast.fire({
-                    icon: "success",
-                    title: data.message,
-                });
-
                 window.dataLayer = window.dataLayer || [];
                 window.dataLayer.push({
                   event: "formSubmitEvent",       // Name of your custom event
                 });
 
-                setTimeout(function () {
-                    location.reload();
-                }, 2500);
+                showSentPanel(form, data);
             } else {
                 Toast.fire({
                     icon: "warning",
@@ -243,19 +246,12 @@ $(document).on("submit", "#seo-help-form", function (event) {
         })
         .done(function (data) {
             if (data.success == "success") {
-                Toast.fire({
-                    icon: "success",
-                    title: data.message,
-                });
-
                 window.dataLayer = window.dataLayer || [];
                 window.dataLayer.push({
                   event: "formSubmitEvent",       // Name of your custom event
                 });
 
-                setTimeout(function () {
-                    location.reload();
-                }, 2500);
+                showSentPanel(form, data);
             } else {
                 Toast.fire({
                     icon: "warning",
@@ -311,19 +307,12 @@ $(document).on("submit", "#seo-ads-form", function (event) {
         })
         .done(function (data) {
             if (data.success == "success") {
-                Toast.fire({
-                    icon: "success",
-                    title: data.message,
-                });
-
                 window.dataLayer = window.dataLayer || [];
                 window.dataLayer.push({
                   event: "formSubmitEvent",       // Name of your custom event
                 });
 
-                setTimeout(function () {
-                    location.reload();
-                }, 2500);
+                showSentPanel(form, data);
             } else {
                 Toast.fire({
                     icon: "warning",

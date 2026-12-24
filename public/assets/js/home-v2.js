@@ -861,32 +861,66 @@
       if (window.Toast && window.Toast.fire) window.Toast.fire({ icon: icon, title: title });
       else if (window.Swal) window.Swal.fire({ icon: icon, title: title, toast: true, position: 'top-end', timer: 5000, showConfirmButton: false });
     };
+    /* Inline response: the error line sits above the button; the success panel replaces the form inside the same card (no reload). */
+    var card = form.closest('.hv2-form-card') || form.parentNode;
+    var errLine = document.createElement('p');
+    errLine.className = 'hv2-form-err'; errLine.setAttribute('role', 'alert'); errLine.hidden = true;
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.parentNode.insertBefore(errLine, submitBtn);
+    var showErr = function (msg) { errLine.textContent = msg; errLine.hidden = !msg; };
+    var escHtmlS = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var showSent = function (data, firstName) {
+      var h = card.offsetHeight;   /* read on submit (not at start-up): keeps the card from collapsing while the form is swapped */
+      card.style.minHeight = h + 'px';
+      var wa = document.querySelector('a[href*="api.whatsapp.com/send"]'), tel = document.querySelector('a[href^="tel:"]');
+      var panel = document.createElement('div');
+      panel.className = 'hv2-sent'; panel.tabIndex = -1; panel.setAttribute('aria-live', 'polite');
+      panel.innerHTML =
+        '<span class="hv2-sent-ico" aria-hidden="true"><i class="bi bi-check2"></i></span>' +
+        '<div class="hv2-sent-title">Thank you' + (firstName ? ', ' + escHtmlS(firstName) : '') + '!</div>' +
+        '<p class="hv2-sent-msg">' + escHtmlS(data.message || 'We have received your enquiry and our team will contact you shortly.') + '</p>' +
+        '<ol class="hv2-sent-steps"><li><i class="bi bi-check-circle-fill"></i> Enquiry received</li>' +
+        '<li><i class="bi bi-patch-check"></i> An expert reviews it</li>' +
+        '<li><i class="bi bi-envelope"></i> Reply within 60 minutes (check your inbox and spam)</li></ol>' +
+        '<div class="hv2-sent-actions">' +
+        (wa ? '<a class="hv2-btn hv2-btn--primary" href="' + escHtmlS(wa.getAttribute('href')) + '" target="_blank" rel="noopener"><span><i class="bi bi-whatsapp"></i> Chat on WhatsApp</span></a>' : '') +
+        (tel ? '<a class="hv2-btn hv2-btn--outline" href="' + escHtmlS(tel.getAttribute('href')) + '"><span><i class="bi bi-telephone"></i> Call us</span></a>' : '') +
+        '</div><button type="button" class="hv2-sent-again">Send another enquiry</button>';
+      form.hidden = true;
+      card.appendChild(panel);
+      panel.querySelector('.hv2-sent-again').addEventListener('click', function () {
+        panel.remove(); form.hidden = false; card.style.minHeight = ''; showErr('');
+        var first = form.querySelector('input[name="name"]'); if (first) first.focus();
+      });
+      panel.focus({ preventScroll: true });
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      showErr('');
       var email = (document.getElementById('hv2-email').value || '').trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('warning', 'Please Enter valid Email address'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('Please enter a valid email address.'); return; }
       if (iti) fullPhone.value = iti.getNumber(); else fullPhone.value = (phone.value || '').trim();   /* submitted before the widget was built: send what was typed */
+      var firstName = ((form.elements.name && form.elements.name.value) || '').trim().split(/\s+/)[0];
       loader.classList.add('is-on');
+      if (submitBtn) submitBtn.disabled = true;
       fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' } })
         .then(function (res) { return res.json(); })
         .then(function (data) {
           loader.classList.remove('is-on');
           data = data || {};
           if (data.success === 'success') {
-            toast('success', data.message);
             window.dataLayer = window.dataLayer || [];
-            /* reload only after Tag Manager has fired the conversion (eventCallback), or after 2.5 s if Tag Manager has not loaded yet
-               (third-party scripts wait for the first interaction on these pages) */
-            var reloaded = false, reloadNow = function () { if (!reloaded) { reloaded = true; window.location.reload(); } };
-            window.dataLayer.push({ event: 'formSubmitEvent', eventCallback: reloadNow, eventTimeout: 2000 });
-            setTimeout(reloadNow, 2500);
+            window.dataLayer.push({ event: 'formSubmitEvent' });
+            form.reset();
+            showSent(data, firstName);
           } else {
             var msg = data.message;
             if (data.errors) { var k = Object.keys(data.errors)[0]; if (k) msg = data.errors[k][0]; }
-            toast('warning', msg || 'Something went wrong! Try again later.');
+            showErr(msg || 'Something went wrong! Try again later.');
           }
         })
-        .catch(function () { loader.classList.remove('is-on'); toast('warning', 'Something went wrong! Try again later.'); });
+        .catch(function () { loader.classList.remove('is-on'); showErr('Something went wrong! Try again later.'); })
+        .then(function () { if (submitBtn) submitBtn.disabled = false; });
     });
   }
 

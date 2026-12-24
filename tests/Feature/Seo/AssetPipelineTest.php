@@ -616,4 +616,27 @@ class AssetPipelineTest extends TestCase
         $this->assertStringContainsString('assets/img/video/Slt71QddNGc.webp?v=', html_entity_decode($html), 'facade thumbnail is the local WebP (cached a year)');
         $this->assertStringNotContainsString('i.ytimg.com/vi/Slt71QddNGc', html_entity_decode($html));
     }
+
+    /* Form responses: a successful enquiry swaps the form for a thank-you panel in place; the old toast + page reload is gone. */
+    public function test_enquiry_forms_answer_with_an_inline_thank_you_panel_not_a_reload(): void
+    {
+        $home = file_get_contents(public_path('assets/js/home-v2.js'));
+        $enq = file_get_contents(public_path('assets/js/enquiry.js'));
+        $css = file_get_contents(public_path('assets/css/home-v2.css'));
+
+        $this->assertStringContainsString('hv2-sent', $home);
+        $this->assertStringContainsString("event: 'formSubmitEvent'", $home, 'the conversion event is still pushed');
+        $this->assertStringContainsString('hv2-form-err', $home, 'errors are shown inline');
+        $this->assertStringNotContainsString('window.location.reload', $home);
+
+        $this->assertStringContainsString('function showSentPanel', $enq);
+        $this->assertSame(5, substr_count($enq, 'showSentPanel(form, data);'), 'all five handlers use the panel');
+        $this->assertStringContainsString('formSubmitEvent', $enq);
+        $this->assertStringNotContainsString('location.reload', $enq);
+
+        foreach (['.hv2-sent ', '.hv2-sent-ico', '.hv2-sent--light', '.hv2-form-err'] as $sel) {
+            $this->assertStringContainsString($sel, $css, "$sel is styled");
+        }
+        $this->assertStringContainsString('prefers-reduced-motion', $css);
+    }
 }

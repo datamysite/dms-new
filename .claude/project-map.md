@@ -277,3 +277,5 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 - 2026-12-14 · the home page process section is `web/home-v2/process.blade.php`; with `V2_PROCESS_BOOK` on it shows as the book inside a `.sv2 > .sv2-legacy` wrapper, which `home-motion-v2.js` layers in the card deck without pinning it.
 
 **2026-12-23 · areas coverflow (Abu Dhabi flyers):** `public/assets/js/service-areas-v2.js` (+ `.min`) drives `section.sv2-fad-areas[data-fad-cf]` (DB row `fad-areas`, script row `fad-areas-js`); CSS in the `.sv2-fad-*` block at the end of `service-v2.css`.
+
+> **Form responses:** a successful `/enquiry*` submit swaps the form for an in-place thank-you panel (`.hv2-sent*` in `home-v2.css`; built in `home-v2.js` for `#hv2-enquiry-form`, `showSentPanel()` in `enquiry.js` for the popups/aside forms). Errors show inline (`.hv2-form-err`). No toast, no page reload. Pinned by `AssetPipelineTest`.
