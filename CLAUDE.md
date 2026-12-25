@@ -8,6 +8,9 @@
 - **Content:** service-page sections, meta tags and blogs live in the database (`service_sections`, `meta_tags`, `blogs`), not in git. How they are rendered and moved between local / staging / production: [`.claude/service-pages-db.md`](.claude/service-pages-db.md). Rebuilding a service page (owner rules, block markup, config, tests, recipe; self-contained, shareable with other agents): [`.claude/service-pages-style-guide.md`](.claude/service-pages-style-guide.md).
 - **Production rollout list:** [`.claude/production-rollout.md`](.claude/production-rollout.md) lists every rebuilt database-driven service page and what pushing it to production needs. **Always update it in the same task** when such a page is rebuilt or its rows, meta, snippets, files or SQL change (add new pages to it), and read it before any production push. **A staging database change is not finished until this file is updated:** right after any change to the staging DB (rows, meta, snippets, `services.name`, SQL), update the page's section and its "Pages" table status in the same task, without being asked.
 
+## Schema rule
+Every page update or new page must add/update its JSON-LD schema (Service/Article, FAQPage, BreadcrumbList) based on the latest state of the page, in the same task. Details: [`.claude/rules/schema-markup.md`](.claude/rules/schema-markup.md).
+
 ## Performance rules
 Mobile (Slow 4G) PageSpeed/Lighthouse targets and implementation rules are in [`.claude/rules/performance.md`](.claude/rules/performance.md) — follow them for any change to views, CSS/JS or controllers.
 
