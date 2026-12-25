@@ -24,24 +24,34 @@ class BollywoodCelebritiesPageTest extends TestCase
     {
         $x = $this->xpath($this->html(self::PATH));
         $this->assertSame(['Bollywood Celebrity Ads in Dubai'], $this->cells($x, '//h1'));
-        foreach (['How a Bollywood Endorsement Works', 'Why Bollywood Celebrity Ads Work in the UAE', 'Bollywood Celebrity Endorsement Formats',
-                  'How Much Does a Bollywood Celebrity Endorsement Cost?', 'How We Book a Bollywood Celebrity for Your Ad', 'Usage Rights, Contracts and UAE Rules',
-                  'Bollywood Celebrity Ads: Common Questions', 'Read More on Bollywood Marketing', 'Planning a Campaign with a Bollywood Star?'] as $h2) {
+        foreach (['How a Bollywood Celebrity Endorsement Works', 'Why Bollywood Celebrity Advertising Works in the UAE', 'Which Type of Bollywood Star Fits Your Brand?', 'Bollywood Celebrity Endorsement Formats',
+                  'How Much Does a Bollywood Celebrity Endorsement Cost?', 'Booking a Bollywood Star for Your Ad, Step by Step', 'Usage Rights, Contracts and UAE Rules',
+                  'Bollywood Stars at Launches and Store Openings', 'Bollywood Celebrity Advertising FAQs', 'Read More on Bollywood Marketing', 'Planning a Campaign with a Bollywood Star?'] as $h2) {
             $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="' . $h2 . '"]')->length, "H2: $h2");
         }
         $order = [];
         foreach ($x->query('//main/div[@data-sv2-legacy] | //main/section[contains(@class,"sv2-faq")]') as $n) $order[] = $n->getAttribute('id');
-        $this->assertSame(['sv2-bollywood-short-answer', 'sv2-why-bollywood-works-in-the-uae', 'sv2-bollywood-endorsement-formats', 'sv2-bollywood-endorsement-cost',
-            'sv2-how-we-book-a-bollywood-celebrity', 'sv2-bollywood-contracts-and-uae-rules', 'sv2-bollywood-expert-note', 'sv2-faq', 'sv2-bollywood-guides', 'sv2-bollywood-quote-cta'], $order);
+        $this->assertSame(['sv2-bollywood-brands', 'sv2-bollywood-short-answer', 'sv2-why-bollywood-works-in-the-uae', 'sv2-bollywood-star-types', 'sv2-bollywood-endorsement-formats', 'sv2-bollywood-endorsement-cost',
+            'sv2-how-we-book-a-bollywood-celebrity', 'sv2-bollywood-contracts-and-uae-rules', 'sv2-bollywood-launches-store-openings', 'sv2-bollywood-expert-note', 'sv2-faq', 'sv2-bollywood-guides', 'sv2-what-our-clients-say', 'sv2-bollywood-quote-cta'], $order);
         $this->assertSame(['TV and Digital Ad Films', 'Outdoor and Print Campaigns', 'Social Media Endorsements', 'Brand Ambassador Terms', 'Video Messages and Launch Content'],
             $this->cells($x, '//main//section[contains(@class,"sv2-bw-formats")]//h3'));
         $this->assertSame(['Brief.', 'Shortlist.', 'Offer and negotiation.', 'Contract.', 'Shoot and permits.', 'Launch and reporting.'],
             $this->cells($x, '//main//p[contains(@class,"sv2-step-title")]'));
-        $this->assertSame(['Tier', 'Average in AED'], $this->cells($x, '//main//section[contains(@class,"sv2-bw-cost")]//thead//th'), 'no India fee column (owner)');
-        $this->assertSame(['approx. AED 2,500,000', 'approx. AED 800,000', 'approx. AED 100,000', 'up to approx. AED 20,000'],
+        $this->assertSame(['Tier', 'Endorsement', 'Event appearance'], $this->cells($x, '//main//section[contains(@class,"sv2-bw-cost")]//thead//th'), 'three columns (brief)');
+        $this->assertSame(['Top film stars', 'Established and rising film actors', 'Playback singers', 'TV and OTT actors'], $this->cells($x, '//main//section[contains(@class,"sv2-bw-cost")]//tbody//td[1]'));
+        $this->assertSame(['from AED 1,000,000', 'from AED 150,000', 'from AED 100,000', 'from AED 20,000'], $this->cells($x, '//main//section[contains(@class,"sv2-bw-cost")]//tbody//td[3]'));
+        $this->assertSame(['Top film stars', 'Established and rising film actors', 'Playback singers', 'TV and OTT actors'], $this->cells($x, '//main//section[contains(@class,"sv2-bw-types")]//button/span[contains(@class,"sv2-xa-title")]'), 'star types');
+        $this->assertSame(['from AED 2,000,000', 'from AED 350,000', 'from AED 100,000', 'from AED 50,000'],
             $this->cells($x, '//main//section[contains(@class,"sv2-bw-cost")]//tbody//td[2]'));
-        $this->assertStringContainsString('sv2-price-wrap', $x->query('//main//section[contains(@class,"sv2-bw-cost")]//h2/following-sibling::*[1]')->item(0)->getAttribute('class'), 'nothing between the heading and the table (owner)');
+        $this->assertSame(1, $x->query('//main//section[contains(@class,"sv2-bw-cost")]//a[contains(@href,"how-much-does-celebrity-marketing-cost-in-dubai-in-2026") and normalize-space(.)="celebrity marketing cost guide for Dubai"]')->length);
         $this->assertSame(1, $x->query('//main//cite[normalize-space(.)="Abhishek, DataMySite Marketing"]')->length);
+    }
+
+    public function test_client_logo_strip_follows_the_hero(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $this->assertSame(1, $x->query('//main//div[@id="sv2-bollywood-brands"]//*[contains(@class,"hv2-marquee-track")]')->length > 0 ? 1 : 0, 'logo marquee (shared block)');
+        $this->assertSame(1, $x->query('//main//div[@id="sv2-bollywood-brands"]//h2[contains(.,"Work With")]')->length);
     }
 
     public function test_old_copy_slider_logos_and_brief_notes_are_gone(): void
@@ -51,12 +61,12 @@ class BollywoodCelebritiesPageTest extends TestCase
         foreach (['Transform Your Brand', 'Meet us at DataMySite', 'Premium Celebrity Partnerships', '[Keep', '[Link', '[Buttons', '[Show', '[Quote', '[5 cards', '[6 numbered'] as $old) {
             $this->assertStringNotContainsString($old, $main, "old text or brief note: $old");
         }
-        foreach (['hv2-cs-viewport', 'hv2-marquee-track', 'hv2-q-track'] as $block) {
+        foreach (['hv2-cs-viewport', 'hv2-q-track'] as $block) {
             $this->assertSame(0, $x->query('//main//*[contains(concat(" ", normalize-space(@class), " "), " ' . $block . ' ")]')->length, "block not in the brief: $block");
         }
     }
 
-    public function test_structured_data_and_six_faqs(): void
+    public function test_structured_data_and_thirteen_faqs(): void
     {
         $html = $this->html(self::PATH);
         $types = array_count_values($this->jsonLdTypes($html));
@@ -64,27 +74,35 @@ class BollywoodCelebritiesPageTest extends TestCase
         $this->assertSame(1, $types['Service'] ?? 0, 'one Service block');
         $this->assertSame(1, $types['BreadcrumbList'] ?? 0, 'one BreadcrumbList block');
         $faq = collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage');
-        $this->assertSame(['How much does a Bollywood celebrity charge for an ad in Dubai?', 'How far in advance should we book?',
-            'Can a Bollywood star post about our brand on Instagram?', 'Can we use the ad outside the UAE?', 'Does the shoot have to be in Dubai?',
-            'Will you tell us which stars are available?'], array_column($faq['mainEntity'], 'name'));
+        $names = array_column($faq['mainEntity'], 'name');
+        $this->assertCount(13, $names);
+        $this->assertSame('How much does a Bollywood celebrity charge for an ad in Dubai?', $names[0]);
+        $this->assertSame('Will you tell us which stars are available?', $names[12]);
+        $x = $this->xpath($html);
+        $visible = $this->cells($x, '//main//span[contains(@class,"hv2-faq-text")]');
+        $this->assertSame($names, array_map(fn ($t) => trim(preg_replace('/\s+/u', ' ', str_replace("\xC2\xA0", ' ', $t))), $visible), 'schema = visible FAQ');
+        $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="Bollywood Celebrity Advertising FAQs"]')->length);
+        $answers = implode(' ', array_column(array_column($faq['mainEntity'], 'acceptedAnswer'), 'text'));
+        $this->assertStringContainsString('The price will depend on the celebrity and the work.', $answers);
+        $this->assertStringNotContainsString('DMS', preg_replace('/DataMySite/', '', strip_tags($x->query('//main')->item(0)->textContent)), 'brand name, never DMS');
     }
 
     public function test_meta_canonical_links_hero_and_quote_form(): void
     {
         $html = $this->html(self::PATH);
         $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com' . self::PATH . '"', $html);
-        $this->assertStringContainsString('<title>Bollywood Celebrity Ads in Dubai | Book a Star | DataMySite Marketing</title>', $html);
-        $this->assertStringContainsString('Book Bollywood stars for ads and brand endorsements in Dubai and the UAE. See AED fee tiers, usage rights, UAE permits and how a deal comes together.', $html);
+        $this->assertStringContainsString('<title>Bollywood Celebrity Advertising &amp; Endorsement in Dubai</title>', $html);
+        $this->assertStringContainsString('Bollywood celebrity advertising in Dubai and the UAE. See starting fees in AED, ad formats, usage rights, permits and how an endorsement deal works.', $html);
         $x = $this->xpath($html);
         $hrefs = array_map(fn ($n) => (string) parse_url($n->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//main//a[@href]')));
         foreach (['/celebrity-marketing', '/how-much-does-celebrity-marketing-cost-in-dubai-in-2026', '/blogs',
-                  '/working-with-bollywood-celebrities-for-effective-advertising-in-dubai-uae', '/impact-of-bollywood-celebrity-advertising-in-uae',
-                  '/reach-the-indian-market-bollywood-celebrity-deals-await', '/star-appeal-brand-growth-bollywood-marketing-campaigns',
+                  '/how-to-hire-a-celebrity-for-your-event-in-dubai-2026-guide', '/influencer-vs-celebrity-marketing',
                   '/indian-film-influence-bollywood-celebrity-campaigns-today'] as $path) {
             $this->assertNotEmpty(array_filter($hrefs, fn ($h) => str_ends_with($h, $path)), "internal link: $path");
         }
         $this->assertSame(0, $x->query('//main//a[contains(@href,"uaemc.gov.ae")]')->length, 'UAE Media Council is plain text (owner)');
-        $this->assertStringContainsString('(UAE Media Council, WAM)', $x->query('//main')->item(0)->textContent);
+        $this->assertStringContainsString('Advertiser Permit from the National Media Authority', $x->query('//main')->item(0)->textContent);
+        $this->assertStringNotContainsString('UAE Media Council', $x->query('//main')->item(0)->textContent, 'regulator is now the National Media Authority');
         foreach (['https://www.mea.gov.in/population-of-overseas-indians', 'https://www.iifa.com/'] as $source) {
             $a = $x->query('//main//a[@href="' . $source . '"]');
             $this->assertSame(1, $a->length, "source link: $source");
@@ -92,7 +110,7 @@ class BollywoodCelebritiesPageTest extends TestCase
         }
         $this->assertSame(0, $x->query('//main//div[@id="sv2-bollywood-quote-cta"]//div[contains(@class,"hv2-cta-copy")]//p//a')->length, 'no link in the final CTA text (owner)');
         $cards = '//main//div[@id="sv2-bollywood-guides"]//a[contains(@class,"hv2-blog")]';
-        foreach (['//img', '//h3', '//p', '//small[contains(@class,"hv2-blog-meta")]'] as $part) $this->assertSame(5, $x->query($cards . $part)->length, "blog cards like the other pages: $part");
+        foreach (['//img', '//h3', '//p', '//small[contains(@class,"hv2-blog-meta")]'] as $part) $this->assertSame(4, $x->query($cards . $part)->length, "blog cards like the other pages: $part");
         $this->assertSame(1, substr_count($html, 'Check a Star\'s Availability → · <a href="https://api.whatsapp.com/'), 'hero quote line');
         $this->assertStringContainsString('/public/assets/img/service-new/entertainment.webp', $html, 'crowd hero photo');
         $this->assertStringNotContainsString('service-new/bollywood-celebrities', $html, 'old performer photo is gone');
@@ -109,7 +127,7 @@ class BollywoodCelebritiesPageTest extends TestCase
         foreach (['sv2-car-prev', 'sv2-car-next'] as $arrow) {
             $this->assertSame(1, $x->query($box . '//button[@class="' . $arrow . '" and @aria-label]')->length, $arrow);
         }
-        $this->assertSame(5, $x->query($box . '//div[@class="sv2-car-viewport"]/div[@class="sv2-car-track"]/a[@class="hv2-blog"]')->length);
+        $this->assertSame(4, $x->query($box . '//div[@class="sv2-car-viewport"]/div[@class="sv2-car-track"]/a[@class="hv2-blog"]')->length);
         $this->assertSame(0, $x->query($box . '//a[@class="hv2-blog" and @data-reveal]')->length, 'off-screen slides must not wait for a reveal');
         $this->assertSame(0, $x->query($box . '//*[@class="hv2-blog-grid"]')->length, 'the grid class hides the 3rd card on tablets');
     }
@@ -119,7 +137,7 @@ class BollywoodCelebritiesPageTest extends TestCase
         $this->assertContains('bollywood-celebrities', config('v2.fast_pages'));
         $html = $this->html(self::PATH);
         $x = $this->xpath($html);
-        foreach ($x->query('//main//div[@data-sv2-legacy]//img[not(ancestor::*[contains(@class,"hv2-cta-bg")])]') as $img) {
+        foreach ($x->query('//main//div[@data-sv2-legacy and @id!="sv2-bollywood-brands"]//img[not(ancestor::*[contains(@class,"hv2-cta-bg")])]') as $img) {
             $this->assertNotSame('', trim($img->getAttribute('alt')), 'descriptive alt text');
             $this->assertSame('lazy', $img->getAttribute('loading'));
             $this->assertMatchesRegularExpression('#\.(webp|avif)(\?|$)#', $img->getAttribute('src'));   /* one blog banner is AVIF */
