@@ -4643,3 +4643,7 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy .sv2-ind2:hover button.sv2-ind2-cta, .sv2 .sv2-legacy .sv2-ind2:focus-within button.sv2-ind2-cta { opacity: 1; transform: none; }
 #sv2-industries-for-celebrity-campaigns > .sv2-deco { display: none; }
 .sv2 .sv2-legacy .sv2-ind2-head h2::before { display: none; }
+
+/* Book a Celebrity: availability button on the dark card (label sits above the wipe; wipe turns white) */
+.sv2-cel-deskcard .hv2-btn { --wipe: #fff; --wipe-fg: #0b3d2e; }
+.sv2-cel-deskcard .hv2-btn > span { gap: 10px; }
