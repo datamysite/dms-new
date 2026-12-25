@@ -4720,3 +4720,52 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy section.sv2-bw-rules, .sv2 .sv2-legacy section.sv2-bw-launch, .sv2 .sv2-legacy section.sv2-bw-expert { padding-top: clamp(36px, 4.6vw, 64px); padding-bottom: clamp(36px, 4.6vw, 64px); }
 .sv2-bw-types .sv2-xa { height: 340px; }
 @media (max-width: 1023px) { .sv2-bw-types .sv2-xa { height: auto; } }
+
+/* Sports Personalities (2026-12-25): cost lead + stats, activity tiles, tighter rhythm */
+.sv2-sp-costlead { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 32px); align-items: center; margin: var(--space-3) 0 var(--space-4); }
+.sv2 .sv2-legacy .sv2-sp-costlead .sv2-bw-cost-intro { margin: 0 !important; max-width: none; }
+.sv2-sp-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sv2 .sv2-legacy .sv2-sp-stats li { display: flex; flex-direction: column; gap: 4px; margin: 0 !important; padding: 16px 18px !important; border-radius: 20px; background: linear-gradient(160deg, #fff, #f3f7f5); border: 1px solid rgba(11, 61, 46, .1); box-shadow: 0 18px 36px -26px rgba(11, 61, 46, .55); }
+.sv2 .sv2-legacy .sv2-sp-stats li::before { display: none; }
+.sv2-sp-stats strong { font: 800 clamp(20px, 2vw, 28px)/1.1 var(--font-body); color: #0b3d2e; }
+.sv2-sp-stats span { font-size: 13.5px; line-height: 1.35; color: #3d4f5c; }
+.sv2-sp-tag { font-weight: 500; color: #5b6b78; }
+.sv2 .sv2-legacy .sv2-sp-cost .sv2-bw-cost-note { margin: var(--space-3) 0 0 !important; font-weight: 600; }
+.sv2 .sv2-legacy .sv2-sp-cost .sv2-bw-cost-note a { color: #b8302a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.sv2-sp-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sv2 .sv2-legacy .sv2-sp-acts li { display: flex; flex-direction: column; gap: 4px; margin: 0 !important; padding: 18px !important; border-radius: 22px; background: #fff; border: 1px solid rgba(11, 61, 46, .08); box-shadow: 0 18px 36px -28px rgba(11, 61, 46, .55); font-size: 15px; line-height: 1.4; color: #3d4f5c; }
+.sv2 .sv2-legacy .sv2-sp-acts li::before { display: none; }
+.sv2-sp-acts strong { font: 800 18px/1.2 var(--font-body); color: #0b3d2e; }
+.sv2-sp-act-ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 8px; border-radius: 50%; background: var(--coral); color: #fff; font-size: 17px; }
+.sv2-sp-fixture { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; padding: clamp(18px, 2vw, 26px); border-radius: 22px; background: rgba(255, 255, 255, .72); border: 1px solid rgba(11, 61, 46, .1); box-shadow: 0 18px 36px -28px rgba(11, 61, 46, .55); }
+.sv2-sp-fixture .sv2-sp-act-ico { margin: 0; }
+.sv2 .sv2-legacy .sv2-sp-fixture p { margin: 0 !important; max-width: none; font-size: 15.5px; line-height: 1.65; color: #1b2f45; }
+.sv2 .sv2-legacy .sv2-sp-fixture p a { color: #b8302a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.sv2 .sv2-legacy section.sv2-sp-cost, .sv2 .sv2-legacy section.sv2-sp-rules, .sv2 .sv2-legacy section.sv2-sp-launch { padding-top: clamp(36px, 4.6vw, 64px); padding-bottom: clamp(36px, 4.6vw, 64px); }
+@media (max-width: 991px) { .sv2-sp-costlead { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 575px) { .sv2-sp-acts { grid-template-columns: minmax(0, 1fr); } .sv2-sp-stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* Sports Personalities UX pass (2026-12-25): key figures, brand chips, formats 3 x 2, contract risk tiles, rules rows centred */
+.sv2 .sv2-legacy td.sv2-sp-chips { padding-top: 10px !important; padding-bottom: 10px !important; }
+.sv2-sp-chip { display: inline-block; margin: 3px 6px 3px 0; padding: 5px 12px; border-radius: 999px; background: #e8f1ed; border: 1px solid rgba(11, 61, 46, .14); font: 600 13.5px/1.3 var(--font-body); color: #0b3d2e; white-space: nowrap; }
+.sv2-sp-formats .sv2-ad-b:nth-child(5) { grid-column: auto; }
+.sv2-sp-risks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 18px); margin: clamp(20px, 2.4vw, 30px) 0 0; padding: 0; list-style: none; }
+.sv2 .sv2-legacy .sv2-sp-risks > li { grid-column: span 2; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; margin: 0 !important; padding: clamp(16px, 1.8vw, 22px) !important; border-radius: 22px; background: #fff; border: 1px solid rgba(11, 61, 46, .08); box-shadow: 0 18px 36px -28px rgba(11, 61, 46, .55); font-size: 15px; line-height: 1.55; color: #3d4f5c; transition: transform .3s, box-shadow .3s; }
+.sv2 .sv2-legacy .sv2-sp-risks > li::before { display: none; }
+.sv2 .sv2-legacy .sv2-sp-risks > li:nth-child(n+4) { grid-column: span 3; }
+@media (hover: hover) { .sv2 .sv2-legacy .sv2-sp-risks > li:hover { transform: translateY(-3px); box-shadow: 0 26px 44px -26px rgba(11, 61, 46, .6); } }
+.sv2-sp-risk-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--coral); color: #fff; font-size: 19px; box-shadow: 0 12px 22px -12px rgba(224, 74, 67, .8); }
+.sv2-sp-risks b { display: block; margin-bottom: 4px; font: 800 17px/1.25 var(--font-body); color: #0b3d2e; }
+.sv2-sp-rules .sv2-bw-rl-list { grid-template-rows: 1fr 1fr; }
+.sv2 .sv2-legacy .sv2-sp-rules .sv2-bw-rl-list > li { align-items: center; }
+.sv2 .sv2-legacy section.sv2-sp-risk, .sv2 .sv2-legacy section.sv2-sp-formats, .sv2 .sv2-legacy section.sv2-sp-answer { padding-top: clamp(36px, 4.6vw, 64px); padding-bottom: clamp(36px, 4.6vw, 64px); }
+@media (max-width: 991px) { .sv2-sp-risks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sv2 .sv2-legacy .sv2-sp-risks > li, .sv2 .sv2-legacy .sv2-sp-risks > li:nth-child(n+4) { grid-column: auto; } .sv2 .sv2-legacy .sv2-sp-risks > li:last-child { grid-column: 1 / -1; } }
+@media (max-width: 575px) { .sv2-sp-risks { grid-template-columns: minmax(0, 1fr); } .sv2-sp-chip { white-space: normal; } }
+.sv2-sp-chip::first-letter { text-transform: uppercase; }
+/* Sports: sport picker (expanding panels, replaces the audience table: tables are for prices only) */
+.sv2-sp-match .sv2-xa { height: 330px; }
+.sv2 .sv2-legacy .sv2-sp-match .sv2-xa-inner p.sv2-sp-who { display: grid; gap: 2px; margin: 0 0 12px !important; font-size: 17px !important; font-weight: 700; color: #0b3d2e !important; }
+.sv2-sp-who span { font: 800 11.5px/1.2 var(--font-body); letter-spacing: .09em; text-transform: uppercase; color: #b8302a; }
+.sv2 .sv2-legacy .sv2-sp-match .sv2-xa-inner p.sv2-sp-who + p.sv2-sp-who { margin-bottom: 8px !important; }
+.sv2 .sv2-legacy .sv2-sp-match-foot { margin: clamp(16px, 2vw, 24px) 0 0 !important; max-width: none; }
+@media (max-width: 991px) { .sv2-sp-match .sv2-xa { height: auto; } }
