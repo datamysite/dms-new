@@ -4690,3 +4690,33 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy section.sv2-bw-launch.sv2-cel .sv2-cel-deskcard p a { color: #fff !important; }
 @media (max-width: 991px) { .sv2-bw-rules .sv2-ad-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 575px) { .sv2-bw-rules .sv2-ad-bento { grid-template-columns: minmax(0, 1fr); } }
+
+/* Bollywood: formats = 3 + 2 (wide) with no tall empty card; rules = data rows + dark permit panel (not a second bento) */
+.sv2-bw-formats .sv2-ad-b.is-feature { grid-row: auto; justify-content: flex-start; align-items: flex-start; text-align: left; }
+.sv2 .sv2-legacy .sv2-bw-formats .sv2-ad-b.is-feature h3, .sv2 .sv2-legacy .sv2-bw-formats .sv2-ad-b.is-feature p { text-align: left; }
+.sv2-bw-formats .sv2-ad-b.is-feature .sv2-ad-b-ico { margin: 0; }
+.sv2-bw-formats .sv2-ad-b:nth-child(5) { grid-column: span 2; }
+@media (max-width: 991px) { .sv2-bw-formats .sv2-ad-b:nth-child(5) { grid-column: 1 / -1; } }
+.sv2-bw-rl { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(18px, 2.6vw, 36px); align-items: stretch; margin-top: clamp(20px, 2.4vw, 30px); }
+.sv2-bw-rl-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-radius: 24px; background: #fff; border: 1px solid rgba(11, 61, 46, .08); box-shadow: 0 24px 50px -32px rgba(11, 61, 46, .45); overflow: hidden; }
+.sv2 .sv2-legacy .sv2-bw-rl-list > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; margin: 0 !important; padding: clamp(16px, 1.8vw, 24px) clamp(18px, 2vw, 28px) !important; border-top: 1px solid rgba(11, 61, 46, .08); }
+.sv2 .sv2-legacy .sv2-bw-rl-list > li:first-child { border-top: 0; }
+.sv2 .sv2-legacy .sv2-bw-rl-list > li::before { display: none; }
+.sv2-bw-rl-no { font: 800 clamp(30px, 3vw, 42px)/1 var(--font-body); color: var(--coral); min-width: 2ch; }
+.sv2 .sv2-legacy .sv2-bw-rl-list h3 { margin: 0 0 6px !important; padding: 0 !important; font-size: clamp(18px, 1.5vw, 21px) !important; }
+.sv2 .sv2-legacy .sv2-bw-rl-list h3::before { display: none; }
+.sv2 .sv2-legacy .sv2-bw-rl-list p { margin: 0 !important; max-width: none !important; font-size: 15.5px !important; line-height: 1.6 !important; }
+.sv2-bw-permit { position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 2.6vw, 34px); border-radius: 26px; color: #fff; background: radial-gradient(80% 60% at 100% 0, rgba(224, 74, 67, .34), transparent 60%), linear-gradient(145deg, #0b3d2e, #14573f); box-shadow: 0 30px 60px -34px rgba(11, 61, 46, .8), inset 0 1px 0 rgba(255, 255, 255, .16); }
+.sv2-bw-permit-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--coral); color: #fff; font-size: 24px; }
+.sv2 .sv2-legacy .sv2-bw-permit h3 { margin: 0 !important; padding: 0 !important; color: #fff !important; font-size: clamp(22px, 2vw, 28px) !important; }
+.sv2 .sv2-legacy .sv2-bw-permit h3::before { display: none; }
+.sv2-bw-permit-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sv2 .sv2-legacy .sv2-bw-permit-chips li { margin: 0 !important; padding: 7px 13px !important; border-radius: 999px; background: #fff; color: #0b3d2e !important; font-weight: 800; font-size: 13.5px; }
+.sv2 .sv2-legacy .sv2-bw-permit-chips li::before { display: none; }
+.sv2 .sv2-legacy .sv2-bw-permit p { margin: 0 !important; max-width: none !important; color: rgba(255, 255, 255, .9) !important; font-size: 15.5px !important; line-height: 1.65 !important; }
+@media (max-width: 991px) { .sv2-bw-rl { grid-template-columns: minmax(0, 1fr); } }
+/* Bollywood: tighter section rhythm (owner rule: no unnecessary height) */
+.sv2 .sv2-legacy section.sv2-bw-answer, .sv2 .sv2-legacy section.sv2-bw-types, .sv2 .sv2-legacy section.sv2-bw-formats, .sv2 .sv2-legacy section.sv2-bw-cost,
+.sv2 .sv2-legacy section.sv2-bw-rules, .sv2 .sv2-legacy section.sv2-bw-launch, .sv2 .sv2-legacy section.sv2-bw-expert { padding-top: clamp(36px, 4.6vw, 64px); padding-bottom: clamp(36px, 4.6vw, 64px); }
+.sv2-bw-types .sv2-xa { height: 340px; }
+@media (max-width: 1023px) { .sv2-bw-types .sv2-xa { height: auto; } }

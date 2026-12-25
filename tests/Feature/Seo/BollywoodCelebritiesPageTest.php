@@ -32,7 +32,7 @@ class BollywoodCelebritiesPageTest extends TestCase
         $order = [];
         foreach ($x->query('//main/div[@data-sv2-legacy] | //main/section[contains(@class,"sv2-faq")]') as $n) $order[] = $n->getAttribute('id');
         $this->assertSame(['sv2-bollywood-brands', 'sv2-bollywood-short-answer', 'sv2-why-bollywood-works-in-the-uae', 'sv2-bollywood-star-types', 'sv2-bollywood-endorsement-formats', 'sv2-bollywood-endorsement-cost',
-            'sv2-how-we-book-a-bollywood-celebrity', 'sv2-bollywood-contracts-and-uae-rules', 'sv2-bollywood-launches-store-openings', 'sv2-bollywood-expert-note', 'sv2-faq', 'sv2-bollywood-guides', 'sv2-what-our-clients-say', 'sv2-bollywood-quote-cta'], $order);
+            'sv2-how-we-book-a-bollywood-celebrity', 'sv2-bollywood-contracts-and-uae-rules', 'sv2-bollywood-launches-store-openings', 'sv2-bollywood-expert-note', 'sv2-faq', 'sv2-what-our-clients-say', 'sv2-bollywood-guides', 'sv2-bollywood-quote-cta'], $order);
         $this->assertSame(['TV and Digital Ad Films', 'Outdoor and Print Campaigns', 'Social Media Endorsements', 'Brand Ambassador Terms', 'Video Messages and Launch Content'],
             $this->cells($x, '//main//section[contains(@class,"sv2-bw-formats")]//h3'));
         $this->assertSame(['Brief.', 'Shortlist.', 'Offer and negotiation.', 'Contract.', 'Shoot and permits.', 'Launch and reporting.'],
