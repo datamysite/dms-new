@@ -828,3 +828,45 @@
     c.addEventListener('pointerleave', function () { c.style.removeProperty('--ry'); c.style.removeProperty('--rx'); });
   });
 })();
+
+/* == Expanding accordion in a database section: [data-sv2-xa] holds .sv2-xa-panel items with a button[aria-controls] ==
+   Desktop (>= 1024px): one panel open at a time, always one (click, focus, or mouse hover). Phones/tablets: a plain accordion, a panel can close.
+   Only classes and aria are written; no layout reads. */
+(function () {
+  'use strict';
+  var root = document.getElementById('hv2');
+  if (!root || !root.classList.contains('sv2')) return;
+  var wide = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: true };
+  var fine = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
+  Array.prototype.slice.call(root.querySelectorAll('[data-sv2-xa]')).forEach(function (box) {
+    var panels = Array.prototype.slice.call(box.querySelectorAll('.sv2-xa-panel'));
+    var set = function (p, on) {
+      p.classList.toggle('is-open', on);
+      var b = p.querySelector('button[aria-controls]');
+      if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    var open = function (p) { panels.forEach(function (q) { set(q, q === p); }); };
+    var timer = 0;
+    panels.forEach(function (p, i) {
+      var b = p.querySelector('button[aria-controls]');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        if (wide.matches) open(p); else if (p.classList.contains('is-open')) set(p, false); else open(p);
+      });
+      b.addEventListener('focus', function () { if (wide.matches && !p.classList.contains('is-open')) open(p); });
+      b.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? i - 1 : null;
+        if (n === null) return;
+        e.preventDefault();
+        var t = panels[(n + panels.length) % panels.length].querySelector('button[aria-controls]');
+        if (t) t.focus();
+      });
+      p.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse' || !wide.matches || !fine.matches) return;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(function () { open(p); }, 90);
+      });
+      p.addEventListener('pointerleave', function () { window.clearTimeout(timer); });
+    });
+  });
+})();
