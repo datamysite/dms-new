@@ -389,3 +389,8 @@ body.hs-rv-open { overflow: hidden; }
   .hs-foot-col li a { padding: 9px 0; min-height: 44px; }
   .hs-copy { min-height: 44px; }
 }
+
+/* "Book a Free Strategy Call" / "Request My Call" are longer than the old labels: keep the title clear of the close button and the two buttons inside the card */
+#newsletter-modal-u .details h2, #newsletter-modal-u .details .modal-ttl { font-size: clamp(26px, 2.4vw, 32px) !important; }
+#newsletter-modal-u .form-group:last-of-type .btn { min-width: 0; }
+@media (max-width: 575px) { #newsletter-modal-u .form-group:last-of-type .btn { padding: 0 8px; letter-spacing: 0; white-space: normal; line-height: 1.2; } }

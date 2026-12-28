@@ -69,4 +69,10 @@ class ConversionTest extends TestCase
         }
         $this->assertStringContainsString('class="sv2-quote-link" href="#hv2-form"', $this->get('/outdoor-advertising')->getContent());
     }
+
+    public function test_longer_popup_labels_and_light_form_heading_stay_readable(): void
+    {
+        $this->assertStringContainsString('.ctv-form .hv2-form-title { color: #082e23 !important; }', file_get_contents(public_path('assets/css/contact-v2.css')), 'home-v2.css forces white with !important');
+        $this->assertStringContainsString('#newsletter-modal-u .form-group:last-of-type .btn { min-width: 0; }', file_get_contents(public_path('assets/css/home-v2-shell.css')));
+    }
 }
