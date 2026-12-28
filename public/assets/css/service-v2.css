@@ -3904,6 +3904,9 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy .sv2-fad-how .sv2-fad-lane .sv2-fad-lane-k { margin-top: 4px; font: 800 12px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #f29c90 !important; }
 .sv2 .sv2-legacy .sv2-fad-how .sv2-fad-lane p { margin: 0 !important; max-width: 34ch; font-size: 16.5px !important; line-height: 1.6 !important; color: rgba(255, 255, 255, .86) !important; }
 .sv2 .sv2-legacy .sv2-fad-how .sv2-fad-lane b { color: #fff !important; }
+/* the line under the three lanes, on the dark band */
+.sv2 .sv2-legacy .sv2-fad-how .sv2-fad-how-note { margin: clamp(20px, 2.6vw, 30px) 0 0 !important; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .18); font-size: 16.5px !important; line-height: 1.6 !important; color: rgba(255, 255, 255, .86) !important; }
+.sv2 .sv2-legacy .sv2-fad-how .sv2-fad-how-note a { color: #f29c90 !important; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .sv2-fad-lane .sv2-fad-ico { transition: transform .35s var(--ease, ease); }
 .sv2-fad-lane:hover .sv2-fad-ico { transform: translateY(-3px) rotate(-4deg); }
 

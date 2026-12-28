@@ -157,7 +157,7 @@
                     <h4 style="display: flex;justify-content: space-between;"><span>Blog Categories</span>  <a href="{{route('blogs.categories')}}">View all →</a></h4>
                     @foreach($blog_categories as $val)
                         <a href="{{URL::to('/blogs/'.$val->slug)}}">
-                            {{$val->name}} <small>({{count($val->blogs)}})</small>
+                            {{$val->name}} <small>({{$val->blogs_count}})</small>
                         </a>
                     @endforeach
                 </div>

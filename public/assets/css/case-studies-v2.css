@@ -70,3 +70,7 @@
 .csv-why-card--hot h2 { color: #fff; }
 .csv-why-card--hot p { color: rgba(255, 255, 255, .86); }
 @media (max-width: 900px) { .csv-why-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* == Compact section rhythm ================================================ */
+.csv .hv2-section.csv-cases, .csv .hv2-section.csv-intro, .csv .hv2-section.csv-why { padding-block: clamp(40px, 5vw, 68px); }
+.csv .csv-intro-copy h2.hv2-h2 { font-size: clamp(27px, 3vw, 42px); line-height: 1.12; }

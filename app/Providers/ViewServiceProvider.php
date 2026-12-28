@@ -68,7 +68,8 @@ class ViewServiceProvider extends ServiceProvider
                 return [
                     // eager-load the sub-menu (the header loops $val->subServices for every top service)
                     'header_services' => Services::where('parent_id', 0)->with('subServices')->orderBy('navOrder')->get(),
-                    'blog_categories' => Categories::withCount('blogs')
+                    // Count published posts only: drafts (e.g. redirected posts) must not show in the sidebar.
+                    'blog_categories' => Categories::withCount(['blogs' => fn ($q) => $q->where('status', 1)])
                         ->having('blogs_count', '>', 0)
                         ->where('status', '1')
                         ->orderBy('name')

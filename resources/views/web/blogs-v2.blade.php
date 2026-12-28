@@ -225,7 +225,7 @@
 				<h2><span>Blog Categories</span> <a href="{{ v2_url(route('blogs.categories')) }}">View all →</a></h2>
 				<div class="blv-chips">
 					@foreach($blog_categories as $val)
-						<a href="{{ v2_url('/blogs/' . $val->slug) }}">{{ $val->name }} <small>({{ count($val->blogs) }})</small></a>
+						<a href="{{ v2_url('/blogs/' . $val->slug) }}">{{ $val->name }} <small>({{ $val->blogs_count }})</small></a>
 					@endforeach
 				</div>
 			</div>

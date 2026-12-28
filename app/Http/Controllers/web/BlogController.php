@@ -95,7 +95,7 @@ class BlogController extends Controller
         if(!empty($_GET['page'])){
             $data['tags'] = '1';
         }
-        $data['categories'] = Categories::withCount('blogs')->where('status', '1')->orderByDesc('blogs_count')->get();
+        $data['categories'] = Categories::withCount(['blogs' => fn ($q) => $q->where('status', 1)])->where('status', '1')->orderByDesc('blogs_count')->get();
 
         return view('web.blogs-categories-v2')->with($data);
     }
@@ -198,7 +198,7 @@ class BlogController extends Controller
         if(!empty($_GET['page'])){
             $data['tags'] = '1';
         }
-        $data['categories'] = Categories::withCount('blogs')->where('status', '1')->orderByDesc('blogs_count')->get();
+        $data['categories'] = Categories::withCount(['blogs' => fn ($q) => $q->where('status', 1)])->where('status', '1')->orderByDesc('blogs_count')->get();
 
         return view('web.blogs.categories')->with($data);
     }

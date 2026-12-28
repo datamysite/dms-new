@@ -26,7 +26,11 @@ class FlyersAbuDhabiPageTest extends TestCase
         $heroParas = $xpath->query('//*[contains(@class,"sv2-hero-body")]/p');
         $this->assertSame(1, $heroParas->length, 'hero: only the brief intro paragraph under the H1');
         $this->assertSame(0, $xpath->query('//*[contains(@class,"sv2-hero-sub")]')->length, 'hero: no sub-line');
-        $this->assertSame("Flyer distribution in Abu Dhabi puts your offer in the hands of residents across the capital's villa communities and island towers. We plan the areas, handle the Abu Dhabi permit, and deliver door to door or hand to hand, with a GPS report for every run, the same way we run flyer distribution in Dubai.", $text($heroParas->item(0)));
+        $this->assertSame("Flyer distribution in Abu Dhabi puts your offer in the hands of residents across the capital's villa communities and island towers. We plan the areas, handle the Abu Dhabi permit, and deliver door to door or hand to hand, with a GPS report for every run.", $text($heroParas->item(0)));
+        $this->assertSame(0, $xpath->query('//*[contains(@class,"sv2-hero-body")]/p//a')->length, 'hero: no links in the intro');
+        $note = $xpath->query('//main//section[contains(@class,"sv2-fad-how")]//p[contains(@class,"sv2-fad-how-note")]');
+        $this->assertSame('We run every Abu Dhabi campaign the same way as our flyer distribution in Dubai, with the same GPS report.', $text($note->item(0)));
+        $this->assertSame('flyer distribution in Dubai', $text($xpath->query('.//a', $note->item(0))->item(0)));
         foreach (['Areas we cover in Abu Dhabi', 'Door to door and hand to hand flyer distribution in Abu Dhabi', 'Abu Dhabi permit',
                   'Cost of flyer distribution in Abu Dhabi', 'Running Dubai and Abu Dhabi together', 'Flyer distribution in Abu Dhabi: FAQs'] as $h) {
             $this->assertSame(1, $xpath->query('//main//h2[normalize-space(.)="' . $h . '"]')->length, "H2: $h");
