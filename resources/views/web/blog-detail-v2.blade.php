@@ -281,7 +281,7 @@
         'about' => $categoryName ? ['@type' => 'Thing', 'name' => $categoryName] : null,
         'inLanguage' => 'en-US',
         'wordCount' => $wordCount,
-        'timeRequired' => 'PT5M',
+        'timeRequired' => 'PT' . max(1, (int) $data->read_time) . 'M',
         'articleBody' => $articleBody,
         'datePublished' => date('c', strtotime($data->created_at)),
         'dateModified' => date('c', strtotime($data->updated_at)),
