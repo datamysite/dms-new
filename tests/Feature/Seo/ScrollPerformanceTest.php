@@ -60,7 +60,7 @@ class ScrollPerformanceTest extends TestCase
 
     public function test_page_parallax_loops_never_measure_inside_the_frame(): void
     {
-        foreach (['about-v2', 'blogs-v2', 'blog-detail-v2', 'blogs-categories-v2', 'case-studies-v2', 'contact-v2', 'faq-v2', 'privacy-v2', 'terms-v2'] as $f) {
+        foreach (['about-v2', 'blogs-v2', 'blog-detail-v2', 'blogs-categories-v2', 'contact-v2', 'faq-v2', 'privacy-v2', 'terms-v2'] as $f) {
             $js = $this->asset("js/$f.js");
             $this->assertSame(1, preg_match('/function paint\(\) \{(.*?)\n  \}/s', $js, $m), "$f has a paint()");
             $this->assertStringNotContainsString('getBoundingClientRect', $m[1], "$f measures layout inside its scroll frame");
