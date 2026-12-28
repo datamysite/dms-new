@@ -184,10 +184,10 @@ class ServiceController extends Controller
             $data['service'] = Services::where('slug', 'digital-advertising')->first();
             $data['subservice'] = Services::where('slug', 'dooh-advertising')->first();
             $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', [
-                'dooh-advertising-dubai-complete-guide-2026',
-                'the-secret-to-crafting-high-converting-dooh-ads-in-dubai',
-                'why-dooh-advertising-is-a-must-for-product-launches-in-dubai',
-            ])->orderByRaw("FIELD(slug, 'dooh-advertising-dubai-complete-guide-2026', 'the-secret-to-crafting-high-converting-dooh-ads-in-dubai', 'why-dooh-advertising-is-a-must-for-product-launches-in-dubai')")->with('author')->get();
+                'how-dooh-advertising-in-dubai-drives-unmatched-brand-visibility',
+                'programmatic-dooh-advertising-dubai',
+                'dooh-vs-traditional-billboards-dubai-roi-comparison',
+            ])->orderByRaw("FIELD(slug, 'how-dooh-advertising-in-dubai-drives-unmatched-brand-visibility', 'programmatic-dooh-advertising-dubai', 'dooh-vs-traditional-billboards-dubai-roi-comparison')")->with('author')->get();
 
             return view('web.services-new.master-service')->with($data);
         }

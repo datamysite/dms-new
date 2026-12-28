@@ -163,7 +163,7 @@ class ThreeServicePagesUpdateTest extends TestCase
             $this->assertStringContainsString('/' . $slug, $mall);
         }
         $dooh = $this->html('/digital-advertising/dooh-advertising', self::PRODUCTION);
-        foreach (['dooh-advertising-dubai-complete-guide-2026', 'the-secret-to-crafting-high-converting-dooh-ads-in-dubai', 'why-dooh-advertising-is-a-must-for-product-launches-in-dubai'] as $slug) {
+        foreach (['how-dooh-advertising-in-dubai-drives-unmatched-brand-visibility', 'programmatic-dooh-advertising-dubai', 'dooh-vs-traditional-billboards-dubai-roi-comparison'] as $slug) {
             $this->assertStringContainsString('/' . $slug, $dooh);
         }
     }

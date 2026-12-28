@@ -113,7 +113,7 @@ Each page has one `Service` JSON-LD script in its `after_main` / `service-schema
 |---|---|---|---|---|
 | `/experiential-marketing/mall-activations-dubai` | Mall Activation Services in Dubai | Mall activation | Dubai; United Arab Emirates | AED 15,000 |
 | `/digital-advertising/ott-advertising` | OTT Advertising in Dubai & UAE | OTT advertising | Dubai; United Arab Emirates | AED 15,000 |
-| `/digital-advertising/dooh-advertising` | DOOH Advertising in Dubai & UAE | Digital out-of-home advertising | Dubai; United Arab Emirates | AED 10,000 |
+| `/digital-advertising/dooh-advertising` | DOOH Advertising in Dubai and the UAE | Digital out-of-home advertising | Dubai; United Arab Emirates | AED 800 (from 2026-12-28; FAQPage = the 18 questions of row `faq`) |
 
 ### Service (1 of 2)
 
