@@ -127,7 +127,7 @@ class CelebrityMarketingPageTest extends TestCase
         $this->assertSame(5, $x->query($slider . '//div[@class="sv2-car-track"]/article')->length);
 
         $this->assertSame(5, $x->query('//main//div[@data-sv2-xa]/article[contains(@class,"sv2-xa-panel")]')->length, 'talent groups are accordion panels');
-        $this->assertSame(['Explore Bollywood Celebrities →', 'Explore Sports Personalities →'], $this->cells($x, '//main//div[@data-sv2-xa]//a[contains(@class,"sv2-xa-cta")]'), 'only the two roster pages get a button');
+        $this->assertSame(['Bollywood celebrity endorsement in the UAE →', 'Athlete endorsement in the UAE →'], $this->cells($x, '//main//div[@data-sv2-xa]//a[contains(@class,"sv2-xa-cta")]'), 'only the two roster pages get a button');
         $this->assertSame(1, $x->query('//main//div[@data-sv2-xa]/article[1][contains(@class,"is-open")]')->length, 'panel 01 starts open');
         $this->assertSame(6, $x->query('//main//div[@class="sv2-vet-panel"]/article')->length, 'the six checks sit in the checklist panel');
 

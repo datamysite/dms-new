@@ -29,6 +29,14 @@ class ViewServiceProvider extends ServiceProvider
         // Using Closure based composers...
         View::composer('*', function ($view) {
 
+            // This runs for every view and partial (30+ on a service page), so the data is read once per request.
+            // Without this each partial repeated the database cache queries (120 on one page).
+            $request = request();
+            if ($shared = $request->attributes->get('dms_view_shared')) {
+                $view->with($shared);
+                return;
+            }
+
             // ✅ Get current URL cleanly using Laravel helpers
             $actualLink = Request::fullUrl();
             $cleanUrl = strtok($actualLink, '?');
@@ -78,9 +86,11 @@ class ViewServiceProvider extends ServiceProvider
             });
             //dd($data);
             // ✅ Merge data
-            $view->with(array_merge($data, $globalData, [
+            $shared = array_merge($data, $globalData, [
                 'actual_link' => $cleanUrl,
-            ]));
+            ]);
+            $request->attributes->set('dms_view_shared', $shared);
+            $view->with($shared);
         });
         /*View::composer('*', function ($view) {
 
