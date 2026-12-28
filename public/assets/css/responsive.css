@@ -338,6 +338,9 @@
         bottom: -30px;
         right: -30px;
     }
+	.call-chat {
+		bottom: 86px;
+	}
 	.m-footer-bg {
 		display: block;
 	    background-image: linear-gradient(#ff000000, #ffffff);

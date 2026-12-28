@@ -54,7 +54,7 @@ Legacy (non-`New`) methods in `WebController`/`BlogController` and `ServiceContr
 - **Quote modal** (DB section `speak-with-our-planning-team`): the section is centered copy + a `[data-sv2-open="sv2-quote-modal"]` button; the compact form (2 fields per row, placeholders, hero-form styling via `.hv2-field`) sits in `.sv2-modal`. `service-v2.js` moves the modal to the end of `#hv2` (out of the legacy wrapper), traps focus, closes on Esc/backdrop/`[data-sv2-close]`; after a successful send the modal switches to `.is-sent` (thank-you state with reference). Any DB section can reuse the modal pattern.
 
 ## Views (`resources/views`)
-- `web/home-v2/`: `master.blade.php` (layout; sections `v2lite`, `v2crit`, `v2form`, `v2keep`, `metaAddition`, `addStyle`, `content`, `addScript`), `header`, `footer`, `popups`, `schema` (JSON-LD), `breadcrumbs`, `clients-marquee`, `contact-cards`, `helpers.php`.
+- `web/home-v2/`: `master.blade.php` (layout; sections `v2lite`, `v2crit`, `v2form`, `v2keep`, `metaAddition`, `addStyle`, `content`, `addScript`), `header`, `footer`, `popups`, floating call button (`web/includes/call-button.blade.php`, also in the old masters; above the WhatsApp button), `schema` (JSON-LD), `breadcrumbs`, `clients-marquee`, `contact-cards`, `helpers.php`.
 - Pages: `web/{home,about,faq,contact,privacy,terms,case-studies,services-landing,blogs,blogs-categories,blog-detail}-v2.blade.php`.
 - `partials/service-schema`; `web/emails/*`; `admin/*` (blogs, claude-chat, seo, newsletter, users, layout).
 - Legacy, unused by routes: `web/index*.blade.php`, `web/{about,faq,contact,services,terms,privacy-policy,case-studies}.blade.php`, `web/includes/*` (old master/header/footer), `web/blogs/*`, `datamysite-revamp 5.html`.

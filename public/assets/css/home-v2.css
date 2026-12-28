@@ -759,7 +759,7 @@ a.hv2-contact:hover { color: var(--coral); border-color: rgba(224, 74, 67, .4); 
 @property --hv2-n { syntax: '<integer>'; inherits: false; initial-value: 0; }
 html.hv2-loading { overflow: hidden; }
 /* keep the site's floating widgets (chat, WhatsApp) out of the loader */
-html.hv2-loading #dms-root, html.hv2-loading #dms-teaser, html.hv2-loading .whatsapp-chat, html.hv2-loading .whatsapp-icon-position, html.hv2-loading .wa { visibility: hidden !important; }
+html.hv2-loading #dms-root, html.hv2-loading #dms-teaser, html.hv2-loading .whatsapp-chat, html.hv2-loading .call-chat, html.hv2-loading .whatsapp-icon-position, html.hv2-loading .wa { visibility: hidden !important; }
 html.hv2-loading::before {
   content: ""; position: fixed; inset: 0; z-index: 10100;
   background:
@@ -1402,6 +1402,22 @@ html.hv2-loading.hv2-js .hv2 .hv2-hero--fast [data-split]:not(.is-in) .hv2-w > s
 /* WhatsApp button: the link is only as big as the icon (the old 50px margin made an invisible 150px square that covered form fields) */
 .hs-body .whatsapp-chat { right: 34px; bottom: 34px; }
 .hs-body .whatsapp-icon-position { margin: 0; }
+
+/* == Call button: same size and motion as WhatsApp, coral, stacked above it (base look in custom.css) == */
+.hs-body .call-chat { left: auto; right: 34px; bottom: 100px; animation: wa-pop .7s cubic-bezier(.34, 1.56, .64, 1) 1.15s both; }
+.hs-body .call-icon-position { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.hs-body .call-icon-position::before, .hs-body .call-icon-position::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(224, 74, 67, .65); background: rgba(224, 74, 67, .14);
+  pointer-events: none; will-change: transform, opacity; animation: wa-ripple 2.8s cubic-bezier(.2, .6, .3, 1) 2.7s infinite both;
+}
+.hs-body .call-icon-position::after { animation-delay: 4.1s; }
+.hs-body .call-chat svg { transform-origin: 50% 60%; will-change: transform; animation: wa-ring 6s ease-in-out 5.5s infinite; }
+.hs-body .call-chat:hover .call-icon-position { transform: scale(1.12); }
+.hs-body .call-chat:hover svg { animation: none; }
+.hs-body .call-chat:active .call-icon-position { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) {
+  .hs-body .call-chat, .hs-body .call-icon-position::before, .hs-body .call-icon-position::after, .hs-body .call-chat svg { animation: none; }
+}
 
 /* touch screens: bigger hit areas for the small text controls, without moving anything */
 @media (pointer: coarse) {

@@ -95,6 +95,19 @@ class HeaderMenuTest extends TestCase
         $this->assertStringNotContainsString("if (!li.classList.contains('is-open')) { e.preventDefault()", $svcJs);
     }
 
+    public function test_floating_call_button_sits_with_the_whatsapp_button_in_every_layout(): void
+    {
+        foreach (['home-v2/master', 'includes/master', 'includes/ad-master'] as $layout) {
+            $blade = file_get_contents(resource_path("views/web/$layout.blade.php"));
+            $this->assertSame(1, substr_count($blade, "@include('web.includes.call-button')"), $layout);
+        }
+        $html = view('web.includes.call-button')->render();
+        $this->assertStringContainsString('href="tel:' . config('business.phone') . '"', $html);
+        $this->assertStringContainsString('aria-label="Call DataMySite Marketing"', $html);
+        $this->assertStringContainsString('.hs-body .call-chat {', file_get_contents(public_path('assets/css/home-v2.css')));
+        $this->assertStringContainsString("el.id === 'call-chat'", file_get_contents(public_path('assets/js/home-v2-shell.js')));
+    }
+
     public function test_whatsapp_button_animation_uses_only_compositor_properties_and_respects_reduced_motion(): void
     {
         $css = file_get_contents(public_path('assets/css/home-v2.css'));

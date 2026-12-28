@@ -197,7 +197,7 @@
     return '';
   };
   var whereIs = function (el) {
-    if (el.id === 'whatsapp-chat') return 'floating';
+    if (el.id === 'whatsapp-chat' || el.id === 'call-chat') return 'floating';
     if (el.closest('.hs-header, #hs-drawer')) return 'header';
     if (el.closest('.hs-footer')) return 'footer';
     if (el.closest('.hv2-sent, .sv2-thanks')) return 'thank_you';

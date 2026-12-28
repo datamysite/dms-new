@@ -171,6 +171,7 @@
   @include('web.home-v2.footer')
 
 
+  @include('web.includes.call-button')
   <a href="{{ v2_wa_url() }}" aria-label="Whatsapp Chat" id="whatsapp-chat" class="whatsapp-chat" target="_blank">
     <div class="whatsapp-icon-position">
       <img src="{{URL::to('/public/whatsapp-icon2.png')}}" alt="Whatsapp Chat" width="100" height="100" decoding="async">
