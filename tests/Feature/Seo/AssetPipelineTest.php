@@ -649,7 +649,10 @@ class AssetPipelineTest extends TestCase
         $this->assertStringContainsString('assets/css/home-form-modal-v2.css', $view);
         $this->assertSame(1, substr_count($view, 'id="hv2-enquiry-form"'));
         $this->assertStringContainsString('body.appendChild(card)', $js, 'the same card is moved, not copied');
-        $this->assertStringContainsString('!desktop.matches', $js, 'nothing opens by itself on phones');
+        $this->assertStringContainsString('var TRIGGER_AT = 0.10;', $js, 'opens by itself after a tenth of the page');
+        $this->assertStringContainsString('* TRIGGER_AT', $js);
+        $this->assertStringContainsString('var OPEN_MS = 1200;', $js);
+        $this->assertStringContainsString("var SMALL = 'scale(.2)';", $js, 'zooms from the centre of the screen');
         $this->assertStringContainsString('hv2-form-modal-closed', $js);
     }
 }
