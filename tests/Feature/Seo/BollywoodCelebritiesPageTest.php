@@ -111,7 +111,7 @@ class BollywoodCelebritiesPageTest extends TestCase
         $this->assertSame(0, $x->query('//main//div[@id="sv2-bollywood-quote-cta"]//div[contains(@class,"hv2-cta-copy")]//p//a')->length, 'no link in the final CTA text (owner)');
         $cards = '//main//div[@id="sv2-bollywood-guides"]//a[contains(@class,"hv2-blog")]';
         foreach (['//img', '//h3', '//p', '//small[contains(@class,"hv2-blog-meta")]'] as $part) $this->assertSame(4, $x->query($cards . $part)->length, "blog cards like the other pages: $part");
-        $this->assertSame(1, substr_count($html, 'Check a Star\'s Availability → · <a href="https://api.whatsapp.com/'), 'hero quote line');
+        $this->assertSame(1, substr_count($html, 'Check a Star\'s Availability →</a> · <a href="https://api.whatsapp.com/'), 'hero quote line');
         $this->assertStringContainsString('/public/assets/img/service-new/entertainment.webp', $html, 'crowd hero photo');
         $this->assertStringNotContainsString('service-new/bollywood-celebrities', $html, 'old performer photo is gone');
         $this->assertSame(1, $x->query('//main//div[@id="sv2-bollywood-quote-cta"]//button[@data-sv2-open="sv2-quote-modal" and normalize-space(.)="Check a Star\'s Availability"]')->length);

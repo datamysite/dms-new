@@ -79,7 +79,7 @@ class GulfNewsPageTest extends TestCase
         foreach (['AED 3,000', 'Placement Guide', 'belong to our team', 'What We Offer', 'Why choose DataMySite', 'Available Publications'] as $old) {
             $this->assertStringNotContainsString($old, $html, "old copy: $old");
         }
-        $this->assertSame(1, substr_count($html, 'Get a Free Gulf News PR Plan → · <a href="https://api.whatsapp.com/'));
+        $this->assertSame(1, substr_count($html, 'Get a Free Gulf News PR Plan →</a> · <a href="https://api.whatsapp.com/'));
         $this->assertSame(0, $x->query('//div[contains(@class,"sv2h-deco")]')->length, 'no 3D pieces (owner)');
     }
 

@@ -911,6 +911,7 @@
           if (data.success === 'success') {
             window.dataLayer = window.dataLayer || [];
             window.dataLayer.push({ event: 'formSubmitEvent' });
+            window.dataLayer.push({ event: 'generate_lead', form_type: 'enquiry', service: (form.elements.service && form.elements.service.value) || '' });
             form.reset();
             showSent(data, firstName);
           } else {

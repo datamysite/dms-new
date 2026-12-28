@@ -4769,3 +4769,6 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2 .sv2-legacy .sv2-sp-match .sv2-xa-inner p.sv2-sp-who + p.sv2-sp-who { margin-bottom: 8px !important; }
 .sv2 .sv2-legacy .sv2-sp-match-foot { margin: clamp(16px, 2vw, 24px) 0 0 !important; max-width: none; }
 @media (max-width: 991px) { .sv2-sp-match .sv2-xa { height: auto; } }
+
+/* hero quote line: a real link to the form, looks as before plus an underline */
+.sv2 .sv2-hero .sv2-hero-body a.sv2-quote-link { display: inline-block; padding: 10px 0; margin: -10px 0; color: #fff; text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 4px; }

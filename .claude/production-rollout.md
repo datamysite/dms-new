@@ -1705,3 +1705,13 @@ Hub row `outdoor-advertising-formats-in-dubai` (service 1): the flyers card star
 - Breadcrumb stays "Flyers Distribution" (brief says "Flyer Distribution"): owner decision 2026-12-23, no SQL.
 - Links to this page from the blogs: each blog tab of the brief has its own link (not part of this task).
 - `AssetPipelineTest` "image hover" is a known failure (see section 46), not from this page.
+
+## CRO release: tracking, forms, mobile (2026-12-28, code only, affects every page)
+
+| Part | Local | Staging | Production |
+|---|---|---|---|
+| Code (see project-map 2026-12-28) | Done, not committed | Not deployed | Not deployed |
+
+- No SQL and no database rows. After a deploy: clear the Laravel cache (`bootstrap/app.php` changed) and purge LiteSpeed.
+- Then publish the Tag Manager changes in `gtm-changes.md` (only after the code is live).
+- Until then the quote popup's new `formSubmitEvent` makes its leads count like the other forms (including the wrong `purchase` event).

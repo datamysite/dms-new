@@ -380,3 +380,6 @@ html.abv-ready .abv-deco * { animation-play-state: running; }
 .abv-book, .abv-tagpc { transform-style: flat; }
 /* FLAT MULTI-PART pieces: parts that share one plane are drawn flat (no z-fighting); true 3D pieces (cuboids, coins, sheets, chain) keep preserve-3d */
 .abv-board, .abv-orbit, .abv-key { transform-style: flat; }
+
+/* this form card is light */
+.abv-form .hv2-form-proof { color: #082e23; }

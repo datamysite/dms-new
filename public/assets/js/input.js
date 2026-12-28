@@ -13,10 +13,7 @@ if (typeof(element) != 'undefined' && element != null){
     separateDialCode: true,
   });
 
-  input.addEventListener('keyup', () => {
-    const fullNumber = iti.getNumber();
-    hiddenInput.value = fullNumber;
-  });
+  ['keyup', 'input', 'change', 'countrychange'].forEach((ev) => input.addEventListener(ev, () => { hiddenInput.value = iti.getNumber(); }));
 }
 
 if (typeof(element2) != 'undefined' && element2 != null){
@@ -28,10 +25,7 @@ if (typeof(element2) != 'undefined' && element2 != null){
     separateDialCode: true,
   });
 
-  inputh.addEventListener('keyup', () => {
-    const fullNumber = itih.getNumber();
-    hiddenInputh.value = fullNumber;
-  });
+  ['keyup', 'input', 'change', 'countrychange'].forEach((ev) => inputh.addEventListener(ev, () => { hiddenInputh.value = itih.getNumber(); }));
 }
 
 if (typeof(element3) != 'undefined' && element3 != null){
@@ -43,10 +37,7 @@ if (typeof(element3) != 'undefined' && element3 != null){
     separateDialCode: true,
   });
 
-  inputh4.addEventListener('keyup', () => {
-    const fullNumber = itih4.getNumber();
-    hiddenInputh4.value = fullNumber;
-  });
+  ['keyup', 'input', 'change', 'countrychange'].forEach((ev) => inputh4.addEventListener(ev, () => { hiddenInputh4.value = itih4.getNumber(); }));
 }
 
 if (typeof(element4) != 'undefined' && element4 != null){
@@ -58,8 +49,5 @@ if (typeof(element4) != 'undefined' && element4 != null){
     separateDialCode: true,
   });
 
-  inputh5.addEventListener('keyup', () => {
-    const fullNumber = itih5.getNumber();
-    hiddenInputh5.value = fullNumber;
-  });
+  ['keyup', 'input', 'change', 'countrychange'].forEach((ev) => inputh5.addEventListener(ev, () => { hiddenInputh5.value = itih5.getNumber(); }));
 }

@@ -379,3 +379,13 @@ body.hs-rv-open { overflow: hidden; }
 /* closed popup: its pulsing dot (a box-shadow animation) kept the main thread busy every frame although it is invisible */
 .hs-body #ov:not(.show) * { animation-play-state: paused; }
 .hs-body #ov.show { visibility: visible; transition: opacity .3s, visibility 0s; }
+
+/* inline error of the popup forms (enquiry.js) */
+.pop-err { margin: 0 0 12px; font: 700 14px/1.4 'Nunito Sans', system-ui, sans-serif; color: #b8302a; text-align: left; }
+
+/* touch screens: footer links and the copy button get 44px rows */
+@media (pointer: coarse) {
+  .hs-foot-col li + li { margin-top: 0; }
+  .hs-foot-col li a { padding: 9px 0; min-height: 44px; }
+  .hs-copy { min-height: 44px; }
+}

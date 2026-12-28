@@ -84,7 +84,7 @@ class KhaleejTimesPageTest extends TestCase
         foreach (['leading Khaleej Times PR', 'Why Get Featured', 'Benefits of a Khaleej Times', 'Our Khaleej Times PR Services', 'image14', 'Frequently Asked Questions'] as $old) {
             $this->assertStringNotContainsString($old, $html, "old copy: $old");
         }
-        $this->assertSame(1, substr_count($html, 'Plan My Khaleej Times Release → · <a href="https://api.whatsapp.com/'));
+        $this->assertSame(1, substr_count($html, 'Plan My Khaleej Times Release →</a> · <a href="https://api.whatsapp.com/'));
         $this->assertSame(0, $x->query('//div[contains(@class,"sv2h-deco")]')->length, 'no 3D pieces (owner)');
     }
 

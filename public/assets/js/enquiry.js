@@ -30,308 +30,72 @@ function showSentPanel(form, data) {
     panel.focus({ preventScroll: true });
 }
 
-//Sell With DCM
-$(document).on("submit", "#enquiry-form", function (event) {
+/* The popup (and legacy aside) enquiry forms. One handler: the phone number is read at submit time (autofill and paste fire no keyup),
+   the button is locked while sending, and errors show inside the form. */
+function enquiryPhone(form) {
+    var input = form.querySelector('input[type="tel"]'), hidden = form.querySelector('input[type="hidden"][name="phone"]');
+    if (!input || !hidden) return;
+    var iti = window.intlTelInput && window.intlTelInput.getInstance ? window.intlTelInput.getInstance(input) : null;
+    hidden.value = (iti && iti.getNumber()) || (input.value || '').trim();
+}
 
-    var form = $(this);
-    var formData = new FormData($("#enquiry-form")[0]);
-
-    let isValid = true;
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    // Email validation
-    let email = $(".aside-email").val().trim();
-    if (email === "" || !emailPattern.test(email)) {
-        Toast.fire({
-            icon: "warning",
-            title: "Please Enter valid Email address",
-        });
-        isValid = false;
-    } else {
-        isValid = true;
+function enquiryError(form, msg) {
+    var line = form.querySelector('.pop-err'), btn = form.querySelector('[type="submit"], button:not([type])');
+    if (!line) {
+        line = document.createElement('p');
+        line.className = 'pop-err';
+        line.setAttribute('role', 'alert');
+        if (btn) btn.parentNode.insertBefore(line, btn); else form.appendChild(line);
     }
+    line.textContent = msg || '';
+    line.hidden = !msg;
+}
 
-    if (isValid) {
-        $(".errors").css({ display: "none" });
-        $(".loading").css({display:"block"});
-        $.ajax({
-            type: "POST",
-            url: form.attr("action"),
-            data: formData,
-            dataType: "json",
-            encode: true,
-            processData: false,
-            contentType: false,
-        })
-        .done(function (data) {
-            if (data.success == "success") {
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({
-                  event: "formSubmitEvent",       // Name of your custom event
-                });
-
-                showSentPanel(form, data);
-            } else {
-                Toast.fire({
-                    icon: "warning",
-                    title: data.message,
-                });
-            }
-            $(".loading").css({display:"none"});
-        })
-        .fail(function (e) {
-            $(".loading").css({display:"none"});
-            Toast.fire({
-                icon: "warning",
-                title: (e && e.responseJSON && e.responseJSON.errors ? e.responseJSON.errors[Object.keys(e.responseJSON.errors)[0]][0] : 'Something went wrong! Try again later.'),
-            });
-        });
-    }
+$(document).on("submit", "#enquiry-form, #enquiry-help-form, #seo-help-form, #seo-ads-form", function (event) {
     event.preventDefault();
+    var el = this, form = $(this);
+    var btn = el.querySelector('[type="submit"], button:not([type])');
+    if (btn && btn.disabled) return;
+    enquiryError(el, '');
+
+    var email = ((el.elements.email && el.elements.email.value) || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { enquiryError(el, 'Please enter a valid email address.'); return; }
+    enquiryPhone(el);
+
+    var loader = form.find('.help-loading, .help-loading2'), block = form.find('.loading');
+    var busy = function (on) {
+        if (btn) btn.disabled = on;
+        loader.css({ opacity: on ? "1" : "0" });
+        block.css({ display: on ? "block" : "none" });
+    };
+    busy(true);
+    $.ajax({
+        type: "POST",
+        url: form.attr("action"),
+        data: new FormData(el),
+        dataType: "json",
+        encode: true,
+        processData: false,
+        contentType: false,
+    })
+    .done(function (data) {
+        if (data.success == "success") {
+            var type = el.id.indexOf('seo') === 0 ? 'seo_audit' : (el.id === 'enquiry-help-form' ? 'book_now' : 'enquiry');
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: "formSubmitEvent" });
+            window.dataLayer.push({ event: "generate_lead", form_type: type, service: (el.elements.service && el.elements.service.value) || '' });
+            showSentPanel(el, data);
+        } else {
+            enquiryError(el, data.message);
+        }
+        busy(false);
+    })
+    .fail(function (e) {
+        busy(false);
+        var errors = e && e.responseJSON && e.responseJSON.errors;
+        enquiryError(el, errors ? errors[Object.keys(errors)[0]][0] : 'Something went wrong! Try again later.');
+    });
 });
-
-
-$(document).on("submit", "#enquiry-form-exit", function (event) {
-
-    var form = $(this);
-    var formData = new FormData($("#enquiry-form-exit")[0]);
-
-    let isValid = true;
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    // Email validation
-    let email = $(".exit-email").val().trim();
-    if (email === "" || !emailPattern.test(email)) {
-        Toast.fire({
-            icon: "warning",
-            title: "Please Enter valid Email address",
-        });
-        isValid = false;
-    } else {
-        isValid = true;
-    }
-
-    if (isValid) {
-        $(".errors").css({ display: "none" });
-        $(".exit-loading").css({display:"block"});
-        $.ajax({
-            type: "POST",
-            url: form.attr("action"),
-            data: formData,
-            dataType: "json",
-            encode: true,
-            processData: false,
-            contentType: false,
-        })
-        .done(function (data) {
-            if (data.success == "success") {
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({
-                  event: "formSubmitEvent",       // Name of your custom event
-                });
-
-                showSentPanel(form, data);
-            } else {
-                Toast.fire({
-                    icon: "warning",
-                    title: data.message,
-                });
-            }
-            $(".exit-loading").css({display:"none"});
-        })
-        .fail(function (e) {
-            $(".exit-loading").css({display:"none"});
-            Toast.fire({
-                icon: "warning",
-                title: (e && e.responseJSON && e.responseJSON.errors ? e.responseJSON.errors[Object.keys(e.responseJSON.errors)[0]][0] : 'Something went wrong! Try again later.'),
-            });
-        });
-    }
-    event.preventDefault();
-});
-
-
-$(document).on("submit", "#enquiry-help-form", function (event) {
-
-    var form = $(this);
-    var formData = new FormData($("#enquiry-help-form")[0]);
-
-    let isValid = true;
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    // Email validation
-    let email = $(".help-email").val().trim();
-    if (email === "" || !emailPattern.test(email)) {
-        Toast.fire({
-            icon: "warning",
-            title: "Please Enter valid Email address",
-        });
-        isValid = false;
-    } else {
-        isValid = true;
-    }
-
-    if (isValid) {
-        $(".errors").css({ display: "none" });
-        $(".help-loading").css({opacity:"1"});
-        $.ajax({
-            type: "POST",
-            url: form.attr("action"),
-            data: formData,
-            dataType: "json",
-            encode: true,
-            processData: false,
-            contentType: false,
-        })
-        .done(function (data) {
-            if (data.success == "success") {
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({
-                  event: "formSubmitEvent",       // Name of your custom event
-                });
-
-                showSentPanel(form, data);
-            } else {
-                Toast.fire({
-                    icon: "warning",
-                    title: data.message,
-                });
-            }
-            $(".help-loading").css({opacity:"0"});
-        })
-        .fail(function (e) {
-            $(".help-loading").css({opacity:"0"});
-            Toast.fire({
-                icon: "warning",
-                title: (e && e.responseJSON && e.responseJSON.errors ? e.responseJSON.errors[Object.keys(e.responseJSON.errors)[0]][0] : 'Something went wrong! Try again later.'),
-            });
-        });
-    }
-    event.preventDefault();
-});
-
-
-
-$(document).on("submit", "#seo-help-form", function (event) {
-
-    var form = $(this);
-    var formData = new FormData($("#seo-help-form")[0]);
-
-    let isValid = true;
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    // Email validation
-    let email = $(".help-email2").val().trim();
-    if (email === "" || !emailPattern.test(email)) {
-        Toast.fire({
-            icon: "warning",
-            title: "Please Enter valid Email address",
-        });
-        isValid = false;
-    } else {
-        isValid = true;
-    }
-
-    if (isValid) {
-        $(".errors2").css({ display: "none" });
-        $(".seo-loading").css({opacity:"1"});
-        $.ajax({
-            type: "POST",
-            url: form.attr("action"),
-            data: formData,
-            dataType: "json",
-            encode: true,
-            processData: false,
-            contentType: false,
-        })
-        .done(function (data) {
-            if (data.success == "success") {
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({
-                  event: "formSubmitEvent",       // Name of your custom event
-                });
-
-                showSentPanel(form, data);
-            } else {
-                Toast.fire({
-                    icon: "warning",
-                    title: data.message,
-                });
-            }
-            $(".seo-loading").css({opacity:"0"});
-        })
-        .fail(function (e) {
-            $(".seo-loading").css({opacity:"0"});
-            Toast.fire({
-                icon: "warning",
-                title: (e && e.responseJSON && e.responseJSON.errors ? e.responseJSON.errors[Object.keys(e.responseJSON.errors)[0]][0] : 'Something went wrong! Try again later.'),
-            });
-        });
-    }
-    event.preventDefault();
-});
-
-
-
-$(document).on("submit", "#seo-ads-form", function (event) {
-
-    var form = $(this);
-    var formData = new FormData($("#seo-ads-form")[0]);
-
-    let isValid = true;
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    // Email validation
-    let email = $(".seo-ads-email").val().trim();
-    if (email === "" || !emailPattern.test(email)) {
-        Toast.fire({
-            icon: "warning",
-            title: "Please Enter valid Email address",
-        });
-        isValid = false;
-    } else {
-        isValid = true;
-    }
-
-    if (isValid) {
-        $(".errors2").css({ display: "none" });
-        $(".seo-loading").css({opacity:"1"});
-        $.ajax({
-            type: "POST",
-            url: form.attr("action"),
-            data: formData,
-            dataType: "json",
-            encode: true,
-            processData: false,
-            contentType: false,
-        })
-        .done(function (data) {
-            if (data.success == "success") {
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({
-                  event: "formSubmitEvent",       // Name of your custom event
-                });
-
-                showSentPanel(form, data);
-            } else {
-                Toast.fire({
-                    icon: "warning",
-                    title: data.message,
-                });
-            }
-            $(".seo-loading").css({opacity:"0"});
-        })
-        .fail(function (e) {
-            $(".seo-loading").css({opacity:"0"});
-            Toast.fire({
-                icon: "warning",
-                title: (e && e.responseJSON && e.responseJSON.errors ? e.responseJSON.errors[Object.keys(e.responseJSON.errors)[0]][0] : 'Something went wrong! Try again later.'),
-            });
-        });
-    }
-    event.preventDefault();
-});
-
 
 
 //Newsletter Popup

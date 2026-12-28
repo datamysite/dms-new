@@ -62,7 +62,6 @@ class HeadTagsTest extends TestCase
         foreach (['/', '/blogs', '/client-case-studies', '/outdoor-advertising/unipoles'] as $path) {
             $html = $this->html($path);
             $this->assertStringContainsString('<p class="hv2-form-sub">Drop us your details and our experts will respond within 60 minutes.</p>', $html, $path);
-            $this->assertStringContainsString('<p>Our experts respond in 60 min. No commitment, no cost.</p>', $html, $path);
             $this->assertStringContainsString('<p class="hs-foot-note">Sign up now for marketing insights, straight to your inbox.</p>', $html, $path);
         }
     }

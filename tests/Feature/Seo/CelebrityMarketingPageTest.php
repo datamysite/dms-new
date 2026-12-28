@@ -164,7 +164,7 @@ class CelebrityMarketingPageTest extends TestCase
     {
         $this->assertContains('celebrity-marketing', config('v2.clean_groups'));
         $html = $this->html(self::PATH);
-        $this->assertSame(1, substr_count($html, 'Get a Quote in 60 Minutes → · <a href="https://api.whatsapp.com/'), 'hero quote line');
+        $this->assertSame(1, substr_count($html, 'Get a Quote in 60 Minutes →</a> · <a href="https://api.whatsapp.com/'), 'hero quote line');
         $this->assertStringNotContainsString('class="sv2-hero-ctas"', $html, 'no hero buttons');
         $this->assertStringNotContainsString('class="sv2-hero-chips"', $html, 'no hero badges');
         foreach ([self::PATH, self::PATH . '/bollywood-celebrities', self::PATH . '/sport-personalities'] as $path) {

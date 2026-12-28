@@ -118,7 +118,7 @@ class PrCoveragePageTest extends TestCase
                   '/luxury-pr-agency-dubai-tailored-pr-for-premium-brands', '/best-pr-agencies-in-dubai-for-strong-media-coverage', '/client-case-studies'] as $path) {
             $this->assertNotEmpty(array_filter($hrefs, fn ($h) => str_ends_with($h, $path)), "internal link: $path");
         }
-        $this->assertSame(1, substr_count($html, 'Get a Free PR Plan in 60 Minutes → · <a href="https://api.whatsapp.com/'), 'hero quote line as on the other pages: plain text, then WhatsApp (owner)');
+        $this->assertSame(1, substr_count($html, 'Get a Free PR Plan in 60 Minutes →</a> · <a href="https://api.whatsapp.com/'), 'hero quote line as on the other pages: form link, then WhatsApp');
         $this->assertSame(1, $x->query('//*[@id="sv2-quote-modal"]')->length);
         $this->assertSame(1, $x->query('//input[@name="service" and @value="Public Relations" and ancestor::form[@data-sv2-lead]]')->length);
         $this->assertSame(0, $x->query('//*[@id="sv2-quote-modal"]//select[@name="budget"]')->length);

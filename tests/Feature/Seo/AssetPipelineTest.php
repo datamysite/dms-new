@@ -230,7 +230,7 @@ class AssetPipelineTest extends TestCase
             $this->assertStringContainsString('data-sv2-group="outdoor-advertising"', $html, $path);
             $this->assertStringNotContainsString('sv2h-deco', $html, "$path hero must have no 3D pieces");
             /* the same quote line as the main outdoor page, and no hero buttons or badges */
-            $this->assertSame(1, substr_count($html, 'Get a Quote in 60 Minutes → · <a href="https://api.whatsapp.com/'), "$path hero quote line");
+            $this->assertSame(1, substr_count($html, 'Get a Quote in 60 Minutes →</a> · <a href="https://api.whatsapp.com/'), "$path hero quote line");
             $this->assertStringNotContainsString('class="sv2-hero-ctas"', $html, $path);
             $this->assertStringNotContainsString('class="sv2-hero-chips"', $html, $path);
         }
@@ -630,7 +630,7 @@ class AssetPipelineTest extends TestCase
         $this->assertStringNotContainsString('window.location.reload', $home);
 
         $this->assertStringContainsString('function showSentPanel', $enq);
-        $this->assertSame(5, substr_count($enq, 'showSentPanel(form, data);'), 'all five handlers use the panel');
+        $this->assertStringContainsString('showSentPanel(el, data);', $enq, 'the one handler for all popup forms uses the panel');
         $this->assertStringContainsString('formSubmitEvent', $enq);
         $this->assertStringNotContainsString('location.reload', $enq);
 
@@ -638,5 +638,18 @@ class AssetPipelineTest extends TestCase
             $this->assertStringContainsString($sel, $css, "$sel is styled");
         }
         $this->assertStringContainsString('prefers-reduced-motion', $css);
+    }
+
+    public function test_home_hero_form_opens_as_a_modal_without_copying_the_form(): void
+    {
+        $view = file_get_contents(resource_path('views/web/home-v2.blade.php'));
+        $js = $this->src('assets/js/home-form-modal-v2.js');
+
+        $this->assertStringContainsString("assets/js/home-form-modal-v2.js') }}\" defer", $view);
+        $this->assertStringContainsString('assets/css/home-form-modal-v2.css', $view);
+        $this->assertSame(1, substr_count($view, 'id="hv2-enquiry-form"'));
+        $this->assertStringContainsString('body.appendChild(card)', $js, 'the same card is moved, not copied');
+        $this->assertStringContainsString('!desktop.matches', $js, 'nothing opens by itself on phones');
+        $this->assertStringContainsString('hv2-form-modal-closed', $js);
     }
 }

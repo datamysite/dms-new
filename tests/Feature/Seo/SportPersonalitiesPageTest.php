@@ -129,7 +129,7 @@ class SportPersonalitiesPageTest extends TestCase
         $this->assertSame(1, $x->query('//main//div[@id="sv2-matching-sport-to-audience"]//a[normalize-space(.)="how to choose an athlete for a brand campaign"]')->length);
         $cards = '//main//div[@id="sv2-sports-guides"]//a[contains(@class,"hv2-blog")]';
         foreach (['//img', '//h3', '//p', '//small[contains(@class,"hv2-blog-meta")]'] as $part) $this->assertSame(4, $x->query($cards . $part)->length, "blog cards like the other pages: $part");
-        $this->assertSame(1, substr_count($html, 'Find an Athlete for Your Brand → · <a href="https://api.whatsapp.com/'), 'hero line, plain text (owner)');
+        $this->assertSame(1, substr_count($html, 'Find an Athlete for Your Brand →</a> · <a href="https://api.whatsapp.com/'), 'hero line: form link, then WhatsApp');
         $this->assertStringNotContainsString('Get a Quote in 60 Minutes →', $html);
         $this->assertStringContainsString('/public/assets/img/service-new/sport-personalities.webp', $html, 'hero photo kept (owner)');
         $this->assertSame(1, $x->query('//main//div[@id="sv2-sports-quote-cta"]//button[@data-sv2-open="sv2-quote-modal" and normalize-space(.)="Find an Athlete for Your Brand"]')->length);

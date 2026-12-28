@@ -120,6 +120,7 @@
 							<span>Tell us what you need</span>
 						</label>
 						<button class="hv2-btn hv2-btn--primary hv2-btn--block" type="submit"><span>Get Free Consultation <i class="bi bi-arrow-right"></i></span></button>
+						@include('web.home-v2.form-proof')
 						<ul class="hv2-form-trust">
 							<li><i class="bi bi-star-fill"></i> No spam, ever</li>
 							<li><i class="bi bi-check-circle-fill"></i> Reply in 60 min</li>

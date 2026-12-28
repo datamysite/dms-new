@@ -13,8 +13,21 @@ use App\Http\Requests\EnquiryPlannerRequest;
 
 class EnquiryController extends Controller
 {
+    /**
+     * Where the lead came from, for the team email only: the page that held the form (Referer) and the ad campaign the visitor
+     * landed with (first-party cookie dms_src, set by home-v2-shell.js). Always overwrites anything the visitor posted.
+     */
+    private function withSource(array $data, Request $request): array
+    {
+        $page = (string) $request->headers->get('referer');
+        $data['source_page'] = preg_match('#^https?://#i', $page) ? mb_substr($page, 0, 300) : '';
+        $campaign = $request->cookie('dms_src');
+        $data['source_campaign'] = is_string($campaign) ? mb_substr($campaign, 0, 300) : '';
+        return $data;
+    }
+
     public function enquiry(EnquiryRequest $request){
-        $data = $request->all();
+        $data = $this->withSource($request->all(), $request);
         $response = [];
         $status = 200;
 
@@ -42,7 +55,7 @@ class EnquiryController extends Controller
     }
 
     public function enquiryLite(EnquiryLiteRequest $request){
-        $data = $request->all();
+        $data = $this->withSource($request->all(), $request);
         $response = [];
         $status = 200;
 
@@ -71,7 +84,7 @@ class EnquiryController extends Controller
 
     /** Lead form of the service pages (outdoor advertising planner): enquiry + budget and preferred dates. */
     public function planner(EnquiryPlannerRequest $request){
-        $data = $request->validated();
+        $data = $this->withSource($request->validated(), $request);
         $data['service'] = empty($data['service']) ? 'Outdoor Advertising' : $data['service'];
         $data['budget'] = $data['budget'] ?? '';
         $data['dates'] = $data['dates'] ?? '';
@@ -99,7 +112,7 @@ class EnquiryController extends Controller
     }
 
     public function enquiryHelp(HelpRequest $request){
-        $data = $request->all();
+        $data = $this->withSource($request->all(), $request);
         $response = [];
         $status = 200;
 

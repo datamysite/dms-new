@@ -92,7 +92,7 @@ class BillboardsPageTest extends TestCase
         $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com/outdoor-advertising/billboards-advertising"', $html);
         $this->assertStringNotContainsString('class="sv2-hero-ctas"', $html, 'no hero buttons');
         $this->assertStringNotContainsString('class="sv2-hero-chips"', $html, 'no hero badges');
-        $this->assertStringContainsString('Get a Quote in 60 Minutes → · <a href="https://api.whatsapp.com/', $html);
+        $this->assertStringContainsString('Get a Quote in 60 Minutes →</a> · <a href="https://api.whatsapp.com/', $html);
     }
     public function test_images_below_the_hero_are_lazy_webp_with_size_and_alt(): void
     {

@@ -384,6 +384,7 @@
 							</div>
 						<label class="hv2-field"><textarea name="description" rows="4" placeholder=" " required></textarea><span>Describe your requirement</span></label>
 						<button class="hv2-btn hv2-btn--primary hv2-btn--block" type="submit"><span>Submit Your Enquiry <i class="bi bi-arrow-right"></i></span></button>
+						@include('web.home-v2.form-proof')
 					</form>
 					<div class="hv2-form-loader" aria-hidden="true"><span class="hv2-spinner"></span></div>
 				</div>

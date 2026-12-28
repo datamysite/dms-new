@@ -33,6 +33,8 @@
 	<link href="{{ v2_asset('assets/css/home-v2.css') }}" rel="stylesheet">
 	{{-- scroll flow: card deck, sideways Services and Case studies --}}
 	<link href="{{ v2_asset('assets/css/home-motion-v2.css') }}" rel="stylesheet">
+	{{-- hero form -> modal on scroll --}}
+	<link href="{{ v2_asset('assets/css/home-form-modal-v2.css') }}" rel="stylesheet">
 	@if(config('v2.process_book'))<link href="{{ v2_asset('assets/css/book-v2.css') }}" rel="stylesheet">@endif
 @endsection
 
@@ -235,6 +237,7 @@
 							<span>Tell us what you need</span>
 						</label>
 						<button class="hv2-btn hv2-btn--primary hv2-btn--block" type="submit"><span>Get Free Consultation <i class="bi bi-arrow-right"></i></span></button>
+						@include('web.home-v2.form-proof')
 						<ul class="hv2-form-trust">
 							<li><i class="bi bi-star-fill"></i> No spam, ever</li>
 							<li><i class="bi bi-check-circle-fill"></i> Reply in 60 min</li>
@@ -743,6 +746,7 @@
 	{{-- first: deferred scripts run in order, and home-v2.js must already see data-hscroll --}}
 	<script src="{{ v2_asset('assets/js/home-motion-v2.js') }}" defer></script>
 	<script src="{{ v2_asset('assets/js/home-v2.js') }}" defer></script>
+	<script src="{{ v2_asset('assets/js/home-form-modal-v2.js') }}" defer></script>
 	<script src="{{ v2_asset('assets/js/home-best-v2.js') }}" defer></script>
 	<script src="{{ v2_asset('assets/js/home-type-v2.js') }}" defer></script>
 	@if(config('v2.process_book'))<script src="{{ v2_asset('assets/js/book-v2.js') }}" defer></script>@endif

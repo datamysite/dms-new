@@ -175,3 +175,86 @@
   if (tog) tog.addEventListener('click', function () { manual = !manual; paint(); sync(); });
   document.addEventListener('visibilitychange', sync);
 })();
+
+/* Conversion events for Google Tag Manager (pushed to dataLayer; queued until GTM loads, so a first-tap call or WhatsApp is not lost).
+   No personal data. Events: cta_click {cta_type, cta_location}, form_start {form_type}, view_service {service_name, service_group};
+   generate_lead {form_type, service} is pushed by the form scripts after the server confirms the enquiry. */
+(function () {
+  'use strict';
+  var dl = window.dataLayer = window.dataLayer || [];
+  /* remember the ad campaign of this visit (session cookie, campaign parameters only): the enquiry email shows it */
+  var campaign = location.search.slice(1).split('&').filter(function (p) { return /^(utm_[a-z]+|gclid|gbraid|wbraid|fbclid|msclkid)=/.test(p); }).join('&');
+  if (campaign) document.cookie = 'dms_src=' + encodeURIComponent(campaign.slice(0, 250)) + '; path=/; SameSite=Lax';
+  var typeOf = function (el) {
+    var href = el.getAttribute('href') || '';
+    if (/wa\.me\/\d|whatsapp\.com\/send\/?\?(.*&)?phone=/i.test(href)) return 'whatsapp';   /* "share on WhatsApp" links have no phone: not a lead */
+    if (/^tel:/i.test(href)) return 'phone';
+    if (/^mailto:/i.test(href)) return 'email';
+    if (el.hasAttribute('data-hs-copy') || el.classList.contains('copy-email')) return 'copy_email';
+    if (el.classList.contains('open-newsletter')) return 'book_now';
+    if (el.hasAttribute('data-sv2-open')) return 'quote';
+    if (el.classList.contains('open-seo-cta') || (el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('seo-cta'))) return 'seo_audit';
+    return '';
+  };
+  var whereIs = function (el) {
+    if (el.id === 'whatsapp-chat') return 'floating';
+    if (el.closest('.hs-header, #hs-drawer')) return 'header';
+    if (el.closest('.hs-footer')) return 'footer';
+    if (el.closest('.hv2-sent, .sv2-thanks')) return 'thank_you';
+    if (el.closest('.modal, .sv2-modal, .hfm')) return 'popup';
+    if (el.closest('.hv2-hero')) return 'hero';
+    return 'content';
+  };
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a, button, [data-sv2-open]');
+    var type = el ? typeOf(el) : '';
+    if (type) dl.push({ event: 'cta_click', cta_type: type, cta_location: whereIs(el) });
+  }, true);
+
+  var forms = { 'hv2-enquiry-form': 'enquiry', 'sv2-lead-form': 'quote', 'enquiry-help-form': 'book_now', 'seo-help-form': 'seo_audit', 'seo-ads-form': 'seo_audit' };
+  document.addEventListener('input', function (e) {
+    var f = e.target && e.target.form, type = f && forms[f.id];
+    if (!type || f.__v2Started) return;
+    f.__v2Started = true;
+    dl.push({ event: 'form_start', form_type: type });
+  }, true);
+
+  var page = document.querySelector('main[data-sv2-page]');
+  if (page) dl.push({ event: 'view_service', service_name: page.getAttribute('data-sv2-name'), service_group: page.getAttribute('data-sv2-group') });
+})();
+
+/* The enquiry popups are opened and closed by class from several scripts: this adds what they lack (focus, Esc, Tab, screen-reader state). */
+(function () {
+  'use strict';
+  if (!window.MutationObserver) return;
+  ['newsletter-modal-u', 'seo-cta-modal-u', 'seo-ads-cta-modal-u'].forEach(function (id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    var open = false, last = null;
+    var close = function () { m.classList.remove('show'); m.style.display = 'none'; };
+    var items = function () {
+      return Array.prototype.filter.call(m.querySelectorAll('a[href], button, input:not([type="hidden"]), select, textarea'), function (el) { return el.offsetParent !== null && !el.disabled; });
+    };
+    new MutationObserver(function () {
+      var on = m.classList.contains('show');
+      if (on === open) return;
+      open = on;
+      m.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (on) {
+        last = document.activeElement;
+        /* on touch screens do not focus a text field: it would throw the keyboard over the popup */
+        var fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
+        setTimeout(function () { var el = fine ? m.querySelector('input[name="name"]') : m.querySelector('.close'); if (el) el.focus({ preventScroll: true }); }, 80);
+      } else if (last && last.focus) last.focus({ preventScroll: true });
+    }).observe(m, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('keydown', function (e) {
+      if (!open) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key !== 'Tab') return;
+      var f = items(); if (!f.length) return;
+      var first = f[0], end = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !m.contains(document.activeElement))) { e.preventDefault(); end.focus(); }
+      else if (!e.shiftKey && (document.activeElement === end || !m.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    });
+  });
+})();

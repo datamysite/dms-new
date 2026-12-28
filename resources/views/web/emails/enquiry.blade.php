@@ -80,6 +80,12 @@
                 @if(!empty($dates))
                     <strong>Preferred dates: </strong>{{$dates}}<br>
                 @endif
+                @if(!empty($source_page))
+                    <strong>Sent from: </strong>{{$source_page}}<br>
+                @endif
+                @if(!empty($source_campaign))
+                    <strong>Campaign: </strong>{{$source_campaign}}<br>
+                @endif
                 @if(!empty($description))
                     <strong>Message:</strong><br>
                     {{$description}}

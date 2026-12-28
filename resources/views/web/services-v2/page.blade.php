@@ -380,7 +380,7 @@
 				@include('web.home-v2.breadcrumbs', ['crumbs' => $sv2Crumbs, 'crumbSchema' => $sv2CrumbSchema])
 				{{-- the live hero copy column, verbatim and in order (h1 label, h2 headline, h4, p, CTA line) --}}
 				@if($sv2Hero['body'])
-					<div class="sv2-hero-body{{ $sv2Hero['sparse'] ? ' sv2-hero-body--sparse' : '' }}{{ $sv2Hero['title1'] ? ' sv2-hero-body--title' : '' }}">{!! v2_links($sv2Hero['body']) !!}</div>
+					<div class="sv2-hero-body{{ $sv2Hero['sparse'] ? ' sv2-hero-body--sparse' : '' }}{{ $sv2Hero['title1'] ? ' sv2-hero-body--title' : '' }}">{!! v2_links($sv2Hero['form'] ? preg_replace('~<strong>([^<]*(?:→|&rarr;))~u', '<strong><a class="sv2-quote-link" href="#hv2-form" data-scrollto="#hv2-form">$1</a>', $sv2Hero['body'], 1) : $sv2Hero['body']) !!}</div>
 				@else
 					<div class="sv2-hero-body sv2-hero-body--sparse"><h1 data-reveal="up">{{ $sv2Page->name }}</h1></div>
 				@endif
@@ -414,6 +414,7 @@
 							<span>Tell us what you need</span>
 						</label>
 						<button class="hv2-btn hv2-btn--primary hv2-btn--block" type="submit"><span>Get Free Consultation <i class="bi bi-arrow-right"></i></span></button>
+						@include('web.home-v2.form-proof')
 						<ul class="hv2-form-trust">
 							<li><i class="bi bi-star-fill"></i> No spam, ever</li>
 							<li><i class="bi bi-check-circle-fill"></i> Reply in 60 min</li>

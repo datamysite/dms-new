@@ -713,7 +713,7 @@
     var validate = function () {
       var bad = null, mark = function (el, msg) { if (!setErr(el, msg) && !bad) bad = el; };
       var name = form.elements.name, email = form.elements.email, msg = form.elements.description;
-      mark(name, /^[A-Za-z\s]{3,50}$/.test((name.value || '').trim()) ? '' : 'Please enter your name (letters only, at least 3).');
+      mark(name, /^[\p{L}\p{M}][\p{L}\p{M}\s'’.\-]{1,49}$/u.test((name.value || '').trim()) ? '' : 'Please enter your name (letters only, at least 2).');
       mark(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((email.value || '').trim()) ? '' : 'Please enter a valid email address.');
       full.value = iti ? iti.getNumber() : (phone.value || '').trim();
       mark(phone, /^\+[0-9]{7,14}$/.test(full.value) ? '' : 'Please enter a valid phone number with its country code.');
@@ -736,6 +736,9 @@
         .then(function (data) {
           data = data || {};
           if (data.success === 'success') {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'formSubmitEvent' });
+            window.dataLayer.push({ event: 'generate_lead', form_type: 'quote', service: (document.getElementById('hv2').getAttribute('data-sv2-name')) || '' });
             form.reset();
             var modal = form.closest('.sv2-modal'), thanks = modal && modal.querySelector('.sv2-thanks');
             if (thanks) {   /* in the quote modal: the form is replaced by the thank-you state (reference number, email note) */

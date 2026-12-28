@@ -110,6 +110,7 @@
 				<span class="hv2-glare" aria-hidden="true"></span>
 				<form action="{{ route('enquiry.submit') }}" id="hv2-enquiry-form">
 					@csrf
+					<div class="hv2-form-title">Send Us a <span class="hv2-hot">Message</span></div>
 					<label class="hv2-field"><input type="text" name="name" placeholder=" " required autocomplete="name"><span>Your Name</span></label>
 					<label class="hv2-field"><input type="email" name="email" id="hv2-email" placeholder=" " required autocomplete="email"><span>Your Email</span></label>
 					<div class="hv2-field hv2-field--tel">
@@ -127,6 +128,7 @@
 					</div>
 					<label class="hv2-field"><textarea name="description" rows="5" placeholder=" " required></textarea><span>Describe your requirement</span></label>
 					<button class="hv2-btn hv2-btn--primary hv2-btn--block" type="submit"><span>Submit Your Enquiry <i class="bi bi-arrow-right"></i></span></button>
+					@include('web.home-v2.form-proof')
 				</form>
 				<div class="hv2-form-loader" aria-hidden="true"><span class="hv2-spinner"></span></div>
 			</div>

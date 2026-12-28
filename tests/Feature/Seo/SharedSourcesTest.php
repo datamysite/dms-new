@@ -65,10 +65,10 @@ class SharedSourcesTest extends TestCase
     {
         foreach (['/', '/about-us', '/contact-us', '/seo-services'] as $path) {
             $html = $this->html($path);
-            foreach (['newsletter-modal-u', 'seo-cta-modal-u', 'seo-ads-cta-modal-u', 'ov'] as $id) {
+            foreach (['newsletter-modal-u', 'seo-cta-modal-u', 'seo-ads-cta-modal-u'] as $id) {
                 $this->assertSame(1, substr_count($html, 'id="' . $id . '"'), "$path popup #$id");
             }
-            $this->assertStringContainsString('id="enquiry-form-exit"', $html);
+            $this->assertStringNotContainsString('id="enquiry-form-exit"', $html, 'the switched-off exit popup is no longer shipped');
         }
         $this->assertFileExists(resource_path('views/web/home-v2/popups.blade.php'));
         $this->assertStringNotContainsString('id="newsletter-modal-u"', file_get_contents(resource_path('views/web/home-v2/master.blade.php')), 'the master no longer holds the popup markup');

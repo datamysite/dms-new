@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->encryptCookies(except: ['dms_src']);   // written by home-v2-shell.js (ad campaign of the visit)
+
         $middleware->validateCsrfTokens(except: [
             'api/chat',
             'api/lead',
