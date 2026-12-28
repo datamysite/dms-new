@@ -287,3 +287,7 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 **2026-12-28 · home hero form → modal (local, not committed):** `public/assets/js/home-form-modal-v2.js` + `css/home-form-modal-v2.css` (`.hfm*`). Desktop: the hero card (same element) travels into a centred modal in step with the scroll as `#hv2-clients` comes into view (`DOCK`, `TRAVEL` in the script), stays once the form is used, no scroll lock; phones get a "Free consultation" button that opens it as a bottom sheet. Closed stays closed for the browser session (`sessionStorage`).
 
 > **Form responses:** a successful `/enquiry*` submit swaps the form for an in-place thank-you panel (`.hv2-sent*` in `home-v2.css`; built in `home-v2.js` for `#hv2-enquiry-form`, `showSentPanel()` in `enquiry.js` for the popups/aside forms). Errors show inline (`.hv2-form-err`). No toast, no page reload. Pinned by `AssetPipelineTest`.
+
+## Load (2026-12-28)
+- `ViewServiceProvider` composes `*` views, but reads its data once per request (kept on the request as `dms_view_shared`).
+- `app/Database/RetryingMySqlConnector.php` (bound as `db.connector.mysql`) retries a refused MySQL connection.
