@@ -59,7 +59,6 @@
 		['Waseem', 'Technical Lead'],
 		['Arjun', 'Technical Lead'],
 		['Muhsina', 'Technical Lead'],
-		['Adnan', 'Technical Lead'],
 	];
 
 	/* ---------- FAQ ---------- */
