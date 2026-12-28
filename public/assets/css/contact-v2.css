@@ -230,4 +230,5 @@ html.ctv-ready .ctv-deco * { animation-play-state: running; }
 @media (max-width: 991px) { .ctv-grid > .ctv-form { order: -1; } }
 
 /* this page's form card is light: dark heading */
-.ctv-form .hv2-form-title, .ctv-form .hv2-form-proof { color: #082e23; }
+.ctv-form .hv2-form-title { color: #082e23 !important; }   /* home-v2.css forces white with !important */
+.ctv-form .hv2-form-proof { color: #082e23; }
