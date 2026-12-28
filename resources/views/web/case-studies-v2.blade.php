@@ -189,11 +189,11 @@
 	==================================================================== --}}
 	<section class="hv2-section hv2-tint csv-why" id="csv-why">
 		<div class="hv2-container csv-why-grid">
-			<article class="csv-why-card">
+			<article class="csv-why-card" data-tilt data-tilt-max="4" data-reveal="up" data-delay="1">
 				<h2>Transforming Brands Through Comprehensive Marketing Solutions</h2>
 				<p>At DataMySite Marketing, we offer a full suite of marketing and advertising services designed to drive measurable results. From digital advertising to outdoor campaigns, public relations to influencer marketing, we help brands stand out in a competitive market. Above, we highlight the before-and-after transformations our clients experienced through our tailored marketing solutions in Dubai, UAE.</p>
 			</article>
-			<article class="csv-why-card csv-why-card--hot">
+			<article class="csv-why-card csv-why-card--hot" data-tilt data-tilt-max="4" data-reveal="up" data-delay="2">
 				<h2>Why Choose DataMySite Marketing?</h2>
 				<p>Through our comprehensive marketing and advertising services, we help businesses in Dubai achieve remarkable results. Whether you're looking to enhance your online presence with digital advertising, build brand recognition through outdoor ads, or generate qualified leads through event marketing, DataMySite Marketing has the expertise to drive success.</p>
 			</article>

@@ -15,9 +15,12 @@ class CaseStudiesPageTest extends TestCase
     public function test_hero_has_no_3d_pieces_and_a_light_photo(): void
     {
         $html = $this->page();
-        foreach (['csv-deco', 'csv-trophy', 'data-tilt-max', 'faqs.png'] as $gone) {
+        foreach (['csv-deco', 'csv-trophy', 'faqs.png'] as $gone) {
             $this->assertStringNotContainsString($gone, $html);
         }
+        $hero = substr($html, $a = strpos($html, 'id="hv2-hero"'), strpos($html, 'id="csv-cases"') - $a);
+        $this->assertStringNotContainsString('data-tilt', $hero);
+        $this->assertSame(2, substr_count($html, 'data-tilt-max="4"'), 'the two cards of the last section lean on hover');
         foreach (['faqs.webp', 'faqs-w720.webp'] as $photo) {
             $this->assertStringContainsString($photo, $html);
             $this->assertLessThan(90 * 1024, filesize(public_path('assets/img/title/' . $photo)));
