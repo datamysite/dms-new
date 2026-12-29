@@ -1807,3 +1807,11 @@ Source: `DOOH Advertising.docx` (owner). Found already on **production** before 
 **Status 2026-12-29:** local and staging DONE (code `0b9bf2a` pushed to `staging`; 16 pages and 9 redirects checked). **Production PENDING the owner:** (1) merge the images to `main`; (2) ad design post inline photos to files; (3) "DMS" in the What is DOOH, Sheikh Zayed Road and digital vs static posts; (4) price rows/posts/meta above; (5) DOOH in Metro "approx." removal; (6) 7 redirects (ids 211, 212 already exist) and set the 9 posts to draft; (7) locations post tags in admin; (8) purge, IndexNow. The other rewrites and the two service pages are already live.
 
 **Not in the pack, still quoting old figures:** digital vs static post table (digital average AED 70,000); price list post elevator screens "from AED 5,000 for a building cluster".
+
+**2026-12-29, later: PRODUCTION DONE.** Supersedes the "Production PENDING" list above. Merged to `main` by the owner; all content changes, 7 redirects, 9 drafts, cache purge and IndexNow (16 URLs) applied to production through `/api/v1`; 16 pages and 9 redirects checked.
+
+**Prices follow section 2 of the edit pack (owner):** also applied on local, staging and production: price list elevator 1,200 per screen, "up to" removed from the DOOH, mall, elevator, hotel, metro and airport rows; Sheikh Zayed Road guide and digital vs static "From 25,000 (from 80,000 on Sheikh Zayed Road)"; Metro cost post station LED "From 15,000". Backups: `storage/app/private/dooh-backup/` (`original/` and `*-before-fix2-*`).
+
+**Still open (owner, admin panel):** locations post tags on staging and production; snippet "Rating Schema - DOOH Advertising" then `service-schema`; Oscar Luxury Auto case study link.
+
+**Admin snippets (2026-12-29, checked):** the owner fixed both on production: "Rating Schema - DOOH Advertising" (lowPrice 800, name = H1; `service-schema` stays inactive while it exists) and the billboards FAQ body snippet (no AED 70,000 left). **Staging:** the billboards FAQ snippet still says AED 70,000; delete it in the staging admin.
