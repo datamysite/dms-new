@@ -1999,6 +1999,6 @@ Row `da-service-schema` (`after_main`, `script`), an `@graph`: one Service **Dig
 
 Row `elevator-advertising-schema` (`after_main`, `script`), an `@graph`: Service (offer approx. AED 800 to 60,000; Dubai, Abu Dhabi, Sharjah), OfferCatalog (five priced formats; lobby screens are quoted per building), FAQPage (the 11 questions of row `faq`, same text), BreadcrumbList.
 
-## DOOH in Metro (`/transit-media/metro-ads/dooh-in-metro`, 2026-12-29, local)
+## DOOH in Metro (`/transit-media/metro-ads/dooh-in-metro`, 2026-12-29, staging and production)
 
 Row `dm-service-schema` (`after_main`, `script`): Service **DOOH Advertising in Dubai Metro** (description = meta description, areaServed Dubai + United Arab Emirates, `AggregateOffer` AED `lowPrice` 5000, "approx."). FAQPage (the 12 questions of row `faq`) and BreadcrumbList come from the template.
