@@ -93,7 +93,7 @@ return [
     'how-we-run-your-billboard-campaign' => [
         ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Roads'], 'Costed plan'],
         ['calendar', 'Availability', ['Live', 'Booked']],
-        ['artwork', 'Artwork', ['Dubai Municipality', 'RTA']],
+        ['artwork', 'Artwork', ['Mada Media', 'Content rules']],
         ['proof', 'Report', ['Print', 'Install', 'Date stamp']],
     ],
     'how-we-run-your-building-wrap-campaign' => [

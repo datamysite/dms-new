@@ -51,7 +51,7 @@ class BillboardsPageTest extends TestCase
     public function test_edit_pack_sections_and_links(): void
     {
         $x = $this->xpath($this->html(self::PATH));
-        $this->assertSame(10, $x->query('//section[contains(@class,"sv2-bbd-types")]//li/h3')->length);
+        $this->assertSame(10, $x->query('//section[contains(@class,"sv2-bbd-types")]//li//h3')->length);
         $this->assertSame(3, $x->query('//section[contains(@class,"sv2-bbd-uae")]//li/h3/a')->length);
         $this->assertSame(5, $x->query('//section[contains(@class,"sv2-bbd-compare")]//ol/li')->length);
         foreach (['/outdoor-advertising/unipoles', '/outdoor-advertising/bridge-banners', '/outdoor-advertising/billboards-advertising/hoarding',
@@ -121,7 +121,7 @@ class BillboardsPageTest extends TestCase
     public function test_images_below_the_hero_are_lazy_webp_with_size_and_alt(): void
     {
         $x = $this->xpath($this->html(self::PATH));
-        foreach ($x->query('//main//section[contains(@class,"sv2-explain") or contains(@class,"sv2-agency") or contains(@class,"sv2-bb-locations")]//img') as $img) {
+        foreach ($x->query('//main//section[contains(@class,"sv2-bbd-how") or contains(@class,"sv2-bbd-agency") or contains(@class,"sv2-bb-locations")]//img') as $img) {
             $src = $img->getAttribute('src');
             $this->assertStringContainsString('.webp', $src, "WebP: $src");
             $this->assertSame('lazy', $img->getAttribute('loading'), "lazy: $src");
@@ -147,7 +147,7 @@ class BillboardsPageTest extends TestCase
     public function test_section_images_serve_small_responsive_files(): void
     {
         $x = $this->xpath($this->html(self::PATH));
-        $imgs = $x->query('//section[contains(@class,"sv2-explain") or contains(@class,"sv2-bb-locations")]//img');
+        $imgs = $x->query('//section[contains(@class,"sv2-bbd-how") or contains(@class,"sv2-bb-locations")]//img');
         $this->assertSame(10, $imgs->length, 'road photo + 9 location cards');
         foreach ($imgs as $img) {
             $files = [$img->getAttribute('src')];

@@ -28,7 +28,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | # | Page | Service id / slug | Local | Staging | Production |
 |---|---|---|---|---|---|
 | 1 | [`/outdoor-advertising`](https://datamysite.com/outdoor-advertising) | 1 / `outdoor-advertising` | Done | Done; 2026-11-30 prices done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
-| 2 | [`/outdoor-advertising/billboards-advertising`](https://datamysite.com/outdoor-advertising/billboards-advertising) | 16 / `billboards-advertising` | Done | Done; 2026-11-30 prices done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 2 | [`/outdoor-advertising/billboards-advertising`](https://datamysite.com/outdoor-advertising/billboards-advertising) | 16 / `billboards-advertising` | **2026-12-29 SEO edit pack + new layouts (local only)** | Old version; edit pack **not** there | **Live (2026-12-01)** old version; edit pack pending, see section 2 |
 | 3 | [`/outdoor-advertising/billboards-advertising/building-wraps`](https://datamysite.com/outdoor-advertising/billboards-advertising/building-wraps) | 48 / `building-wraps` | Done | Done; 2026-11-30 counter done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 4 | [`/outdoor-advertising/billboards-advertising/hoarding`](https://datamysite.com/outdoor-advertising/billboards-advertising/hoarding) | 49 / `hoarding` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 5 | [`/outdoor-advertising/billboards-advertising/wallscapes`](https://datamysite.com/outdoor-advertising/billboards-advertising/wallscapes) | 50 / `wallscapes` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
@@ -278,6 +278,17 @@ Already identical on production (leave as is): `styles`, `scripts`.
 ## 2. Billboard Advertising: `/outdoor-advertising/billboards-advertising`
 
 Service 16 (`billboards-advertising`). URL and canonical unchanged. Newest production row edit on 2026-11-27: `2026-11-13T10:37:39+00:00`.
+
+### 2026-12-29: billboard SEO edit pack (local only; NOT on staging or production)
+
+Brief: `Billboard Advertising.docx` (service page tab). Owner asked for new layouts for all the page's own sections; shared blocks (logos, stats, case studies, process book, planner, reviews, final CTA) unchanged.
+
+- **Meta:** title `Billboard Advertising Dubai & UAE | From AED 12,000 a Month`; description `Billboard advertising in Dubai and the UAE from AED 12,000 a month. Unipoles, LED, rooftop and bridge billboards, permits included. Quote in 60 minutes.`
+- **Rows updated:** `how-billboard-advertising-in-dubai-works` (26), `your-billboard-advertising-agency-in-dubai` (28), `billboard-advertising-locations-in-dubai` (32; 9 areas), `billboard-sizes-and-prices-in-dubai` (35), `how-we-run-your-billboard-campaign` (38; step 3 names Mada Media), `billboard-advertising-dubai-faqs` (41; 18 questions, FAQPage follows the row).
+- **Rows to create:** `billboard-types-you-can-book` (29), `led-billboard-advertising-in-dubai` (30), `billboard-advertising-across-the-uae` (36), `how-to-compare-billboard-advertising-companies` (37). Match by `section_key`.
+- **Code and files (deploy BEFORE the rows):** `public/assets/css/service-v2.css` + `.min.css` (`.sv2-bbd-*`), `public/assets/min-manifest.json`, `app/Support/process-art.php` (step 3 drawing now says Mada Media), 12 images `public/assets/img/billboard-location-{jbr-bluewaters,dmcc-jlt,jumeirah-beach-road,e311-al-khail}-w{480,720,960}.webp`, `tests/Feature/Seo/BillboardsPageTest.php`. No SQL. Clear the cache after the rows.
+- **Blocker for production:** `/outdoor-advertising/billboards-advertising/abu-dhabi` (page not built yet) returns 404. The blog links, including `/types-of-billboards`, return 200 on production (checked 2026-12-29).
+- **Open:** Sharjah (brief from AED 20,000; city page 64,000) and Ajman (brief from 8,000; city page 28,000 to 54,000) disagree: SEO team to decide. The four new area photos are stand-ins.
 
 **Meta title:** Billboard Advertising Dubai: 2026 Rates, Locations & Formats
 **Meta description:** Billboard advertising in Dubai since 2021. Unipoles, digital, rooftop and bridge billboards on Sheikh Zayed Road and beyond. Quote in 60 minutes.
