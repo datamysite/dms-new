@@ -96,6 +96,13 @@ return [
         ['artwork', 'Artwork', ['Mada Media', 'Content rules']],
         ['proof', 'Report', ['Print', 'Install', 'Date stamp']],
     ],
+    'how-to-book-a-human-billboard-team' => [
+        ['form', 'Brief', ['Place', 'Dates', 'Hours'], 'Tell us'],
+        ['items', 'Options', ['Format', 'Promoters', 'Best hours'], 'Price'],
+        ['permit', 'Approvals', ['Artwork', 'Outfits', 'Mall approval'], 'Permit'],
+        ['calendar', 'The team', ['Agreed day', 'Supervisor']],
+        ['proof', 'Report', ['Photos', 'Route logs', 'Shift']],
+    ],
     'how-we-run-your-abu-dhabi-billboard' => [
         ['form', 'Brief', ['Area', 'Dates', 'Budget'], 'Planner'],
         ['calendar', 'Availability', ['Option', 'Booked']],

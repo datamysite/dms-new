@@ -35,7 +35,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 5 | [`/outdoor-advertising/billboards-advertising/wallscapes`](https://datamysite.com/outdoor-advertising/billboards-advertising/wallscapes) | 50 / `wallscapes` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 6 | [`/outdoor-advertising/bridge-banners`](https://datamysite.com/outdoor-advertising/bridge-banners) | 126 / `bridge-banners` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 7 | [`/outdoor-advertising/flyers-distribution`](https://datamysite.com/outdoor-advertising/flyers-distribution) | 17 / `flyers-distribution` | Done; 2026-12-23 brief + rework (section 47) | Done (blog image files + post 759 alt text still missing); 2026-11-30 blog excerpt done; 2026-12-23 rework done (DMCC post missing there) | **Live (2026-12-01)**; 2026-12-23 rework **live 2026-12-23**, see section 47 |
-| 8 | [`/outdoor-advertising/human-billboards`](https://datamysite.com/outdoor-advertising/human-billboards) | 18 / `human-billboards` | Done | Done (4 blog WebP files still missing) | **Live (2026-12-01)**; see "Release 1" for what is still pending |
+| 8 | [`/outdoor-advertising/human-billboards`](https://datamysite.com/outdoor-advertising/human-billboards) | 18 / `human-billboards` | **2026-12-29 SEO edit pack** | Not done | **Local only**; pack in section 8 (the earlier version is live) |
 | 9 | [`/outdoor-advertising/lamp-post`](https://datamysite.com/outdoor-advertising/lamp-post) | 52 / `lamp-post` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 10 | [`/outdoor-advertising/unipoles`](https://datamysite.com/outdoor-advertising/unipoles) | 51 / `unipoles` | Done | Done; 2026-11-30 prices done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 11 | [`/celebrity-marketing`](https://datamysite.com/celebrity-marketing) | 4 / `celebrity-marketing` | Done | Done (2026-11-30; UX changes 2026-12-01) | **Live (2026-12-01)**; see "Release 2" |
@@ -515,6 +515,14 @@ Already identical on production (leave as is): `styles`.
 - Open items: real GPS report screenshot and team photos; 6 case studies to be chosen; the live cost guide post quotes different per-flyer prices (AED 0.15-0.60 door to door, 0.25-0.80 hand to hand) from the page (0.24 door to door, no hand to hand price since 2026-11-30): confirm before release. The Best Areas banner looks AI-generated (sparkle mark).
 
 ## 8. Human Billboards: `/outdoor-advertising/human-billboards`
+
+### 2026-12-29: billboard SEO edit pack (LOCAL only; not on staging or production)
+
+Brief: `Billboard Advertising.docx` (Human billboards). Replaces the meta description, rows, FAQ count and notes below.
+
+- **Code and files (deploy BEFORE the rows):** `public/assets/css/service-v2.css` + `.min.css` + `min-manifest.json` (`.sv2-hbb-*`), `app/Support/process-art.php`, `public/assets/img/human-billboards/billboard-advertising-cost-guide-dubai*.webp`, `tests/Feature/Seo/HumanBillboardsPageTest.php`. No SQL.
+- **Rows (service 18, by `section_key`):** new `what-is-a-human-billboard`, `human-billboard-or-truck`, `what-to-put-on-a-human-billboard`, `human-billboard-campaigns`, `how-to-book-a-human-billboard-team`; changed `hero`, formats, spots, cost, permits, why, case studies (fixed: BNW Developments, JD Sports, Géant, Dubai Holding), guides (4th card), 16 FAQs, `human-billboard-schema` (description).
+- **Meta:** title and H1 unchanged; new description "Human billboard advertising in Dubai from AED 300 per promoter per day. ..."
 
 Service 18 (`human-billboards`). URL, canonical and `services.name` unchanged (no SQL beyond the shared `enquiries` columns). Newest production row edit on 2026-11-27: `2026-11-12T14:57:40+00:00`.
 

@@ -27,7 +27,8 @@ class HumanBillboardsPageTest extends TestCase
         $this->assertSame(1, $h1->length, 'exactly one H1');
         $this->assertSame('Human Billboard Advertising in Dubai', trim($h1->item(0)->textContent));
         $this->assertSame(0, $x->query('//main//h4|//main//h5')->length, 'no H4/H5 headings left');
-        foreach (['Brands we work with', 'Walking, Backpack LED and Standing Billboards', 'Where Human Billboards Work in Dubai', 'Human Billboard Cost in Dubai',
+        foreach (['Brands we work with', 'What Is a Human Billboard?', 'Human Billboard or Mobile Billboard Truck?', 'What to Put on a Human Billboard',
+                  'Human Billboard Campaigns We Have Run', 'How to Book a Human Billboard Team', 'Walking, Backpack LED and Standing Billboards', 'Where Human Billboards Work in Dubai', 'Human Billboard Cost in Dubai',
                   'Permits, Supervision and Proof', 'Why Book Human Billboards With DataMySite Marketing', 'Case Studies', 'What our customers say', 'Related Guides',
                   'Human Billboard FAQs', 'Put Your Brand Where People Walk'] as $h2) {
             $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="' . $h2 . '"]')->length, "H2: $h2");
@@ -42,8 +43,9 @@ class HumanBillboardsPageTest extends TestCase
     {
         $x = $this->xpath($this->html(self::PATH));
         $ids = array_map(fn ($n) => $n->getAttribute('id'), iterator_to_array($x->query('//main//div[@data-sv2-legacy]')));
-        $this->assertSame(['sv2-brands-we-work-with', 'sv2-human-billboard-formats', 'sv2-where-human-billboards-work', 'sv2-human-billboard-cost-in-dubai',
-            'sv2-human-billboard-permits-and-proof', 'sv2-why-dms-for-human-billboards', 'sv2-human-billboard-case-studies', 'sv2-what-our-clients-say',
+        $this->assertSame(['sv2-brands-we-work-with', 'sv2-what-is-a-human-billboard', 'sv2-human-billboard-formats', 'sv2-where-human-billboards-work', 'sv2-human-billboard-cost-in-dubai',
+            'sv2-human-billboard-or-truck', 'sv2-what-to-put-on-a-human-billboard', 'sv2-human-billboard-campaigns', 'sv2-human-billboard-permits-and-proof',
+            'sv2-why-dms-for-human-billboards', 'sv2-how-to-book-a-human-billboard-team', 'sv2-human-billboard-case-studies', 'sv2-what-our-clients-say',
             'sv2-human-billboard-guides', 'sv2-human-billboard-quote-cta'], $ids);
     }
 
@@ -54,8 +56,9 @@ class HumanBillboardsPageTest extends TestCase
         $this->assertSame(['Spot', 'When it works', 'Good for'], $this->cells($x, "$spots//thead//th"));
         $this->assertSame(['Mall entrances', 'Metro and bus exits', 'Events and exhibitions', 'JBR, Marina and Kite Beach walks', 'Outside a new shop'],
             $this->cells($x, "$spots//tbody//th"));
-        $this->assertSame(['AED 300 per promoter per day', 'Quoted per campaign', 'Quoted per campaign', '4 to 8 promoters for one day'],
-            $this->cells($x, '//section[contains(@class,"sv2-prices--hb-cost")]//tbody//td[2]'));
+        $this->assertSame(['AED 300 per promoter per day', 'Quoted per campaign', 'Quoted per campaign', '4 to 8 promoters for one day, from AED 1,200'],
+            $this->cells($x, '//section[contains(@class,"sv2-prices--hb-cost")]//tbody//td'));
+        $this->assertSame(['Question', 'Human billboard', 'Mobile billboard truck'], $this->cells($x, '//section[contains(@class,"sv2-hbb-truck")]//thead//th'));
     }
 
     public function test_format_mockups_are_our_own_lazy_webp_with_alt_text(): void
@@ -78,14 +81,14 @@ class HumanBillboardsPageTest extends TestCase
     }
 
     /* the two blog banners come from public/storage/blogs (not in Git): their WebP copies must be on every server */
-    public function test_three_related_guides_replace_the_latest_posts_block(): void
+    public function test_four_related_guides_replace_the_latest_posts_block(): void
     {
         $x = $this->xpath($this->html(self::PATH));
         $cards = '//section[@id="hv2-blogs"]//a[contains(@class,"hv2-blog")]';
-        $hrefs = array_map(fn ($n) => preg_replace('#^.*?(?=/(human-billboards-a|flyer-distribution-cost|experiential-marketing))#', '', $n->getAttribute('href')), iterator_to_array($x->query($cards)));
+        $hrefs = array_map(fn ($n) => preg_replace('#^.*?(?=/(human-billboards-a|flyer-distribution-cost|experiential-marketing|how-much-does))#', '', $n->getAttribute('href')), iterator_to_array($x->query($cards)));
         $this->assertSame(['/human-billboards-a-unique-advertising-strategy-in-dubai-uae', '/flyer-distribution-cost-in-dubai-2026-rates-and-response-guide',
-            '/experiential-marketing/mall-activations-dubai'], $hrefs);
-        $this->assertSame(['Human Billboards in Dubai', 'Flyer Distribution Cost in Dubai', 'Mall Activations in Dubai'], $this->cells($x, "$cards/h3"));
+            '/experiential-marketing/mall-activations-dubai', '/how-much-does-billboard-advertising-cost-in-dubai'], $hrefs);
+        $this->assertSame(['Human Billboards in Dubai', 'Flyer Distribution Cost in Dubai', 'Mall Activations in Dubai', 'Billboard Advertising Cost in Dubai'], $this->cells($x, "$cards/h3"));
         foreach ($x->query("$cards//img") as $img) {
             $alt = trim($img->getAttribute('alt'));
             $this->assertStringContainsString(' ', $alt);
@@ -98,13 +101,13 @@ class HumanBillboardsPageTest extends TestCase
     public function test_old_copy_and_brief_notes_are_gone(): void
     {
         $main = $this->xpath($this->html(self::PATH))->query('//main')->item(0)->textContent;
-        foreach (['Maximise Brand Impact', 'What is Human Billboard Advertising', 'Our Human Billboard Advertising Process', 'Why Choose DataMySite',
+        foreach (['Maximise Brand Impact', 'Our Human Billboard Advertising Process', 'Why Choose DataMySite',
                   'Lamp Post Advertising Cost', 'Cinema Advertising', 'Unipole Advertising Cost', '[Keep', '[Button', '[Show', '[Accordion', '[Link', '[DMS', '[Four'] as $old) {
             $this->assertStringNotContainsStringIgnoringCase($old, $main, "old text: $old");
         }
     }
 
-    public function test_structured_data_and_six_faqs(): void
+    public function test_structured_data_and_sixteen_faqs(): void
     {
         $html = $this->html(self::PATH);
         $types = array_count_values($this->jsonLdTypes($html));
@@ -115,9 +118,9 @@ class HumanBillboardsPageTest extends TestCase
         $ld = collect($this->jsonLd($html));
         $this->assertSame(['@type' => 'Country', 'name' => 'United Arab Emirates'], $ld->firstWhere('@type', 'Service')['areaServed']);
         $faq = $ld->firstWhere('@type', 'FAQPage');
-        $this->assertCount(6, $faq['mainEntity'], 'the 6 FAQs of the brief');
+        $this->assertCount(16, $faq['mainEntity'], 'the 16 FAQs of the brief');
         $this->assertSame('How much does a human billboard cost in Dubai?', $faq['mainEntity'][0]['name']);
-        $this->assertSame('Do you run human billboards outside Dubai?', $faq['mainEntity'][5]['name']);
+        $this->assertSame('Do you run human billboards outside Dubai?', $faq['mainEntity'][11]['name']);
         $this->assertSame(['Home', 'Outdoor Advertising', 'Human Billboards'], array_column($ld->firstWhere('@type', 'BreadcrumbList')['itemListElement'], 'name'));
     }
 
@@ -126,9 +129,9 @@ class HumanBillboardsPageTest extends TestCase
         $html = $this->html(self::PATH);
         $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com' . self::PATH . '"', $html);
         $this->assertStringContainsString('<title>Human Billboard Advertising Dubai | Walking LED Billboards</title>', $html);
-        $this->assertStringContainsString('Human billboard advertising in Dubai and across the UAE: walking and backpack LED billboards, sign spinners and mascots, with approx. cost per promoter day.', $html);
+        $this->assertStringContainsString('Human billboard advertising in Dubai from AED 300 per promoter per day. Walking boards, LED backpacks, sign spinners and mascots, with permits included.', $html);
         $x = $this->xpath($html);
-        foreach (['flyer distribution' => '/outdoor-advertising/flyers-distribution', 'View all case studies' => '/client-case-studies'] as $text => $path) {
+        foreach (['truck advertising in Dubai' => '/transit-media/truck-advertising', 'mall activation' => '/experiential-marketing/mall-activations-dubai', 'View all case studies' => '/client-case-studies'] as $text => $path) {
             $a = $x->query('//main//a[normalize-space(.)="' . $text . '"]');
             $this->assertSame(1, $a->length, "link: $text");
             $this->assertStringEndsWith($path, $a->item(0)->getAttribute('href'), "target: $text");
@@ -140,7 +143,8 @@ class HumanBillboardsPageTest extends TestCase
         $this->assertSame(1, $x->query('//main//button[@data-sv2-open="sv2-quote-modal" and normalize-space(.)="Plan My Campaign"]')->length, 'final CTA button opens the quote form');
         $this->assertSame(1, $x->query('//*[@id="sv2-quote-modal"]')->length);
         $this->assertSame(1, $x->query('//input[@name="service" and @value="Human Billboards" and ancestor::form[@data-sv2-lead]]')->length, 'the form names this page, not the parent service');
-        $this->assertGreaterThanOrEqual(4, $x->query('//section[@id="hv2-cases"]//a[contains(@class,"hv2-case")]')->length, 'at least four case studies (see CaseStudiesTest)');
+        $this->assertSame(['BNW Developments', 'JD Sports', 'Géant', 'Dubai Holding'], $this->cells($x, '//section[@id="hv2-cases"]//a[contains(@class,"hv2-case")]/h3/span[1]'), 'the brief\'s four');
+        $this->assertSame(2, $x->query('//main//a[normalize-space(.)="flyer distribution"]')->length, 'flyer links: why list and closing band');
     }
 
     public function test_fast_page_uses_only_subset_icons(): void
