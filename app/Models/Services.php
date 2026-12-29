@@ -39,6 +39,11 @@ class Services extends Model
             return 'flyers-abu-dhabi';
         }
 
+        /* Abu Dhabi billboard page: own key too */
+        if ($this->slug === 'abu-dhabi' && optional($this->parent)->slug === 'billboards-advertising') {
+            return 'billboards-abu-dhabi';
+        }
+
         /* Sharjah flyer page: same slug as the other Sharjah pages, own key in config/v2.php lists */
         if ($this->slug === 'sharjah' && optional($this->parent)->slug === 'flyers-distribution') {
             return 'flyers-sharjah';

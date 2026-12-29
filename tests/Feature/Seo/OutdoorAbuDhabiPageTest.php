@@ -47,7 +47,7 @@ class OutdoorAbuDhabiPageTest extends TestCase
         $this->assertSame(1, $xpath->query('//main//table')->length, 'one table per page');
         $this->assertSame(1, $xpath->query('//*[@id="sv2-quote-modal"]')->length, 'one quote modal');
         $this->assertSame(0, $xpath->query('//*[contains(@class,"sv2-hero-body")]//button')->length, 'no hero buttons');
-        foreach (['/outdoor-advertising/billboards-advertising', '/outdoor-advertising/unipoles', '/outdoor-advertising/bridge-banners', '/outdoor-advertising/lamp-post',
+        foreach (['/outdoor-advertising/billboards-advertising/abu-dhabi', '/outdoor-advertising/unipoles', '/outdoor-advertising/bridge-banners', '/outdoor-advertising/lamp-post',
             '/outdoor-advertising/billboards-advertising/hoarding', '/outdoor-advertising/billboards-advertising/building-wraps',
             '/outdoor-advertising/billboards-advertising/wallscapes', '/outdoor-advertising/flyers-distribution', '/outdoor-advertising/human-billboards', '/outdoor-advertising'] as $href) {
             $this->assertGreaterThan(0, $xpath->query('//main//a[substring(@href, string-length(@href) - ' . (strlen($href) - 1) . ') = "' . $href . '"]')->length, "link to $href");

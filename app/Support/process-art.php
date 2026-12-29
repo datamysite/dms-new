@@ -96,6 +96,12 @@ return [
         ['artwork', 'Artwork', ['Mada Media', 'Content rules']],
         ['proof', 'Report', ['Print', 'Install', 'Date stamp']],
     ],
+    'how-we-run-your-abu-dhabi-billboard' => [
+        ['form', 'Brief', ['Area', 'Dates', 'Budget'], 'Planner'],
+        ['calendar', 'Availability', ['Option', 'Booked']],
+        ['artwork', 'Artwork', ['Permit', 'Exact size']],
+        ['proof', 'Report', ['Dated photos', 'First day', 'Report']],
+    ],
     'how-we-run-your-building-wrap-campaign' => [
         ['list', 'Shortlist', ['Facades', 'Scaffolding', 'Buildings'], 'Photos, sizes and costs'],
         ['survey', 'Survey', ['Windows', 'Edges', 'Fixing points']],

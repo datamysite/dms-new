@@ -446,6 +446,18 @@ class ServiceController extends Controller
         return view('web.services-new.master-service')->with($data);
     }
 
+    /* /outdoor-advertising/billboards-advertising/abu-dhabi: services row slug "abu-dhabi" under Billboard Advertising (look it up by parent: other pages share the slug) */
+    public function outdoorAdvertisingBillboardsAbuDhabi(){
+        $data['nav'] = 'services';
+        $data['mainservice'] = Services::where('slug', 'outdoor-advertising')->first();
+        $data['service'] = Services::where('slug', 'billboards-advertising')->first();
+        $data['subservice'] = $data['service'] ? Services::where('parent_id', $data['service']->id)->where('slug', 'abu-dhabi')->first() : null;
+        abort_if(!$data['mainservice'] || !$data['service'] || !$data['subservice'], 404);
+        $data['blogs'] = collect();
+
+        return view('web.services-new.master-service')->with($data);
+    }
+
     /* /outdoor-advertising/flyers-distribution/abu-dhabi: services row slug "abu-dhabi" under Flyers Distribution (look it up by parent: the SEO page has the same slug) */
     public function outdoorAdvertisingFlyersAbuDhabi(){
         $data['nav'] = 'services';

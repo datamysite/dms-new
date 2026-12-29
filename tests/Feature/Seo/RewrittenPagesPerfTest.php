@@ -18,6 +18,7 @@ class RewrittenPagesPerfTest extends TestCase
         'forbes' => '/public-relations-pr-coverage/forbes',
         'outdoor-advertising' => '/outdoor-advertising',
         'billboards-advertising' => '/outdoor-advertising/billboards-advertising',
+        'billboards-abu-dhabi' => '/outdoor-advertising/billboards-advertising/abu-dhabi',
         'building-wraps' => '/outdoor-advertising/billboards-advertising/building-wraps',
         'hoarding' => '/outdoor-advertising/billboards-advertising/hoarding',
         'wallscapes' => '/outdoor-advertising/billboards-advertising/wallscapes',

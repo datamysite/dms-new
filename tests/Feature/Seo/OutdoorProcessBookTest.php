@@ -16,7 +16,7 @@ class OutdoorProcessBookTest extends TestCase
     /** every page with a process section; their drawings are in app/Support/process-art.php */
     private const PAGES = [
         'outdoor-advertising', 'outdoor-advertising/billboards-advertising', 'outdoor-advertising/billboards-advertising/building-wraps',
-        'outdoor-advertising/billboards-advertising/hoarding', 'outdoor-advertising/billboards-advertising/wallscapes',
+        'outdoor-advertising/billboards-advertising/hoarding', 'outdoor-advertising/billboards-advertising/wallscapes', 'outdoor-advertising/billboards-advertising/abu-dhabi',
         'outdoor-advertising/bridge-banners', 'outdoor-advertising/flyers-distribution', 'outdoor-advertising/lamp-post', 'outdoor-advertising/unipoles',
         'transit-media', 'transit-media/airline-advertising', 'transit-media/airport-advertising', 'transit-media/airport-advertising/dubai-airport',
         'transit-media/airport-advertising/sharjah-airport', 'transit-media/airport-advertising/indian-airport',
@@ -39,7 +39,8 @@ class OutdoorProcessBookTest extends TestCase
             $this->assertGreaterThanOrEqual(4, $spreads->length, "$path: no book");
             $slug = basename($path);
             $row = \App\Models\ServiceSection::where('is_active', 1)->where('content', 'like', '%hv2-steps%')
-                ->whereIn('service_id', \Illuminate\Support\Facades\DB::table('services')->where('slug', $slug)->pluck('id'))->first();
+                ->whereIn('service_id', \Illuminate\Support\Facades\DB::table('services as s')->leftJoin('services as p', 'p.id', '=', 's.parent_id')->where('s.slug', $slug)
+                    ->when(str_contains($path, '/'), fn ($q) => $q->where('p.slug', basename(dirname($path))))->pluck('s.id'))->first();
             $this->assertNotNull($row, "$path: stored row keeps its step cards");
             $stored = html_entity_decode(strip_tags($row->content), ENT_QUOTES | ENT_HTML5);
 

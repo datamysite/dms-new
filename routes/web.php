@@ -98,6 +98,7 @@ Route::namespace('App\Http\Controllers\web')->group(function(){
                 Route::get('/hoarding', 'ServiceController@outdoorAdvertisingAillboardsAdvertisingHoarding');
                 Route::get('/wallscapes', 'ServiceController@outdoorAdvertisingAillboardsAdvertisingWallscapes');
                 Route::get('/bridge-panels', 'ServiceController@outdoorAdvertisingAillboardsAdvertisingBridgePanels');
+                Route::get('/abu-dhabi', 'ServiceController@outdoorAdvertisingBillboardsAbuDhabi');
                 
 
             });

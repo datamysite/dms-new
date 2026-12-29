@@ -28,7 +28,8 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | # | Page | Service id / slug | Local | Staging | Production |
 |---|---|---|---|---|---|
 | 1 | [`/outdoor-advertising`](https://datamysite.com/outdoor-advertising) | 1 / `outdoor-advertising` | Done | Done; 2026-11-30 prices done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
-| 2 | [`/outdoor-advertising/billboards-advertising`](https://datamysite.com/outdoor-advertising/billboards-advertising) | 16 / `billboards-advertising` | **2026-12-29 SEO edit pack + new layouts (local only)** | Old version; edit pack **not** there | **Live (2026-12-01)** old version; edit pack pending, see section 2 |
+| 2 | [`/outdoor-advertising/billboards-advertising`](https://datamysite.com/outdoor-advertising/billboards-advertising) | 16 / `billboards-advertising` | **2026-12-29 SEO edit pack + new layouts** | Done 2026-12-29 | **Live 2026-12-29**; open items in section 2 |
+| 2b | `/outdoor-advertising/billboards-advertising/abu-dhabi` (new) | new row / `abu-dhabi` under 16 | **2026-12-29 new page** | Not done | **Local only**; section "2b" |
 | 3 | [`/outdoor-advertising/billboards-advertising/building-wraps`](https://datamysite.com/outdoor-advertising/billboards-advertising/building-wraps) | 48 / `building-wraps` | Done | Done; 2026-11-30 counter done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 4 | [`/outdoor-advertising/billboards-advertising/hoarding`](https://datamysite.com/outdoor-advertising/billboards-advertising/hoarding) | 49 / `hoarding` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 5 | [`/outdoor-advertising/billboards-advertising/wallscapes`](https://datamysite.com/outdoor-advertising/billboards-advertising/wallscapes) | 50 / `wallscapes` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
@@ -133,7 +134,7 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 **Still pending on production (state on 2026-12-01)**
 - [x] Hub schema cost answer: the old figures are gone from live (checked 2026-12-14). Earlier note (2026-12-01): live and staging now publish a 10-question FAQPage, replacing the 5 old questions. 9 match the page; **the cost answer does not.** Schema: AED 15,000-150,000, lamp post route 30,000, highway unipole 100,000. Page: lamp post route 10,000, secondary unipole 12,000, premium Sheikh Zayed Road unipole 80,000. No database row holds this schema (probably admin snippet #12; not readable through the API). Its OfferCatalog text was not reviewed.
 - [x] Snippet #63: done (live shows one FAQPage with 10 questions, checked 2026-12-14).
-- [ ] Snippet #24: rename the service to "Billboard Advertising Dubai" (still "Billboard Advertising Company in Dubai").
+- [x] Snippet #24: renamed to "Billboard Advertising Dubai" (2026-12-29).
 - [ ] Snippet #25: delete (Flyers has two Service blocks).
 - [x] `services.name` of id 16 is "Billboard Advertising" on production (checked 2026-12-14).
 - [ ] Copy the 11 blog WebP files listed in sections 7 and 8 to `public/storage/blogs/` (all 404; cards use the originals).
@@ -169,7 +170,7 @@ State read from the three environments' APIs on 2026-11-27: the active rows and 
 **Still open (state on 2026-12-04)**
 - [ ] Run the production brand SQL; then `/clear-cache`.
 - [ ] Staging brand SQL (`brand-rename-staging.sql.gz`).
-- [ ] Snippet #25: delete (Flyers still has two Service blocks). Snippet #24: still "Billboard Advertising Company in Dubai". Run the brand SQL first: it also updates `snippet_code`.
+- [ ] Snippet #25: delete (Flyers still has two Service blocks). Snippet #24: done 2026-12-29. Run the brand SQL first: it also updates `snippet_code`.
 - [ ] Hub schema: two Service blocks (the old cost figures are gone, checked 2026-12-14).
 - [x] `services.name` of id 16 is "Billboard Advertising" on production (checked 2026-12-14).
 - [ ] Blog WebP files of sections 7, 8 and 12 (sampled: still 404).
@@ -205,7 +206,7 @@ mpp\htdocs\datamysite-release-backup\2026-12-04-prod-pr-ux\` (that PC only). Pag
 ## Status check (2026-12-14, evening; staging and live pages read, `main` = `staging` = `57843f9`)
 
 - **Since this check:** `main` = `860e4ee` deployed. CGI and the three WhatsApp pages are **live (2026-12-14)**; see "Rollout 2026-12-14 (evening)" below.
-- **Live admin panel:** old Service/FAQ snippets on OTT, DOOH and Elevator; snippet #24 (Billboards name); snippet #25 (two Service blocks on Flyers); two Service blocks on the outdoor hub.
+- **Live admin panel:** old Service/FAQ snippets on OTT, DOOH and Elevator; snippet #25 (two Service blocks on Flyers); two Service blocks on the outdoor hub.
 - **Old WhatsApp post** (blog 594): unpublished and 301 to `/whatsapp-marketing` (redirect 127), sitemap rebuilt, 2026-12-14. Snippet #45 (its FAQ) can be removed in the admin panel.
 - **Blog WebP files:** 6 sampled on live, all 404.
 - **Done since earlier notes:** snippet #63, `services.name` of id 16, outdoor hub cost figures, Influencer single Service block, OTT brands heading, Elevator content live.
@@ -279,16 +280,19 @@ Already identical on production (leave as is): `styles`, `scripts`.
 
 Service 16 (`billboards-advertising`). URL and canonical unchanged. Newest production row edit on 2026-11-27: `2026-11-13T10:37:39+00:00`.
 
-### 2026-12-29: billboard SEO edit pack (local only; NOT on staging or production)
+### 2026-12-29: billboard SEO edit pack (LIVE on local, staging and production, 2026-12-29)
 
-Brief: `Billboard Advertising.docx` (service page tab). Owner asked for new layouts for all the page's own sections; shared blocks (logos, stats, case studies, process book, planner, reviews, final CTA) unchanged.
+Brief: `Billboard Advertising.docx` (service page tab). Owner asked for new layouts for all the page's own sections; shared blocks (logos, stats, case studies, process book, planner, reviews, final CTA) unchanged. It replaces the 2026-11 meta, rows and notes listed further down in this section.
 
 - **Meta:** title `Billboard Advertising Dubai & UAE | From AED 12,000 a Month`; description `Billboard advertising in Dubai and the UAE from AED 12,000 a month. Unipoles, LED, rooftop and bridge billboards, permits included. Quote in 60 minutes.`
 - **Rows updated:** `how-billboard-advertising-in-dubai-works` (26), `your-billboard-advertising-agency-in-dubai` (28), `billboard-advertising-locations-in-dubai` (32; 9 areas), `billboard-sizes-and-prices-in-dubai` (35), `how-we-run-your-billboard-campaign` (38; step 3 names Mada Media), `billboard-advertising-dubai-faqs` (41; 18 questions, FAQPage follows the row).
-- **Rows to create:** `billboard-types-you-can-book` (29), `led-billboard-advertising-in-dubai` (30), `billboard-advertising-across-the-uae` (36), `how-to-compare-billboard-advertising-companies` (37). Match by `section_key`.
-- **Code and files (deploy BEFORE the rows):** `public/assets/css/service-v2.css` + `.min.css` (`.sv2-bbd-*`), `public/assets/min-manifest.json`, `app/Support/process-art.php` (step 3 drawing now says Mada Media), 12 images `public/assets/img/billboard-location-{jbr-bluewaters,dmcc-jlt,jumeirah-beach-road,e311-al-khail}-w{480,720,960}.webp`, `tests/Feature/Seo/BillboardsPageTest.php`. No SQL. Clear the cache after the rows.
-- **Blocker for production:** `/outdoor-advertising/billboards-advertising/abu-dhabi` (page not built yet) returns 404. The blog links, including `/types-of-billboards`, return 200 on production (checked 2026-12-29).
-- **Open:** Sharjah (brief from AED 20,000; city page 64,000) and Ajman (brief from 8,000; city page 28,000 to 54,000) disagree: SEO team to decide. The four new area photos are stand-ins.
+- **Rows created:** `billboard-types-you-can-book` (29), `led-billboard-advertising-in-dubai` (30), `billboard-advertising-across-the-uae` (36), `how-to-compare-billboard-advertising-companies` (37). Match by `section_key`.
+- **Code and files (on `main`, `ea4d38d`):** `public/assets/css/service-v2.css` + `.min.css` (`.sv2-bbd-*`), `public/assets/min-manifest.json`, `app/Support/process-art.php` (step 3 drawing now says Mada Media), 12 images `public/assets/img/billboard-location-{jbr-bluewaters,dmcc-jlt,jumeirah-beach-road,e311-al-khail}-w{480,720,960}.webp`, `tests/Feature/Seo/BillboardsPageTest.php`. No SQL.
+- **Done:** 10 rows and meta written by `section_key` to staging and production (both matched the originals first); staging cache cleared, production purged. Production checked: one H1, one FAQPage with 18 questions matching the visible FAQ, images load, 9 map markers, no sideways scroll at 390 / 1440 px.
+- **Open:** `/outdoor-advertising/billboards-advertising/abu-dhabi` returns 404 and the live page links to it (owner builds the page later). Blog links, including `/types-of-billboards`, return 200.
+- **Done (admin panel, 2026-12-29):** production snippet #24 now names the service "Billboard Advertising Dubai" (provider "DataMySite Marketing", description and URL added); checked live.
+- **Optional:** staging still prints the old "Bilboard FAQ Schema" snippet (10 questions, noindex site; delete when convenient).
+- **Open (SEO team):** Sharjah (brief from AED 20,000; city page 64,000) and Ajman (brief from 8,000; city page 28,000 to 54,000) disagree. The four new area photos are stand-ins.
 
 **Meta title:** Billboard Advertising Dubai: 2026 Rates, Locations & Formats
 **Meta description:** Billboard advertising in Dubai since 2021. Unipoles, digital, rooftop and bridge billboards on Sheikh Zayed Road and beyond. Quote in 60 minutes.
@@ -320,6 +324,22 @@ Already identical on production (leave as is): `styles`.
 - **Snippet #63** (Body, old 4-question FAQPage): **delete.** Live currently prints two FAQPage blocks (8 and 4 questions).
 - **Snippet #24** (Head, Service + LocalBusiness): keep, rename the service in it to "Billboard Advertising Dubai".
 - Local also has an inactive spare row `service-schema`: do not create it.
+
+## 2b. Billboard Advertising Abu Dhabi (new page): `/outdoor-advertising/billboards-advertising/abu-dhabi`
+
+**2026-12-29: built on LOCAL only.** Brief: `Billboard Advertising.docx` (Abu Dhabi landing page). The live Dubai billboard page already links to this URL, so it is 404 there until this goes out.
+
+Order for staging, then production:
+
+1. **Code and files:** `routes/web.php`, `ServiceController@outdoorAdvertisingBillboardsAbuDhabi`, `app/Models/Services.php` (page key `billboards-abu-dhabi`), `config/v2.php` (`fast_pages`, `quiet_marquee`), `app/Support/process-art.php`, `public/assets/css/service-v2.css` + `.min.css` + `min-manifest.json` (`.sv2-bad-*`), tests.
+2. **SQL (owner runs; safe to run twice):** `database/sql/billboards_abu_dhabi_service.sql`, then clear the cache.
+3. **Rows and meta:** 16 `service_sections` rows of the new service and its title, description and H1, copied from local. Use the numeric service id (slug `abu-dhabi` is shared). Breadcrumb and Service schema come from the template; FAQPage from the 15-question FAQ row.
+4. **Outdoor Abu Dhabi page rows** (`/outdoor-advertising/abu-dhabi`): `hero`, `ad-prices`, `ad-faqs` (billboard unipole now "from AED 25,000") and `ad-formats` (billboards card links to the new page).
+5. Purge the cache, rebuild the sitemap, check the page. Owner: request indexing in Search Console.
+
+Open items: stand-in photos (real Abu Dhabi photos to replace them); the "approx. averages" table on the outdoor Abu Dhabi page now has one "from" row. No menu change (same as the other billboard sub-pages).
+
+**Design pass (same day, both billboard pages, CSS only):** liquid-glass panel, card load-in, floating, shorter sections. Block "Billboard pages ... glass, float and load-in" at the end of `service-v2.css`. The Dubai page on staging and production gets it with the next code push (no row changes).
 
 ## 3. Building Wraps: `/outdoor-advertising/billboards-advertising/building-wraps`
 
