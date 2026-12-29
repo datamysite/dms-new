@@ -1783,3 +1783,23 @@ Parent page `/transit-media/metro-ads` (service 55), row `comprehensive-metro-ad
 **Before staging / production:** the case studies Nike, Oscar Luxury Auto, Lenskart UAE, AYS DEVELOPERS must exist there; the programmatic post (slug `programmatic-dooh-advertising-dubai`) must be published or its card is missing; look for an admin snippet on this URL that would duplicate the Service / FAQPage schema.
 
 **Open (owner):** the metro ads hero still says AED 20,000 for in-station digital screens and the metro cost post says AED 8,000 to 25,000 per screen, this page says approx. 5,000; the cost post says 670,000+ daily riders, this page 600,000+.
+
+## 49. DOOH SEO edit pack: 8 posts, 2 service pages, price alignment, 9 redirects (2026-12-29)
+
+Source: `DOOH Advertising.docx` (owner). Found already on **production** before this task (pasted by hand): the 7 rewritten posts, the programmatic post and both service pages, matching the document word for word.
+
+**Price wording (owner, 2026-12-29):** pages this pack changes say "from AED ..." with no "approx.", including DOOH in Metro. Other pages keep "approx.".
+
+**Staging / local:** posts and meta synced down from live (10 posts, incl. the Sheikh Zayed Road guide and digital vs static, so their text matches), then the changes below.
+
+**Changes (all environments):**
+- Ad design post: 3 inline base64 photos (about 860 KB of page) replaced by `public/assets/img/dooh/case-*.webp` (code, deploy first).
+- "DMS" written out in the What is DOOH, Sheikh Zayed Road and digital vs static posts.
+- Old prices: price list post (DOOH 800 per screen + link, mall 3,000, metro 5,000), Metro cost post (platform screens from 5,000), Sheikh Zayed Road guide (digital from 80,000), billboards page rows `billboard-sizes-and-prices-in-dubai` + FAQ (from 25,000 / 80,000 on SZR), metro ads hero + meta (5,000).
+- DOOH in Metro: "approx." removed from rows `hero`, `dm-cost`, `faq`, `dm-service-schema` and meta.
+- 9 redirects (8 to the DOOH page, the "what is" guide to the DOOH meaning post); the 9 posts set to draft.
+- Locations post: tags "DOOH advertising dubai" and "DOOH Ads dubai" removed (local DB; **staging and production: admin panel**, the API cannot edit tags).
+
+**Backups of every changed row, post and meta:** `storage/app/private/dooh-backup/` on the local PC (`local-`, `staging-`, `live-` files).
+
+**Left to the owner:** admin snippet "Rating Schema - DOOH Advertising" (10,000) then activate `service-schema`; link Oscar Luxury Auto case study to the DOOH page; Search Console indexing; section 8 of the document.

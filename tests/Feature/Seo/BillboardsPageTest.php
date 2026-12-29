@@ -39,9 +39,9 @@ class BillboardsPageTest extends TestCase
         $x = $this->xpath($html);
         $cells = fn (int $col) => array_map(fn ($n) => trim($n->textContent), iterator_to_array($x->query('//table[contains(@class,"sv2-price-table")]//tbody//td[' . $col . ']')));
         $this->assertSame(['Unipole, secondary roads', 'Unipole, premium Sheikh Zayed Road', 'Digital billboard', 'Construction hoarding, Dubai Marina', 'Bridge or street hoarding, Dubai Marina', 'Rooftop billboard'], $cells(1));
-        $this->assertSame(['12,000', '80,000', '70,000', '100 per sq. metre', '80,000', 'Quoted per site'], $cells(3));
+        $this->assertSame(['12,000', '80,000', 'From 25,000 (from 80,000 on Sheikh Zayed Road)', '100 per sq. metre', '80,000', 'Quoted per site'], $cells(3));
         $this->assertSame('Unipole, secondary roads', trim($x->query('//table[contains(@class,"sv2-price-table")]//a[contains(@href,"/outdoor-advertising/unipoles")]')->item(0)->textContent));
-        $answer = 'On average, a secondary road unipole costs approx. AED 12,000 a month, a premium Sheikh Zayed Road unipole approx. AED 80,000 and a digital billboard approx. AED 70,000. Production, installation and permits are added on top.';
+        $answer = 'On average, a secondary road unipole costs approx. AED 12,000 a month, a premium Sheikh Zayed Road unipole approx. AED 80,000 and digital billboards start from AED 25,000, or from AED 80,000 on Sheikh Zayed Road. Production, installation and permits are added on top.';
         $this->assertSame($answer, collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage')['mainEntity'][0]['acceptedAnswer']['text']);
     }
 

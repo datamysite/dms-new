@@ -12,7 +12,7 @@ class DoohInMetroPageTest extends TestCase
 
     private const PATH = '/transit-media/metro-ads/dooh-in-metro';
 
-    private const DESCRIPTION = 'DOOH in metro advertising in Dubai from approx. AED 5,000 a month. Run video ads on platform and concourse screens on the Red and Green Lines.';
+    private const DESCRIPTION = 'DOOH in metro advertising in Dubai from AED 5,000 a month. Run video ads on platform and concourse screens on the Red and Green Lines.';
 
     public function test_the_brief_renders_with_one_h1_ordered_headings_and_one_table(): void
     {
@@ -46,8 +46,7 @@ class DoohInMetroPageTest extends TestCase
             $this->assertStringNotContainsString($gone, $text($x->query('//main')->item(0)));
         }
         $this->assertStringNotContainsString('DMS', $text($x->query('//main')->item(0)));
-        preg_match_all('/(?<!approx\. )AED [\d,]+ (?:a|per)\b/', $text($x->query('//main')->item(0)), $bare);
-        $this->assertSame([], $bare[0], 'every price says approx.');
+        $this->assertStringNotContainsString('approx. AED', $text($x->query('//main')->item(0)), 'the DOOH edit pack writes prices as "from AED"');
     }
 
     public function test_the_links_and_the_schema(): void
