@@ -1803,3 +1803,7 @@ Source: `DOOH Advertising.docx` (owner). Found already on **production** before 
 **Backups of every changed row, post and meta:** `storage/app/private/dooh-backup/` on the local PC (`local-`, `staging-`, `live-` files).
 
 **Left to the owner:** admin snippet "Rating Schema - DOOH Advertising" (10,000) then activate `service-schema`; link Oscar Luxury Auto case study to the DOOH page; Search Console indexing; section 8 of the document.
+
+**Status 2026-12-29:** local and staging DONE (code `0b9bf2a` pushed to `staging`; 16 pages and 9 redirects checked). **Production PENDING the owner:** (1) merge the images to `main`; (2) ad design post inline photos to files; (3) "DMS" in the What is DOOH, Sheikh Zayed Road and digital vs static posts; (4) price rows/posts/meta above; (5) DOOH in Metro "approx." removal; (6) 7 redirects (ids 211, 212 already exist) and set the 9 posts to draft; (7) locations post tags in admin; (8) purge, IndexNow. The other rewrites and the two service pages are already live.
+
+**Not in the pack, still quoting old figures:** digital vs static post table (digital average AED 70,000); price list post elevator screens "from AED 5,000 for a building cluster".
