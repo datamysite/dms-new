@@ -6,8 +6,8 @@ use Tests\Support\CrawlsPages;
 use Tests\TestCase;
 
 /**
- * /outdoor-advertising/billboards-advertising (service 16): SEO rebuild in the hub design (DB rows 1357-1369 + hero row 13).
- * Pins the brief's technical checklist so a later section edit cannot silently undo it.
+ * /outdoor-advertising/billboards-advertising (service 16): SEO rebuild in the hub design (DB rows), then the SEO edit pack of 29 December 2026
+ * (prices written "from AED" as the brief does). Pins the brief's checklist so a later section edit cannot silently undo it.
  */
 class BillboardsPageTest extends TestCase
 {
@@ -24,25 +24,46 @@ class BillboardsPageTest extends TestCase
         $this->assertSame('Billboard Advertising Dubai', trim($h1->item(0)->textContent));
         $this->assertSame(0, $x->query('//main//h4')->length, 'no H4 section headings left (the old page used H4)');
         foreach (['How Billboard Advertising in Dubai Works', 'Your Billboard Advertising Agency in Dubai', 'Billboard Advertising Locations in Dubai',
-                  'Billboard Sizes and Prices in Dubai', 'Speak With Our Planning Team', 'Billboard Advertising Dubai FAQs'] as $h2) {
+                  'Billboard Sizes and Prices in Dubai', 'Speak With Our Planning Team', 'Billboard Advertising Dubai FAQs',
+                  'Types of Billboards You Can Book', 'LED Billboard Advertising in Dubai', 'Billboard Advertising Across the UAE', 'How to Compare Billboard Advertising Companies'] as $h2) {
             $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="' . $h2 . '"]')->length, "H2: $h2");
         }
     }
 
-    public function test_old_copy_and_prices_are_gone(): void
+    public function test_prices_follow_the_edit_pack(): void
     {
         $html = $this->html(self::PATH);
-        foreach (['30,000', '55,000', 'since 2010', 'Transform Your Brand Presence', '2 Million Eyes', 'Billboard Advertising Company in Dubai'] as $old) {
+        foreach (['100 per sq. metre', 'Average monthly cost', 'since 2010', 'Dubai Municipality and RTA paperwork', 'Billboard Advertising Company in Dubai'] as $old) {
             $this->assertStringNotContainsString($old, $html, "old text: $old");
         }
-        // prices match the hub and unipoles tables (no separate "main highways" row: those roads count as secondary)
         $x = $this->xpath($html);
-        $cells = fn (int $col) => array_map(fn ($n) => trim($n->textContent), iterator_to_array($x->query('//table[contains(@class,"sv2-price-table")]//tbody//td[' . $col . ']')));
-        $this->assertSame(['Unipole, secondary roads', 'Unipole, premium Sheikh Zayed Road', 'Digital billboard', 'Construction hoarding, Dubai Marina', 'Bridge or street hoarding, Dubai Marina', 'Rooftop billboard'], $cells(1));
-        $this->assertSame(['12,000', '80,000', 'From 25,000 (from 80,000 on Sheikh Zayed Road)', '100 per sq. metre', '80,000', 'Quoted per site'], $cells(3));
-        $this->assertSame('Unipole, secondary roads', trim($x->query('//table[contains(@class,"sv2-price-table")]//a[contains(@href,"/outdoor-advertising/unipoles")]')->item(0)->textContent));
-        $answer = 'On average, a secondary road unipole costs approx. AED 12,000 a month, a premium Sheikh Zayed Road unipole approx. AED 80,000 and digital billboards start from AED 25,000, or from AED 80,000 on Sheikh Zayed Road. Production, installation and permits are added on top.';
-        $this->assertSame($answer, collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage')['mainEntity'][0]['acceptedAnswer']['text']);
+        $cells = fn (int $col) => array_map(fn ($n) => trim($n->textContent), iterator_to_array($x->query('//section[contains(@class,"sv2-prices") and not(contains(@class,"sv2-bbd-led"))]//tbody//td[' . $col . ']')));
+        $this->assertSame(['Unipole, secondary road', 'Construction hoarding', 'Roadside LED billboard', 'Bridge banner, one side', 'Wallscape',
+            'Unipole, Sheikh Zayed Road service road', 'Unipole, prime Sheikh Zayed Road', 'Rooftop billboard'], $cells(1));
+        $this->assertSame(['12,000', '20,000', '25,000', '40,000', '40,000', '45,000', '80,000', 'Quoted per site'], $cells(3));
+        $led = array_map(fn ($n) => trim($n->textContent), iterator_to_array($x->query('//section[contains(@class,"sv2-bbd-led")]//tbody//td[2]')));
+        $this->assertSame(['From AED 25,000 a month', 'From AED 30,000 a month', 'From AED 80,000 a month'], $led);
+        $main = $x->query('//main')->item(0)->textContent;
+        $this->assertSame(0, preg_match('/approx\. (avg\. )?AED/i', $main), 'the edit pack writes "from AED"');
+        $this->assertStringNotContainsString('DMS', $main);
+    }
+
+    public function test_edit_pack_sections_and_links(): void
+    {
+        $x = $this->xpath($this->html(self::PATH));
+        $this->assertSame(10, $x->query('//section[contains(@class,"sv2-bbd-types")]//li/h3')->length);
+        $this->assertSame(3, $x->query('//section[contains(@class,"sv2-bbd-uae")]//li/h3/a')->length);
+        $this->assertSame(5, $x->query('//section[contains(@class,"sv2-bbd-compare")]//ol/li')->length);
+        foreach (['/outdoor-advertising/unipoles', '/outdoor-advertising/bridge-banners', '/outdoor-advertising/billboards-advertising/hoarding',
+            '/outdoor-advertising/billboards-advertising/wallscapes', '/outdoor-advertising/billboards-advertising/building-wraps', '/transit-media/truck-advertising',
+            '/book-floating-billboard-advertising-dubai', '/outdoor-advertising/human-billboards', '/types-of-billboards', '/digital-advertising/dooh-advertising',
+            '/billboard-advertising-on-sheikh-zayed-road-the-ultimate-guide', '/digital-advertising/elevator-advertising',
+            '/al-khail-road-e311-and-al-ittihad-road-advertising-2026-rates', '/how-much-does-billboard-advertising-cost-in-dubai',
+            '/how-much-does-unipole-advertising-cost-in-dubai-in-2026', '/large-format-hoardings-dubai-marina', '/outdoor-advertising/billboards-advertising/abu-dhabi',
+            '/outdoor-advertising/sharjah', '/outdoor-advertising/ajman', '/client-case-studies'] as $path) {
+            $this->assertGreaterThan(0, $x->query('//main//a[substring(@href, string-length(@href) - ' . (strlen($path) - 1) . ') = "' . $path . '"]')->length, "link: $path");
+        }
+        $this->assertSame(0, $x->query('//main//div[contains(@class,"head-para-service")]//p//a')->length, 'no link in the intro');
     }
 
     public function test_hub_and_home_quote_the_same_unipole_prices(): void
@@ -70,7 +91,7 @@ class BillboardsPageTest extends TestCase
         }
     }
 
-    public function test_structured_data_keeps_service_local_business_breadcrumbs_and_ten_faqs(): void
+    public function test_structured_data_keeps_service_local_business_breadcrumbs_and_eighteen_faqs(): void
     {
         $html = $this->html(self::PATH);
         $types = array_count_values($this->jsonLdTypes($html));
@@ -78,8 +99,11 @@ class BillboardsPageTest extends TestCase
         $this->assertSame(1, $types['Service'] ?? 0, 'one Service block');
         $this->assertSame(1, $types['BreadcrumbList'] ?? 0, 'one BreadcrumbList block');
         $faq = collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage');
-        $this->assertCount(10, $faq['mainEntity'], 'the 10 FAQs of the brief');
-        $this->assertSame('How much does billboard advertising cost in Dubai?', $faq['mainEntity'][0]['name']);
+        $this->assertCount(18, $faq['mainEntity'], 'the 18 FAQs of the edit pack');
+        $this->assertSame('How much does it cost to advertise on a billboard in Dubai?', $faq['mainEntity'][0]['name']);
+        $this->assertSame('A billboard in Dubai costs from AED 12,000 a month on a secondary road. LED billboards start from AED 25,000 and prime Sheikh Zayed Road unipoles from AED 80,000. Printing, installation and permits are added.', $faq['mainEntity'][0]['acceptedAnswer']['text']);
+        $visible = array_map(fn ($n) => trim($n->textContent), iterator_to_array($this->xpath($html)->query('//main//h3[contains(@class,"faq")]|//main//*[contains(@class,"faq")]//h3')));
+        foreach ($faq['mainEntity'] as $q) $this->assertStringContainsString($q['name'], implode("\n", $visible), 'schema question is visible');
         $service = collect($this->jsonLd($html))->firstWhere('@type', 'Service');
         $this->assertSame('LocalBusiness', $service['provider']['@type'] ?? null, 'LocalBusiness is kept (as the Service provider)');
         $crumbs = collect($this->jsonLd($html))->firstWhere('@type', 'BreadcrumbList');
@@ -106,7 +130,7 @@ class BillboardsPageTest extends TestCase
         }
     }
 
-    public function test_locations_use_the_hub_map_block_with_five_cards(): void
+    public function test_locations_use_the_hub_map_block_with_nine_areas(): void
     {
         $x = $this->xpath($this->html(self::PATH));
         $sec = $x->query('//section[contains(@class,"sv2-bb-locations") and @data-sv2-locations]');
@@ -114,7 +138,9 @@ class BillboardsPageTest extends TestCase
         $this->assertSame(1, $x->query('.//div[contains(@class,"sv2-loc-map") and @data-leaflet-js]', $sec->item(0))->length);
         $cards = iterator_to_array($x->query('.//article[contains(@class,"sv2-loc-card") and @data-lat and @data-lng and @data-loc]', $sec->item(0)));
         $titles = array_map(fn ($n) => trim($x->query('.//h3', $n)->item(0)->textContent), $cards);
-        $this->assertSame(['Sheikh Zayed Road', 'Downtown Dubai', 'Business Bay', 'Airport Road and DXB', 'Dubai Marina Rooftops'], $titles);
+        $this->assertSame(['Sheikh Zayed Road', 'Downtown Dubai', 'Business Bay', 'Airport Road and DXB', 'Dubai Marina Rooftops',
+            'JBR and Bluewaters', 'DMCC and JLT', 'Jumeirah Beach Road', 'Al Khail Road, E311 and Al Barsha'], $titles);
+        $this->assertSame(9, $x->query('.//button[@data-loc-pick]', $sec->item(0))->length, 'one button per area (close markers overlap)');
     }
 
     /** PageSpeed "improve image delivery": phones must not download the 1000-1600 px originals */
@@ -122,7 +148,7 @@ class BillboardsPageTest extends TestCase
     {
         $x = $this->xpath($this->html(self::PATH));
         $imgs = $x->query('//section[contains(@class,"sv2-explain") or contains(@class,"sv2-bb-locations")]//img');
-        $this->assertSame(6, $imgs->length, 'road photo + 5 location cards');
+        $this->assertSame(10, $imgs->length, 'road photo + 9 location cards');
         foreach ($imgs as $img) {
             $files = [$img->getAttribute('src')];
             foreach (array_filter(explode(',', $img->getAttribute('srcset'))) as $c) $files[] = trim(explode(' ', trim($c))[0]);
