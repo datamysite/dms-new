@@ -29,7 +29,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 |---|---|---|---|---|---|
 | 1 | [`/outdoor-advertising`](https://datamysite.com/outdoor-advertising) | 1 / `outdoor-advertising` | Done | Done; 2026-11-30 prices done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 2 | [`/outdoor-advertising/billboards-advertising`](https://datamysite.com/outdoor-advertising/billboards-advertising) | 16 / `billboards-advertising` | **2026-12-29 SEO edit pack + new layouts** | Done 2026-12-29 | **Live 2026-12-29**; open items in section 2 |
-| 2b | `/outdoor-advertising/billboards-advertising/abu-dhabi` (new) | new row / `abu-dhabi` under 16 | **2026-12-29 new page** | Not done | **Local only**; section "2b" |
+| 2b | `/outdoor-advertising/billboards-advertising/abu-dhabi` (new) | new row / `abu-dhabi` under 16 | **2026-12-29 new page** | Done 2026-12-29 | **Live 2026-12-29**; section "2b" |
 | 3 | [`/outdoor-advertising/billboards-advertising/building-wraps`](https://datamysite.com/outdoor-advertising/billboards-advertising/building-wraps) | 48 / `building-wraps` | Done | Done; 2026-11-30 counter done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 4 | [`/outdoor-advertising/billboards-advertising/hoarding`](https://datamysite.com/outdoor-advertising/billboards-advertising/hoarding) | 49 / `hoarding` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
 | 5 | [`/outdoor-advertising/billboards-advertising/wallscapes`](https://datamysite.com/outdoor-advertising/billboards-advertising/wallscapes) | 50 / `wallscapes` | Done | Done | **Live (2026-12-01)**; see "Release 1" for what is still pending |
@@ -327,19 +327,14 @@ Already identical on production (leave as is): `styles`.
 
 ## 2b. Billboard Advertising Abu Dhabi (new page): `/outdoor-advertising/billboards-advertising/abu-dhabi`
 
-**2026-12-29: built on LOCAL only.** Brief: `Billboard Advertising.docx` (Abu Dhabi landing page). The live Dubai billboard page already links to this URL, so it is 404 there until this goes out.
+**2026-12-29: LIVE on local, staging and production.** Brief: `Billboard Advertising.docx` (Abu Dhabi landing page).
 
-Order for staging, then production:
-
-1. **Code and files:** `routes/web.php`, `ServiceController@outdoorAdvertisingBillboardsAbuDhabi`, `app/Models/Services.php` (page key `billboards-abu-dhabi`), `config/v2.php` (`fast_pages`, `quiet_marquee`), `app/Support/process-art.php`, `public/assets/css/service-v2.css` + `.min.css` + `min-manifest.json` (`.sv2-bad-*`), tests.
-2. **SQL (owner runs; safe to run twice):** `database/sql/billboards_abu_dhabi_service.sql`, then clear the cache.
-3. **Rows and meta:** 16 `service_sections` rows of the new service and its title, description and H1, copied from local. Use the numeric service id (slug `abu-dhabi` is shared). Breadcrumb and Service schema come from the template; FAQPage from the 15-question FAQ row.
-4. **Outdoor Abu Dhabi page rows** (`/outdoor-advertising/abu-dhabi`): `hero`, `ad-prices`, `ad-faqs` (billboard unipole now "from AED 25,000") and `ad-formats` (billboards card links to the new page).
-5. Purge the cache, rebuild the sitemap, check the page. Owner: request indexing in Search Console.
-
-Open items: stand-in photos (real Abu Dhabi photos to replace them); the "approx. averages" table on the outdoor Abu Dhabi page now has one "from" row. No menu change (same as the other billboard sub-pages).
-
-**Design pass (same day, both billboard pages, CSS only):** liquid-glass panel, card load-in, floating, shorter sections. Block "Billboard pages ... glass, float and load-in" at the end of `service-v2.css`. The Dubai page on staging and production gets it with the next code push (no row changes).
+- **Code:** `a9062a8`, on `main` and `staging`. SQL `database/sql/billboards_abu_dhabi_service.sql` run by the owner on both (service id 135 on both).
+- **Rows and meta:** 17 rows (16 page rows plus `billboard-abu-dhabi-schema`, a `script` row in `after_main` that replaces the template Service, whose name would be just "Abu Dhabi") and title, description, H1, written to staging, then production.
+- **Outdoor Abu Dhabi page:** `hero`, `ad-prices`, `ad-faqs`, `ad-formats` patched on both (unipole "from AED 25,000", billboards card links to the new page).
+- **Checked on both:** 200, one H1, Service "Billboard Advertising in Abu Dhabi", FAQPage 15, images load, 6 map markers, no sideways scroll at 390 px. Production cache purged, sitemap rebuilt (includes the URL).
+- **Design pass:** both billboard pages (liquid glass, load-in, floating, shorter sections; CSS only) went out with the same code.
+- **Open:** request indexing in Search Console (owner); stand-in photos to replace; the outdoor Abu Dhabi "approx. averages" table now has one "from" row. `/types-of-billboards` is a production-only blog, so it is 404 on staging.
 
 ## 3. Building Wraps: `/outdoor-advertising/billboards-advertising/building-wraps`
 

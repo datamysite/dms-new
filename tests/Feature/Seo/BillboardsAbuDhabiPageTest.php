@@ -89,6 +89,7 @@ class BillboardsAbuDhabiPageTest extends TestCase
             $this->assertContains($q['name'], $visible, 'question on the page: ' . $q['name']);
         }
         $this->assertSame(['Home', 'Outdoor Advertising', 'Billboard Advertising', 'Abu Dhabi'], array_column($jsonLd->firstWhere('@type', 'BreadcrumbList')['itemListElement'], 'name'));
+        $this->assertSame('Billboard Advertising in Abu Dhabi', $jsonLd->firstWhere('@type', 'Service')['name']);
     }
 
     public function test_map_photos_icons_and_page_lists(): void
