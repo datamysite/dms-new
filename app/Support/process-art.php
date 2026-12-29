@@ -71,6 +71,13 @@ return [
         ['pitch', 'Go live', ['Brief', 'Artwork', 'Screen']],
         ['chart', 'Report', ['Proof of play', 'Impressions', 'Photos']],
     ],
+    'dm-process' => [
+        ['form', 'Brief', ['Audience', 'Dates', 'Budget']],
+        ['items', 'Station plan', ['Stations', 'Screens', 'Plays', 'Quote']],
+        ['artwork', 'Artwork', ['Screen', 'Design']],
+        ['permit', 'RTA approval', ['Artwork', 'Changes'], 'Submitted'],
+        ['chart', 'Live and report', ['Proof of play', 'Photos']],
+    ],
     'aj-process' => [
         ['form', 'Brief', ['Goal', 'Reply']],
         ['items', 'Site options', ['Sites', 'Photos', 'Quote']],

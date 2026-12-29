@@ -14,6 +14,7 @@ class RewrittenPagesPerfTest extends TestCase
     use CrawlsPages;
 
     private const PAGES = [
+        'dooh-in-metro' => '/transit-media/metro-ads/dooh-in-metro',
         'forbes' => '/public-relations-pr-coverage/forbes',
         'outdoor-advertising' => '/outdoor-advertising',
         'billboards-advertising' => '/outdoor-advertising/billboards-advertising',

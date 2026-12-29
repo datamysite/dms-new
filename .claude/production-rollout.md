@@ -70,6 +70,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 43 | [`/public-relations-pr-coverage/arabian-news`](https://datamysite.com/public-relations-pr-coverage/arabian-news) | 22 / `arabian-news` | **Rebuilt from the content brief 2026-12-16**; `an-*` rows, meta, `ArabianNewsPageTest` | Done 2026-12-16 (rows, meta; page checked) | **Live 2026-12-16** (rows, meta; cache purged; page checked) |
 | 45 | [`/outdoor-advertising/flyers-distribution/abu-dhabi`](https://datamysite.com/outdoor-advertising/flyers-distribution/abu-dhabi) | new (local id 133) / `abu-dhabi` under `flyers-distribution` | **Built locally 2026-12-22 (UX pass done):** SEO brief, 12 rows (5 own `fad-*` layouts, CSS `.sv2-fad-*` in `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersAbuDhabiPageTest`; needs `database/sql/flyers_abu_dhabi_service.sql` | **Live 2026-12-23** (12 rows + meta, cache cleared, checked) | **Live 2026-12-23** (12 rows + meta, cache purged, checked); Sharjah page + other-page links pending. **2026-12-28 live-check edits live on local, staging and production** |
 | 46 | [`/outdoor-advertising/flyers-distribution/sharjah`](https://datamysite.com/outdoor-advertising/flyers-distribution/sharjah) | new (local id 134) / `sharjah` under `flyers-distribution` | **Built locally 2026-12-23:** SEO brief, 12 rows (own `fsh-*` layouts, areas reuse the Abu Dhabi coverflow; CSS `.sv2-fsh-*` at the end of `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersSharjahPageTest`; needs `database/sql/flyers_sharjah_service.sql` | **Live 2026-12-23** (13 rows + meta pushed through the API after the owner added the services row, id 134; cache cleared, checked: 200, one H1, Service + FAQPage + Breadcrumb, no visible DMS, noindex) | **Live 2026-12-23** (13 rows + meta pushed through the API, service id 134, cache purged, checked: 200, one H1, Breadcrumb + FAQPage + Service) |
+| 48 | [`/transit-media/metro-ads/dooh-in-metro`](https://datamysite.com/transit-media/metro-ads/dooh-in-metro) | 59 / `dooh-in-metro` | **Rebuilt locally 2026-12-29** from the SEO brief (section 48) | Not yet | Not yet |
 
 | 36 | [`/creative-and-cgi-advertising/creative`](https://datamysite.com/creative-and-cgi-advertising/creative) | 36 / `creative` | **Done (2026-12-15):** Tech Team brief (meta, H1, headings, copy, 6 FAQs, links, schema), V2 rows; `CgiCreativePageTest` | **Done (2026-12-15):** rows and meta synced by `section_key`, cache cleared, page checked | **Live (2026-12-15):** rows and meta synced, cache purged, page checked |
 
@@ -1754,3 +1755,29 @@ Hub row `outdoor-advertising-formats-in-dubai` (service 1): the flyers card star
 - Code: `ViewServiceProvider` reads meta/snippets/header data once per request; `app/Database/RetryingMySqlConnector.php` (bound in `AppServiceProvider`) retries only that refusal (100/300/700 ms); test `ServerLoadTest`. `/celebrity-marketing` warm cache reads 120 -> 28.
 - Server, owner: set `CACHE_STORE=file` and `SESSION_DRIVER=file` in the live `.env`, then clear the config cache; ask Hostinger which limit was hit. Deploy at a quiet time.
 - After the deploy: one burst of 20 pages on staging, then check the live log for new `[2002]` lines.
+
+## 48. DOOH in Metro: SEO brief rebuild (`/transit-media/metro-ads/dooh-in-metro`, 2026-12-29, LOCAL ONLY)
+Service 59. Legacy rows replaced with V2 blocks; H1 and URL unchanged.
+
+**Code (deploy BEFORE the rows):** CSS `.sv2-dm-*` at the end of `service-v2.css` (+ `.min`, `min-manifest.json`); `app/Support/process-art.php` key `dm-process`; `config/v2.php` `fast_pages` + `quiet_marquee`; `ServiceController@transitMediaMetroAdsDOOH` pins three guides (what is DOOH, metro cost, programmatic); `public/assets/img/guides/how-much-does-metro-advertising-really-cost-in-dubai-2026{,-w480}.webp`; tests `DoohInMetroPageTest`, `RewrittenPagesPerfTest`, `OutdoorProcessBookTest`.
+
+**Rows (by `section_key`):**
+| key | area / sort | on production |
+|---|---|---|
+| `hero` | main 20 | update |
+| `brands-we-work-with`, `dm-what-is`, `dm-case-studies`, `dm-cost`, `dm-why`, `dm-screens`, `dm-what-to-show`, `dm-stations`, `dm-industries`, `dm-process` | main 22-40 | create |
+| `blogs`, `faq` (12), `dooh-in-metro-quote-cta` | main 110 / 120 / 130 | update |
+| `dm-service-schema` | after_main 140 | create |
+| `what-is-dooh-in-dubai-metro`, `clients`, `case-studies`, `why-choose-dooh-advertising-in-dubai-metro`, `advantages-of-dooh-advertising-in-dubai-metro`, `strategic-locations-for-dooh-in-dubai-metro`, `how-datamysite-delivers-dooh-advertising-success`, `why-dooh-in-dubai-metro-is-the-future-of-advertising` | | hide |
+
+Parent page `/transit-media/metro-ads` (service 55), row `comprehensive-metro-advertising-services-by-datamysite`: one added sentence linking "DOOH in metro advertising" to this page.
+
+**Meta:** title "DOOH in Metro Advertising Dubai: Digital Station Screens"; description "DOOH in metro advertising in Dubai from approx. AED 5,000 a month. Run video ads on platform and concourse screens on the Red and Green Lines."
+
+**Name:** `services` 59 = "DOOH Advertising in Dubai Metro" (the live name already; local was "DOOH in Metro"). Check staging.
+
+**Apply:** `apply.ps1 -Base <site>` + `build.php` in the 2026-12-29 session scratchpad (re-create from the local rows through the API if lost).
+
+**Before staging / production:** the case studies Nike, Oscar Luxury Auto, Lenskart UAE, AYS DEVELOPERS must exist there; the programmatic post (slug `programmatic-dooh-advertising-dubai`) must be published or its card is missing; look for an admin snippet on this URL that would duplicate the Service / FAQPage schema.
+
+**Open (owner):** the metro ads hero still says AED 20,000 for in-station digital screens and the metro cost post says AED 8,000 to 25,000 per screen, this page says approx. 5,000; the cost post says 670,000+ daily riders, this page 600,000+.

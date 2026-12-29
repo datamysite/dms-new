@@ -870,7 +870,9 @@ class ServiceController extends Controller
                 $data['mainservice'] = Services::where('slug', 'transit-media')->first();
                 $data['service'] = Services::where('slug', 'metro-ads')->first();
                 $data['subservice'] = Services::where('slug', 'dooh-in-metro')->first();
-                $data['blogs'] = Blogs::where('status', '1')->where('category_id', '10')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+                /* the three guides named in the page brief, in its order */
+                $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', ['how-dooh-advertising-in-dubai-drives-unmatched-brand-visibility', 'how-much-does-metro-advertising-really-cost-in-dubai-2026', 'programmatic-dooh-advertising-dubai'])
+                    ->orderByRaw("FIELD(slug, 'how-dooh-advertising-in-dubai-drives-unmatched-brand-visibility', 'how-much-does-metro-advertising-really-cost-in-dubai-2026', 'programmatic-dooh-advertising-dubai')")->with('author')->get();
 
                 return view('web.services-new.master-service')->with($data);
             }
