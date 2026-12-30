@@ -75,7 +75,8 @@ class PrChildPagesTest extends TestCase
     public function test_card_sets_use_the_liquid_glass_surface(): void
     {
         $css = file_get_contents(public_path('assets/css/service-v2.css'));
-        $this->assertStringContainsString('.sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media), .sv2 .sv2-legacy .sv2-prc-example', $css);
+        $this->assertStringContainsString('.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media)', $css);
+        $this->assertStringNotContainsString("\n.sv2 .sv2-legacy .sv2-wrap-card:not(", $css);   // other services keep their own cards
         $this->assertStringContainsString('@keyframes sv2-gl-float', $css);
         $this->assertStringContainsString('.hv2-asleep .sv2-wrap-grid::before', $css);
     }

@@ -5656,53 +5656,73 @@ html.sv2-modal-open { overflow: hidden; }
 }
 .sv2 .sv2-prc.is-dark .sv2-ux-tab[aria-selected="true"] > * { color: #0b3d2e !important; }
 
-/* ---------- 3D liquid glass cards: replaces the flat "white card + coloured top line" on every service page ----------
+/* ---------- 3D liquid glass cards: replaces the flat "white card + coloured top line" on the PR pages only ----------
    Recipe in .claude/rules/service-page-ux.md (from .sv2-fad-permit-card and .sv2-ad-stats3d). Gradients and transforms only.
    Card sets: .sv2-wrap-card (not the photo cards), .sv2-prc-example, ul.sv2-prc-tiles > li, .sv2-prc-quote. */
-.sv2 .sv2-legacy .sv2-wrap-grid { position: relative; isolation: isolate; counter-reset: sv2glass; perspective: 1200px; }
-.sv2 .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::before, .sv2 .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::after { content: ""; position: absolute; z-index: -1; width: min(34vw, 360px); aspect-ratio: 1; border-radius: 50%; pointer-events: none; animation: sv2-gl-blob 13s ease-in-out infinite alternate; }
-.sv2 .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::before { left: 2%; top: -20%; background: radial-gradient(closest-side, rgba(11, 61, 46, .34), rgba(11, 61, 46, .12) 60%, transparent); }
-.sv2 .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::after { right: 4%; bottom: -24%; background: radial-gradient(closest-side, rgba(224, 74, 67, .36), rgba(224, 74, 67, .12) 60%, transparent); animation-delay: -6s; }
-.sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media), .sv2 .sv2-legacy .sv2-prc-example, .sv2 .sv2-legacy ul.sv2-prc-tiles > li, .sv2 .sv2-legacy .sv2-prc-quote {
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-grid { position: relative; isolation: isolate; counter-reset: sv2glass; perspective: 1200px; }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::after { content: ""; position: absolute; z-index: -1; width: min(34vw, 360px); aspect-ratio: 1; border-radius: 50%; pointer-events: none; animation: sv2-gl-blob 13s ease-in-out infinite alternate; }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::before { left: 2%; top: -20%; background: radial-gradient(closest-side, rgba(11, 61, 46, .34), rgba(11, 61, 46, .12) 60%, transparent); }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::after { right: 4%; bottom: -24%; background: radial-gradient(closest-side, rgba(224, 74, 67, .36), rgba(224, 74, 67, .12) 60%, transparent); animation-delay: -6s; }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media), .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-prc-example, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy ul.sv2-prc-tiles > li, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-prc-quote {
   position: relative; isolation: isolate; overflow: hidden; border-radius: 30px; border: 1px solid rgba(255, 255, 255, .95);
   background: linear-gradient(135deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .55) 46%, rgba(232, 244, 238, .8));
   box-shadow: inset 0 2px 0 #fff, inset 12px 12px 26px rgba(255, 255, 255, .7), inset -14px -18px 30px rgba(11, 61, 46, .1), 0 0 0 1px rgba(11, 61, 46, .08), 0 34px 46px -30px rgba(8, 46, 35, .55);
 }
 /* the liquid: a rounded square turning slowly, only its wavy edge shows */
-.sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media)::before, .sv2 .sv2-legacy .sv2-prc-example::before, .sv2 .sv2-legacy ul.sv2-prc-tiles > li::before, .sv2 .sv2-legacy .sv2-prc-quote::after {
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media)::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-prc-example::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy ul.sv2-prc-tiles > li::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-prc-quote::after {
   content: ""; display: block; position: absolute; z-index: -1; left: -15%; top: 80%; right: auto; bottom: auto; width: 120%; height: auto; aspect-ratio: 1; margin: 0; border-radius: 43%; background: rgba(11, 61, 46, .09); animation: sv2-ux-turn 12s linear infinite; pointer-events: none;
 }
-.sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):nth-child(even)::before, .sv2 .sv2-legacy .sv2-prc-example:nth-child(even)::before, .sv2 .sv2-legacy ul.sv2-prc-tiles > li:nth-child(even)::before { background: rgba(224, 74, 67, .11); animation-duration: 15s; animation-direction: reverse; }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):nth-child(even)::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-prc-example:nth-child(even)::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy ul.sv2-prc-tiles > li:nth-child(even)::before { background: rgba(224, 74, 67, .11); animation-duration: 15s; animation-direction: reverse; }
 
 /* floating 3D card with a glass sphere: the icon where there is one, a number where there is none */
-.sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media) { counter-increment: sv2glass; padding: 26px 24px 46px; animation: sv2-gl-float 8s ease-in-out infinite; transition: scale .35s var(--ease), box-shadow .35s; }
-.sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):nth-child(2n) { animation-delay: -2.7s; }
-.sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):nth-child(3n) { animation-delay: -5.3s; }
-.sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):hover { scale: 1.035; animation-play-state: paused; }
-.sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):not(:has(i.bi, svg, img)) h3::before {
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media) { counter-increment: sv2glass; padding: 26px 24px 46px; animation: sv2-gl-float 8s ease-in-out infinite; transition: scale .35s var(--ease), box-shadow .35s; }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):nth-child(2n) { animation-delay: -2.7s; }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):nth-child(3n) { animation-delay: -5.3s; }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):hover { scale: 1.035; animation-play-state: paused; }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):not(:has(i.bi, svg, img)) h3::before {
   content: counter(sv2glass, decimal-leading-zero); display: grid; place-items: center; position: static; width: 56px; height: 56px; margin: 0 0 18px; border-radius: 50%; font: 800 18px/1 var(--font-heading); color: #fff;
   background: radial-gradient(circle at 30% 24%, #7fd0b4, #13634b 52%, #0b3d2e); box-shadow: inset 0 3px 4px rgba(255, 255, 255, .6), inset 0 -8px 12px rgba(0, 25, 18, .4), 0 18px 26px -12px rgba(11, 61, 46, .85);
 }
-.sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):nth-child(even):not(:has(i.bi, svg, img)) h3::before { background: radial-gradient(circle at 30% 24%, #ffb0a8, #e04a43 52%, #b8302a); box-shadow: inset 0 3px 4px rgba(255, 255, 255, .7), inset 0 -8px 12px rgba(120, 20, 15, .35), 0 18px 26px -12px rgba(224, 74, 67, .85); }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media):nth-child(even):not(:has(i.bi, svg, img)) h3::before { background: radial-gradient(circle at 30% 24%, #ffb0a8, #e04a43 52%, #b8302a); box-shadow: inset 0 3px 4px rgba(255, 255, 255, .7), inset 0 -8px 12px rgba(120, 20, 15, .35), 0 18px 26px -12px rgba(224, 74, 67, .85); }
 
 /* one-shot load-in of what sits on the glass */
-.sv2 .sv2-legacy .sv2-wrap-card.is-in:not(.sv2-wrap-card--media) > * { animation: sv2-ux-in .7s var(--ease) both; }
-.sv2 .sv2-legacy .sv2-wrap-card.is-in:not(.sv2-wrap-card--media) > :nth-child(2) { animation-delay: .1s; }
-.sv2 .sv2-legacy .sv2-wrap-card.is-in:not(.sv2-wrap-card--media) > :nth-child(3) { animation-delay: .2s; }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card.is-in:not(.sv2-wrap-card--media) > * { animation: sv2-ux-in .7s var(--ease) both; }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card.is-in:not(.sv2-wrap-card--media) > :nth-child(2) { animation-delay: .1s; }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card.is-in:not(.sv2-wrap-card--media) > :nth-child(3) { animation-delay: .2s; }
 
 /* on dark sections the glass is clear */
-.sv2 .sv2-legacy :is(.sv2-on-dark, .is-dark) :is(.sv2-wrap-card:not(.sv2-wrap-card--media), .sv2-prc-example, ul.sv2-prc-tiles > li, .sv2-prc-quote) { border-color: rgba(255, 255, 255, .34); background: linear-gradient(135deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .06) 46%, rgba(255, 255, 255, .13)); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .55), 0 34px 60px -26px rgba(0, 0, 0, .65); }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy :is(.sv2-on-dark, .is-dark) :is(.sv2-wrap-card:not(.sv2-wrap-card--media), .sv2-prc-example, ul.sv2-prc-tiles > li, .sv2-prc-quote) { border-color: rgba(255, 255, 255, .34); background: linear-gradient(135deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .06) 46%, rgba(255, 255, 255, .13)); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .55), 0 34px 60px -26px rgba(0, 0, 0, .65); }
 
 @keyframes sv2-gl-float { 0%, 100% { transform: perspective(1100px) translateY(0) rotateX(2deg) rotateY(-2.5deg); } 50% { transform: perspective(1100px) translateY(-9px) rotateX(-1.5deg) rotateY(2.5deg); } }
 @keyframes sv2-gl-blob { to { transform: translate(14%, 10%) scale(1.15); } }
-.hv2-asleep .sv2-wrap-grid::before, .hv2-asleep .sv2-wrap-grid::after, .hv2-asleep .sv2-wrap-card, .hv2-asleep .sv2-wrap-card::before, .hv2-asleep .sv2-prc-example::before, .hv2-asleep .sv2-prc-tiles > li::before, .hv2-asleep .sv2-prc-quote::after { animation-play-state: paused !important; }
-@media (max-width: 767px) { .sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media) { animation: none; padding: 20px 20px 34px; border-radius: 24px; } }
+.sv2[data-sv2-group="public-relations-pr-coverage"] .hv2-asleep .sv2-wrap-grid::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .hv2-asleep .sv2-wrap-grid::after, .sv2[data-sv2-group="public-relations-pr-coverage"] .hv2-asleep .sv2-wrap-card, .sv2[data-sv2-group="public-relations-pr-coverage"] .hv2-asleep .sv2-wrap-card::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .hv2-asleep .sv2-prc-example::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .hv2-asleep .sv2-prc-tiles > li::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .hv2-asleep .sv2-prc-quote::after { animation-play-state: paused !important; }
+@media (max-width: 767px) { .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media) { animation: none; padding: 20px 20px 34px; border-radius: 24px; } }
 @media (prefers-reduced-motion: reduce) {
-  .sv2 .sv2-legacy .sv2-wrap-grid::before, .sv2 .sv2-legacy .sv2-wrap-grid::after, .sv2 .sv2-legacy .sv2-wrap-card, .sv2 .sv2-legacy .sv2-wrap-card::before, .sv2 .sv2-legacy .sv2-wrap-card > *, .sv2 .sv2-legacy .sv2-prc-example::before, .sv2 .sv2-legacy ul.sv2-prc-tiles > li::before, .sv2 .sv2-legacy .sv2-prc-quote::after { animation: none !important; }
+  .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-grid::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-grid::after, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-card > *, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-prc-example::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy ul.sv2-prc-tiles > li::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-prc-quote::after { animation: none !important; }
 }
 /* phones: one swipe row, not a tall stack */
 @media (max-width: 767px) {
-  .sv2 .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media)) { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 26px; scrollbar-width: thin; }
-  .sv2 .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::before, .sv2 .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::after { display: none; }
-  .sv2 .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media)) > .sv2-wrap-card { flex: 0 0 82%; scroll-snap-align: start; }
+  .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media)) { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 26px; scrollbar-width: thin; }
+  .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::before, .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media))::after { display: none; }
+  .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-wrap-grid:not(:has(.sv2-wrap-card--media)) > .sv2-wrap-card { flex: 0 0 82%; scroll-snap-align: start; }
 }
+
+/* ---------- PR pages only: no coloured top / left lines, those blocks are liquid glass ----------
+   The block keeps its own background colour (light or dark); the line goes and the glass sheen, liquid corner, rim and shadow are added. */
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-agency-quote,
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-prc-aside,
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy blockquote.sv2-prc-quote,
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy p.sv2-an-note,
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-fb-ways > article,
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy ol.sv2-fb-list,
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy ol.sv2-gn-rows,
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy p.sv2-kt-rates,
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy .sv2-gn-routes button.sv2-gn-tab {
+  border: 1px solid rgba(255, 255, 255, .5) !important; border-radius: 26px !important;
+  background-image: radial-gradient(circle at calc(100% + 16px) calc(100% + 26px), rgba(224, 74, 67, .16) 0 108px, transparent 109px), radial-gradient(circle at calc(100% - 80px) calc(100% + 60px), rgba(46, 150, 120, .18) 0 118px, transparent 119px), linear-gradient(135deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .04) 48%, rgba(255, 255, 255, .14)) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .55), inset 0 -18px 32px rgba(46, 150, 120, .07), 0 0 0 1px rgba(11, 61, 46, .09), 0 30px 44px -30px rgba(8, 46, 35, .6) !important;
+}
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy p.sv2-an-note,
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy p.sv2-kt-rates,
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy ol.sv2-fb-list,
+.sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy ol.sv2-gn-rows { padding-inline: 20px !important; padding-block: 16px !important; }
