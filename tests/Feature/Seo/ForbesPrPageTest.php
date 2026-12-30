@@ -38,7 +38,7 @@ class ForbesPrPageTest extends TestCase
     public function test_routes_services_proof_and_review(): void
     {
         $x = $this->xpath($this->html(self::PATH));
-        $this->assertSame(['Earned editorial coverage', 'Sponsored content and partner features', 'Press releases', 'Forbes magazine advertising'],
+        $this->assertSame(['Earned editorial coverage', 'Sponsored content and partner features', 'Press releases', 'Forbes magazine advertising', 'Forbes press release: what gets picked up'],
             $this->cells($x, '//main//div[@id="sv2-forbes-routes"]//h3'));
         $this->assertSame(['Founder and company profiles', 'Thought leadership articles', 'Forbes press release writing and distribution',
             'Sponsored features and interviews', 'Product and launch spotlights', 'Forbes councils and lists support'], $this->cells($x, '//main//div[@id="sv2-forbes-services"]//h3'));
@@ -55,7 +55,7 @@ class ForbesPrPageTest extends TestCase
         $this->assertSame(1, $x->query('//*[@id="sv2-quote-modal"]')->length);
     }
 
-    public function test_structured_data_and_eight_faqs(): void
+    public function test_structured_data_and_all_faqs(): void
     {
         $html = $this->html(self::PATH);
         $types = array_count_values($this->jsonLdTypes($html));
@@ -63,10 +63,10 @@ class ForbesPrPageTest extends TestCase
         $this->assertSame(1, $types['Service'] ?? 0, 'one Service block');
         $this->assertSame(1, $types['BreadcrumbList'] ?? 0, 'one BreadcrumbList block');
         $faq = collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage');
-        $this->assertSame(['How much does it cost to get featured in Forbes?', 'What is the difference between sponsored and editorial coverage?',
-            'Can you guarantee a Forbes feature?', 'Can I send a press release to Forbes Middle East?', 'How long does it take?',
-            'Is Forbes coverage right for a small business?', 'Can we choose the topic?', 'Do you also cover Gulf News and Khaleej Times?'],
-            array_column($faq['mainEntity'], 'name'));
+        $names = array_column($faq['mainEntity'], 'name');
+        $this->assertCount(15, $names);
+        $this->assertSame('How much does Forbes PR coverage cost?', $names[0]);
+        $this->assertSame('Can I write "as seen in Forbes" on my website?', end($names));
     }
 
     public function test_meta_links_phrases_and_old_copy_is_gone(): void
@@ -74,7 +74,7 @@ class ForbesPrPageTest extends TestCase
         $html = $this->html(self::PATH);
         $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com' . self::PATH . '"', $html);
         $this->assertStringContainsString('<title>Forbes PR Coverage &amp; Press Releases in Dubai | Forbes ME</title>', $html);
-        $this->assertStringContainsString('Get your brand into Forbes Middle East.', $html);
+        $this->assertStringContainsString('Forbes PR coverage in Dubai: press releases from AED 1,500', $html);
         foreach (['Forbes PR', 'Forbes press release', 'Forbes PR coverage'] as $phrase) $this->assertStringContainsString($phrase, $html);
         $x = $this->xpath($html);
         $hrefs = array_map(fn ($n) => (string) parse_url($n->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//main//a[@href]')));
@@ -93,9 +93,9 @@ class ForbesPrPageTest extends TestCase
         $x = $this->xpath($this->html(self::PATH));
         $titles = $this->cells($x, '//main/section[@id="hv2-blogs"]//a[contains(@class,"hv2-blog")]//h3');
         $this->assertCount(3, $titles);
-        foreach ($titles as $title) {
-            $this->assertStringContainsString('Forbes', $title);
-        }
+        /* the picks of the PR edit pack (2026-12-29) */
+        $hrefs = array_map(fn ($a) => basename((string) parse_url($a->getAttribute('href'), PHP_URL_PATH)), iterator_to_array($this->xpath($this->html(self::PATH))->query('//main//*[@id="hv2-blogs"]//a[@href]')));
+        foreach (['get-featured-gulf-news-forbes-middle-east-pr', 'how-much-does-a-pr-agency-cost-in-dubai-in-2026-full-guide', 'pr-vs-advertising-vs-paid-media'] as $slug) $this->assertContains($slug, $hrefs);
     }
 
     public function test_images_icons_and_fast_mode(): void

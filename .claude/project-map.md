@@ -297,3 +297,5 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 ## Load (2026-12-28)
 - `ViewServiceProvider` composes `*` views, but reads its data once per request (kept on the request as `dms_view_shared`).
 - `app/Database/RetryingMySqlConnector.php` (bound as `db.connector.mysql`) retries a refused MySQL connection.
+
+**2026-12-30 · PR edit pack:** 7 child pages under `/public-relations-pr-coverage` (press-release-distribution, digital-pr, abu-dhabi, real-estate-pr, healthcare-pr, finance-fintech-pr, hospitality-pr): routes + `ServiceController::prChild()` (row looked up by parent), `services` rows from `database/sql/pr_children_service.sql`, `Services::page_key` = `pr-abu-dhabi` for the Abu Dhabi page, DB rows, CSS `.sv2-prc-*` at the end of `service-v2.css`, test `PrChildPagesTest`; updated blog bodies in `database/content/pr-blogs/`. Details: `production-rollout.md` section 50.

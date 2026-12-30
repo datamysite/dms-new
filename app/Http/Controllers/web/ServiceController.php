@@ -333,15 +333,47 @@ class ServiceController extends Controller
         
         return view('web.services-new.master-service')->with($data);
     }
+        public function prCoveragePressRelease(){
+            return $this->prChild('press-release-distribution');
+        }
+        public function prCoverageDigitalPr(){
+            return $this->prChild('digital-pr');
+        }
+        public function prCoverageAbuDhabi(){
+            return $this->prChild('abu-dhabi');
+        }
+        public function prCoverageRealEstate(){
+            return $this->prChild('real-estate-pr');
+        }
+        public function prCoverageHealthcare(){
+            return $this->prChild('healthcare-pr');
+        }
+        public function prCoverageFinance(){
+            return $this->prChild('finance-fintech-pr');
+        }
+        public function prCoverageHospitality(){
+            return $this->prChild('hospitality-pr');
+        }
+        /** A PR child page without its own blog block; looked up under the PR hub (the slug "abu-dhabi" is shared). */
+        private function prChild(string $slug){
+            $data['nav'] = 'services';
+            $data['service'] = Services::where('slug', 'public-relations-pr-coverage')->first();
+            $data['subservice'] = $data['service'] ? Services::where('parent_id', $data['service']->id)->where('slug', $slug)->first() : null;
+            abort_if(!$data['subservice'], 404);
+            $data['publications'] = Publications::all();
+            $data['blogs'] = collect();
+
+            return view('web.services-new.master-service')->with($data);
+        }
         public function prCoverageGulfNews(){
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'public-relations-pr-coverage')->first();
             $data['subservice'] = Services::where('slug', 'gulf-news')->first();
             $data['publications'] = Publications::all();
             $data['blogs'] = $this->blogsBySlug([
-                'how-to-get-your-brand-featured-in-gulf-news-a-uae-guide',
                 'pr-coverage-dubai-gulf-news-khaleej-times',
-                'uae-market-reach-guaranteed-gulf-news-pr-coverage-for-brand',
+                'how-much-does-a-pr-agency-cost-in-dubai-in-2026-full-guide',
+                'how-to-measure-pr-success',
             ]);
 
             return view('web.services-new.master-service')->with($data);
@@ -352,9 +384,9 @@ class ServiceController extends Controller
             $data['subservice'] = Services::where('slug', 'forbes')->first();
             $data['publications'] = Publications::all();
             $data['blogs'] = $this->blogsBySlug([
-                'how-to-get-your-business-featured-in-forbes-middle-east-2026',
                 'get-featured-gulf-news-forbes-middle-east-pr',
-                'get-featured-in-forbes-now-effective-pr-campaigns-for-you',
+                'how-much-does-a-pr-agency-cost-in-dubai-in-2026-full-guide',
+                'pr-vs-advertising-vs-paid-media',
             ]);
 
 
@@ -368,7 +400,7 @@ class ServiceController extends Controller
             $data['blogs'] = $this->blogsBySlug([
                 'how-to-get-your-business-featured-in-khaleej-times-in-2026',
                 'pr-coverage-dubai-gulf-news-khaleej-times',
-                'get-published-in-khaleej-times-pr-campaigns-available-now',
+                'how-much-does-a-pr-agency-cost-in-dubai-in-2026-full-guide',
             ]);
 
             return view('web.services-new.master-service')->with($data);

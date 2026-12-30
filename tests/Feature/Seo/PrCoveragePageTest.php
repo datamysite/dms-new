@@ -27,14 +27,15 @@ class PrCoveragePageTest extends TestCase
         foreach (['A Dubai PR Agency Built Around Media Placement', 'UAE Publications We Place Brands In', 'PR Services in Dubai', 'Industries We Work With',
                   'Where Our Clients Have Been Featured', 'PR Results for UAE Brands', 'How Our PR Service Works', 'Speak With Our PR Team',
                   'Why Brands Pick DataMySite Marketing Over Other PR Agencies in Dubai', 'PR in Dubai, Abu Dhabi and Across the UAE', 'How Much Does a PR Agency in Dubai Cost?',
-                  'What Clients Say About Our PR Team', 'Brands We Work With', 'PR Agency FAQs', 'Ready to Be Featured?', 'Related Reading'] as $h2) {
+                  'What Clients Say About Our PR Team', 'Brands We Work With', 'PR Agency FAQs', 'Ready to Be Featured?', 'Related Reading', 'What a PR Company in Dubai Does for You', 'PR for Small Businesses, Corporates and Government Entities',
+                  'Crisis Communication in Dubai', 'What PR Coverage in the UAE Looks Like', 'How Well-Known UAE Brands Use PR'] as $h2) {
             $this->assertSame(1, $x->query('//main//h2[normalize-space(.)="' . $h2 . '"]')->length, "H2: $h2");
         }
         $order = [];
         foreach ($x->query('//main/div[@data-sv2-legacy] | //main/section[contains(@class,"sv2-faq") or @id="hv2-blogs"]') as $n) $order[] = $n->getAttribute('id');
-        $this->assertSame(['sv2-brands-we-work-with', 'sv2-pr-stats', 'sv2-pr-intro', 'sv2-pr-publications', 'sv2-pr-services', 'sv2-pr-industries', 'sv2-pr-featured-in',
-            'sv2-pr-results', 'sv2-pr-process', 'sv2-pr-team', 'sv2-pr-why', 'sv2-pr-uae-coverage', 'sv2-pr-cost', 'sv2-what-our-clients-say',
-            'sv2-faq', 'sv2-pr-quote-cta', 'hv2-blogs', 'sv2-pr-related-reading'], $order);
+        $this->assertSame(['sv2-brands-we-work-with', 'sv2-pr-stats', 'sv2-pr-intro', 'sv2-pr-what-we-do', 'sv2-pr-publications', 'sv2-pr-services', 'sv2-pr-business-sizes', 'sv2-pr-industries',
+            'sv2-pr-crisis', 'sv2-pr-featured-in', 'sv2-pr-coverage-types', 'sv2-pr-results', 'sv2-pr-startup-result', 'sv2-pr-brand-examples', 'sv2-pr-process', 'sv2-pr-team', 'sv2-pr-why', 'sv2-pr-uae-coverage',
+            'sv2-pr-cost', 'sv2-what-our-clients-say', 'sv2-pr-client-quotes', 'sv2-faq', 'sv2-pr-quote-cta', 'hv2-blogs', 'sv2-pr-related-reading'], $order);
         $this->assertSame(1, $x->query('//main//cite[normalize-space(.)="Abhishek, DataMySite Marketing"]')->length);
         /* no word splitting on this heading: it read as "Brandsweworkwith" */
         $this->assertSame(0, $x->query('//main//div[@id="sv2-brands-we-work-with"]//h2[@data-split]')->length);
@@ -48,7 +49,7 @@ class PrCoveragePageTest extends TestCase
         $links = array_map(fn ($a) => basename((string) parse_url($a->getAttribute('href'), PHP_URL_PATH)), iterator_to_array($x->query("$cards//a[contains(@class,\"hv2-btn\")]")));
         $this->assertSame(['forbes', 'gulf-news', 'khaleej-time', 'arabian-news'], $links);
         $this->assertSame(['Media Relations', 'Press Release Writing and Distribution', 'Leadership and Executive Positioning', 'Corporate Communications',
-            'Crisis Communication', 'Monthly PR Retainers'], $this->cells($x, '//main//div[@id="sv2-pr-services"]//h3'));
+            'Crisis Communication', 'Monthly PR Retainers', 'Digital PR', 'Media Training and PR Advice'], $this->cells($x, '//main//div[@id="sv2-pr-services"]//h3'));
         $this->assertCount(12, $this->cells($x, '//main//ul[contains(@class,"sv2-pr-ind")]/li'));
         $this->assertSame(12, $x->query('//main//ul[contains(@class,"sv2-pr-ind")]/li/i[contains(@class,"bi-")]')->length, 'one icon per industry tile (owner)');
         /* the 2021 stat is laid out like the other three: number on top, label under it, without "since" (owner) */
@@ -58,8 +59,8 @@ class PrCoveragePageTest extends TestCase
         $this->assertSame(['Brief (day 1 to 2).', 'Angle and outlet plan (day 3 to 5).', 'Writing and approval (week 2).', 'Pitching and placement (week 2 to 4).', 'Report.'],
             $this->cells($x, '//main//p[contains(@class,"sv2-step-title")]'));
         $table = '//main//div[@id="sv2-pr-cost"]//table';
-        $this->assertSame(['Option', 'Approx. average (AED)', 'Best for'], $this->cells($x, "$table//thead//th"));
-        $this->assertSame(['Quoted per outlet', 'Around 10,000 a month', 'Around 25,000 a month', 'Around 25,000 per project', 'Around 60,000+ a month'],
+        $this->assertSame(['Service', 'Starting price', 'Best for'], $this->cells($x, "$table//thead//th"));
+        $this->assertSame(['From AED 300 an hour', 'From AED 1,500', 'From AED 5,000 a month', 'From AED 5,000', 'From AED 8,000', 'From AED 15,000', 'From AED 15,000 a month', 'From AED 40,000 a month'],
             $this->cells($x, "$table//tbody//td[1]"));
     }
 
@@ -91,7 +92,7 @@ class PrCoveragePageTest extends TestCase
         $this->assertSame(0, $x->query('//main//iframe')->length, 'old video embed is gone');
     }
 
-    public function test_structured_data_and_eleven_faqs(): void
+    public function test_structured_data_and_twenty_faqs(): void
     {
         $html = $this->html(self::PATH);
         $types = array_count_values($this->jsonLdTypes($html));
@@ -99,23 +100,24 @@ class PrCoveragePageTest extends TestCase
         $this->assertSame(1, $types['Service'] ?? 0, 'one Service block');
         $this->assertSame(1, $types['BreadcrumbList'] ?? 0, 'one BreadcrumbList block');
         $faq = collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage');
-        $this->assertSame(['What does a PR agency in Dubai do?', 'How much does PR cost in Dubai?', 'How long does it take to get coverage?',
-            'Can you guarantee a feature in Forbes or Gulf News?', 'Should I choose a retainer or a one off project?', 'Do you write the press release?',
-            'Do you work outside Dubai?', 'Which industries do you work with?', 'How do you measure PR results?', 'What do you need from us to start?',
-            'What is PR coverage in the UAE?'], array_column($faq['mainEntity'], 'name'));
+        $names = array_column($faq['mainEntity'], 'name');
+        $this->assertCount(20, $names);
+        $this->assertSame(['What does a PR agency in Dubai do?', 'How much does PR cost in Dubai?'], array_slice($names, 0, 2));
+        $this->assertSame('Do you offer PR in Arabic?', end($names));
     }
 
     public function test_meta_canonical_links_hero_and_quote_form(): void
     {
         $html = $this->html(self::PATH);
         $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com' . self::PATH . '"', $html);
-        $this->assertStringContainsString('<title>PR Agency in Dubai | Media Coverage in UAE Publications</title>', $html);
-        $this->assertStringContainsString('DataMySite Marketing is a PR agency in Dubai placing brands in Forbes Middle East, Gulf News, Khaleej Times and 30+ outlets. Get a free PR plan in 60 minutes.', $html);
+        $this->assertStringContainsString('<title>PR Agency in Dubai | PR Company for UAE Media Coverage</title>', $html);
+        $this->assertStringContainsString('PR agency in Dubai placing brands in Forbes Middle East, Gulf News, Khaleej Times and 30+ outlets. Retainers from AED 5,000 a month. Free PR plan in 60 minutes.', $html);
         $x = $this->xpath($html);
         $hrefs = array_map(fn ($n) => (string) parse_url($n->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//main//a[@href]')));
         foreach (['/public-relations-pr-coverage/forbes', '/public-relations-pr-coverage/gulf-news', '/public-relations-pr-coverage/khaleej-time',
                   '/public-relations-pr-coverage/arabian-news', '/how-much-does-a-pr-agency-cost-in-dubai-in-2026-full-guide',
-                  '/luxury-pr-agency-dubai-tailored-pr-for-premium-brands', '/best-pr-agencies-in-dubai-for-strong-media-coverage', '/client-case-studies'] as $path) {
+                  '/luxury-pr-agency-dubai-tailored-pr-for-premium-brands', '/best-pr-agencies-in-dubai-for-strong-media-coverage', '/client-case-studies',
+                  '/pr-vs-advertising-vs-paid-media', '/press-release-distribution', '/digital-pr', '/abu-dhabi', '/real-estate-pr', '/healthcare-pr', '/finance-fintech-pr', '/hospitality-pr'] as $path) {
             $this->assertNotEmpty(array_filter($hrefs, fn ($h) => str_ends_with($h, $path)), "internal link: $path");
         }
         $this->assertSame(1, substr_count($html, 'Get a Free PR Plan in 60 Minutes →</a> · <a href="https://api.whatsapp.com/'), 'hero quote line as on the other pages: form link, then WhatsApp');
@@ -135,7 +137,7 @@ class PrCoveragePageTest extends TestCase
             $this->assertStringContainsString("$name-w720.webp", $img->getAttribute('srcset'), "phone size: $name");
         }
         $icons = $x->query('//main//img[@class="sv2-pr-ico"]');
-        $this->assertSame(6, $icons->length);
+        $this->assertSame(8, $icons->length);
         foreach ($icons as $icon) {
             $this->assertStringContainsString('-w56.webp', $icon->getAttribute('src'), 'icons are shown at 56 px');
             $this->assertStringContainsString(' 2x', $icon->getAttribute('srcset'));

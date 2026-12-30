@@ -14,6 +14,13 @@ class RewrittenPagesPerfTest extends TestCase
     use CrawlsPages;
 
     private const PAGES = [
+        'press-release-distribution' => '/public-relations-pr-coverage/press-release-distribution',
+        'digital-pr' => '/public-relations-pr-coverage/digital-pr',
+        'pr-abu-dhabi' => '/public-relations-pr-coverage/abu-dhabi',
+        'real-estate-pr' => '/public-relations-pr-coverage/real-estate-pr',
+        'healthcare-pr' => '/public-relations-pr-coverage/healthcare-pr',
+        'finance-fintech-pr' => '/public-relations-pr-coverage/finance-fintech-pr',
+        'hospitality-pr' => '/public-relations-pr-coverage/hospitality-pr',
         'dooh-in-metro' => '/transit-media/metro-ads/dooh-in-metro',
         'forbes' => '/public-relations-pr-coverage/forbes',
         'outdoor-advertising' => '/outdoor-advertising',

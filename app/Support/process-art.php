@@ -275,4 +275,38 @@ return [
         ['permit', 'Installation', ['Slots', 'Posters', 'Door graphics'], 'Sign off'],
         ['chart', 'Report', ['Photos', 'Play reports', 'Promo code']],
     ],
+    /* PR child pages */
+    'press-release-distribution-process' => [
+        ['form', 'Your news', ['Phone', 'WhatsApp', 'News']],
+        ['article', 'Draft', ['Write', 'Release']],
+        ['permit', 'Approval', ['Text', 'Quote', 'Photos'], 'Approved'],
+        ['pitch', 'Launch day', ['Release', 'Journalists']],
+        ['chart', 'Follow up', ['Answer', 'Questions', 'Report']],
+    ],
+    'digital-pr-process' => [
+        ['list', 'Check', ['Coverage', 'Links', 'Competitors']],
+        ['items', 'Story ideas', ['Story', 'Ideas', 'Support']],
+        ['article', 'Writing', ['Data', 'Quotes', 'Charts']],
+        ['pitch', 'Pitching', ['Short list', 'Journalists']],
+        ['form', 'Follow up', ['Answer', 'Questions', 'Angles']],
+        ['chart', 'Report', ['Links', 'Mentions', 'Visits', 'Keyword positions']],
+    ],
+    'abu-dhabi-process' => [
+        ['form', 'First call', ['News', 'Audience', 'Approve']],
+        ['list', 'Plan', ['Outlets', 'Story ideas', 'Dates']],
+        ['article', 'Work', ['Write', 'Approve', 'Media']],
+        ['chart', 'Report', ['Links', 'Screenshots', 'Office']],
+    ],
+    'healthcare-pr-process' => [
+        ['people', 'Spokespeople', ['Doctors', 'Spokespeople']],
+        ['list', 'Subjects', ['Health', 'Subjects', 'Months']],
+        ['permit', 'Check', ['Medical team', 'Approval'], 'Checked'],
+        ['pitch', 'Pitching', ['Stories', 'Doctor', 'Links']],
+    ],
+    'finance-fintech-pr-process' => [
+        ['list', 'Learn', ['Product', 'Licence', 'Approval rules']],
+        ['people', 'Spokespeople', ['Spokespeople', 'Quotes']],
+        ['pitch', 'First news', ['News', 'Market comment']],
+        ['chart', 'Each month', ['Links', 'Topics', 'Plan']],
+    ],
 ];

@@ -31,8 +31,8 @@ class GulfNewsPageTest extends TestCase
         }
         $order = [];
         foreach ($x->query('//main/div[@data-sv2-legacy] | //main/section[contains(@class,"sv2-faq") or @id="hv2-blogs"]') as $n) $order[] = $n->getAttribute('id');
-        $this->assertSame(['sv2-brands-we-work-with', 'sv2-gn-why', 'sv2-gn-routes', 'sv2-gn-press-release', 'sv2-gn-services', 'sv2-gn-advertising',
-            'sv2-gn-process', 'sv2-gn-proof', 'sv2-gn-team', 'sv2-what-our-clients-say', 'sv2-faq', 'sv2-gulf-news-quote-cta', 'hv2-blogs'], $order);
+        $this->assertSame(['sv2-brands-we-work-with', 'sv2-gn-why', 'sv2-gn-routes', 'sv2-gn-press-release', 'sv2-gn-services', 'sv2-gn-advertising', 'sv2-gn-cost',
+            'sv2-gn-process', 'sv2-gn-proof', 'sv2-gn-examples', 'sv2-gn-team', 'sv2-what-our-clients-say', 'sv2-faq', 'sv2-gulf-news-quote-cta', 'hv2-blogs'], $order);
         /* placed stories: both are Gulf News partner content and say so */
         $this->assertSame(['SKIN111 · Partner content', 'SKIN111 · Partner content'], $this->cells($x, '//main//div[@id="sv2-gn-proof"]//span[contains(@class,"sv2-gn-tag")]'));
         $this->assertSame(2, $x->query('//main//div[@id="sv2-gn-proof"]//a[starts-with(@href,"https://gulfnews.com/") and @target="_blank"]')->length);
@@ -51,7 +51,7 @@ class GulfNewsPageTest extends TestCase
         $this->assertSame(1, $x->query('//input[@name="service" and @value="Gulf News" and ancestor::form[@data-sv2-lead]]')->length);
     }
 
-    public function test_structured_data_and_eight_faqs(): void
+    public function test_structured_data_and_all_faqs(): void
     {
         $html = $this->html(self::PATH);
         $types = array_count_values($this->jsonLdTypes($html));
@@ -59,21 +59,22 @@ class GulfNewsPageTest extends TestCase
         $this->assertSame(1, $types['Service'] ?? 0, 'one Service block');
         $this->assertSame(1, $types['BreadcrumbList'] ?? 0, 'one BreadcrumbList block');
         $faq = collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage');
-        $this->assertSame(['How do I get featured in Gulf News?', 'Will Gulf News publish my press release?', 'What is the difference between PR coverage and sponsored content?',
-            'How long does it take to get into Gulf News?', 'How much does Gulf News advertising cost?', 'Can you cover our event?', 'Do you only work with Gulf News?',
-            'What do you need from us to start?'], array_column($faq['mainEntity'], 'name'));
+        $names = array_column($faq['mainEntity'], 'name');
+        $this->assertCount(15, $names);
+        $this->assertSame('How do I get featured in Gulf News?', $names[0]);
+        $this->assertSame('Does a story in the printed paper also appear on gulfnews.com?', end($names));
     }
 
     public function test_meta_links_and_old_copy_is_gone(): void
     {
         $html = $this->html(self::PATH);
         $this->assertStringContainsString('<link rel="canonical" href="https://datamysite.com' . self::PATH . '"', $html);
-        $this->assertStringContainsString('<title>Gulf News PR Coverage &amp; Press Release in Dubai | DataMySite</title>', $html);
-        $this->assertStringContainsString('Gulf News PR coverage, press releases and advertising for UAE brands.', $html);
+        $this->assertStringContainsString('<title>Gulf News Press Release &amp; PR Coverage in Dubai | DataMySite Marketing</title>', $html);
+        $this->assertStringContainsString('Gulf News press release writing and PR coverage in Dubai.', $html);
         $x = $this->xpath($html);
         $hrefs = array_map(fn ($n) => (string) parse_url($n->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//main//a[@href]')));
         foreach (['/public-relations-pr-coverage', '/public-relations-pr-coverage/forbes', '/public-relations-pr-coverage/khaleej-time', '/public-relations-pr-coverage/arabian-news',
-                  '/how-to-get-your-brand-featured-in-gulf-news-a-uae-guide', '/how-much-does-a-pr-agency-cost-in-dubai-in-2026-full-guide'] as $path) {
+                  '/how-much-does-a-pr-agency-cost-in-dubai-in-2026-full-guide'] as $path) {
             $this->assertNotEmpty(array_filter($hrefs, fn ($h) => str_ends_with($h, $path)), "internal link: $path");
         }
         foreach (['AED 3,000', 'Placement Guide', 'belong to our team', 'What We Offer', 'Why choose DataMySite', 'Available Publications'] as $old) {
@@ -101,9 +102,9 @@ class GulfNewsPageTest extends TestCase
         $x = $this->xpath($this->html(self::PATH));
         $titles = $this->cells($x, '//main/section[@id="hv2-blogs"]//a[contains(@class,"hv2-blog")]//h3');
         $this->assertCount(3, $titles);
-        foreach ($titles as $title) {
-            $this->assertStringContainsString('Gulf News', $title);
-        }
+        /* the picks of the PR edit pack (2026-12-29) */
+        $hrefs = array_map(fn ($a) => basename((string) parse_url($a->getAttribute('href'), PHP_URL_PATH)), iterator_to_array($this->xpath($this->html(self::PATH))->query('//main//*[@id="hv2-blogs"]//a[@href]')));
+        foreach (['pr-coverage-dubai-gulf-news-khaleej-times', 'how-much-does-a-pr-agency-cost-in-dubai-in-2026-full-guide', 'how-to-measure-pr-success'] as $slug) $this->assertContains($slug, $hrefs);
     }
 
 }

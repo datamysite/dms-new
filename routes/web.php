@@ -166,6 +166,13 @@ Route::namespace('App\Http\Controllers\web')->group(function(){
             Route::get('/forbes', 'ServiceController@prCoverageForbes');
             Route::get('/khaleej-time', 'ServiceController@prCoverageKhaleejTime');
             Route::get('/arabian-news', 'ServiceController@prCoverageArabianNews');
+            Route::get('/press-release-distribution', 'ServiceController@prCoveragePressRelease');
+            Route::get('/digital-pr', 'ServiceController@prCoverageDigitalPr');
+            Route::get('/abu-dhabi', 'ServiceController@prCoverageAbuDhabi');
+            Route::get('/real-estate-pr', 'ServiceController@prCoverageRealEstate');
+            Route::get('/healthcare-pr', 'ServiceController@prCoverageHealthcare');
+            Route::get('/finance-fintech-pr', 'ServiceController@prCoverageFinance');
+            Route::get('/hospitality-pr', 'ServiceController@prCoverageHospitality');
         });
 
         Route::prefix('celebrity-marketing')->group(function(){
