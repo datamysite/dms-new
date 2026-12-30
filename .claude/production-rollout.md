@@ -77,7 +77,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 50f | `/public-relations-pr-coverage/finance-fintech-pr` (new) | new row / `finance-fintech-pr` under 3 | **2026-12-30 new page** | Code pushed; **needs the SQL** then rows/meta | Not yet (go-ahead needed); section 50 |
 | 50g | `/public-relations-pr-coverage/hospitality-pr` (new) | new row / `hospitality-pr` under 3 | **2026-12-30 new page** | Code pushed; **needs the SQL** then rows/meta | Not yet (go-ahead needed); section 50 |
 | 51 | Elevator pack: `/digital-advertising/elevator-advertising`, `.../residential-lift`, `.../commercial-lift`, 3 blogs, 14 redirects | 15, 88, 89 + blogs | **2026-12-30** | **Done 2026-12-30** (section 51) | **Live 2026-12-30**; main page needs the old snippet removed (section 51) |
-| 52 | Outdoor pack: `/outdoor-advertising`, `.../sharjah`, `.../ajman`, `.../abu-dhabi`, 17 blogs, 43 redirects; digital unipole price on 2 more pages | 1, 130, 131, 132, 2, 51 + blogs | **2026-12-30** | **LOCAL ONLY** (section 52) | Not yet |
+| 52 | Outdoor pack: `/outdoor-advertising`, `.../sharjah`, `.../ajman`, `.../abu-dhabi`, 17 blogs, 43 redirects; digital unipole price on 2 more pages | 1, 130, 131, 132, 2, 51 + blogs | **2026-12-30** | **Done 2026-12-30** (section 52) | **Live 2026-12-30** |
 | 45 | [`/outdoor-advertising/flyers-distribution/abu-dhabi`](https://datamysite.com/outdoor-advertising/flyers-distribution/abu-dhabi) | new (local id 133) / `abu-dhabi` under `flyers-distribution` | **Built locally 2026-12-22 (UX pass done):** SEO brief, 12 rows (5 own `fad-*` layouts, CSS `.sv2-fad-*` in `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersAbuDhabiPageTest`; needs `database/sql/flyers_abu_dhabi_service.sql` | **Live 2026-12-23** (12 rows + meta, cache cleared, checked) | **Live 2026-12-23** (12 rows + meta, cache purged, checked); Sharjah page + other-page links pending. **2026-12-28 live-check edits live on local, staging and production** |
 | 46 | [`/outdoor-advertising/flyers-distribution/sharjah`](https://datamysite.com/outdoor-advertising/flyers-distribution/sharjah) | new (local id 134) / `sharjah` under `flyers-distribution` | **Built locally 2026-12-23:** SEO brief, 12 rows (own `fsh-*` layouts, areas reuse the Abu Dhabi coverflow; CSS `.sv2-fsh-*` at the end of `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersSharjahPageTest`; needs `database/sql/flyers_sharjah_service.sql` | **Live 2026-12-23** (13 rows + meta pushed through the API after the owner added the services row, id 134; cache cleared, checked: 200, one H1, Service + FAQPage + Breadcrumb, no visible DMS, noindex) | **Live 2026-12-23** (13 rows + meta pushed through the API, service id 134, cache purged, checked: 200, one H1, Breadcrumb + FAQPage + Service) |
 | 48 | [`/transit-media/metro-ads/dooh-in-metro`](https://datamysite.com/transit-media/metro-ads/dooh-in-metro) | 59 / `dooh-in-metro` | **Rebuilt 2026-12-29** from the SEO brief (section 48) | Done 2026-12-29 (service name still "DOOH in Metro") | Done 2026-12-29 |
@@ -1918,9 +1918,9 @@ Prices are written "from AED ..." (the "approx." rule was removed by the owner o
 - **OPEN (owner, admin panel):** snippet "Rating Schema - Elevator Advertising" is still active on production. It puts the old Service (from AED 5,000) and 7-question FAQPage in the head of `/digital-advertising/elevator-advertising`, and the page's own schema with 20 FAQs is not output. Replace its content with a comment, then purge the cache.
 - **Note:** `GET /api/v1/blogs/lookup` answers 404 (the `blogs/{blog}` route is declared first). Use `GET /api/v1/blogs?slugs=...&lite=1`.
 
-## 52. Outdoor Advertising SEO edit pack, 2026-12-30: LOCAL ONLY
+## 52. Outdoor Advertising SEO edit pack, released 2026-12-30
 
-Source: `Outdoor Advertising_ SEO edit pack.docx` (owner). Nothing is on staging or production until the owner asks.
+Source: `Outdoor Advertising_ SEO edit pack.docx` (owner). Released to staging and production on the owner's request the same day.
 
 ### 52.1 Service pages (match rows by `section_key`, address services by id/URL: the slugs are shared with other pages)
 - `/outdoor-advertising` (local service 1): new rows `choose-outdoor-company`, `outdoor-advertising-uae-emirates`; updated hero, intro, formats, locations, price table ("for 2027"), process step 3, FAQs (23), schema. Meta title and description.
@@ -1950,3 +1950,10 @@ Local `redirects` rows with note `Outdoor SEO edit pack` (list also in the pack)
 - The home page FAQ still quotes the old averaged outdoor prices; the pack did not cover the home page.
 - Pack section 8 (links, directories, Google Business Profile, case-study page, Ahrefs) is outside the code.
 - Local `.env` now has `SITEMAP_AUTO=false` and `INDEXNOW_AUTO=false`: before this, saving or unpublishing a post locally pinged IndexNow for the live URL and called the live `/update-sitemap`.
+
+### 52.6 Release, 2026-12-30
+- **Code:** `2cd114c` on `staging` and `main` (rollback tag `prod-before-outdoor-seo-2026-12-30`). No SQL.
+- **Content (through `/api/v1`, staging then production):** rows of the 6 service pages (only what the pack changed), 17 blogs, meta, 42 old posts set to draft (the 43rd URL is the renamed formats post), 43 redirects. Production also got the `/types-of-billboards` link.
+- **Checked on both:** 43 one-hop 301s to 200 pages, old URLs gone from the sitemap, one H1 per page, JSON-LD parses. Production cache purged (it served the old blog titles until then).
+- **Overwritten on staging:** 3 posts that differed from production (best locations, price list, startups billboard post); production had no differences.
+- Backups of what each server had: `datamysite-release-backup/2026-12-30-outdoor-<host>/` (that PC only).

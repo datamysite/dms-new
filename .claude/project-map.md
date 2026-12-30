@@ -302,4 +302,4 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 
 **2026-12-30 · Elevator SEO edit pack (released 2026-12-30):** 3 elevator service pages + 3 blogs rewritten, 14 redirects. CSS `.sv2-elx-*` at the end of `service-v2.css`; guide pins in `ServiceController`; related-card pins in `BlogController::PINNED_RELATED` (+ `blog-detail-v2.blade.php`); test `ElevatorAdvertisingPageTest`. Details: `production-rollout.md` section 51.
 
-**2026-12-30 · Outdoor Advertising SEO edit pack (local only):** hub, Sharjah, Ajman and Abu Dhabi rows/meta, `.sv2-odx` CSS at the end of `service-v2.css`, 17 blogs, formats post renamed to `types-of-outdoor-advertising`, 43 redirects. Details: `production-rollout.md` section 52.
+**2026-12-30 · Outdoor Advertising SEO edit pack (live):** hub, Sharjah, Ajman and Abu Dhabi rows/meta, `.sv2-odx` CSS at the end of `service-v2.css`, 17 blogs, formats post renamed to `types-of-outdoor-advertising`, 43 redirects. Details: `production-rollout.md` section 52.
