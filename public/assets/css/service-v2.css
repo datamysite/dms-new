@@ -5973,3 +5973,4 @@ html.sv2-modal-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .sv2-elx-tiles li > i.bi { animation: none; } }
 .sv2:is([data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx.is-dark ul.sv2-elx-tiles a { color: #f29c90 !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-ux-order > li { opacity: 1; }

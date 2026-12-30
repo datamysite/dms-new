@@ -76,7 +76,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 50e | `/public-relations-pr-coverage/healthcare-pr` (new) | new row / `healthcare-pr` under 3 | **2026-12-30 new page** | Code pushed; **needs the SQL** then rows/meta | Not yet (go-ahead needed); section 50 |
 | 50f | `/public-relations-pr-coverage/finance-fintech-pr` (new) | new row / `finance-fintech-pr` under 3 | **2026-12-30 new page** | Code pushed; **needs the SQL** then rows/meta | Not yet (go-ahead needed); section 50 |
 | 50g | `/public-relations-pr-coverage/hospitality-pr` (new) | new row / `hospitality-pr` under 3 | **2026-12-30 new page** | Code pushed; **needs the SQL** then rows/meta | Not yet (go-ahead needed); section 50 |
-| 51 | Elevator pack: `/digital-advertising/elevator-advertising`, `.../residential-lift`, `.../commercial-lift`, 3 blogs, 14 redirects | 15, 88, 89 + blogs | **2026-12-30 local only** | Not started (only when the owner asks) | Not yet; section 51 |
+| 51 | Elevator pack: `/digital-advertising/elevator-advertising`, `.../residential-lift`, `.../commercial-lift`, 3 blogs, 14 redirects | 15, 88, 89 + blogs | **2026-12-30** | **Done 2026-12-30** (section 51) | **Live 2026-12-30**; main page needs the old snippet removed (section 51) |
 | 45 | [`/outdoor-advertising/flyers-distribution/abu-dhabi`](https://datamysite.com/outdoor-advertising/flyers-distribution/abu-dhabi) | new (local id 133) / `abu-dhabi` under `flyers-distribution` | **Built locally 2026-12-22 (UX pass done):** SEO brief, 12 rows (5 own `fad-*` layouts, CSS `.sv2-fad-*` in `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersAbuDhabiPageTest`; needs `database/sql/flyers_abu_dhabi_service.sql` | **Live 2026-12-23** (12 rows + meta, cache cleared, checked) | **Live 2026-12-23** (12 rows + meta, cache purged, checked); Sharjah page + other-page links pending. **2026-12-28 live-check edits live on local, staging and production** |
 | 46 | [`/outdoor-advertising/flyers-distribution/sharjah`](https://datamysite.com/outdoor-advertising/flyers-distribution/sharjah) | new (local id 134) / `sharjah` under `flyers-distribution` | **Built locally 2026-12-23:** SEO brief, 12 rows (own `fsh-*` layouts, areas reuse the Abu Dhabi coverflow; CSS `.sv2-fsh-*` at the end of `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersSharjahPageTest`; needs `database/sql/flyers_sharjah_service.sql` | **Live 2026-12-23** (13 rows + meta pushed through the API after the owner added the services row, id 134; cache cleared, checked: 200, one H1, Service + FAQPage + Breadcrumb, no visible DMS, noindex) | **Live 2026-12-23** (13 rows + meta pushed through the API, service id 134, cache purged, checked: 200, one H1, Breadcrumb + FAQPage + Service) |
 | 48 | [`/transit-media/metro-ads/dooh-in-metro`](https://datamysite.com/transit-media/metro-ads/dooh-in-metro) | 59 / `dooh-in-metro` | **Rebuilt 2026-12-29** from the SEO brief (section 48) | Done 2026-12-29 (service name still "DOOH in Metro") | Done 2026-12-29 |
@@ -1881,9 +1881,9 @@ Source: `PR Services_ SEO Edit Pack (20 pages).docx` (owner). Prices "from AED .
 
 **Interactive UX (2026-12-30, code only, no rows):** `service-v2.js` / `.sv2-ux` CSS turn the `.sv2-prc` blocks into tabs, a number picker, a walk-through and a self check; the flat card and line-accent blocks are 3D liquid glass **on the 12 PR pages only** (owner: other services stay unchanged) (design rule `.claude/rules/service-page-ux.md`). **Live on production 2026-12-30** (`main` = `staging` = `2b0a0e3`, cache purged).
 
-## 51. Elevator Advertising SEO edit pack (6 pages + 14 redirects), started 2026-12-30, LOCAL ONLY
+## 51. Elevator Advertising SEO edit pack (6 pages + 14 redirects), released 2026-12-30
 
-Source: `Elevator Advertising_ SEO Edit Pack (6 pages).docx` (owner). **Staging and production only when the owner asks.**
+Source: `Elevator Advertising_ SEO Edit Pack (6 pages).docx` (owner). Released on the owner's request the same day.
 Prices are written "from AED ..." (the "approx." rule was removed by the owner on 2026-12-30).
 
 ### 51.1 `/digital-advertising/elevator-advertising` (service 15): done on local
@@ -1909,3 +1909,11 @@ Prices are written "from AED ..." (the "approx." rule was removed by the owner o
 - **Code (deploy first):** `BlogController::PINNED_RELATED` (related cards), `blog-detail-v2.blade.php` (cards that open a service page).
 - **Kept as the doc asks, owner to be sure they are real:** DMCC fintech case study (already live), JBR "Real Impact", JBR jewellery campaign with 25% / 320 scans / 15% (figures taken from the old JBR blog).
 - **Local backups:** `storage/app/private/elevator-backup/`.
+
+### 51.5 Release, 2026-12-30
+- **Code:** `df541f7` on `staging` and `main` (rollback tag `prod-before-elevator`). No SQL.
+- **Staging and production content (through `/api/v1`):** rows of services 15 / 88 / 89 by `section_key` (only the fields this pack changed), 3 blogs, 6 meta rows, 14 old posts set to draft, 14 redirects. All read back the same as local; all 14 old URLs are one 301 hop to 200. Backups of what was there before: `datamysite-release-backup/2026-12-30-elevator-<host>/` (that PC only).
+- **Production only:** sitemap rebuilt, cache purged, the 6 URLs sent to IndexNow.
+- **OPEN (owner, admin panel):** snippet "Rating Schema - Elevator Advertising" is still active on production. It puts the old Service (from AED 5,000) and 7-question FAQPage in the head of `/digital-advertising/elevator-advertising`, and the page's own schema with 20 FAQs is not output. Replace its content with a comment, then purge the cache.
+- **Note:** `GET /api/v1/blogs/lookup` answers 404 (the `blogs/{blog}` route is declared first). Use `GET /api/v1/blogs?slugs=...&lite=1`.
+
