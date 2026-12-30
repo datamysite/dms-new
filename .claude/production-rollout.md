@@ -1957,3 +1957,4 @@ Local `redirects` rows with note `Outdoor SEO edit pack` (list also in the pack)
 - **Checked on both:** 43 one-hop 301s to 200 pages, old URLs gone from the sitemap, one H1 per page, JSON-LD parses. Production cache purged (it served the old blog titles until then).
 - **Overwritten on staging:** 3 posts that differed from production (best locations, price list, startups billboard post); production had no differences.
 - Backups of what each server had: `datamysite-release-backup/2026-12-30-outdoor-<host>/` (that PC only).
+- **Hub duplicate `Service` block:** the owner deleted it from the admin snippets on 2026-12-30; production checked (one `Service` block). Staging still outputs two (its own admin panel).
