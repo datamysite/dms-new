@@ -66,29 +66,26 @@ class BillboardsPageTest extends TestCase
         $this->assertSame(0, $x->query('//main//div[contains(@class,"head-para-service")]//p//a')->length, 'no link in the intro');
     }
 
-    public function test_hub_and_home_quote_the_same_unipole_prices(): void
+    public function test_the_hub_quotes_the_outdoor_price_list(): void
     {
         // staging host: on the live host, head snippet #12 still carries the old FAQPage locally (rollout: delete that block)
         $hub = $this->html('/outdoor-advertising', self::STAGING);
         $x = $this->xpath($hub);
         $rows = [];
         foreach ($x->query('//table[contains(@class,"sv2-price-table")]//tbody/tr') as $tr) {
-            $td = $x->query('./td', $tr);
+            $td = $x->query('./th|./td', $tr);
             $rows[trim($td->item(0)->textContent)] = trim($td->item(1)->textContent);
         }
-        $this->assertSame('12,000 a month', $rows['Unipole, secondary roads']);
-        $this->assertSame('80,000 a month', $rows['Unipole, premium Sheikh Zayed Road']);
-        $this->assertSame('70,000 a month', $rows['Digital unipole']);
-        $this->assertSame('80,000 a month', $rows['Bridge or street hoarding, Dubai Marina']);
-        $this->assertCount(8, $rows, 'the "main highways" row is gone');
-        $this->assertStringContainsString('A unipole on a secondary road averages approx. AED 12,000 a month, and a premium Sheikh Zayed Road position averages approx. AED 80,000 a month.', $hub);
-        $answer = 'It depends on the format and the road. On average, a lamp post route costs approx. AED 10,000 a month, a secondary road unipole approx. AED 12,000 and a premium Sheikh Zayed Road unipole approx. AED 80,000. Production and permits are added on top.';
-        foreach (['/outdoor-advertising' => $hub, '/' => $this->html('/', self::STAGING)] as $path => $html) {
-            $faq = collect($this->jsonLd($html))->firstWhere('@type', 'FAQPage');
-            $found = collect($faq['mainEntity'])->firstWhere('name', 'How much does outdoor advertising cost in Dubai?');
-            $this->assertSame($answer, $found['acceptedAnswer']['text'] ?? null, "$path FAQ schema");
-            $this->assertStringContainsString($answer, $this->xpath($html)->query('//main')->item(0)->textContent, "$path visible FAQ");
-        }
+        $this->assertSame('from 12,000 a month', $rows['Unipole, secondary road']);
+        $this->assertSame('from 45,000 a month', $rows['Unipole, Sheikh Zayed Road service road']);
+        $this->assertSame('from 80,000 a month', $rows['Unipole, prime Sheikh Zayed Road']);
+        $this->assertSame('from 30,000 a month', $rows['Digital unipole']);
+        $this->assertCount(17, $rows);
+        $answer = 'Outdoor advertising in Dubai starts from AED 300 a month for one lamp post banner and AED 12,000 a month for a unipole on a secondary road. A prime Sheikh Zayed Road unipole starts from AED 80,000. Printing, installation and permits are extra.';
+        $faq = collect($this->jsonLd($hub))->firstWhere('@type', 'FAQPage');
+        $found = collect($faq['mainEntity'])->firstWhere('name', 'How much does outdoor advertising cost in Dubai?');
+        $this->assertSame($answer, $found['acceptedAnswer']['text'] ?? null, 'hub FAQ schema');
+        $this->assertStringContainsString($answer, $this->xpath($hub)->query('//main')->item(0)->textContent, 'hub visible FAQ');
     }
 
     public function test_structured_data_keeps_service_local_business_breadcrumbs_and_eighteen_faqs(): void

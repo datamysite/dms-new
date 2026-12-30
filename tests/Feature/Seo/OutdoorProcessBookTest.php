@@ -113,7 +113,7 @@ class OutdoorProcessBookTest extends TestCase
     private const STEPS = [
         '01' => ['Brief and planning', 'You tell us your audience, budget, dates and goal. We shortlist the sites that fit and send a costed plan, usually within 60 minutes.'],
         '02' => ['Availability and booking', 'We confirm live availability with the media owners, hold your preferred sites and lock the booking once you approve.'],
-        '03' => ['Artwork and permits', "Our team adapts your artwork to each site's size and specs, then submits it to Dubai Municipality and the RTA for approval. You do not have to deal with either."],
+        '03' => ['Artwork and permits', "Our team adapts your artwork to each site's size and specs. We check it against the Dubai Municipality content guidelines, then submit it for approval through Mada Media. You do not have to deal with either."],
         '04' => ['Installation and reporting', 'We print, install and photograph every site with a date stamp. When the campaign ends, you get a short report showing what ran and where.'],
     ];
 

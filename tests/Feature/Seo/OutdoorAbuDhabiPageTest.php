@@ -19,7 +19,7 @@ class OutdoorAbuDhabiPageTest extends TestCase
         $text = fn ($node) => trim(preg_replace('/\s+/u', ' ', str_replace("\u{00A0}", '', $node->textContent)));
 
         $this->assertSame('Outdoor Advertising Abu Dhabi: Sites, Rates & Permits', $text($xpath->query('//title')->item(0)));
-        $this->assertSame('Outdoor advertising in Abu Dhabi and Al Ain, planned by a UAE team since 2021. Roadside, bridge, mall and street media with permits handled for you.', $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content'));
+        $this->assertSame('Outdoor advertising in Abu Dhabi. Unipoles from AED 25,000 a month, bridge banners, lamp posts and mall media. Sites, permits and photos in one plan.', $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content'));
         $this->assertSame(1, $xpath->query('//h1')->length);
         $this->assertSame('Outdoor Advertising in Abu Dhabi', $text($xpath->query('//h1')->item(0)));
         $this->assertSame(0, $xpath->query('//main//*[self::h4 or self::h5]')->length);
@@ -66,7 +66,7 @@ class OutdoorAbuDhabiPageTest extends TestCase
         $service = $jsonLd->firstWhere('@type', 'Service');
         $this->assertSame('Outdoor advertising', $service['serviceType']);
         $this->assertSame('Abu Dhabi', $service['areaServed'][0]['name']);
-        $this->assertCount(9, $jsonLd->firstWhere('@type', 'FAQPage')['mainEntity']);
+        $this->assertCount(17, $jsonLd->firstWhere('@type', 'FAQPage')['mainEntity']);
         $this->assertSame(['Home', 'Outdoor Advertising', 'Abu Dhabi'], array_column($jsonLd->firstWhere('@type', 'BreadcrumbList')['itemListElement'], 'name'));
         $this->assertSame(self::PRODUCTION . self::PATH, $xpath->query('//link[@rel="canonical"]')->item(0)->getAttribute('href'));
     }

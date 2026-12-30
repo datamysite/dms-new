@@ -87,7 +87,7 @@ return [
     'how-we-run-your-outdoor-campaign' => [
         ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Goal'], 'Costed plan'],
         ['calendar', 'Availability', ['Held', 'Booked']],
-        ['artwork', 'Artwork', ['Dubai Municipality', 'RTA']],
+        ['artwork', 'Artwork', ['Dubai Municipality', 'Mada Media']],
         ['proof', 'Report', []],
     ],
     'how-we-run-your-billboard-campaign' => [

@@ -59,7 +59,7 @@ class UnipolesPageTest extends TestCase
         $this->assertSame(['Single face', 'Double-sided', 'V-shape', 'Digital LED'], $this->cells($x, $t('sv2-uni-formats') . '//tbody//th'));
         $this->assertSame(['Road', 'Who passes', 'Good for'], $this->cells($x, $t('sv2-uni-roads') . '//thead//th'));
         $this->assertSame(7, $x->query($t('sv2-uni-roads') . '//tbody/tr')->length);
-        $this->assertSame(['AED 12,000 a month', 'AED 80,000 a month', 'AED 70,000 a month', 'AED 25,000 (one time)'],
+        $this->assertSame(['AED 12,000 a month', 'AED 80,000 a month', 'From AED 30,000 a month', 'AED 25,000 (one time)'],
             $this->cells($x, $t('sv2-uni-cost') . '//tbody//td[2]'));
         $this->assertSame(['Unipole', 'Bridge banner', 'Hoarding', 'Lamp post'], $this->cells($x, $t('sv2-uni-vs') . '//tbody//th'));
     }

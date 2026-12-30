@@ -77,6 +77,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 50f | `/public-relations-pr-coverage/finance-fintech-pr` (new) | new row / `finance-fintech-pr` under 3 | **2026-12-30 new page** | Code pushed; **needs the SQL** then rows/meta | Not yet (go-ahead needed); section 50 |
 | 50g | `/public-relations-pr-coverage/hospitality-pr` (new) | new row / `hospitality-pr` under 3 | **2026-12-30 new page** | Code pushed; **needs the SQL** then rows/meta | Not yet (go-ahead needed); section 50 |
 | 51 | Elevator pack: `/digital-advertising/elevator-advertising`, `.../residential-lift`, `.../commercial-lift`, 3 blogs, 14 redirects | 15, 88, 89 + blogs | **2026-12-30** | **Done 2026-12-30** (section 51) | **Live 2026-12-30**; main page needs the old snippet removed (section 51) |
+| 52 | Outdoor pack: `/outdoor-advertising`, `.../sharjah`, `.../ajman`, `.../abu-dhabi`, 17 blogs, 43 redirects; digital unipole price on 2 more pages | 1, 130, 131, 132, 2, 51 + blogs | **2026-12-30** | **LOCAL ONLY** (section 52) | Not yet |
 | 45 | [`/outdoor-advertising/flyers-distribution/abu-dhabi`](https://datamysite.com/outdoor-advertising/flyers-distribution/abu-dhabi) | new (local id 133) / `abu-dhabi` under `flyers-distribution` | **Built locally 2026-12-22 (UX pass done):** SEO brief, 12 rows (5 own `fad-*` layouts, CSS `.sv2-fad-*` in `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersAbuDhabiPageTest`; needs `database/sql/flyers_abu_dhabi_service.sql` | **Live 2026-12-23** (12 rows + meta, cache cleared, checked) | **Live 2026-12-23** (12 rows + meta, cache purged, checked); Sharjah page + other-page links pending. **2026-12-28 live-check edits live on local, staging and production** |
 | 46 | [`/outdoor-advertising/flyers-distribution/sharjah`](https://datamysite.com/outdoor-advertising/flyers-distribution/sharjah) | new (local id 134) / `sharjah` under `flyers-distribution` | **Built locally 2026-12-23:** SEO brief, 12 rows (own `fsh-*` layouts, areas reuse the Abu Dhabi coverflow; CSS `.sv2-fsh-*` at the end of `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersSharjahPageTest`; needs `database/sql/flyers_sharjah_service.sql` | **Live 2026-12-23** (13 rows + meta pushed through the API after the owner added the services row, id 134; cache cleared, checked: 200, one H1, Service + FAQPage + Breadcrumb, no visible DMS, noindex) | **Live 2026-12-23** (13 rows + meta pushed through the API, service id 134, cache purged, checked: 200, one H1, Breadcrumb + FAQPage + Service) |
 | 48 | [`/transit-media/metro-ads/dooh-in-metro`](https://datamysite.com/transit-media/metro-ads/dooh-in-metro) | 59 / `dooh-in-metro` | **Rebuilt 2026-12-29** from the SEO brief (section 48) | Done 2026-12-29 (service name still "DOOH in Metro") | Done 2026-12-29 |
@@ -1917,3 +1918,35 @@ Prices are written "from AED ..." (the "approx." rule was removed by the owner o
 - **OPEN (owner, admin panel):** snippet "Rating Schema - Elevator Advertising" is still active on production. It puts the old Service (from AED 5,000) and 7-question FAQPage in the head of `/digital-advertising/elevator-advertising`, and the page's own schema with 20 FAQs is not output. Replace its content with a comment, then purge the cache.
 - **Note:** `GET /api/v1/blogs/lookup` answers 404 (the `blogs/{blog}` route is declared first). Use `GET /api/v1/blogs?slugs=...&lite=1`.
 
+## 52. Outdoor Advertising SEO edit pack, 2026-12-30: LOCAL ONLY
+
+Source: `Outdoor Advertising_ SEO edit pack.docx` (owner). Nothing is on staging or production until the owner asks.
+
+### 52.1 Service pages (match rows by `section_key`, address services by id/URL: the slugs are shared with other pages)
+- `/outdoor-advertising` (local service 1): new rows `choose-outdoor-company`, `outdoor-advertising-uae-emirates`; updated hero, intro, formats, locations, price table ("for 2027"), process step 3, FAQs (23), schema. Meta title and description.
+- `/outdoor-advertising/sharjah` (131): new `sh-roads`, `sh-business`; FAQs (17), cost table, schema, meta.
+- `/outdoor-advertising/ajman` (132): new `aj-format-fit`, `aj-roads`, `aj-seasons`; FAQs (17), cost table, schema, meta.
+- `/outdoor-advertising/abu-dhabi` (130): new `ad-roads`, `ad-plans`, `ad-artwork`; FAQs (17), cost table, schema, meta description (title unchanged).
+- Digital unipole now "from AED 30,000" on `/outdoor-advertising/unipoles` (rows `digital-unipoles`, `unipole-advertising-cost-in-dubai`, `unipole-faqs`) and `/digital-advertising` (`da-solutions`, `da-prices`).
+- Local backups of the old rows, posts and meta: `storage/app/private/outdoor-backup/`.
+
+### 52.2 Blogs (edited from the production copies of 2026-12-30)
+- Formats post renamed `top-outdoor-advertising-formats-in-dubai-for-every-budget` -> `types-of-outdoor-advertising` (meta URL moves with it; its 301 is in the redirect set).
+- Text changes: Dubai Mall guide (+2 FAQs), best locations (2027), UAE (2027), ad rules, first campaign, events, digital vs outdoor, ROI (client results), price list and Abu Dhabi rate guide (2027), link changes on 6 posts.
+- Production only, not in the local database: change the link "outdoor advertising formats in Dubai for every budget" on `/types-of-billboards` to `/types-of-outdoor-advertising`; `/elevator-advertising-dubai` needs its link changed only if it is still published.
+- The owner edits blogs on production: read each post again before writing to it.
+
+### 52.3 Redirects (43, all 301)
+Local `redirects` rows with note `Outdoor SEO edit pack` (list also in the pack). On a server: publish the new text first, then unpublish each old post and add its redirect through `/api/v1/redirects`, then rebuild the sitemap, purge the cache, check one hop to 200.
+
+### 52.4 Code (deploy first)
+`.sv2-odx` rules at the end of `service-v2.css` (+ min + manifest), one link in `services-new/outdoor-advertising/index.blade.php`, the "RTA" drawing label now "Mada Media" in `app/Support/process-art.php`, tests. No SQL.
+
+### 52.5 Changed from the pack / open points for the owner
+- "DMS" written "DataMySite Marketing" everywhere.
+- ROI post: the client results are copied from the retired posts; nobody has verified them.
+- Price points to confirm: Ajman is said to cost less than Sharjah, but its unipole is AED 25,000 against 20,000; bridge banner AED 12,000 in Sharjah against 65,000 in Ajman.
+- `/digital-advertising/dooh-advertising/digital-unipole` and some older posts still say digital unipoles from AED 60,000.
+- The home page FAQ still quotes the old averaged outdoor prices; the pack did not cover the home page.
+- Pack section 8 (links, directories, Google Business Profile, case-study page, Ahrefs) is outside the code.
+- Local `.env` now has `SITEMAP_AUTO=false` and `INDEXNOW_AUTO=false`: before this, saving or unpublishing a post locally pinged IndexNow for the live URL and called the live `/update-sitemap`.

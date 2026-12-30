@@ -84,7 +84,7 @@ class DigitalAdvertisingPageTest extends TestCase
         $this->assertSame(1, $xpath->query('//main//table')->length, 'one table per page');
         $this->assertSame(6, $xpath->query('//main//table/tbody/tr')->length);
         $this->assertStringContainsString('Starting cost (AED, approx.)', $main);
-        $this->assertStringContainsString('AED 60,000/month', $main);
+        $this->assertStringContainsString('From AED 30,000/month', $main);
 
         foreach (['Social media and Google ads' => '/digital-marketing', 'outdoor' => '/outdoor-advertising', 'complete Dubai advertising cost guide' => '/advertising-cost-in-dubai-complete-2026-price-list'] as $anchor => $path) {
             $link = $xpath->query('//main//div[@data-sv2-legacy]//a[normalize-space(.)="' . $anchor . '"]');

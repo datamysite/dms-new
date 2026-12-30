@@ -85,7 +85,7 @@
         <div class="container">
             <section class="hub-guides"><h2>Outdoor advertising in practice</h2><ul>
             <li><a href="/advertise-on-burj-khalifa-costs">Advertising on the Burj Khalifa: costs and formats</a></li>
-            <li><a href="/outdoor-advertising-in-ajman">Outdoor advertising in Ajman</a></li>
+            <li><a href="/outdoor-advertising/ajman">Outdoor advertising in Ajman</a></li>
             <li><a href="/lamp-post-advertising-dubai">Lamp post advertising rates</a></li>
             <li><a href="/large-format-hoardings-dubai-marina">Hoarding advertising in Dubai Marina</a></li>
             </ul></section>

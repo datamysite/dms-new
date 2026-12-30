@@ -118,7 +118,7 @@ class BillboardsAbuDhabiPageTest extends TestCase
         $xpath = $this->xpath($this->html('/outdoor-advertising/abu-dhabi', self::PRODUCTION));
         $this->assertGreaterThanOrEqual(1, $xpath->query('//main//a[substring(@href, string-length(@href) - 32) = "/billboards-advertising/abu-dhabi"]')->length);
         $main = $this->text($xpath->query('//main')->item(0));
-        $this->assertStringContainsString('From AED 25,000 a month for a unipole.', $main);
-        $this->assertStringContainsString('A unipole starts from AED 25,000 a month', $main);
+        $this->assertStringContainsString('Unipoles start from AED 25,000 a month.', $main);
+        $this->assertStringContainsString('AED 25,000 a month for a unipole on the Corniche or the E11', $main);
     }
 }
