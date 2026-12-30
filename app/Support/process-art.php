@@ -268,6 +268,20 @@ return [
         ['pitch', 'Pitching', ['Pitch', 'Follow up', 'Dates']],
         ['chart', 'Report', ['Links', 'Screenshots', 'Reach figures']],
     ],
+    'rl-process' => [
+        ['list', 'Shortlist', ['Towers', 'Names', 'Price']],
+        ['artwork', 'Design', ['Frame', 'Screen']],
+        ['permit', 'Approval', ['Building', 'Management'], 'Approval'],
+        ['items', 'Installation', ['Print', 'Install', 'Screens']],
+        ['chart', 'Photos', ['Photos', 'Damaged panels']],
+    ],
+    'cl-process' => [
+        ['list', 'Shortlist', ['Area', 'Companies', 'Towers']],
+        ['items', 'Plan', ['Names', 'Lifts', 'Format', 'Price']],
+        ['artwork', 'Design', ['Screen', 'Frame']],
+        ['permit', 'Installation', ['Building', 'Busy hours'], 'Approval'],
+        ['chart', 'Reports', ['Photos', 'Play reports']],
+    ],
     'el-process' => [
         ['form', 'Brief', ['Areas', 'Dates', 'Budget']],
         ['items', 'Building plan', ['Buildings', 'Formats', 'Positions', 'Rates']],

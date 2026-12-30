@@ -281,7 +281,7 @@ A standalone quote: `<section class="sv2-wrap-types sv2-cel"><div class="contain
   <div class="sv2-pr-action"><button type="button" class="hv2-btn hv2-btn--primary hv2-btn--3d" data-sv2-open="sv2-quote-modal" aria-haspopup="dialog"><span>Get … Rates in AED <i class="bi bi-arrow-right"></i></span></button></div>
 </div></section>
 ```
-For a 2-column table, drop `sv2-compare sv2-cel` and `sv2-compare-table`. Prices are "approx." averages; say what changes the price.
+For a 2-column table, drop `sv2-compare sv2-cel` and `sv2-compare-table`. Write prices as the content brief words them; say what changes the price.
 
 ### 5.9 Process steps — ref `71 / ind-process` (5), `23 / how-we-sign-an-athlete` (6, 3 x 2), `7 / transit-process` (6 in one row)
 ```html

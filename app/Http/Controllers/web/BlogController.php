@@ -100,6 +100,36 @@ class BlogController extends Controller
         return view('web.blogs-categories-v2')->with($data);
     }
 
+    /* "Related Articles" chosen by a content brief instead of the latest posts of the category (elevator edit pack).
+       A value is a post slug, or a key of RELATED_PAGES for a card that opens a service page. */
+    private const PINNED_RELATED = [
+        'elevator-screen-advertising-in-dmcc-modern-solutions-for-smart-branding' => ['commercial-lift', 'residential-lift', 'elevator-advertising-jbr-hotels-engage-tourists'],
+        'elevator-advertising-jbr-hotels-engage-tourists' => ['commercial-lift', 'residential-lift', 'elevator-screen-advertising-in-dmcc-modern-solutions-for-smart-branding'],
+        'how-much-does-elevator-advertising-really-cost-in-dubai' => ['elevator-advertising-jbr-hotels-engage-tourists', 'elevator-screen-advertising-in-dmcc-modern-solutions-for-smart-branding', 'commercial-lift'],
+    ];
+
+    private const RELATED_PAGES = [
+        'commercial-lift' => ['Commercial Lift Advertising', 'Lift ads in office towers in Business Bay, DIFC, JLT and Media City.'],
+        'residential-lift' => ['Residential Elevator Advertising', 'Posters and screens in apartment towers in Marina, JVC, Downtown and more.'],
+    ];
+
+    private function pinnedRelated(array $keys)
+    {
+        $posts = Blogs::whereIn('slug', $keys)->where('status', '1')->get()->keyBy('slug');
+
+        return collect($keys)->map(function ($key) use ($posts) {
+            if (!isset(self::RELATED_PAGES[$key])) return $posts->get($key);
+            [$heading, $text] = self::RELATED_PAGES[$key];
+
+            return (object) [
+                'heading' => $heading,
+                'short_description' => $text,
+                'url' => url('digital-advertising/elevator-advertising/' . $key),
+                'image' => 'public/assets/img/service-new/' . $key . '.webp',
+            ];
+        })->filter()->values();
+    }
+
     // Blog post V2 preview (same data as details(), redesigned template)
     public function detailsNew($blog_slug){
         $data['nav'] = 'blogs';
@@ -115,6 +145,9 @@ class BlogController extends Controller
                 ->orderBy('created_at', 'desc')
                 ->limit(3)
                 ->get();
+        }
+        if (isset(self::PINNED_RELATED[$blog_slug])) {
+            $data['related'] = $this->pinnedRelated(self::PINNED_RELATED[$blog_slug]);
         }
         $data['og_img'] = URL::to('public/storage/blogs/'.$data['data']->banner);
 

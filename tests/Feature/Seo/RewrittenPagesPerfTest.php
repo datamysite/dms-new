@@ -57,6 +57,8 @@ class RewrittenPagesPerfTest extends TestCase
         'ott-advertising' => '/digital-advertising/ott-advertising',
         'dooh-advertising' => '/digital-advertising/dooh-advertising',
         'elevator-advertising' => '/digital-advertising/elevator-advertising',
+        'residential-lift' => '/digital-advertising/elevator-advertising/residential-lift',
+        'commercial-lift' => '/digital-advertising/elevator-advertising/commercial-lift',
         'influencer-marketing' => '/influencer-marketing',
         'cost-per-lead' => '/lead-generation/cost-per-lead',
         'digital-advertising' => '/digital-advertising',

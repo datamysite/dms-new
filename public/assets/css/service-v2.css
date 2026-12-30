@@ -5726,3 +5726,250 @@ html.sv2-modal-open { overflow: hidden; }
 .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy p.sv2-kt-rates,
 .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy ol.sv2-fb-list,
 .sv2[data-sv2-group="public-relations-pr-coverage"] .sv2-legacy ol.sv2-gn-rows { padding-inline: 20px !important; padding-block: 16px !important; }
+
+/* ---------- Elevator page (SEO edit pack): liquid glass, page scoped. Tabs and checklists come from .sv2-ux (service-v2.js). Loops paused by .hv2-asleep. ---------- */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-pic { overflow: hidden; border-radius: 22px; background: #dfe8e4; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx h2 { margin-top: 0 !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx figure { margin: 0; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx svg { display: block; width: 100%; height: auto; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx p a { font-weight: 800; color: #0b3d2e; text-decoration: underline; text-underline-offset: 3px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx.is-dark p a, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-panel p a { color: #fff !important; }
+.sv2-elx-sphere { display: inline-grid; place-items: center; flex: none; width: 58px; height: 58px; border-radius: 50%; font-size: 24px; color: #0b3d2e; background: radial-gradient(circle at 32% 28%, #fff, #dcece4); box-shadow: inset 0 -5px 10px rgba(11, 61, 46, .14), 0 14px 20px -12px rgba(11, 61, 46, .6); animation: sv2-prc-float 6s ease-in-out infinite; }
+.sv2-elx-sphere i.bi { color: #0b3d2e !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-verdict { max-width: 900px; margin: 18px auto 0 !important; text-align: center; font-weight: 700; }
+
+/* shared glass face */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy :is(.sv2-elx-places, .sv2-elx-why li, .sv2-elx-facts li, .sv2-elx-reply, .sv2-elx-type, .sv2-elx-sheet, .sv2-elx-fits, .sv2-elx-booking, .sv2-elx-packs li, .sv2-elx-specs .sv2-elevator-spec-card) {
+  position: relative; overflow: hidden; border-radius: 28px; border: 1px solid #fff; background: linear-gradient(155deg, #fff 0%, #f2f8f5 55%, #e6f0eb 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -10px 24px -18px rgba(11, 61, 46, .35), 0 0 0 1px rgba(11, 61, 46, .08), 0 34px 48px -36px rgba(11, 61, 46, .7); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy :is(.sv2-elx-places, .sv2-elx-reply, .sv2-elx-type, .sv2-elx-packs li, .sv2-elx-booking)::after {
+  content: ""; position: absolute; right: -55px; bottom: -80px; width: 170px; height: 170px; border-radius: 42%; background: rgba(11, 61, 46, .07); animation: sv2-ux-turn 17s linear infinite; pointer-events: none; }
+
+/* what is */
+.sv2-elx-what .sv2-prc-two { align-items: start; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-places { padding: clamp(18px, 2.2vw, 28px); }
+.sv2-elx-art { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.sv2-elx-art figure { overflow: hidden; border-radius: 18px; background: #e7eeeb; }
+.sv2-elx-art figcaption { padding: 8px 10px; background: #0b3d2e; color: #fff; font: 800 12px/1.3 var(--font-body); letter-spacing: .1em; text-transform: uppercase; text-align: center; }
+.sv2-elx-why { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: clamp(18px, 3vw, 40px); align-items: center; margin-top: clamp(24px, 3vw, 38px); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-why ul { display: grid; gap: 12px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-why li { display: flex; align-items: center; gap: 14px; padding: 14px 18px !important; border-radius: 40px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-why li p { margin: 0; }
+.sv2-elx-why li > i.bi { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(150deg, #135a44, #0b3d2e); color: #fff; font-size: 19px; }
+
+/* formats: tab deck, drawing beside text */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-formats .sv2-ux-panel > article { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(18px, 2.6vw, 34px); align-items: center; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-formats .sv2-ux-panel > article > i.bi { display: none; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-formats .sv2-ux-panel p { font-size: 15.5px !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-gets { display: grid; gap: 6px; margin: 0 0 12px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-gets li { display: flex; gap: 10px; font-size: 15px !important; line-height: 1.55 !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-price { font-weight: 800; color: #b8302a; }
+
+/* what fits where: goal tiles, one answer */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-fits { margin-top: clamp(24px, 3vw, 38px); padding: clamp(18px, 2.4vw, 30px); }
+.sv2-elx-goals { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.sv2 .sv2-elx-goal { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 10px; border: 1px solid rgba(11, 61, 46, .14); border-radius: 22px; background: linear-gradient(160deg, #fff, #eef6f1); box-shadow: inset 0 1px 0 #fff, 0 18px 26px -22px rgba(11, 61, 46, .85); color: #1b2f45; font: 700 14px/1.4 var(--font-body); text-align: center; cursor: pointer; transition: transform .3s var(--ease); }
+.sv2 .sv2-elx-goal:hover { transform: translateY(-3px); }
+.sv2 .sv2-elx-goal i.bi { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, #d6e8de); color: #0b3d2e; font-size: 20px; }
+.sv2 .sv2-elx-goal[aria-expanded="true"] { background: linear-gradient(150deg, #135a44, #0b3d2e); border-color: #0b3d2e; color: #fff; transform: translateY(-4px); }
+.sv2 .sv2-elx-goal:focus-visible, .sv2 .sv2-elx-chip:focus-visible { outline: 3px solid #e04a43; outline-offset: 2px; }
+.sv2-elx-answers { display: grid; margin-top: 14px; }
+.sv2-elx-answer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding: 18px 22px; border-radius: 20px; background: rgba(11, 61, 46, .06); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-answer p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.sv2-elx-answer small { display: block; margin-bottom: 4px; font: 800 11px/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #b8302a; }
+.sv2-elx-answer strong { font-size: 18px; color: #0b3d2e; }
+.sv2-elx-for { font-weight: 800; }
+[data-sv2-reveal].is-ready .sv2-elx-answer, [data-sv2-reveal].is-ready .sv2-elx-say { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(10px); }
+[data-sv2-reveal].is-ready .sv2-elx-answer.is-open, [data-sv2-reveal].is-ready .sv2-elx-say.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .35s, transform .35s; }
+
+/* static vs digital: clear glass switch on dark */
+.sv2-elx-compare .sv2-ux-stage { max-width: 760px; margin: 0 auto; width: 100%; text-align: center; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-compare .sv2-prc-label { color: #f29c90 !important; }
+.sv2-elx-compare .sv2-elx-sphere { margin: 6px 0 14px; }
+
+/* rates */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-sheet { padding: clamp(14px, 2vw, 26px); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-sheet .sv2-price-wrap { margin: 0; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-sheet :is(th, td) { padding-top: 10px !important; padding-bottom: 10px !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-sheet td:nth-child(2) { font-weight: 800; color: #0b3d2e; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-fine { margin: 12px 0 0; font-size: 14.5px; font-weight: 700; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-sub { margin: 22px 0 12px !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-facts li { padding: 16px 18px !important; font-size: 15px !important; line-height: 1.6 !important; }
+.sv2-elx-facts li > i.bi { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 10px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, #d6e8de); color: #0b3d2e; font-size: 19px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-more { margin-top: 16px; font-weight: 700; }
+
+/* areas: seven tiles, one glass panel */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-picker.is-ready .sv2-el-panel { grid-row: 1 / span 7; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-panel { border-radius: 30px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 34px 48px -34px rgba(8, 46, 35, .85); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas h3.sv2-el-panel-name { color: #fff !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-tab { min-height: 48px; border-radius: 30px; background: linear-gradient(160deg, #fff, #f0f7f3); box-shadow: inset 0 1px 0 #fff, 0 16px 24px -22px rgba(11, 61, 46, .85); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-tab[aria-expanded="true"] { background: linear-gradient(150deg, #135a44, #0b3d2e); }
+
+/* in your area: walk through + reply card */
+.sv2-elx-near .sv2-prc-two { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-reply { padding: clamp(20px, 2.8vw, 34px); }
+.sv2-elx-reply .sv2-elx-sphere { margin-bottom: 14px; }
+
+/* UAE: three clear glass discs */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-emirates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-emirates li { position: relative; overflow: hidden; display: flex; gap: 16px; align-items: center; padding: 22px 24px !important; border-radius: 60px; border: 1px solid rgba(255, 255, 255, .24); background: linear-gradient(150deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 34px 44px -34px #000; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-emirates li p { margin: 0; }
+.sv2-elx-emirates li > i.bi { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, #cfe3d9); color: #0b3d2e !important; font-size: 23px; animation: sv2-prc-float 6.5s ease-in-out infinite; }
+
+/* building types + business display */
+.sv2-elx-typegrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-type { padding: 22px 20px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-type p { font-size: 15px; line-height: 1.62; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-type p a { display: block; margin-top: 8px; color: #b8302a; }
+.sv2-elx-type > i.bi { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 12px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, #d6e8de); box-shadow: inset 0 -4px 9px rgba(11, 61, 46, .14); color: #0b3d2e; font-size: 23px; }
+.sv2-elx-biz { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(20px, 3vw, 40px); align-items: center; margin-top: clamp(28px, 3.4vw, 44px); }
+.sv2-elx-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.sv2 .sv2-elx-chip { min-height: 46px; padding: 10px 18px; border: 1px solid rgba(11, 61, 46, .16); border-radius: 30px; background: linear-gradient(160deg, #fff, #eef6f1); box-shadow: inset 0 1px 0 #fff, 0 16px 24px -20px rgba(11, 61, 46, .8); color: #1b2f45; font: 700 14.5px/1.3 var(--font-body); cursor: pointer; transition: transform .3s var(--ease); }
+.sv2 .sv2-elx-chip[aria-expanded="true"] { background: linear-gradient(150deg, #135a44, #0b3d2e); border-color: #0b3d2e; color: #fff; transform: translateY(-2px); }
+.sv2-elx-display { display: grid; align-content: center; min-height: 230px; padding: 16px; border-radius: 34px; background: linear-gradient(160deg, #f4f8f6, #cfdcd6); border: 1px solid #fff; box-shadow: inset 0 1px 0 #fff, 0 40px 52px -36px rgba(11, 61, 46, .8); transform: perspective(900px) rotateY(-4deg); }
+.sv2-elx-say { display: grid; align-content: center; gap: 14px; min-height: 198px; padding: 26px; border-radius: 22px; background: linear-gradient(160deg, #135a44, #061f18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2); text-align: center; }
+.sv2-elx-say small { font: 800 11px/1.4 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: #f29c90; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-say p { margin: 0; font: 800 clamp(20px, 2.2vw, 28px)/1.35 var(--font-heading); color: #fff !important; }
+
+/* packages: floating swipe row */
+.sv2-elx-carhead { display: flex; gap: 18px; align-items: flex-end; justify-content: space-between; }
+.sv2-elx-carhead .sv2-car-nav { margin-bottom: clamp(18px, 2.4vw, 30px); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-packs ul.sv2-car-track { display: flex; gap: 16px; margin: 0; padding: 6px 2px 30px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-packs li { flex: 0 0 calc((100% - 48px) / 4); display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 22px !important; scroll-snap-align: start; }
+.sv2-elx-packs li:nth-child(even) { transform: translateY(12px); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-packs li p { margin: 0; font-size: 15.5px; line-height: 1.6; }
+.sv2-elx-packs li strong { display: block; margin-bottom: 4px; font: 800 19px/1.3 var(--font-heading); color: #0b3d2e; }
+
+/* specs: compact ribbon */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-specs .sv2-elevator-spec-grid { gap: 10px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-specs .sv2-elevator-spec-card { gap: 6px; justify-content: flex-start; padding: 14px 22px; border-radius: 40px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-specs .sv2-elevator-spec-card p { font-size: 16px !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-specs .sv2-elevator-spec-card.is-price { background: linear-gradient(150deg, #135a44, #0b3d2e); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-specs .sv2-elevator-spec-card.is-price p { font-size: 17px !important; }
+
+/* choose: self check */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-choose ul.sv2-ux-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-choose .sv2-ux-check { align-items: center; padding: 14px 18px; border-radius: 40px; }
+.sv2-elx-choose .sv2-ux-check i.bi { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: rgba(11, 61, 46, .08); }
+.sv2-elx-choose .sv2-wrap-head { max-width: 980px; }
+
+/* why us: dark clear glass */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-reasons .sv2-el-why-grid { border-radius: 34px; background: radial-gradient(60% 80% at 100% 0, rgba(224, 74, 67, .3), transparent 60%), linear-gradient(160deg, #0b3d2e, #061f18); border: 1px solid rgba(255, 255, 255, .2); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-reasons :is(h2, p, li, strong) { color: #fff !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-reasons li { padding: 14px 18px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 24px; background: linear-gradient(150deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .04)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-reasons li i.bi { color: #f29c90; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-reasons li a { color: #f29c90 !important; text-decoration: underline; }
+
+/* client booking line */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy section.sv2-elx-oscar { padding: 0 0 clamp(30px, 4vw, 50px) !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-booking { display: flex; gap: 20px; align-items: center; justify-content: center; padding: 18px 30px; border-radius: 60px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-booking p { margin: 0; font: 800 clamp(17px, 1.7vw, 22px)/1.5 var(--font-heading); color: #0b3d2e; }
+
+/* one-shot load-in */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy :is(.sv2-elx-why li, .sv2-elx-facts li, .sv2-elx-emirates li, .sv2-elx-type).is-in > * { animation: sv2-ux-in .7s var(--ease) both; }
+.sv2-elx-packs li { animation: sv2-ux-in .6s var(--ease) both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+.hv2-asleep .sv2-elx-sphere, .hv2-asleep .sv2-elx-emirates li > i.bi, .hv2-asleep :is(.sv2-elx-places, .sv2-elx-reply, .sv2-elx-type, .sv2-elx-booking)::after, .hv2-asleep .sv2-elx-packs li::after, .sv2-elx.hv2-asleep :is(.sv2-elx-places, .sv2-elx-reply, .sv2-elx-type, .sv2-elx-booking, li)::after, .sv2-elx.hv2-asleep .sv2-elx-sphere, .sv2-elx.hv2-asleep li > i.bi { animation-play-state: paused; }
+
+@media (max-width: 991px) {
+  .sv2-elx-why, .sv2-elx-biz, .sv2-elx-near .sv2-prc-two { grid-template-columns: minmax(0, 1fr); }
+  .sv2-elx-goals { display: flex; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x proximity; }
+  .sv2 .sv2-elx-goal { flex: 0 0 150px; scroll-snap-align: start; }
+  .sv2-elx-answer { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-formats .sv2-ux-panel > article { grid-template-columns: minmax(0, 1fr); }
+  .sv2-elx-typegrid, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-facts, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-emirates { display: flex; overflow-x: auto; gap: 14px; padding: 4px 2px 20px; scroll-snap-type: x mandatory; }
+  .sv2-elx-typegrid > article, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-facts li, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-emirates li { flex: 0 0 min(80%, 340px); scroll-snap-align: start; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-emirates li { border-radius: 30px; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-packs li { flex-basis: min(80%, 320px); }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-picker.is-ready { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-picker.is-ready .sv2-el-tab { width: auto; min-height: 44px; font-size: 14px; transform: none; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-picker.is-ready .sv2-el-tab i { display: none; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-picker.is-ready .sv2-el-panel { display: none; order: 2; width: 100%; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-picker.is-ready .sv2-el-panel.is-open { display: flex; }
+  .sv2-elx-display { transform: none; }
+}
+@media (max-width: 767px) {
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-choose ul.sv2-ux-checks { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-specs .sv2-elevator-spec-card { padding: 12px 16px; border-radius: 24px; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-booking { border-radius: 28px; padding: 18px; flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv2-elx-sphere, .sv2-elx-emirates li > i.bi, .sv2-elx-packs li, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy :is(.sv2-elx-places, .sv2-elx-reply, .sv2-elx-type, .sv2-elx-packs li, .sv2-elx-booking)::after { animation: none !important; }
+}
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-tab[aria-expanded="true"] i.bi { color: #fff !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-areas .sv2-el-panel-mark i.bi { color: rgba(255, 255, 255, .08) !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx.sv2-elx-types p a { color: #b8302a !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-formats .sv2-ux-panel p.sv2-elx-price { color: #b8302a; }
+@media (max-width: 767px) {
+  .sv2-elx-chips { flex-wrap: nowrap; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x proximity; }
+  .sv2 .sv2-elx-chip { flex: 0 0 auto; scroll-snap-align: start; }
+  .sv2-elx-biz > * { min-width: 0; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-why ul, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-reasons ul { display: flex; overflow-x: auto; gap: 12px; padding: 4px 2px 14px; scroll-snap-type: x mandatory; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-why li, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-reasons li { flex: 0 0 78%; scroll-snap-align: start; }
+  .sv2-elx-why > *, .sv2-elx-reasons .sv2-el-why-grid > * { min-width: 0; }
+}
+
+/* residential and commercial lift pages: their own pieces on the same glass recipe */
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-testi-none { display: none; }
+.sv2:is([data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-testi { background: var(--green-d, #082e23) !important; background-image: none !important; }
+.sv2:is([data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-testi h2 { color: #fff !important; }
+.sv2-elx-home .sv2-prc-two, .sv2-elx-poster .sv2-prc-two, .sv2-elx-bay .sv2-prc-two { align-items: center; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles { display: grid; gap: 16px; margin: 0; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles li { position: relative; overflow: hidden; display: flex; gap: 14px; align-items: center; padding: 18px 20px !important; border-radius: 30px; border: 1px solid #fff; background: linear-gradient(155deg, #fff, #e8f1ec); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(11, 61, 46, .08), 0 30px 44px -34px rgba(11, 61, 46, .75); font-size: 15.5px; line-height: 1.55; }
+.sv2-elx-tiles li > i.bi { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, #d2e5da); box-shadow: inset 0 -4px 9px rgba(11, 61, 46, .14); color: #0b3d2e; font-size: 21px; animation: sv2-prc-float 6.5s ease-in-out infinite; }
+.sv2 .sv2-elx-tiles li > i.bi { color: #0b3d2e !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--day { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--day li { border-radius: 60px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--discs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--discs li { flex-direction: column; text-align: center; border-radius: 50% 50% 34px 34px / 26% 26% 34px 34px; padding: 30px 20px 24px !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--bento li { grid-column: span 2; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--bento li:nth-child(n+4) { grid-column: span 3; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .is-dark ul.sv2-elx-tiles li { border-color: rgba(255, 255, 255, .24); background: linear-gradient(150deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 34px 44px -34px #000; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-mix .sv2-wrap-head { max-width: 900px; }
+.sv2-elx-goals--six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sv2-elx-goals--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sv2-elx-answer--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-answer .is-us { font-weight: 800; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-file { padding: clamp(20px, 2.6vw, 32px); border-radius: 30px; border: 1px solid rgba(255, 255, 255, .24); background: linear-gradient(150deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 40px 52px -36px #000; transform: perspective(900px) rotateY(-3deg); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-file dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 18px; margin: 0; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-file dt { font: 800 11px/1.9 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: #f29c90; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-file dd { margin: 0; color: #fff; font-size: 15.5px; line-height: 1.55; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-flag { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, .3); font: 700 12.5px/1.4 var(--font-body); color: #fff; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy dl.sv2-elx-attrs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; text-align: left; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy dl.sv2-elx-attrs dt { font: 800 11px/1.5 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: #f29c90; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy dl.sv2-elx-attrs dd { margin: 4px 0 0; color: #fff; font-size: 15.5px; line-height: 1.55; }
+.sv2-elx-channels .sv2-ux-stage { max-width: none; }
+.sv2-elx-floors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 18px; border-radius: 34px; background: linear-gradient(160deg, #f4f8f6, #d3dfd9); border: 1px solid #fff; box-shadow: inset 0 1px 0 #fff, 0 40px 52px -36px rgba(11, 61, 46, .8); }
+.sv2 .sv2-elx-floor { display: flex; gap: 12px; align-items: center; min-height: 58px; padding: 8px 14px 8px 8px; border: 1px solid rgba(11, 61, 46, .12); border-radius: 40px; background: linear-gradient(160deg, #fff, #eef6f1); box-shadow: inset 0 1px 0 #fff, 0 14px 22px -18px rgba(11, 61, 46, .85); color: #1b2f45; font: 700 14px/1.35 var(--font-body); text-align: left; cursor: pointer; }
+.sv2 .sv2-elx-floor b { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, #cfe2d8); box-shadow: inset 0 -4px 8px rgba(11, 61, 46, .18); color: #0b3d2e; }
+.sv2 .sv2-elx-floor[aria-expanded="true"] { background: linear-gradient(150deg, #135a44, #0b3d2e); border-color: #0b3d2e; color: #fff; }
+.sv2 .sv2-elx-floor[aria-expanded="true"] b { background: #b8302a; color: #fff; }
+.sv2 .sv2-elx-floor:focus-visible { outline: 3px solid #e04a43; outline-offset: 2px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-fmtrow li { flex-basis: calc((100% - 32px) / 3); }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-band .sv2-elx-booking { justify-content: flex-start; border-radius: 34px; padding: 24px 34px; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-band h2 { margin: 0 0 6px !important; font-size: clamp(22px, 2.4vw, 32px) !important; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-band .sv2-elx-booking p { font: 500 16px/1.65 var(--font-body); color: #3d4f4a; }
+.sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy section.sv2-elx-band, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy section.sv2-elx-linkline { padding: clamp(26px, 3vw, 40px) 0 !important; }
+.hv2-asleep .sv2-elx-tiles li > i.bi, .sv2-elx.hv2-asleep .sv2-elx-tiles li > i.bi { animation-play-state: paused; }
+@media (max-width: 991px) {
+  .sv2-elx-goals--six, .sv2-elx-goals--four { display: flex; }
+  .sv2-elx-answer--two { grid-template-columns: minmax(0, 1fr); }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--two, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--day { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--discs, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--bento, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--row { display: flex; overflow-x: auto; padding: 4px 2px 20px; scroll-snap-type: x mandatory; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--discs li, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--bento li, .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--row li { flex: 0 0 min(78%, 300px); scroll-snap-align: start; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy dl.sv2-elx-attrs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-file { transform: none; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-fmtrow li { flex-basis: min(80%, 320px); }
+}
+@media (max-width: 767px) {
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--two { grid-template-columns: minmax(0, 1fr); }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy ul.sv2-elx-tiles--day li { flex-direction: column; text-align: center; border-radius: 30px; padding: 14px 10px !important; }
+  .sv2-elx-floors { display: flex; overflow-x: auto; padding: 12px; scroll-snap-type: x proximity; }
+  .sv2 .sv2-elx-floor { flex: 0 0 190px; scroll-snap-align: start; }
+  .sv2:is([data-sv2-page="elevator-advertising"], [data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx-band .sv2-elx-booking { flex-direction: column; padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .sv2-elx-tiles li > i.bi { animation: none; } }
+.sv2:is([data-sv2-page="residential-lift"], [data-sv2-page="commercial-lift"]) .sv2-legacy .sv2-elx.is-dark ul.sv2-elx-tiles a { color: #f29c90 !important; }

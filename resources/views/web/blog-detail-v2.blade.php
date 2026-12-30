@@ -175,18 +175,19 @@
 			<h2 class="hv2-display hv2-h2 bdv-related-title" data-split>Related Articles</h2>
 			<div class="bdv-grid" id="bdv-grid">
 				@foreach($related as $val)
+					@php $bdvHref = $val->url ?? v2_blog_url($val->slug); $bdvImg = $val->image ?? 'public/storage/blogs/' . $val->banner; @endphp
 					<article class="bdv-card" data-tilt data-tilt-max="4" data-reveal="up" data-delay="{{ $loop->iteration }}">
-						<a class="bdv-card-media hv2-media" href="{{ v2_blog_url($val->slug) }}" target="_blank" tabindex="-1" aria-hidden="true">
-							<img {!! v2_img('public/storage/blogs/' . $val->banner, '(max-width: 640px) 92vw, 31vw') !!} alt="{{ $val->heading }}" loading="lazy">
+						<a class="bdv-card-media hv2-media" href="{{ $bdvHref }}" target="_blank" tabindex="-1" aria-hidden="true">
+							<img {!! v2_img($bdvImg, '(max-width: 640px) 92vw, 31vw') !!} alt="{{ $val->heading }}" loading="lazy">
 							<span class="bdv-card-go"><i class="bi bi-arrow-up-right"></i></span>
 						</a>
 						<div class="bdv-card-body">
 							<h3 class="related-blog-heading">{{ $val->heading }}</h3>
-							<p class="date">Published On - {{ date('F d, Y', strtotime($val->created_at)) }}</p>
+							@if(!empty($val->created_at))<p class="date">Published On - {{ date('F d, Y', strtotime($val->created_at)) }}</p>@endif
 							<div class="post-content"><p>{{ $val->short_description }}</p></div>
 							<div class="post-footer">
-								<p><i class="bi bi-person"></i> {{ $val->author->name }} </p>
-								<a href="{{ v2_blog_url($val->slug) }}" target="_blank">► Read More</a>
+								@if(!empty($val->author))<p><i class="bi bi-person"></i> {{ $val->author->name }} </p>@endif
+								<a href="{{ $bdvHref }}" target="_blank">► Read More</a>
 							</div>
 						</div>
 					</article>
