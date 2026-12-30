@@ -114,7 +114,7 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 
 **2026-12-25 · /celebrity-marketing/sport-personalities SEO brief (local DB only):** rows changed/added by `section_key`, CSS `.sv2-sp-*` at the end of `service-v2.css` (cost lead + stat cards, activity tiles), test `SportPersonalitiesPageTest` rewritten; link URLs from the brief still placeholders. Details: `production-rollout.md` section 13.
 
-**2026-12-29 · /outdoor-advertising/human-billboards SEO edit pack (local only):** 5 new rows, own CSS `.sv2-hbb-*` in `service-v2.css`, booking steps as a process book. Details: `production-rollout.md` section 8.
+**2026-12-29 · /outdoor-advertising/human-billboards SEO edit pack (live 2026-12-29):** 5 new rows, own CSS `.sv2-hbb-*` in `service-v2.css`, booking steps as a process book. Details: `production-rollout.md` section 8.
 
 **2026-12-29 · new child page /outdoor-advertising/billboards-advertising/abu-dhabi (live 2026-12-29):** route + `ServiceController@outdoorAdvertisingBillboardsAbuDhabi` (row looked up by parent), `services` row from `database/sql/billboards_abu_dhabi_service.sql`, `Services::page_key` = `billboards-abu-dhabi` (config lists), own CSS `.sv2-bad-*` in `service-v2.css`, followed by the shared glass/animation block for both billboard pages; test `BillboardsAbuDhabiPageTest`. Details: `production-rollout.md` section 2b.
 
