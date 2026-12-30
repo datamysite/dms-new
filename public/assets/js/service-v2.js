@@ -873,3 +873,119 @@
     });
   });
 })();
+
+/* == Interactive blocks of the PR pages (.sv2-prc), enhanced from the stored markup ==
+   Card sets become tabs, numbered lists a step picker, checklists a self check. All text stays in the HTML (inactive panels are only
+   visibility:hidden) and without this script the blocks read as plain lists. Runs before home-v2.js, so data-reveal is removed from
+   anything that can be hidden. No layout reads. Rule: .claude/rules/service-page-ux.md */
+(function () {
+  'use strict';
+  var root = document.getElementById('hv2');
+  if (!root || !root.classList.contains('sv2')) return;
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || root).querySelectorAll(sel)); };
+  var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  var still = function (n) { [n].concat($$('[data-reveal]', n)).forEach(function (x) { x.removeAttribute('data-reveal'); x.removeAttribute('data-delay'); }); };
+  var uid = 0;
+
+  /* One panel at a time. label(panel, i) returns the nodes of its tab. */
+  var tabs = function (list, panels, kind, label) {
+    var box = el('div', 'sv2-ux sv2-ux--' + kind), bar = el('div', 'sv2-ux-bar'), stage = el('div', 'sv2-ux-stage');
+    bar.setAttribute('role', 'tablist');
+    var buttons = panels.map(function (panel, i) {
+      var b = el('button', 'sv2-ux-tab'), id = 'sv2-ux-' + (++uid);
+      b.type = 'button'; b.id = id + '-t'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', id);
+      label(panel, i).forEach(function (n) { b.appendChild(n); });
+      still(panel);
+      var wrap = el('div', 'sv2-ux-panel'); wrap.id = id; wrap.setAttribute('role', 'tabpanel'); wrap.setAttribute('aria-labelledby', b.id); wrap.tabIndex = 0;
+      wrap.appendChild(panel); stage.appendChild(wrap); bar.appendChild(b);
+      return b;
+    });
+    var show = function (i) {
+      buttons.forEach(function (b, n) {
+        b.setAttribute('aria-selected', n === i ? 'true' : 'false'); b.tabIndex = n === i ? 0 : -1;
+        stage.children[n].classList.toggle('is-on', n === i);
+      });
+    };
+    buttons.forEach(function (b, i) {
+      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('keydown', function (e) {
+        var step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        var n = (i + step + buttons.length) % buttons.length; show(n); buttons[n].focus();
+      });
+    });
+    show(0);
+    box.appendChild(bar); box.appendChild(stage);
+    list.parentNode.insertBefore(box, list);
+    list.parentNode.removeChild(list);
+  };
+
+  /* Titled cards and examples: the title is the tab. Four or more = rail beside the panel, two or three = switch above it. */
+  $$('.sv2-prc .sv2-prc-grid').forEach(function (grid) {
+    var cards = $$(':scope > article', grid);
+    if (cards.length < 2 || !cards.every(function (c) { return c.querySelector('h3'); })) return;
+    tabs(grid, cards, cards.length > 3 ? 'deck' : 'switch', function (card) {
+      var icon = card.querySelector('i.bi'), parts = [];
+      if (icon) parts.push(icon.cloneNode(true));
+      parts.push(el('span', '', card.querySelector('h3').textContent));
+      return parts;
+    });
+  });
+
+  /* "It fits" beside "choose something else" */
+  $$('.sv2-prc-versus .sv2-prc-two').forEach(function (two) {
+    var panes = $$(':scope > .sv2-prc-pane', two);
+    if (panes.length === 2) tabs(two, panes, 'switch', function (p) { return [el('span', '', (p.querySelector('.sv2-prc-label') || p).textContent.replace(/:\s*$/, ''))]; });
+  });
+
+  /* Numbered columns: one number at a time */
+  $$('.sv2-prc ul.sv2-prc-numbers').forEach(function (list) {
+    var items = $$(':scope > li', list);
+    if (items.length < 3) return;
+    var panels = items.map(function (li) { var d = el('div', 'sv2-ux-step'); while (li.firstChild) d.appendChild(li.firstChild); return d; });
+    tabs(list, panels, 'dial', function (p, i) { return [el('span', '', String(i + 1))]; });
+  });
+
+  /* Written order: walk through it step by step (every line stays visible) */
+  $$('.sv2-prc ul.sv2-prc-order').forEach(function (list) {
+    var items = $$(':scope > li', list), at = 0;
+    if (items.length < 3) return;
+    var foot = el('div', 'sv2-ux-walk'), next = el('button', 'sv2-ux-next', 'Next step'), meter = el('span', 'sv2-ux-meter'), fill = el('i');
+    next.type = 'button'; meter.appendChild(fill); foot.appendChild(meter); foot.appendChild(next);
+    var go = function (i) {
+      at = (i + items.length) % items.length;
+      items.forEach(function (li, n) { li.classList.toggle('is-on', n === at); li.classList.toggle('is-done', n < at); });
+      fill.style.transform = 'scaleX(' + (at + 1) / items.length + ')';
+    };
+    items.forEach(function (li, i) { li.addEventListener('click', function () { go(i); }); });
+    next.addEventListener('click', function () { go(at + 1); });
+    list.classList.add('sv2-ux-order');
+    list.parentNode.insertBefore(foot, list.nextSibling);
+    go(0);
+  });
+
+  /* Checklists: tick what applies, the meter counts */
+  $$('.sv2-prc-pass ul.sv2-prc-ticks, .sv2-prc ul.sv2-prc-cross').forEach(function (list) {
+    var items = $$(':scope > li', list);
+    if (items.length < 3) return;
+    var word = list.classList.contains('sv2-prc-cross') ? ' already avoided' : ' ticked';
+    var foot = el('div', 'sv2-ux-score'), meter = el('span', 'sv2-ux-meter'), fill = el('i'), out = el('output', 'sv2-ux-count');
+    meter.appendChild(fill); foot.appendChild(out); foot.appendChild(meter);
+    var count = function () {
+      var n = list.querySelectorAll('[aria-pressed="true"]').length;
+      out.textContent = n + ' of ' + items.length + word;
+      fill.style.transform = 'scaleX(' + n / items.length + ')';
+    };
+    items.forEach(function (li) {
+      var b = el('button', 'sv2-ux-check');
+      b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      while (li.firstChild) b.appendChild(li.firstChild);
+      li.appendChild(b);
+      b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); count(); });
+    });
+    list.classList.add('sv2-ux-checks');
+    list.parentNode.insertBefore(foot, list.nextSibling);
+    count();
+  });
+})();

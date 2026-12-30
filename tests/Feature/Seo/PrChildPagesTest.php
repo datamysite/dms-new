@@ -58,4 +58,25 @@ class PrChildPagesTest extends TestCase
             $this->assertDoesNotMatchRegularExpression('/\bDMS\b/', $x->query('//main')->item(0)->textContent, "$slug: brand name");
         }
     }
+
+    /** Owner rule: service pages are interactive (.claude/rules/service-page-ux.md). */
+    public function test_pr_blocks_are_made_interactive_without_hiding_text_from_the_html(): void
+    {
+        $js = file_get_contents(public_path('assets/js/service-v2.js'));
+        foreach (['.sv2-prc .sv2-prc-grid', 'ul.sv2-prc-numbers', 'ul.sv2-prc-order', 'ul.sv2-prc-cross', "setAttribute('role', 'tablist')", "removeAttribute('data-reveal')"] as $hook) {
+            $this->assertStringContainsString($hook, $js);
+        }
+        $css = file_get_contents(public_path('assets/css/service-v2.css'));
+        $this->assertStringContainsString('.sv2-ux-panel { grid-area: 1 / 1;', $css);
+        $this->assertStringContainsString('@media (prefers-reduced-motion: reduce) {', $css);
+    }
+
+    /** Owner rule: no flat white cards with a coloured top line; card sets are 3D liquid glass. */
+    public function test_card_sets_use_the_liquid_glass_surface(): void
+    {
+        $css = file_get_contents(public_path('assets/css/service-v2.css'));
+        $this->assertStringContainsString('.sv2 .sv2-legacy .sv2-wrap-card:not(.sv2-wrap-card--media), .sv2 .sv2-legacy .sv2-prc-example', $css);
+        $this->assertStringContainsString('@keyframes sv2-gl-float', $css);
+        $this->assertStringContainsString('.hv2-asleep .sv2-wrap-grid::before', $css);
+    }
 }

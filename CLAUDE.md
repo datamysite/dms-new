@@ -41,3 +41,6 @@ Project-specific notes for applying them (no Vite: use `defer` and the static-as
 ## Conventions
 - Redesigned page set: each page has its own view, CSS and JS (`<page>-v2.*`), shares the Home V2 design system (`home-v2.css`/`home-v2.js`), brand colours only, and keeps the original URLs and SEO text.
 - Do not change backend logic, routes or the database when the task is a frontend/performance task unless asked.
+
+## Service page UX rule
+Every new or edited **service page** must be modern and interactive (no plain stacked text or card grids). Read and follow [`.claude/rules/service-page-ux.md`](.claude/rules/service-page-ux.md) before building or changing one.
