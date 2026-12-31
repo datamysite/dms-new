@@ -66,7 +66,7 @@ class OutdoorAbuDhabiPageTest extends TestCase
         $service = $jsonLd->firstWhere('@type', 'Service');
         $this->assertSame('Outdoor advertising', $service['serviceType']);
         $this->assertSame('Abu Dhabi', $service['areaServed'][0]['name']);
-        $this->assertCount(17, $jsonLd->firstWhere('@type', 'FAQPage')['mainEntity']);
+        $this->assertCount(20, $jsonLd->firstWhere('@type', 'FAQPage')['mainEntity']);
         $this->assertSame(['Home', 'Outdoor Advertising', 'Abu Dhabi'], array_column($jsonLd->firstWhere('@type', 'BreadcrumbList')['itemListElement'], 'name'));
         $this->assertSame(self::PRODUCTION . self::PATH, $xpath->query('//link[@rel="canonical"]')->item(0)->getAttribute('href'));
     }

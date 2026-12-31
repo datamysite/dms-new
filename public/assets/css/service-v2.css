@@ -6260,3 +6260,19 @@ html.sv2-modal-open { overflow: hidden; }
   .sv2 .sv2-legacy .sv2-lp ul.sv2-lp-fees { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .sv2-lp .sv2-wrap-card::after, .sv2-lp-street i::after { animation: none !important; } }
+/* lamp: light glass pieces keep dark text even where the tone pass marked the row dark; size plates keep white labels; agency list as glass tiles */
+.sv2 .sv2-legacy .sv2-lp .sv2-lp-fees > li b { color: #0b3d2e !important; }
+.sv2 .sv2-legacy .sv2-lp .sv2-lp-fees > li span { color: #31465c !important; }
+.sv2 .sv2-legacy .sv2-lp .sv2-lp-plates b { color: #fff !important; }
+.sv2 .sv2-legacy .sv2-lp-agency ul.sv2-prc-order { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sv2 .sv2-legacy .sv2-lp-agency ul.sv2-prc-order > li { margin: 0; padding: 18px 20px !important; border: 1px solid #fff; border-radius: 26px; background: linear-gradient(155deg, #fff, #e8f3ed); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(11, 61, 46, .08), 0 24px 34px -28px rgba(11, 61, 46, .75); color: #1b2f45; }
+.sv2 .sv2-legacy .sv2-lp-agency ul.sv2-prc-order > li::before, .sv2 .sv2-legacy .sv2-lp-agency ul.sv2-prc-order > li::after { display: none; }
+.sv2 .sv2-legacy .sv2-lp-agency ul.sv2-ux-order > li { opacity: 1; }
+.sv2 .sv2-legacy .sv2-lp-agency ul.sv2-ux-order > li.is-on { transform: translateY(-5px); box-shadow: 0 0 0 2px #0b3d2e, 0 30px 40px -28px rgba(11, 61, 46, .8); }
+.sv2 .sv2-legacy .sv2-lp-agency ul.sv2-ux-order > li.is-done { background: linear-gradient(155deg, #f3fbf7, #d6ebe0); }
+@media (max-width: 991px) { .sv2 .sv2-legacy .sv2-lp-agency ul.sv2-prc-order { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575px) { .sv2 .sv2-legacy .sv2-lp-agency ul.sv2-prc-order { grid-template-columns: minmax(0, 1fr); gap: 8px; } .sv2 .sv2-legacy .sv2-lp-agency ul.sv2-prc-order > li { padding: 12px 16px !important; } }
+@media (max-width: 767px) { .sv2-lp-street { padding-right: 40px; } }
+.sv2 .sv2-legacy .sv2-lp .sv2-xa-title { color: #0b3d2e !important; } .sv2 .sv2-legacy .sv2-lp .sv2-xa-inner p, .sv2 .sv2-legacy .sv2-lp .sv2-xa-inner p strong { color: #31465c !important; }
+.sv2 .sv2-legacy .sv2-lp .sv2-xa span.sv2-xa-title { color: #0b3d2e !important; } .sv2 .sv2-legacy .sv2-lp .sv2-xa span.sv2-xa-no { color: #b8302a !important; }
+.sv2 .sv2-legacy .sv2-lp .sv2-xa .sv2-xa-panel:not(.is-open) span.sv2-xa-ico { color: #0b3d2e !important; }

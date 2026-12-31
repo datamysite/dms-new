@@ -2039,3 +2039,25 @@ Source: the owner's "Boat advertising: SEO edit pack". Released to staging and p
 - **OPEN (staging only, SQL):** the H1 and breadcrumb read "Boat Advertising" until `UPDATE services SET name='Boat Advertising in Dubai' WHERE slug='boat-advertising';` is run on the staging database, then `/clear-cache`.
 - Backups of what each server had: `datamysite-release-backup/2026-12-31-boat-<host>/` (that PC only).
 - Full test run before release: 422 passed, 4 failed (hover-zoom CSS check, Lamp Post and Unipoles section order, Abu Dhabi outdoor headings; none are this pack).
+
+## 55. Lamp Post Advertising SEO edit pack, released 2026-12-31
+
+Source: `Lamp Post Advertising_ SEO Edit Pack.docx` (owner). Local build, then staging and production on the owner's request ("update code and dbs").
+
+### 55.1 Page rows (match by `section_key`, address services by id: city slugs are shared with other pages)
+- `/outdoor-advertising/lamp-post` (52): new `lp-what-is`, `lp-permits`, `lp-measure`, `lp-agency`, `lp-uae`; rewritten `hero`, formats, roads/areas, cost, artwork, FAQs (20), schema; extended why-brands, poles, comparison, process, case studies; new sort order. Meta title and description. URL, H1 kept.
+- `/outdoor-advertising/abu-dhabi` / `sharjah` / `ajman`: new `ad-lamp-posts` / `sh-lamp-posts` / `aj-lamp-posts`, 3 FAQs each (20 total), neighbouring rows re-ordered.
+
+### 55.2 Blogs and redirects
+- Price edits on `localized-advertising-uae` (table title and intro also 2027), `abu-dhabi-advertising-costs-2026-rate-guide`, `digital-vs-outdoor-advertising-dubai` (link), `megacoms-advertising-dubai-outdoor-media-solutions`; the marketing and unipole cost guides also moved 2026 -> 2027 (heading, text, FAQs, meta; URLs unchanged).
+- 3 posts to draft + 301 to `/outdoor-advertising/lamp-post`, note "Lamp post SEO edit pack". `/lamp-post-advertising-dubai` redirect unchanged.
+
+### 55.3 Code, no SQL
+`.sv2-lp` block at the end of `service-v2.css` (+ min + manifest) and the "Mada Media permit" drawing label in `process-art.php` (both first shipped inside the boat commit `c2ef79f`, which picked them up mid-build). Tests `LampPostPageTest` (rewritten), three city page tests (FAQ count 20).
+
+### 55.4 Open points for the owner
+- Ajman is priced per unit at AED 1,500 against AED 300 per pole in Dubai; published as the pack writes it.
+- The EgyptAir PDF the pack links exists on production but not in local storage.
+- Pack section 8 (Google Business Profile, reviews, social, Quora/Reddit, Ahrefs) and Search Console indexing are off-site work.
+- Not from this pack: the Abu Dhabi outdoor process book has been missing since the taxi release (duplicate `ad-process` key in `process-art.php`); Unipoles order and hover-zoom tests also fail for older reasons.
+- Backup of old local rows, meta and posts: `storage/app/private/lamp-backup/`.
