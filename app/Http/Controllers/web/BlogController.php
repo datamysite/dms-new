@@ -100,12 +100,13 @@ class BlogController extends Controller
         return view('web.blogs-categories-v2')->with($data);
     }
 
-    /* "Related Articles" chosen by a content brief instead of the latest posts of the category (elevator edit pack).
+    /* "Related Articles" chosen by a content brief instead of the latest posts of the category (elevator and taxi edit packs).
        A value is a post slug, or a key of RELATED_PAGES for a card that opens a service page. */
     private const PINNED_RELATED = [
         'elevator-screen-advertising-in-dmcc-modern-solutions-for-smart-branding' => ['commercial-lift', 'residential-lift', 'elevator-advertising-jbr-hotels-engage-tourists'],
         'elevator-advertising-jbr-hotels-engage-tourists' => ['commercial-lift', 'residential-lift', 'elevator-screen-advertising-in-dmcc-modern-solutions-for-smart-branding'],
         'how-much-does-elevator-advertising-really-cost-in-dubai' => ['elevator-advertising-jbr-hotels-engage-tourists', 'elevator-screen-advertising-in-dmcc-modern-solutions-for-smart-branding', 'commercial-lift'],
+        'taxi-ads-vs-bus-ads-in-dubai-which-works-best-for-your-brand' => ['taxi-ads-dubai-roi-guide', 'dubai-bus-branding-best-routes-for-high-traffic-exposure'],
     ];
 
     private const RELATED_PAGES = [

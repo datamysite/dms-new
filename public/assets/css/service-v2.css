@@ -6096,3 +6096,11 @@ html.sv2-modal-open { overflow: hidden; }
   .sv2 .sv2-legacy .sv2-odx-choose ul.sv2-prc-ticks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sv2 [data-sv2-page="outdoor-advertising"] .sv2-explain-media, .sv2[data-sv2-page="outdoor-advertising"] .sv2-explain-media { position: sticky; top: 150px; align-self: start; }
 }
+
+/* ---------- Taxi pages (SEO edit pack): rows use the .sv2-prc / .sv2-odx glass components; only their extras live here (.sv2-tx). ---------- */
+.sv2 .sv2-legacy .sv2-tx.is-dark .sv2-ux-step, .sv2 .sv2-legacy .sv2-tx.is-dark .sv2-ux-step strong { color: #fff; }
+.sv2 .sv2-legacy .sv2-tx .sv2-ux-panel ul { margin: 0; padding: 0; list-style: none; }
+.sv2 .sv2-legacy .sv2-tx .sv2-ux-panel ul > li { position: relative; margin: 0 0 6px; padding-left: 20px !important; }
+.sv2 .sv2-legacy .sv2-tx .sv2-ux-panel ul > li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: #e04a43; }
+.sv2 .sv2-legacy .sv2-tx.is-dark ol.sv2-odx-year > li :is(h3, p, a) { color: #0b3d2e !important; }
+.sv2 .sv2-legacy .sv2-tx .sv2-odx-year h3 a { color: #b8302a !important; }

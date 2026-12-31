@@ -78,6 +78,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 50g | `/public-relations-pr-coverage/hospitality-pr` (new) | new row / `hospitality-pr` under 3 | **2026-12-30 new page** | Code pushed; **needs the SQL** then rows/meta | Not yet (go-ahead needed); section 50 |
 | 51 | Elevator pack: `/digital-advertising/elevator-advertising`, `.../residential-lift`, `.../commercial-lift`, 3 blogs, 14 redirects | 15, 88, 89 + blogs | **2026-12-30** | **Done 2026-12-30** (section 51) | **Live 2026-12-30**; main page needs the old snippet removed (section 51) |
 | 52 | Outdoor pack: `/outdoor-advertising`, `.../sharjah`, `.../ajman`, `.../abu-dhabi`, 17 blogs, 43 redirects; digital unipole price on 2 more pages | 1, 130, 131, 132, 2, 51 + blogs | **2026-12-30** | **Done 2026-12-30** (section 52) | **Live 2026-12-30** |
+| 53 | Taxi pack: `/transit-media/taxi-advertising` + `red-taxi`, `red-airport-taxi`, `abu-dhabi-taxi`, `blue-taxi`, `pink-taxi`; 3 blogs, 13 redirects; taxi prices on the `/transit-media` hub | 31, 66, 65, 62, 64, 63, 7 + blogs | **2026-12-31** | Not yet | Not yet |
 | 45 | [`/outdoor-advertising/flyers-distribution/abu-dhabi`](https://datamysite.com/outdoor-advertising/flyers-distribution/abu-dhabi) | new (local id 133) / `abu-dhabi` under `flyers-distribution` | **Built locally 2026-12-22 (UX pass done):** SEO brief, 12 rows (5 own `fad-*` layouts, CSS `.sv2-fad-*` in `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersAbuDhabiPageTest`; needs `database/sql/flyers_abu_dhabi_service.sql` | **Live 2026-12-23** (12 rows + meta, cache cleared, checked) | **Live 2026-12-23** (12 rows + meta, cache purged, checked); Sharjah page + other-page links pending. **2026-12-28 live-check edits live on local, staging and production** |
 | 46 | [`/outdoor-advertising/flyers-distribution/sharjah`](https://datamysite.com/outdoor-advertising/flyers-distribution/sharjah) | new (local id 134) / `sharjah` under `flyers-distribution` | **Built locally 2026-12-23:** SEO brief, 12 rows (own `fsh-*` layouts, areas reuse the Abu Dhabi coverflow; CSS `.sv2-fsh-*` at the end of `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersSharjahPageTest`; needs `database/sql/flyers_sharjah_service.sql` | **Live 2026-12-23** (13 rows + meta pushed through the API after the owner added the services row, id 134; cache cleared, checked: 200, one H1, Service + FAQPage + Breadcrumb, no visible DMS, noindex) | **Live 2026-12-23** (13 rows + meta pushed through the API, service id 134, cache purged, checked: 200, one H1, Breadcrumb + FAQPage + Service) |
 | 48 | [`/transit-media/metro-ads/dooh-in-metro`](https://datamysite.com/transit-media/metro-ads/dooh-in-metro) | 59 / `dooh-in-metro` | **Rebuilt 2026-12-29** from the SEO brief (section 48) | Done 2026-12-29 (service name still "DOOH in Metro") | Done 2026-12-29 |
@@ -1958,3 +1959,39 @@ Local `redirects` rows with note `Outdoor SEO edit pack` (list also in the pack)
 - **Overwritten on staging:** 3 posts that differed from production (best locations, price list, startups billboard post); production had no differences.
 - Backups of what each server had: `datamysite-release-backup/2026-12-30-outdoor-<host>/` (that PC only).
 - **Hub duplicate `Service` block:** the owner deleted it from the admin snippets on 2026-12-30; production checked (one `Service` block). Staging still outputs two (its own admin panel).
+
+## 53. Taxi Advertising SEO edit pack (6 pages + 1 blog rewrite + 13 redirects), built locally 2026-12-31
+
+Source: `Taxi Advertising_ SEO Edit Pack (7 pages).docx` (owner). **Local only: nothing on staging or production.**
+
+### 53.1 Service pages (match rows by `section_key`)
+- Services 31 (main), 66 red, 65 red airport, 62 Abu Dhabi, 64 blue, 63 pink. No new pages, slugs, H1s or URLs.
+- Main: new `tx-*` rows (24-68), `faq` (20), `schema` (area after_main, sort 120). Hidden, not deleted: `why-taxi-advertising-works-in-dubai`, `how-much-does-taxi-advertising-cost-in-dubai`, `why-choose-taxi-advertising-dubai`, `conclusion`.
+- Child pages: `hero`, `faq` (12 each), new `rt-*` / `at-*` / `ad-*` / `bt-*` / `pt-*` rows and a `tx-<short>-schema` row (after_main). Old content rows `is_active=false` (66: 5, 65: 5, 62: 7, 64: 5, 63: 5): hide the same rows on a server.
+- Meta: new title and description for all 6 (`meta_tags`).
+
+### 53.2 Blogs
+- `/taxi-ads-vs-bus-ads-in-dubai-which-works-best-for-your-brand` (local 384): `description`, `short_description`, `faq_schema` (10), `read_time` 7, meta.
+- `/taxi-ads-dubai-roi-guide` (760): 8 price edits in `description`, 1 in `faq_schema`, links to 3 retired posts now point to the main page.
+- `/advertising-cost-in-dubai-complete-2026-price-list` (936): one table cell, "4,000 (full wrap)" -> "3,500 (full wrap)". **Production copy is newer than local: apply the find/replace there, do not overwrite.** Read 384 and 760 again before writing too.
+- Posts 751 (and draft 752): link to the underrated-media post repointed to the main page.
+
+### 53.3 Redirects (13, all 301), unpublish first
+Posts 208, 209, 233, 252, 292, 320, 338, 339, 359, 370, 380, 547, 769. Local `redirects` ids 211-223: 11 to `/transit-media/taxi-advertising`, airport post to `.../red-airport-taxi`, ROI cost-and-results post to `/taxi-ads-dubai-roi-guide`.
+
+### 53.4 Transit media hub (service 7)
+Taxi rooftop AED 1,250 -> 1,500 (`hero`, `transit-costs`, `transit-faqs`), taxi full wrap AED 2,900 -> 3,500 (`transit-costs`). Old rows: `storage/app/private/taxi-backup/rows-7-hub.json`.
+
+### 53.5 Code (deploy first), no SQL
+`.sv2-tx` block at the end of `service-v2.css` (+ min + manifest), `ServiceController::taxiGuides()` (guide cards), `BlogController::PINNED_RELATED` (vs-bus blog), `process-art.php` (`tx-permits`, `rt-process`, `ad-process`, `bt-process`, `pt-process`), `config/v2.php` (`fast_pages`, `quiet_marquee`), smaller `service-new/taxi-advertising-w960.webp`, old links in two unused `services-new/transit-media` views. Tests `TaxiAdvertisingPageTest`, `RewrittenPagesPerfTest`.
+
+### 53.6 Admin snippet (no API)
+"Rating Schema - Taxi Advertising" (local id 29) added a second `Service` block on the main page. Blanked to a comment in the local database (copy in `taxi-backup/snippet-29.json`). **Do the same by hand in the staging and production admin panels**, then purge the cache.
+
+### 53.7 Open points for the owner
+- Bus prices in the vs-bus blog (from AED 5,000 / 8,000 / 25,000, as briefed) do not match the local bus page (service 32 hero: sides from AED 15,000; service 53 FAQ: from AED 8,000 a bus).
+- Posts outside the brief still quote old taxi prices in their meta (`/taxi-advertising-dubai`, `/who-offers-customizable-ad-placements-on-taxis-in-dubai`, `/how-dms-turns-dubais-taxi-network-into-a-branding-powerhouse`, `/transit-media-advertising-dubai-cost-guide-2026` among them).
+- Ajman outdoor page (rows `aj-format-fit`, `aj-prices`) lists "Full taxi wrap from AED 5,000 a month"; the taxi brief says Ajman taxis are quoted per campaign. Not changed.
+- Review date on the main page is 31 December 2026 (`tx-reviewed`).
+- Brief section 8 (Google Business Profile, reviews, directories) is off-site work.
+- Backups of the old rows, meta, posts and redirects: `storage/app/private/taxi-backup/`.

@@ -105,7 +105,7 @@
                     <p>We run campaigns across every major Dubai fleet:<br> <a href="https://datamysite.com/transit-media/taxi-advertising/pink-taxi">Pink Taxi</a> · <a href="https://datamysite.com/transit-media/taxi-advertising/blue-taxi">Blue Taxi</a> · <a href="https://datamysite.com/transit-media/taxi-advertising/red-taxi">Red Taxi</a> · <a href="https://datamysite.com/transit-media/taxi-advertising/red-airport-taxi">Red Airport Taxi</a> · <a href="https://datamysite.com/transit-media/taxi-advertising/abu-dhabi-taxi">Abu Dhabi Taxi</a>.</p>
                     
                     <br>
-                    <i><p>Read our full guide to <a href="/taxi-advertising-in-dubai-how-dms-drives-your-brand-across-the-city">taxi advertising rates and formats in Dubai</a>.</p></i>
+                    <i><p>Read our full guide to <a href="/transit-media/taxi-advertising">taxi advertising rates and formats in Dubai</a>.</p></i>
                 </div>
                 <div class="col-lg-6">
                     <iframe class="service-iframe taxi-iframe" src="https://www.youtube.com/embed/Slt71QddNGc?si=Bn768ai2rsCC0YBI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

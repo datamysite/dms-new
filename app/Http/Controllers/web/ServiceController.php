@@ -804,11 +804,17 @@ class ServiceController extends Controller
                 return view('web.services-new.master-service')->with($data);
             }
 
+        // The three guide cards the taxi edit pack puts on all six taxi pages
+        private function taxiGuides(){
+            $guides = ['taxi-ads-dubai-roi-guide', 'taxi-ads-vs-bus-ads-in-dubai-which-works-best-for-your-brand', 'advertising-cost-in-dubai-complete-2026-price-list'];
+            return Blogs::where('status', '1')->whereIn('slug', $guides)->with('author')->get()->sortBy(fn ($b) => array_search($b->slug, $guides))->values();
+        }
+
         public function transitMediaTaxi(){
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'transit-media')->first();
             $data['subservice'] = Services::where('slug', 'taxi-advertising')->first();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '10')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            $data['blogs'] = $this->taxiGuides();
 
             return view('web.services-new.master-service')->with($data);
         }
@@ -817,7 +823,7 @@ class ServiceController extends Controller
                 $data['mainservice'] = Services::where('slug', 'transit-media')->first();
                 $data['service'] = Services::where('slug', 'taxi-advertising')->first();
                 $data['subservice'] = Services::where('slug', 'abu-dhabi-taxi')->first();
-                $data['blogs'] = Blogs::where('status', '1')->where('category_id', '10')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+                $data['blogs'] = $this->taxiGuides();
 
                 return view('web.services-new.master-service')->with($data);
             }
@@ -826,7 +832,7 @@ class ServiceController extends Controller
                 $data['mainservice'] = Services::where('slug', 'transit-media')->first();
                 $data['service'] = Services::where('slug', 'taxi-advertising')->first();
                 $data['subservice'] = Services::where('slug', 'pink-taxi')->first();
-                $data['blogs'] = Blogs::where('status', '1')->where('category_id', '10')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+                $data['blogs'] = $this->taxiGuides();
 
                 return view('web.services-new.master-service')->with($data);
             }
@@ -835,7 +841,7 @@ class ServiceController extends Controller
                 $data['mainservice'] = Services::where('slug', 'transit-media')->first();
                 $data['service'] = Services::where('slug', 'taxi-advertising')->first();
                 $data['subservice'] = Services::where('slug', 'blue-taxi')->first();
-                $data['blogs'] = Blogs::where('status', '1')->where('category_id', '10')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+                $data['blogs'] = $this->taxiGuides();
 
                 return view('web.services-new.master-service')->with($data);
             }
@@ -844,7 +850,7 @@ class ServiceController extends Controller
                 $data['mainservice'] = Services::where('slug', 'transit-media')->first();
                 $data['service'] = Services::where('slug', 'taxi-advertising')->first();
                 $data['subservice'] = Services::where('slug', 'red-airport-taxi')->first();
-                $data['blogs'] = Blogs::where('status', '1')->where('category_id', '10')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+                $data['blogs'] = $this->taxiGuides();
 
                 return view('web.services-new.master-service')->with($data);
             }
@@ -853,7 +859,7 @@ class ServiceController extends Controller
                 $data['mainservice'] = Services::where('slug', 'transit-media')->first();
                 $data['service'] = Services::where('slug', 'taxi-advertising')->first();
                 $data['subservice'] = Services::where('slug', 'red-taxi')->first();
-                $data['blogs'] = Blogs::where('status', '1')->where('category_id', '10')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+                $data['blogs'] = $this->taxiGuides();
 
                 return view('web.services-new.master-service')->with($data);
             }

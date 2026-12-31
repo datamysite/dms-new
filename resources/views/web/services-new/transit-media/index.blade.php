@@ -80,8 +80,8 @@
 
         <div class="container">
             <section class="hub-guides"><h2>Transit advertising guides</h2><ul>
-            <li><a href="/taxi-advertising-in-dubai-how-dms-drives-your-brand-across-the-city">Taxi advertising rates in Dubai</a></li>
-            <li><a href="/taxi-ads-vs-bus-ads-in-dubai">Taxi ads vs bus ads compared</a></li>
+            <li><a href="/transit-media/taxi-advertising">Taxi advertising rates in Dubai</a></li>
+            <li><a href="/taxi-ads-vs-bus-ads-in-dubai-which-works-best-for-your-brand">Taxi ads vs bus ads compared</a></li>
             </ul></section>
         </div>
 

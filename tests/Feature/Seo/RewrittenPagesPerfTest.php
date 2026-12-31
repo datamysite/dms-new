@@ -14,6 +14,12 @@ class RewrittenPagesPerfTest extends TestCase
     use CrawlsPages;
 
     private const PAGES = [
+        'taxi-advertising' => '/transit-media/taxi-advertising',
+        'red-taxi' => '/transit-media/taxi-advertising/red-taxi',
+        'red-airport-taxi' => '/transit-media/taxi-advertising/red-airport-taxi',
+        'abu-dhabi-taxi' => '/transit-media/taxi-advertising/abu-dhabi-taxi',
+        'blue-taxi' => '/transit-media/taxi-advertising/blue-taxi',
+        'pink-taxi' => '/transit-media/taxi-advertising/pink-taxi',
         'press-release-distribution' => '/public-relations-pr-coverage/press-release-distribution',
         'digital-pr' => '/public-relations-pr-coverage/digital-pr',
         'pr-abu-dhabi' => '/public-relations-pr-coverage/abu-dhabi',
