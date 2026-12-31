@@ -56,7 +56,7 @@ class RewrittenPagesPerfTest extends TestCase
         'transit-media' => '/transit-media',
         'airline-advertising' => '/transit-media/airline-advertising',
         'airport-advertising' => '/transit-media/airport-advertising',
-        'dubai-airport' => '/transit-media/airport-advertising/dubai-airport',
+        'private-airport' => '/transit-media/airport-advertising/private-airport',
         'sharjah-airport' => '/transit-media/airport-advertising/sharjah-airport',
         'indian-airport' => '/transit-media/airport-advertising/indian-airport',
         'seo-services' => '/seo-services',

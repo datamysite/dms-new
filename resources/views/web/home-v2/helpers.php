@@ -232,6 +232,15 @@ if (!function_exists('v2_wa_url')) {
 	}
 }
 
+if (!function_exists('v2_case_url')) {
+	/* Link of a case study card: its PDF, or the page that replaced the PDF (the story then has one address; the PDF 301s there in .htaccess). */
+	function v2_case_url($pdf)
+	{
+		$pages = ['public/storage/case-studies/jetour-dubai-airport-activation-2026-261218103425-ntwy.pdf' => 'jetour-g700-car-display-dubai-airport-case-study'];
+		return \Illuminate\Support\Facades\URL::to('/' . ($pages[$pdf] ?? implode('/', array_map('rawurlencode', explode('/', $pdf)))));
+	}
+}
+
 if (!function_exists('v2_case_studies')) {
 	/* Case studies for the V2 pages, from the database (table case_studies, managed in the admin panel; see
 	   App\Services\CaseStudySelector). On a service page (request attribute "v2_case_service", set by services-v2/page.blade.php)
@@ -247,7 +256,7 @@ if (!function_exists('v2_case_studies')) {
 			$out[] = [
 				'id'        => $c['id'],
 				'name'      => $c['name'],
-				'pdf_url'   => \Illuminate\Support\Facades\URL::to('/' . implode('/', array_map('rawurlencode', explode('/', $c['pdf'])))),
+				'pdf_url'   => v2_case_url($c['pdf']),
 				'cover'     => $c['cover'],
 				'cover_url' => \Illuminate\Support\Facades\URL::to('/' . $c['cover']),
 				'alt'       => $c['name'] . ' × DataMySite Marketing case study cover',
@@ -269,7 +278,7 @@ if (!function_exists('v2_case_studies_named')) {
 			$c = $all[$name];
 			$out[] = [
 				'name'    => $c['name'],
-				'pdf_url' => \Illuminate\Support\Facades\URL::to('/' . implode('/', array_map('rawurlencode', explode('/', $c['pdf'])))),
+				'pdf_url' => v2_case_url($c['pdf']),
 				'cover'   => $c['cover'],
 				'alt'     => $c['name'] . ' × DataMySite Marketing case study cover',
 			];

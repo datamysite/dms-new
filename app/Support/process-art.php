@@ -171,10 +171,10 @@ return [
         ['chart', 'Reporting', ['Flights', 'Proof of publication', 'Delivery figures']],
     ],
     'airport-process' => [
-        ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Zones'], 'Costed plan'],
-        ['calendar', 'Booking', ['Hold', 'Confirm']],
-        ['artwork', 'Artwork', ['Specs', 'Approval']],
-        ['proof', 'Installation', ['Dated photos', 'Short report']],
+        ['form', 'Brief', ['Reach', 'Budget', 'Dates', 'Zone'], 'Plan with prices'],
+        ['calendar', 'Booking', ['Hold', 'Approve']],
+        ['artwork', 'Artwork', ['Size', 'Approval']],
+        ['proof', 'Installation', ['Dated photos', 'Reporting']],
     ],
     'dxb-process' => [
         ['form', 'Brief', ['Audience', 'Budget', 'Dates', 'Terminal']],

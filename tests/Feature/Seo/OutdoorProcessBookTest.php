@@ -18,7 +18,7 @@ class OutdoorProcessBookTest extends TestCase
         'outdoor-advertising', 'outdoor-advertising/billboards-advertising', 'outdoor-advertising/billboards-advertising/building-wraps',
         'outdoor-advertising/billboards-advertising/hoarding', 'outdoor-advertising/billboards-advertising/wallscapes', 'outdoor-advertising/billboards-advertising/abu-dhabi',
         'outdoor-advertising/bridge-banners', 'outdoor-advertising/flyers-distribution', 'outdoor-advertising/lamp-post', 'outdoor-advertising/unipoles',
-        'transit-media', 'transit-media/airline-advertising', 'transit-media/airport-advertising', 'transit-media/airport-advertising/dubai-airport',
+        'transit-media', 'transit-media/airline-advertising', 'transit-media/airport-advertising',
         'transit-media/airport-advertising/sharjah-airport', 'transit-media/airport-advertising/indian-airport',
         'celebrity-marketing', 'celebrity-marketing/bollywood-celebrities', 'celebrity-marketing/sport-personalities',
         'digital-advertising', 'influencer-marketing', 'public-relations-pr-coverage', 'whatsapp-marketing',

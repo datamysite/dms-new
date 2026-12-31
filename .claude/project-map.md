@@ -307,3 +307,6 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 **2026-12-30 · Outdoor Advertising SEO edit pack (live):** hub, Sharjah, Ajman and Abu Dhabi rows/meta, `.sv2-odx` CSS at the end of `service-v2.css`, 17 blogs, formats post renamed to `types-of-outdoor-advertising`, 43 redirects. Details: `production-rollout.md` section 52.
 
 **2026-12-31 · Boat SEO edit pack (released 2026-12-31):** `/transit-media/boat-advertising` rebuilt from rows (`.sv2-boat` extras at the end of `service-v2.css`, photo in `public/assets/img/boat/`), 5 old boat posts redirected. A row with `<p data-sv2-case-note>` in `case-studies` prints that line above the slider. Details: `production-rollout.md` section 54.
+
+## Airport SEO edit pack (2026-12-31)
+- Services 67, 68, 70, 71; blogs `how-much-does-airport-advertising-cost-in-dubai-dxb-2026` and `jetour-g700-car-display-dubai-airport-case-study`; the Dubai airport page (69) 301s to the main page. CSS `.sv2-airx`; images `public/assets/img/airport/`; PDF and banner rules in `.htaccess`; `<a data-sv2-card>` in a blogs row adds a page card; test `AirportAdvertisingPageTest`. Details: `production-rollout.md` section 56.

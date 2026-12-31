@@ -210,7 +210,8 @@ class CaseStudiesTest extends TestCase
         $count = CaseStudy::where('is_active', 1)->count();
         foreach (['/', '/client-case-studies', '/about-us'] as $path) {
             $html = $this->html($path);
-            preg_match_all('#href="(https://datamysite\.com/public/(?:case-studies/v2|storage/case-studies)/[^"]+\.pdf)"#', $html, $m);
+            /* the JETOUR 2026 card opens its blog instead of the PDF (v2_case_url) */
+            preg_match_all('#href="(https://datamysite\.com/(?:public/(?:case-studies/v2|storage/case-studies)/[^"]+\.pdf|jetour-g700-car-display-dubai-airport-case-study))"#', $html, $m);
             $this->assertCount($count, array_unique($m[1]), "$path links every case study");
         }
     }
@@ -272,7 +273,7 @@ class CaseStudiesTest extends TestCase
     {
         $list = CaseStudy::where('is_active', 1)->get();
         $html = $this->html('/client-case-studies');
-        $this->assertSame($list->count(), preg_match_all('#<a href="https://datamysite\.com/public/[^"]+\.pdf" target="_blank" rel="noopener"#', $html));
+        $this->assertSame($list->count(), preg_match_all('#<a href="https://datamysite\.com/(?:public/[^"]+\.pdf|jetour-g700-car-display-dubai-airport-case-study)" target="_blank" rel="noopener"#', $html));
         foreach ($list as $c) {
             $this->assertStringContainsString('<span>' . e($c->name) . '</span> x <span>DataMySite Marketing</span>', $html, $c->name);
         }

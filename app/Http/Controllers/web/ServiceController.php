@@ -765,7 +765,7 @@ class ServiceController extends Controller
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'transit-media')->first();
             $data['subservice'] = Services::where('slug', 'airport-advertising')->first();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '10')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            $data['blogs'] = $this->airportGuides(['how-much-does-airport-advertising-cost-in-dubai-dxb-2026', 'jetour-g700-car-display-dubai-airport-case-study', 'advertising-cost-in-dubai-complete-2026-price-list']);
 
             return view('web.services-new.master-service')->with($data);
         }
@@ -774,7 +774,7 @@ class ServiceController extends Controller
                 $data['mainservice'] = Services::where('slug', 'transit-media')->first();
                 $data['service'] = Services::where('slug', 'airport-advertising')->first();
                 $data['subservice'] = Services::where('slug', 'private-airport')->first();
-                $data['blogs'] = Blogs::where('status', '1')->where('category_id', '10')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+                $data['blogs'] = $this->airportGuides(['jetour-g700-car-display-dubai-airport-case-study', 'how-much-does-airport-advertising-cost-in-dubai-dxb-2026']);
 
                 return view('web.services-new.master-service')->with($data);
             }
@@ -805,6 +805,11 @@ class ServiceController extends Controller
 
                 return view('web.services-new.master-service')->with($data);
             }
+
+        // The guide cards the airport edit pack names, in its order
+        private function airportGuides(array $guides){
+            return Blogs::where('status', '1')->whereIn('slug', $guides)->with('author')->get()->sortBy(fn ($b) => array_search($b->slug, $guides))->values();
+        }
 
         // The three guide cards the taxi edit pack puts on all six taxi pages
         private function taxiGuides(){

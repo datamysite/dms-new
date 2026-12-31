@@ -266,9 +266,16 @@
 		$h = $x->query('//h2|//h3|//h4')->item(0);
 		$p = $x->query('//p[not(ancestor::*[contains(@class,"popular-card")]) and not(ancestor::a)]')->item(0);
 		$a = $x->query('//a[contains(@class,"see-all-btn")]')->item(0);
+		/* a card that is not a blog post (a link to another page), written in the row as <a data-sv2-card> */
+		$cards = [];
+		foreach ($x->query('//a[@data-sv2-card]') as $c) {
+			$img = $x->query('.//img', $c)->item(0); $t = $x->query('.//h6|.//h3', $c)->item(0); $d2 = $x->query('.//p', $c)->item(0);
+			$cards[] = ['href' => $c->getAttribute('href'), 'img' => $img ? $img->getAttribute('src') : '', 'alt' => $img ? $img->getAttribute('alt') : '', 'title' => $t ? $sv2Text($t) : '', 'text' => $d2 ? $sv2Text($d2) : ''];
+		}
 		return [
 			'title' => $h ? $sv2Text($h) : '',
 			'sub' => $p ? $sv2Text($p) : '',
+			'cards' => $cards,
 			/* always the blog collection: the stored "See All" links (111 sections) point at one category (/blogs/pr-and-media-relations) */
 			'href' => route('blogs'),
 			'label' => $a && $sv2Text($a) !== '' ? $sv2Text($a) : 'See All Blogs',
@@ -475,7 +482,7 @@
 					<p class="hv2-lead">At <strong>DataMySite Marketing</strong>, we believe in transparency and trust. Sharing case studies allows us to demonstrate the tangible impact of our marketing and advertising solutions.</p>
 					{{-- A page's own line above its case studies: <p data-sv2-case-note> in the case-studies row --}}
 					@if(preg_match('~<p data-sv2-case-note>(.*?)</p>~s', (string) $sec->content, $sv2CaseNote))
-						<p class="hv2-lead sv2-case-note">{{ $sv2CaseNote[1] }}</p>
+						<p class="hv2-lead sv2-case-note">{!! strip_tags($sv2CaseNote[1], '<a>') !!}</p>
 					@endif
 					<div class="hv2-cs-controls">
 						<div class="hv2-cs-nav">
@@ -545,6 +552,13 @@
 								<h3 class="sv2-blog-h" title="{{ $val->heading }}">{{ $val->heading }}</h3>
 								<p>{{ $val->short_description }}</p>
 								<small class="hv2-blog-meta">by <b>{{ optional($val->author)->name }}</b> - {{ date('F d, Y', strtotime($val->created_at)) }}</small>
+							</a>
+						@endforeach
+						@foreach($sv2B['cards'] as $card)
+							<a href="{{ $card['href'] }}" class="hv2-blog" data-reveal="up" data-delay="{{ count($blogs) + $loop->index + 1 }}" data-distort>
+								<div class="hv2-media hv2-media--blog"><img src="{{ $card['img'] }}" alt="{{ $card['alt'] }}" loading="lazy" decoding="async"></div>
+								<h3 class="sv2-blog-h">{{ $card['title'] }}</h3>
+								<p>{{ $card['text'] }}</p>
 							</a>
 						@endforeach
 					</div>

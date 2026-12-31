@@ -44,10 +44,10 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 14 | [`/public-relations-pr-coverage`](https://datamysite.com/public-relations-pr-coverage) | 3 / `public-relations-pr-coverage` | **2026-12-30 PR edit pack (section 50)**; Done (2026-12-04; 4 UX changes after the release) | Done (2026-12-04, incl. the UX changes; shared Reviews/final CTA rows refreshed 2026-12-08) | 2026-12-30 edit pack pending go-ahead (staging synced 2026-12-30); **Live (2026-12-08; shared Reviews/final CTA rows refreshed)**; see "Release 3", "Release 4" and "Release 7" |
 | 15 | [`/transit-media`](https://datamysite.com/transit-media) | 7 / `transit-media` | Done (2026-12-07; rows + code; latest UX edits retained locally) | Done (2026-12-08): latest owner UX rows and shared Reviews/final CTA synced; cache purged | **Live 2026-12-08** (latest rows + code; one FAQPage with all 15 questions); open: add remaining area photos, see "Release 5" and "Release 7" |
 | 16 | [`/transit-media/airline-advertising`](https://datamysite.com/transit-media/airline-advertising) | 30 / `airline-advertising` | Done (2026-12-07; rows + meta + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
-| 17 | [`/transit-media/airport-advertising`](https://datamysite.com/transit-media/airport-advertising) | 67 / `airport-advertising` | Done (2026-12-07; rows + meta + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
-| 18 | [`/transit-media/airport-advertising/dubai-airport`](https://datamysite.com/transit-media/airport-advertising/dubai-airport) | 69 / `dubai-airport` | Done (2026-12-07; rows + meta + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked (meta too) | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
-| 19 | [`/transit-media/airport-advertising/sharjah-airport`](https://datamysite.com/transit-media/airport-advertising/sharjah-airport) | 70 / `sharjah-airport` | Done (2026-12-07; rows + meta + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
-| 20 | [`/transit-media/airport-advertising/indian-airport`](https://datamysite.com/transit-media/airport-advertising/indian-airport) | 71 / `indian-airport` | Done (2026-12-07; rows + code; tests pass) | Done (2026-12-07): rows synced from local by `section_key` (`sync-staging.php`), cache cleared, page checked | **Live 2026-12-07** (rows identical to staging); see "Release 6" |
+| 17 | [`/transit-media/airport-advertising`](https://datamysite.com/transit-media/airport-advertising) | 67 / `airport-advertising` | **2026-12-31 SEO edit pack (section 56)** | Pending (section 56) | Waits for the owner; still on the 2026-12-07 version |
+| 18 | [`/transit-media/airport-advertising/dubai-airport`](https://datamysite.com/transit-media/airport-advertising/dubai-airport) | 69 / `dubai-airport` | Redirects to the main airport page (section 56) | Pending (section 56) | Waits for the owner; still on the 2026-12-07 version |
+| 19 | [`/transit-media/airport-advertising/sharjah-airport`](https://datamysite.com/transit-media/airport-advertising/sharjah-airport) | 70 / `sharjah-airport` | **2026-12-31 SEO edit pack (section 56)** | Pending (section 56) | Waits for the owner; still on the 2026-12-07 version |
+| 20 | [`/transit-media/airport-advertising/indian-airport`](https://datamysite.com/transit-media/airport-advertising/indian-airport) | 71 / `indian-airport` | **2026-12-31 SEO edit pack (section 56)** | Pending (section 56) | Waits for the owner; still on the 2026-12-07 version |
 | 21 | [`/seo-services`](https://datamysite.com/seo-services) | 38 / `seo-services` | Done (2026-12-08; SEO team's brief: meta, headings, content fixes, schema; V2 rows + code) | Done (2026-12-08): rows + meta synced by `section_key`, cache purged, page checked | **Live 2026-12-08** (code merged from staging; rows + meta synced); see "21. SEO Services" and "Release 7" |
 | 22 | [`/public-relations-pr-coverage/khaleej-time`](https://datamysite.com/public-relations-pr-coverage/khaleej-time) | 21 / `khaleej-time` | **2026-12-30 PR edit pack (section 50)**; **Rebuilt from the page brief 2026-12-16** | Done 2026-12-16 (rows, meta, blog link; page checked) | 2026-12-30 edit pack pending go-ahead (staging synced 2026-12-30); **Live 2026-12-16** (rebuild); see "22. Khaleej Times" |
 | 23 | [`/digital-advertising/dooh-advertising`](https://datamysite.com/digital-advertising/dooh-advertising) | 13 / `dooh-advertising` | **Content brief update 2026-12-28, live on staging and production (section 39b).** Earlier: done (2026-12-09; separate network section and responsive See More UX) | Code `7615741` + toggle-placement fix `d96f9a0` pushed; three UX rows synced by `section_key`; cache cleared; page and versioned stylesheet verified | Code `7c26dce`; content rows/meta synced; legacy `clients` hidden; `service-schema` temporarily inactive to avoid duplicate from the legacy snippet. Current Service schema remains legacy; update snippet in admin, reactivate `service-schema`, purge cache |
@@ -963,7 +963,7 @@ Services 30 `airline-advertising`, 67 `airport-advertising`, 69 `dubai-airport`,
 
 | Sort | Airline (30) | Airport (67) | Dubai Airport (69) | Sharjah Airport (70) | Block |
 |---|---|---|---|---|---|
-| 20 | `hero` (update) | `hero` (update) | `hero` (update) | `hero` (update) | H1 + H2 sub line + intro + quote line / WhatsApp |
+| 20 | `hero` (update) | `hero` (update) | **2026-12-31 SEO edit pack (section 56)** | Pending (section 56) | Waits for the owner; still on the 2026-12-07 version |
 | 21 | `brands-we-work-with` | same | same | same | logo marquee, heading "Trusted by brands across the UAE"; quiet marquee |
 | 24 | `airline-explained` | `airport-explained` | `dxb-explained` | `shj-explained` | text + "in numbers" list |
 | 26 | `airline-pair-airport` (3 link cards, H3 head) | `airport-airports` (photo carousel) | `dxb-terminals` (3 cards) | `shj-audience` (4 cards) | |
@@ -1019,7 +1019,7 @@ Service 71 `indian-airport` (`ServiceController@transitMediaAirportIndian`). URL
 
 | Sort | Key | Block |
 |---|---|---|
-| 20 | `hero` (update) | H1 + H2 sub line + intro + quote line / WhatsApp; background `service-new/indian-airport.jpg` |
+| 20 | `hero` (update) | H1 + H2 sub line + intro + quote line / WhatsApp; background `service-new/indian-airport.jpg` | **2026-12-31 SEO edit pack (section 56)** | Pending (section 56) | Waits for the owner; still on the 2026-12-07 version 
 | 21 | `brands-we-work-with` | logo marquee, heading "Brands that advertise with us"; quiet marquee |
 | 24 | `ind-explained` | text + H3 "India's airports in numbers" list |
 | 26 | `ind-corridor` | 3 cards (Kerala / Mumbai and Delhi / Hyderabad and Chennai) |
@@ -1263,7 +1263,7 @@ Built 2026-12-14 from the content brief. Local only so far. UX redesigned the sa
 | sort | section_key | type | On staging / production |
 |---|---|---|---|
 | 10 (head) | `styles` | style | create |
-| 20 | `hero` | hero | create |
+| 20 | `hero` | hero | **2026-12-31 SEO edit pack (section 56)** | Pending (section 56) | Waits for the owner; still on the 2026-12-07 version 
 | 22 | `brands-we-work-with` | content | create |
 | 24-46 | `wa-stats`, `wa-what-we-do`, `wa-why-uae`, `wa-services`, `wa-campaigns`, `wa-app-or-api`, `wa-process`, `wa-rules`, `wa-cost`, `wa-industries`, `wa-results`, `wa-why-dms` (even numbers) | content | create |
 | 50 | `wa-faqs` (10 questions) | faq | create |
@@ -1288,7 +1288,7 @@ Built 2026-12-14 from the content brief. Local only so far. UX redesigned the sa
 
 | sort | section_key | type | On staging / production |
 |---|---|---|---|
-| 20 | `hero` | hero | update (no video, no old form) |
+| 20 | `hero` | hero | **2026-12-31 SEO edit pack (section 56)** | Pending (section 56) | Waits for the owner; still on the 2026-12-07 version 
 | 22 | `brands-we-work-with` | content | create |
 | 24-38 | `cgi-explained`, `cgi-studio`, `cgi-formats`, `cgi-channels`, `cgi-case-studies`, `cgi-costs`, `cgi-process` (36), `cgi-mid-cta` (37), `cgi-compare` | content | create |
 | 40 | `blogs` | blogs | update (title, order) |
@@ -1394,7 +1394,7 @@ Service 39 (`local-seo`, parent 38). Rows applied by `section_key` (generator: s
 
 | sort | section_key | type | On staging / production |
 |---|---|---|---|
-| 20 | `hero` | hero | update (H2 "CGI Ads UAE Audiences Remember", no H4) |
+| 20 | `hero` | hero | **2026-12-31 SEO edit pack (section 56)** | Pending (section 56) | Waits for the owner; still on the 2026-12-07 version 
 | 22-38 | `brands-we-work-with`, `cgi-creative-explained`, `cgi-creative-process`, `cgi-creative-styles`, `cgi-creative-emirates`, `cgi-creative-industries`, `cgi-case-studies`, `cgi-creative-mid-cta` (floating panel), `cgi-creative-costs` | content | create |
 | 40 | `blogs` | blogs | update (H2 "CGI Ideas and Guides") |
 | 42 / 44 / 46 | `what-our-clients-say` (88 -> 42), `faq` (6 Q), `creative-quote-cta` | content / faq | update |
@@ -1516,13 +1516,14 @@ Final page copy from the owner. Service 13 (`dooh-advertising`); URL and meta ti
 
 | sort | section_key | type | On staging / production |
 |---|---|---|---|
-| 20 | `hero` | hero | update |
+| 20 | `hero` | hero | **2026-12-31 SEO edit pack (section 56)** | Pending (section 56) | Waits for the owner; still on the 2026-12-07 version 
 | 21 | `brands-we-work-with` | content | keep |
 | 24-42 | `dooh-what-is`, `dooh-screens`, `dooh-locations`, `dooh-rates`, `dooh-services`, `dooh-programmatic`, `dooh-process`, `dooh-specs`, `dooh-choose`, `dooh-why` (even numbers) | content | create |
 | 44, 46 | `case-studies`, `what-our-clients-say` | include, content | re-order |
 | 50 | `faq` (9 questions) | faq | update |
 | 52 | `blogs` | blogs | re-order (before the CTA) |
 | 54 | `dooh-advertising-quote-cta` (holds the quote modal) | content | update copy |
+| 55 | Airport pack: `/transit-media/airport-advertising/private-airport`, cost guide, JETOUR case study, 8 redirects | 68 + blogs | **2026-12-31** (section 56) | Pending | Waits for the owner |
 | 60 (after_main) | `service-schema` | script | keep |
 
 **Hide (`is_active=0`):** `why-choose-digital-out-of-home-ads-uae`, `dooh-screen-network`, `our-digital-out-of-home-ads-services`, `why-dooh-works`, `how-to-choose-a-dooh-advertising-company`, `dooh-advertising-costs-dubai`.
@@ -2067,3 +2068,30 @@ Source: `Lamp Post Advertising_ SEO Edit Pack.docx` (owner). Local build, then s
 - **Content (through `/api/v1`, staging then production; no server row differed from local):** rows of services 52 / 130 / 131 / 132, 3 meta rows, 6 blogs (find/replace on the server copy), 3 posts to draft, 3 redirects.
 - **Checked on both:** 4 pages 200, one H1, one Service / FAQPage (20), 3 one-hop 301s, old URLs out of the sitemap and blog lists, 6 edited posts. Staging cache cleared; production purged; 10 URLs sent to IndexNow.
 - Backups of what each server had: `datamysite-release-backup/2026-12-31-lamp-<host>/` (that PC only).
+
+## 56. Airport Advertising SEO edit pack (4 service pages, 2 blogs, 8 redirects), 2026-12-31
+
+Source: `Airport Advertising_ SEO Edit Pack.docx` (owner). Local build; staging on the owner's request ("update code and db"). Production: not yet.
+
+### 56.1 Page rows (match by `section_key`, services by id)
+- `/transit-media/airport-advertising` (67): new `airport-dxb`, `airport-jetour`, `airport-brands`, `airport-companies`, `airport-guides`; rewritten hero, explained, airports, formats, zones, prices, choose, process, speak, FAQs (20), service schema. Meta title and description.
+- `.../private-airport` (68): full rebuild (new `brands-we-work-with`, `pa-*`, `pa-schema`), legacy rows hidden (not deleted), FAQ (12), meta description.
+- `.../sharjah-airport` (70): hero, `shj-*` incl. new `shj-budget`, FAQs (12), schema, meta.
+- `.../indian-airport` (71): small changes, new `ind-vs-dxb`, `ind-budget`, `ind-good-ad`, FAQs (12), schema, meta.
+- Price/link only: service 13 `dooh-screens`, `dooh-rates`; service 30 `airline-pair-airport`; service 94 `case-studies`.
+
+### 56.2 Blogs, redirects, images
+- Cost guide rewritten for 2027 (URL unchanged); new post `/jetour-g700-car-display-dubai-airport-case-study` (category 40, author 7); price edits on the price list post and 2 DOOH posts.
+- 5 posts to draft; 6 database redirects (note "Airport SEO edit pack") plus 2 PDF rules in `.htaccess`. The PDF rules need the JETOUR post on that server.
+- Images in git: `public/assets/img/airport/`. The JETOUR banner is an upload; `.htaccess` serves the same photo from assets when it is missing, so nothing is copied by hand.
+
+### 56.3 Code, no SQL
+`.sv2-airx` and airport glass rules in `service-v2.css`; a blogs row can add a page card with `<a data-sv2-card>` (`page.blade.php`); case-note links kept; `v2_case_url()` (JETOUR 2026 card opens the post); `airportGuides()`; `PINNED_RELATED`; `private-airport` in and `dubai-airport` out of `fast_pages`/`quiet_marquee`; airport drawing labels in `process-art.php`. Tests `AirportAdvertisingPageTest`, `TransitAirPagesTest` and others.
+
+### 56.4 Open points for the owner
+- JETOUR terminal: the pack says Terminal 2 departures; the photos look like they may be Terminal 3. Published as written; confirm with Adnan.
+- Reach and footfall figures are published as the pack gives them.
+- Production's why-billboard post is newer than local: at release replace its two "AED 45,000" airport lightbox mentions (text, table, FAQ and schema) with AED 30,000 and point its Dubai airport link to the main page.
+- Traveller, hostess and set-up photos are not in the pack yet.
+- Pack section 8 and Search Console are off-site work.
+- Backup of old local rows, meta, posts and redirects: `storage/app/private/airport-backup/`.

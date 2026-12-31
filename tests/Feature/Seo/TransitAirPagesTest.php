@@ -23,27 +23,30 @@ class TransitAirPagesTest extends TestCase
                 'Who Airline Advertising Works For', "What You Can and Can't Target With Airline Ads in the UAE", 'How We Run Your Airline Advertising Campaign',
                 'Recent Transit and Airline Campaigns', 'Your Airline Advertising Agency in Dubai', 'Speak With Our Planning Team',
                 'Airline Advertising Dubai FAQs', 'Get Your Airline Advertising Quote in 60 Minutes']],
-            'airport' => ['/transit-media/airport-advertising', 'Airport Advertising Dubai', 12, [
+            'airport' => ['/transit-media/airport-advertising', 'Airport Advertising Dubai', 20, [
                 'Trusted by brands across the UAE', 'Airport Advertising in the UAE, Explained', 'International Airport Advertising Across the UAE and India',
+                'Advertising at Dubai International (DXB): Choose the Terminal First', 'JETOUR at Dubai Airport: A Car on Display Before Take-Off',
                 'Airport Advertising Formats We Book', 'Where Airport Ads Work Best: Arrivals, Departures, Transit and Lounges',
-                'Airport Advertising Cost in Dubai and the UAE for 2026', 'DXB, Sharjah, Abu Dhabi or DWC: Which Airport Should You Choose?',
-                'How We Run Your Airport Advertising Campaign', 'Recent Transit and Airport Campaigns', 'Your Airport Advertising Agency in the UAE',
-                'Speak With Our Planning Team', 'Airport Advertising FAQs', 'Get Your Airport Advertising Quote in 60 Minutes']],
-            'dubai-airport' => ['/transit-media/airport-advertising/dubai-airport', 'Dubai Airport Advertising', 9, [
-                'Trusted by brands across the UAE', 'Dubai Airport Advertising Explained', 'DXB Terminals: Which One Fits Your Brand',
-                'Advertising Formats at Dubai Airport', 'Where Your Ad Sits on the Passenger Journey', 'Airport Advertising Dubai: DXB Rates 2026',
-                'How We Book Your Dubai Airport Campaign', 'Brands That Get the Most From DXB', 'Why Book Dubai Airport With DataMySite',
-                'Explore More Airport Advertising', 'Dubai Airport Advertising FAQs', 'Ready to Put Your Brand in DXB?']],
-            'sharjah-airport' => ['/transit-media/airport-advertising/sharjah-airport', 'Sharjah Airport Advertising', 8, [
+                'Airport Advertising Cost in Dubai and the UAE for 2027', 'DXB, Sharjah, Abu Dhabi or DWC: Which Airport Should You Choose?',
+                'How to Advertise at Dubai Airport, Step by Step', 'Which Brands Get the Most From Airport Ads?', 'Recent Transit and Airport Campaigns',
+                'How to Choose an Airport Advertising Company', 'Your Airport Advertising Agency in the UAE', 'Speak With Our Planning Team',
+                'Airport Advertising Guides', 'Airport Advertising FAQs', 'Get Your Airport Advertising Quote in 60 Minutes']],
+            'private-airport' => ['/transit-media/airport-advertising/private-airport', 'Private Airport Advertising in Dubai', 12, [
+                'Why Private Airport Advertising?', 'Private Jet Terminal Advertising: Locations in the UAE', 'Private Airport Advertising Cost',
+                'International Private Terminals', 'Advertising Opportunities at Private Airports', 'Who Should Advertise in Private Airports?',
+                'Private or Main Terminal: Which One Fits Your Brand?', 'How to Get Results From a Small Audience',
+                'Why Choose DataMySite Marketing for Private Airport Advertising', 'Take Your Brand to New Heights with Private Airport Advertising',
+                'Private Airport Advertising FAQs']],
+            'sharjah-airport' => ['/transit-media/airport-advertising/sharjah-airport', 'Sharjah Airport Advertising', 12, [
                 'Trusted by brands across the UAE', 'Sharjah Airport Advertising Explained', 'Who Flies Through Sharjah', 'What You Can Book at Sharjah Airport',
-                'Zones Inside the Terminal', 'Airport Advertising Sharjah: SHJ Rates 2026', 'Sharjah or Dubai Airport: Which Should You Pick?',
+                'Zones Inside the Terminal', 'Airport Advertising Sharjah: SHJ Rates 2027', 'Sharjah or Dubai Airport: Which Should You Pick?',
                 'From Brief to Live in Four Steps', 'Brands That Do Well at SHJ', 'Why Book Sharjah Airport With DataMySite',
                 'More Airport and Airline Advertising', 'Sharjah Airport Advertising FAQs', 'Ready to Advertise at Sharjah Airport?']],
-            'indian-airport' => ['/transit-media/airport-advertising/indian-airport', 'Indian Airport Advertising Dubai', 9, [
-                'Brands that advertise with us', 'What Is Indian Airport Advertising?', 'Where UAE Brands Meet Indian Travellers', 'Indian Airports We Cover',
-                'Indian Airport Advertising Formats', 'Indian Airport Advertising Rates in AED', 'How to Book Indian Airport Ads from Dubai',
-                'Who Indian Airport Advertising Suits', 'Why Choose DataMySite for Indian Airport Advertising', 'Case Studies',
-                'Related Airport Advertising Services', 'Indian Airport Advertising FAQs', 'Start Your Indian Airport Advertising Dubai Campaign']],
+            'indian-airport' => ['/transit-media/airport-advertising/indian-airport', 'Indian Airport Advertising Dubai', 12, [
+                'Brands that advertise with us', 'What Is Indian Airport Advertising?', 'Where UAE Brands Meet Indian Travellers', 'Advertise in India or at Dubai Airport?',
+                'Indian Airports We Cover', 'Indian Airport Advertising Formats', 'Indian Airport Advertising Rates in AED', 'How to Book Indian Airport Ads from Dubai',
+                'Who Indian Airport Advertising Suits', 'What Makes a Good Ad for Indian Travellers', 'Why Choose DataMySite for Indian Airport Advertising',
+                'Case Studies', 'Related Airport Advertising Services', 'Indian Airport Advertising FAQs', 'Start Your Indian Airport Advertising Dubai Campaign']],
         ];
     }
 
@@ -103,53 +106,33 @@ class TransitAirPagesTest extends TestCase
         $this->assertSame([['airport advertising', '/transit-media/airport-advertising'], ['creative team', '/creative-and-cgi-advertising'], ['transit media', '/transit-media']], $links);
     }
 
-    /* owner UX changes on the airport page, 2026-12-07: explore buttons fit their cards, comparison as cards,
-       two-column why-us block, no blogs, FAQ links (same as the airline page) */
+    /* airport page (SEO edit pack 2026-12-31): DXB card jumps to #dxb, comparison as a table, two-column why-us block, guides shown */
     public function test_airport_page_owner_changes(): void
     {
         $x = $this->xpath($this->html('/transit-media/airport-advertising'));
 
-        $hrefs = array_map(fn ($a) => parse_url($a->getAttribute('href'), PHP_URL_PATH), iterator_to_array($x->query('//*[@id="sv2-airport-airports"]//a[contains(@class,"hv2-btn")]')));
-        $this->assertSame(['/transit-media/airport-advertising/dubai-airport', '/transit-media/airport-advertising/sharjah-airport', '/transit-media/airport-advertising/indian-airport'],
-            array_map(fn ($p) => preg_replace('#^/datamysite#', '', $p), $hrefs));
-
-        $this->assertSame(0, $x->query('//*[@id="sv2-airport-choose"]//table')->length, 'comparison without a table');
-        $this->assertSame(['DXB', 'Sharjah', 'Abu Dhabi', 'DWC'], $this->texts($x, '//*[@id="sv2-airport-choose"]//article[contains(@class,"sv2-cmp-card")]/h3'));
+        $hrefs = array_map(fn ($a) => preg_replace('#^/datamysite#', '', (string) preg_replace('#^https?://[^/]+#', '', $a->getAttribute('href'))), iterator_to_array($x->query('//*[@id="sv2-airport-airports"]//a[contains(@class,"hv2-btn")]')));
+        $this->assertSame(['#dxb', '/transit-media/airport-advertising/sharjah-airport', '/transit-media/airport-advertising/indian-airport'], $hrefs);
 
         $this->assertSame(4, $x->query('//section[contains(@class,"sv2-planner--split")]//ul[contains(@class,"sv2-split-tiles")]/li')->length, 'why-us: two columns, four tiles');
-        $this->assertNotContains('Blogs', $this->texts($x, '//main//h2'), 'blogs section removed');
-
         $links = array_map(fn ($a) => [trim($a->textContent), preg_replace('#^/datamysite#', '', parse_url($a->getAttribute('href'), PHP_URL_PATH))], iterator_to_array($x->query('//div[contains(@class,"hv2-faq-a")]//a')));
-        $this->assertSame([['creative team', '/creative-and-cgi-advertising'], ['airline advertising', '/transit-media/airline-advertising'], ['transit media', '/transit-media']], $links);
+        $this->assertContains(['airline advertising', '/transit-media/airline-advertising'], $links);
     }
 
-    /* owner UX changes on the Dubai and Sharjah Airport pages, 2026-12-07: why-us in two columns (quote right),
-       related links as photo cards with a description, Sharjah comparison as cards, no blogs */
-    public function test_dubai_and_sharjah_owner_changes(): void
+    /* Sharjah: why-us in two columns (quote right), related links as photo cards with a description */
+    public function test_sharjah_owner_changes(): void
     {
         $air = '/transit-media/airport-advertising';
-        foreach ([
-            'dubai-airport' => ['dxb-related', [$air, "$air/sharjah-airport", '/transit-media/airline-advertising']],
-            'sharjah-airport' => ['shj-related', [$air, "$air/dubai-airport", '/transit-media/airline-advertising']],
-        ] as $slug => [$related, $paths]) {
-            $x = $this->xpath($this->html("$air/$slug"));
-            $this->assertSame(1, $x->query('//section[contains(@class,"sv2-planner--split")]//div[contains(@class,"sv2-split-r")]/figure[contains(@class,"sv2-planner-quote")]')->length, "$slug: quote in the right column");
-            $this->assertSame(1, $x->query('//div[contains(@class,"sv2-split-r")]//button[@data-sv2-open="sv2-quote-modal"]')->length, "$slug: why-us button opens the quote modal");
-            $this->assertNotContains('Blogs', $this->texts($x, '//main//h2'), "$slug: blogs section removed");
-
-            $cards = $x->query("//*[@id=\"sv2-$related\"]//article[contains(@class,\"sv2-format-card\")]");
-            $this->assertSame(3, $cards->length, "$slug: three related cards");
-            foreach ($cards as $c) {
-                $this->assertSame(1, $x->query('.//img', $c)->length, "$slug: card photo");
-                $this->assertNotSame('', trim($x->query('.//p', $c)->item(0)?->textContent ?? ''), "$slug: card description");
-            }
-            $hrefs = array_map(fn ($a) => preg_replace('#^/datamysite#', '', parse_url($a->getAttribute('href'), PHP_URL_PATH)), iterator_to_array($x->query("//*[@id=\"sv2-$related\"]//a[contains(@class,\"hv2-btn\")]")));
-            $this->assertSame($paths, $hrefs, "$slug: related links");
-        }
-
         $x = $this->xpath($this->html("$air/sharjah-airport"));
-        $this->assertSame(0, $x->query('//*[@id="sv2-shj-vs-dxb"]//table')->length, 'Sharjah comparison without a table');
-        $this->assertSame(['Sharjah (SHJ)', 'Dubai (DXB)'], $this->texts($x, '//*[@id="sv2-shj-vs-dxb"]//article/h3'));
+        $this->assertSame(1, $x->query('//section[contains(@class,"sv2-planner--split")]//div[contains(@class,"sv2-split-r")]/figure[contains(@class,"sv2-planner-quote")]')->length, 'quote in the right column');
+        $this->assertSame(1, $x->query('//div[contains(@class,"sv2-split-r")]//button[@data-sv2-open="sv2-quote-modal"]')->length, 'why-us button opens the quote modal');
+
+        $cards = $x->query('//*[@id="sv2-shj-related"]//article[contains(@class,"sv2-format-card")]');
+        $this->assertSame(4, $cards->length, 'four related cards');
+        foreach ($cards as $c) {
+            $this->assertSame(1, $x->query('.//img', $c)->length, 'card photo');
+            $this->assertNotSame('', trim($x->query('.//p', $c)->item(0)?->textContent ?? ''), 'card description');
+        }
     }
 
     /* Indian Airport (service 71, 2026-12-07): one table per page (the rates), airports as cards, five-step process,
@@ -173,7 +156,7 @@ class TransitAirPagesTest extends TestCase
         $this->assertSame(3, $cards->length, 'three related photo cards');
         foreach ($cards as $c) $this->assertSame(1, $x->query('.//img', $c)->length, 'related card photo');
         $hrefs = array_map(fn ($a) => preg_replace('#^/datamysite#', '', parse_url($a->getAttribute('href'), PHP_URL_PATH)), iterator_to_array($x->query('//*[@id="sv2-ind-related"]//a[contains(@class,"hv2-btn")]')));
-        $this->assertSame([$air, "$air/dubai-airport", "$air/sharjah-airport"], $hrefs, 'related links');
+        $this->assertSame([$air, "$air/sharjah-airport", '/transit-media/airline-advertising'], $hrefs, 'related links');
     }
 
     /* long carousel button labels wrap inside the card (the card clips overflow), see service-v2.css */

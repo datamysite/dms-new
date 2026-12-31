@@ -107,6 +107,8 @@ class BlogController extends Controller
         'elevator-advertising-jbr-hotels-engage-tourists' => ['commercial-lift', 'residential-lift', 'elevator-screen-advertising-in-dmcc-modern-solutions-for-smart-branding'],
         'how-much-does-elevator-advertising-really-cost-in-dubai' => ['elevator-advertising-jbr-hotels-engage-tourists', 'elevator-screen-advertising-in-dmcc-modern-solutions-for-smart-branding', 'commercial-lift'],
         'taxi-ads-vs-bus-ads-in-dubai-which-works-best-for-your-brand' => ['taxi-ads-dubai-roi-guide', 'dubai-bus-branding-best-routes-for-high-traffic-exposure'],
+        'how-much-does-airport-advertising-cost-in-dubai-dxb-2026' => ['jetour-g700-car-display-dubai-airport-case-study', 'advertising-cost-in-dubai-complete-2026-price-list', 'metro-vs-airline-advertising-in-uae--which-works-best'],
+        'jetour-g700-car-display-dubai-airport-case-study' => ['how-much-does-airport-advertising-cost-in-dubai-dxb-2026', 'advertising-cost-in-dubai-complete-2026-price-list', 'metro-vs-airline-advertising-in-uae--which-works-best'],
     ];
 
     private const RELATED_PAGES = [
