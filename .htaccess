@@ -29,7 +29,7 @@
     # the G700 case study PDF tells the same story as the blog, so the blog is the one address
     RewriteRule ^public/storage/case-studies/jetour-dubai-airport-activation-2026-261218103425-ntwy\.pdf$ %{ENV:BASE}jetour-g700-car-display-dubai-airport-case-study [L,R=301]
     # older copy of the Jetour T2 case study
-    RewriteRule ^public/case-studies/jetour\.pdf$ %{ENV:BASE}public/case-studies/v2/JETOUR\%20FINAL\%20CASE\%20STUDY.pdf [L,R=301,NE]
+    RewriteRule ^public/case-studies/jetour\.pdf$ %{ENV:BASE}public/case-studies/v2/JETOUR\ FINAL\ CASE\ STUDY.pdf [L,R=301]
 
     # the JETOUR blog banner is an upload (git-ignored): where it was not copied, serve the same photo from the committed assets
     RewriteCond %{REQUEST_FILENAME} !-f
