@@ -78,7 +78,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 50g | `/public-relations-pr-coverage/hospitality-pr` (new) | new row / `hospitality-pr` under 3 | **2026-12-30 new page** | Code pushed; **needs the SQL** then rows/meta | Not yet (go-ahead needed); section 50 |
 | 51 | Elevator pack: `/digital-advertising/elevator-advertising`, `.../residential-lift`, `.../commercial-lift`, 3 blogs, 14 redirects | 15, 88, 89 + blogs | **2026-12-30** | **Done 2026-12-30** (section 51) | **Live 2026-12-30**; main page needs the old snippet removed (section 51) |
 | 52 | Outdoor pack: `/outdoor-advertising`, `.../sharjah`, `.../ajman`, `.../abu-dhabi`, 17 blogs, 43 redirects; digital unipole price on 2 more pages | 1, 130, 131, 132, 2, 51 + blogs | **2026-12-30** | **Done 2026-12-30** (section 52) | **Live 2026-12-30** |
-| 53 | Taxi pack: `/transit-media/taxi-advertising` + `red-taxi`, `red-airport-taxi`, `abu-dhabi-taxi`, `blue-taxi`, `pink-taxi`; 3 blogs, 13 redirects; taxi prices on the `/transit-media` hub | 31, 66, 65, 62, 64, 63, 7 + blogs | **2026-12-31** | Not yet | Not yet |
+| 53 | Taxi pack: `/transit-media/taxi-advertising` + `red-taxi`, `red-airport-taxi`, `abu-dhabi-taxi`, `blue-taxi`, `pink-taxi`; 3 blogs, 13 redirects; taxi prices on the `/transit-media` hub | 31, 66, 65, 62, 64, 63, 7 + blogs | **2026-12-31** | **Done 2026-12-31** (section 53) | **Live 2026-12-31**; main page needs the old snippet removed (section 53) |
 | 45 | [`/outdoor-advertising/flyers-distribution/abu-dhabi`](https://datamysite.com/outdoor-advertising/flyers-distribution/abu-dhabi) | new (local id 133) / `abu-dhabi` under `flyers-distribution` | **Built locally 2026-12-22 (UX pass done):** SEO brief, 12 rows (5 own `fad-*` layouts, CSS `.sv2-fad-*` in `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersAbuDhabiPageTest`; needs `database/sql/flyers_abu_dhabi_service.sql` | **Live 2026-12-23** (12 rows + meta, cache cleared, checked) | **Live 2026-12-23** (12 rows + meta, cache purged, checked); Sharjah page + other-page links pending. **2026-12-28 live-check edits live on local, staging and production** |
 | 46 | [`/outdoor-advertising/flyers-distribution/sharjah`](https://datamysite.com/outdoor-advertising/flyers-distribution/sharjah) | new (local id 134) / `sharjah` under `flyers-distribution` | **Built locally 2026-12-23:** SEO brief, 12 rows (own `fsh-*` layouts, areas reuse the Abu Dhabi coverflow; CSS `.sv2-fsh-*` at the end of `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersSharjahPageTest`; needs `database/sql/flyers_sharjah_service.sql` | **Live 2026-12-23** (13 rows + meta pushed through the API after the owner added the services row, id 134; cache cleared, checked: 200, one H1, Service + FAQPage + Breadcrumb, no visible DMS, noindex) | **Live 2026-12-23** (13 rows + meta pushed through the API, service id 134, cache purged, checked: 200, one H1, Breadcrumb + FAQPage + Service) |
 | 48 | [`/transit-media/metro-ads/dooh-in-metro`](https://datamysite.com/transit-media/metro-ads/dooh-in-metro) | 59 / `dooh-in-metro` | **Rebuilt 2026-12-29** from the SEO brief (section 48) | Done 2026-12-29 (service name still "DOOH in Metro") | Done 2026-12-29 |
@@ -1960,9 +1960,9 @@ Local `redirects` rows with note `Outdoor SEO edit pack` (list also in the pack)
 - Backups of what each server had: `datamysite-release-backup/2026-12-30-outdoor-<host>/` (that PC only).
 - **Hub duplicate `Service` block:** the owner deleted it from the admin snippets on 2026-12-30; production checked (one `Service` block). Staging still outputs two (its own admin panel).
 
-## 53. Taxi Advertising SEO edit pack (6 pages + 1 blog rewrite + 13 redirects), built locally 2026-12-31
+## 53. Taxi Advertising SEO edit pack (6 pages + 1 blog rewrite + 13 redirects), released 2026-12-31
 
-Source: `Taxi Advertising_ SEO Edit Pack (7 pages).docx` (owner). **Local only: nothing on staging or production.**
+Source: `Taxi Advertising_ SEO Edit Pack (7 pages).docx` (owner). Released to staging and production on the owner's request the same day.
 
 ### 53.1 Service pages (match rows by `section_key`)
 - Services 31 (main), 66 red, 65 red airport, 62 Abu Dhabi, 64 blue, 63 pink. No new pages, slugs, H1s or URLs.
@@ -1995,3 +1995,10 @@ Taxi rooftop AED 1,250 -> 1,500 (`hero`, `transit-costs`, `transit-faqs`), taxi 
 - Review date on the main page is 31 December 2026 (`tx-reviewed`).
 - Brief section 8 (Google Business Profile, reviews, directories) is off-site work.
 - Backups of the old rows, meta, posts and redirects: `storage/app/private/taxi-backup/`.
+
+### 53.8 Release, 2026-12-31
+- **Code:** `170f2f5` on `staging` and `main` (rollback tag `prod-before-taxi-2026-12-31`). No SQL.
+- **Content (through `/api/v1`, staging then production):** rows of services 31 / 66 / 65 / 62 / 64 / 63 by `section_key`, 3 hub rows of service 7, 3 blogs, 7 meta rows, 13 old posts set to draft, 13 redirects, links on posts 751 / 752.
+- **Checked on both:** pages 200 with one H1, JSON-LD parses, FAQ counts, no links to the old posts, 13 one-hop 301s, old URLs absent from the sitemap. Production cache purged; 10 URLs sent to IndexNow.
+- **OPEN (owner, admin panel):** snippet "Rating Schema - Taxi Advertising" is still active on production, so `/transit-media/taxi-advertising` outputs two `Service` blocks. Replace its content with a comment and purge the cache. Staging outputs one.
+- Backups of what each server had: `datamysite-release-backup/2026-12-31-taxi-<host>/` (that PC only).
