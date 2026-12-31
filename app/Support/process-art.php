@@ -143,7 +143,7 @@ return [
     'how-a-lamp-post-campaign-runs' => [
         ['form', 'Brief', ['Area', 'Dates', 'Budget', 'Reach']],
         ['route', 'Route plan', ['Poles', 'Faces', 'Price']],
-        ['permit', 'Municipal permit', ['File', 'Track'], 'Permit'],
+        ['permit', 'Mada Media permit', ['File', 'Track'], 'Permit'],
         ['install', 'Print and install', ['Banners', 'Overnight']],
         ['proof', 'Report', ['Weekly checks', 'Removal']],
     ],
@@ -320,6 +320,13 @@ return [
         ['permit', 'Permit', ['Mada Media', 'File'], 'Permit'],
         ['items', 'Fitting', ['Print', 'Fit', 'Photos']],
         ['chart', 'Report', ['Scans', 'Calls', 'Codes']],
+    ],
+    'boat-process' => [
+        ['form', 'Brief', ['Goal', 'Dates', 'Area', 'Budget']],
+        ['list', 'Options', ['Boat', 'Route', 'Hours', 'Price']],
+        ['artwork', 'Artwork', ['Design', 'Artwork']],
+        ['permit', 'Permits', ['Print', 'Load'], 'Permit'],
+        ['chart', 'Report', ['Photos', 'Video', 'Report']],
     ],
     'el-process' => [
         ['form', 'Brief', ['Areas', 'Dates', 'Budget']],

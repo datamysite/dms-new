@@ -79,6 +79,7 @@ How rows are rendered and the API: [`service-pages-db.md`](service-pages-db.md).
 | 51 | Elevator pack: `/digital-advertising/elevator-advertising`, `.../residential-lift`, `.../commercial-lift`, 3 blogs, 14 redirects | 15, 88, 89 + blogs | **2026-12-30** | **Done 2026-12-30** (section 51) | **Live 2026-12-30**; main page needs the old snippet removed (section 51) |
 | 52 | Outdoor pack: `/outdoor-advertising`, `.../sharjah`, `.../ajman`, `.../abu-dhabi`, 17 blogs, 43 redirects; digital unipole price on 2 more pages | 1, 130, 131, 132, 2, 51 + blogs | **2026-12-30** | **Done 2026-12-30** (section 52) | **Live 2026-12-30** |
 | 53 | Taxi pack: `/transit-media/taxi-advertising` + `red-taxi`, `red-airport-taxi`, `abu-dhabi-taxi`, `blue-taxi`, `pink-taxi`; 3 blogs, 13 redirects; taxi prices on the `/transit-media` hub | 31, 66, 65, 62, 64, 63, 7 + blogs | **2026-12-31** | **Done 2026-12-31** (section 53) | **Live 2026-12-31**; main page needs the old snippet removed (section 53) |
+| 54 | Boat pack: `/transit-media/boat-advertising`, 2 blog retitles, 5 redirects | 77 + blogs | **2026-12-31** | Pending | Pending |
 | 45 | [`/outdoor-advertising/flyers-distribution/abu-dhabi`](https://datamysite.com/outdoor-advertising/flyers-distribution/abu-dhabi) | new (local id 133) / `abu-dhabi` under `flyers-distribution` | **Built locally 2026-12-22 (UX pass done):** SEO brief, 12 rows (5 own `fad-*` layouts, CSS `.sv2-fad-*` in `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersAbuDhabiPageTest`; needs `database/sql/flyers_abu_dhabi_service.sql` | **Live 2026-12-23** (12 rows + meta, cache cleared, checked) | **Live 2026-12-23** (12 rows + meta, cache purged, checked); Sharjah page + other-page links pending. **2026-12-28 live-check edits live on local, staging and production** |
 | 46 | [`/outdoor-advertising/flyers-distribution/sharjah`](https://datamysite.com/outdoor-advertising/flyers-distribution/sharjah) | new (local id 134) / `sharjah` under `flyers-distribution` | **Built locally 2026-12-23:** SEO brief, 12 rows (own `fsh-*` layouts, areas reuse the Abu Dhabi coverflow; CSS `.sv2-fsh-*` at the end of `service-v2.css` + rebuilt `.min`), meta, route + controller, `FlyersSharjahPageTest`; needs `database/sql/flyers_sharjah_service.sql` | **Live 2026-12-23** (13 rows + meta pushed through the API after the owner added the services row, id 134; cache cleared, checked: 200, one H1, Service + FAQPage + Breadcrumb, no visible DMS, noindex) | **Live 2026-12-23** (13 rows + meta pushed through the API, service id 134, cache purged, checked: 200, one H1, Breadcrumb + FAQPage + Service) |
 | 48 | [`/transit-media/metro-ads/dooh-in-metro`](https://datamysite.com/transit-media/metro-ads/dooh-in-metro) | 59 / `dooh-in-metro` | **Rebuilt 2026-12-29** from the SEO brief (section 48) | Done 2026-12-29 (service name still "DOOH in Metro") | Done 2026-12-29 |
@@ -2002,3 +2003,31 @@ Taxi rooftop AED 1,250 -> 1,500 (`hero`, `transit-costs`, `transit-faqs`), taxi 
 - **Checked on both:** pages 200 with one H1, JSON-LD parses, FAQ counts, no links to the old posts, 13 one-hop 301s, old URLs absent from the sitemap. Production cache purged; 10 URLs sent to IndexNow.
 - **OPEN (owner, admin panel):** snippet "Rating Schema - Taxi Advertising" is still active on production, so `/transit-media/taxi-advertising` outputs two `Service` blocks. Replace its content with a comment and purge the cache. Staging outputs one.
 - Backups of what each server had: `datamysite-release-backup/2026-12-31-taxi-<host>/` (that PC only).
+
+## 54. Boat Advertising SEO edit pack (1 service page + 5 redirects), LOCAL ONLY 2026-12-31
+
+Source: the owner's "Boat advertising: SEO edit pack". Nothing is on staging or production yet.
+
+### 54.1 Page rows (service 77, match by `section_key`)
+- New: `boat-what`, `boat-why`, `boat-types`, `boat-yacht`, `boat-cost`, `boat-vs-billboard`, `boat-routes`, `boat-season`, `boat-permits`, `boat-own`, `boat-process`, `boat-design`, `boat-ideas`, `boat-industries`, `boat-examples`, `boat-choose`, `boat-agency`, `boat-schema` (area `after_main`, sort 130).
+- Updated: `hero`, `faq` (20 questions), `clients` (sort 22), `case-studies` (sort 30 + a `<p data-sv2-case-note>` paragraph).
+- Hidden, not deleted: `what-is-boat-advertising`, `why-choose-boat-advertising-in-dubai`, `types-of-boat-advertising-in-dubai`, `popular-routes-for-boat-advertising-in-dubai`, `why-choose-datamysite-for-boat-advertising`.
+- Kept: `blogs`, `what-our-clients-say`, `boat-advertising-quote-cta`, styles.
+- Meta: new title, description and 10 keywords for the page.
+- `services.name` (no API, SQL only): must be "Boat Advertising in Dubai". Production already is; check staging: `UPDATE services SET name='Boat Advertising in Dubai' WHERE slug='boat-advertising';`
+
+### 54.2 Blogs and redirects
+- Year 2026 -> 2027 in heading, short description and meta title of `/how-much-does-led-screen-advertising-cost-in-dubai-2026` and `/taxi-ads-dubai-roi-guide` (URLs and dates unchanged). Read the server copy first; production may be newer.
+- Unpublish, then 301 to `/transit-media/boat-advertising` (same day as the new page text), note "Boat SEO edit pack": `ad-to-sea-advertising-dubai-trends`, `ad-to-sea-visibility-boat-ads-dubai`, `marine-advertising-agency-dubai`, `datamysite-introduces-its-own-floating-advertising-boat-in-dubai`, `boat-advertising-dubai-creative-branding-on-water`. Then check the sitemap no longer lists them.
+- `/advertising-companies-in-dubai`: the live page has a "Top Marine Advertising Agency in Dubai for Waterfront Brands" card; point it to the boat page (brief, section 6). The local copy has no such link, so do it on the server.
+
+### 54.3 Code (deploy first)
+`ServiceController::transitMediaBoat()` (3 pinned guide cards), `process-art.php` (`boat-process`), `config/v2.php` (`fast_pages`, `quiet_marquee`), `services-v2/page.blade.php` (case-study note), `.sv2-boat` block at the end of `service-v2.css` (+ min + manifest), `public/assets/img/boat/`. Tests `BoatAdvertisingPageTest`, `RewrittenPagesPerfTest`.
+
+### 54.4 Open points for the owner
+- The "Examples of Boat Campaigns" results and the "Dubai Tourism" client are published as the brief writes them: confirm they are real.
+- The own-boat photo is the old blog banner; its screen shows Qatar Airways / Starlink creative.
+- The hero background (kept as the brief says) shows a boat with a US TV advert and does not look like Dubai.
+- DMA procedure link (the pasted brief had lost it): `pcfc.ae/en/Service%20Documents/PCFC-DMA-MBD-CP-01,%20Marine%20Advertisment.pdf`.
+- Section 8 of the brief (Google Business Profile, reviews, social, forums, directories) and the Search Console request are off-site work.
+- Backup of the old local rows, meta and posts: `storage/app/private/boat-backup/`.

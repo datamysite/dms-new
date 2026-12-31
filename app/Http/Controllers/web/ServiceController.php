@@ -681,7 +681,9 @@ class ServiceController extends Controller
             $data['nav'] = 'services';
             $data['service'] = Services::where('slug', 'transit-media')->first();
             $data['subservice'] = Services::where('slug', 'boat-advertising')->first();
-            $data['blogs'] = Blogs::where('status', '1')->where('category_id', '10')->orderBy('created_at', 'desc')->limit(3)->with('author')->get();
+            // the three cards the boat edit pack names
+            $guides = ['book-floating-billboard-advertising-dubai', 'how-much-does-led-screen-advertising-cost-in-dubai-2026', 'taxi-ads-dubai-roi-guide'];
+            $data['blogs'] = Blogs::where('status', '1')->whereIn('slug', $guides)->with('author')->get()->sortBy(fn ($b) => array_search($b->slug, $guides))->values();
 
             return view('web.services-new.master-service')->with($data);
         }

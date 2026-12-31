@@ -473,6 +473,10 @@
 				</div>
 				<div class="hv2-head-side" data-reveal="up" data-delay="2">
 					<p class="hv2-lead">At <strong>DataMySite Marketing</strong>, we believe in transparency and trust. Sharing case studies allows us to demonstrate the tangible impact of our marketing and advertising solutions.</p>
+					{{-- A page's own line above its case studies: <p data-sv2-case-note> in the case-studies row --}}
+					@if(preg_match('~<p data-sv2-case-note>(.*?)</p>~s', (string) $sec->content, $sv2CaseNote))
+						<p class="hv2-lead sv2-case-note">{{ $sv2CaseNote[1] }}</p>
+					@endif
 					<div class="hv2-cs-controls">
 						<div class="hv2-cs-nav">
 							<button type="button" class="hv2-nav-btn hv2-cs-prev" aria-label="Previous case study"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>

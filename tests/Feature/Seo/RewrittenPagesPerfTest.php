@@ -14,6 +14,7 @@ class RewrittenPagesPerfTest extends TestCase
     use CrawlsPages;
 
     private const PAGES = [
+        'boat-advertising' => '/transit-media/boat-advertising',
         'taxi-advertising' => '/transit-media/taxi-advertising',
         'red-taxi' => '/transit-media/taxi-advertising/red-taxi',
         'red-airport-taxi' => '/transit-media/taxi-advertising/red-airport-taxi',
