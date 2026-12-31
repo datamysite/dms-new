@@ -306,4 +306,4 @@ Work locally → commit on branch `staging` → push `origin staging` (staging s
 
 **2026-12-30 · Outdoor Advertising SEO edit pack (live):** hub, Sharjah, Ajman and Abu Dhabi rows/meta, `.sv2-odx` CSS at the end of `service-v2.css`, 17 blogs, formats post renamed to `types-of-outdoor-advertising`, 43 redirects. Details: `production-rollout.md` section 52.
 
-**2026-12-31 · Boat SEO edit pack (local only):** `/transit-media/boat-advertising` rebuilt from rows (`.sv2-boat` extras at the end of `service-v2.css`, photo in `public/assets/img/boat/`), 5 old boat posts redirected. A row with `<p data-sv2-case-note>` in `case-studies` prints that line above the slider. Details: `production-rollout.md` section 54.
+**2026-12-31 · Boat SEO edit pack (released 2026-12-31):** `/transit-media/boat-advertising` rebuilt from rows (`.sv2-boat` extras at the end of `service-v2.css`, photo in `public/assets/img/boat/`), 5 old boat posts redirected. A row with `<p data-sv2-case-note>` in `case-studies` prints that line above the slider. Details: `production-rollout.md` section 54.
